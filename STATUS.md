@@ -15,6 +15,9 @@
 | §6 D-097 | PASS — conquista Escocia: ejércitos/guerras/tratados disueltos, vasalla Polonia liberada, +80 prestigio, crónica, no fantasma; conmutador a transferir |
 | §7 Regresión/cierre | PASS — R5 191/0; R1 194/0; R2 308/0; R3 412/0; R4 553/0; UI smoke R4 508/0/31; TSB 6053/0 cambios; save v5 con migración v4; tag `gk2f-r5` |
 
+
+**Aprobación de intro:** 2026-12-29 17:26 America/Mexico_City — «Apruebo el video del intro.» → `video_intro` y sus **12/12 assets** en `approved:true` con `approval_note` (posterior al tag `gk2f-r5`; sin mover el tag). Música provisional Cantiga nº100 aceptada; re-mux CC0 futuro sin re-encode de vídeo.
+
 **Entregables R5:** [reporte QA R5](docs/qa/r5_report.md), [evidencia R5](docs/qa/evidence/r5/), `tests/run_r5_tests.gd`, `ui/screens/intro_screen.gd`, `content/tsb/art/video/intro/intro_final.{{mp4,ogv}}`, backend en `autoload/`, efectos en `ui/r5_*.gd`, [decisiones](docs/decisions.md), [README](README.md), [STATUS](STATUS.md), tag **`gk2f-r5`**.
 
 **Baseline R5:** `613008d` + tag `gk2f-r4-art`; arte de intro aterrizado en `b0d5f2c`.

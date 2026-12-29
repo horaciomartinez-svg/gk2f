@@ -1099,10 +1099,10 @@ func _test_intro_effects_contract() -> void:
 		for av in ((vi as Dictionary).get("assets", []) as Array):
 			if typeof(av) == TYPE_DICTIONARY:
 				if str((av as Dictionary).get("kind", "")) == "intro_final":
-					intro_final_ok = str((av as Dictionary).get("path", "")) == "video/intro/intro_final.mp4" and bool((av as Dictionary).get("approved", true)) == false
+					intro_final_ok = str((av as Dictionary).get("path", "")) == "video/intro/intro_final.mp4" and bool((av as Dictionary).get("approved", false)) == true and str((av as Dictionary).get("approval_note", "")).find("Apruebo el video del intro") >= 0
 				if str((av as Dictionary).get("kind", "")) == "intro_playable":
-					intro_playable_ok = str((av as Dictionary).get("path", "")) == "video/intro/intro_final.ogv" and bool((av as Dictionary).get("approved", true)) == false
-	_check(intro_final_ok and intro_playable_ok, "manifest.video_intro registra intro_final.mp4 y el derivado intro_final.ogv (approved:false)")
+					intro_playable_ok = str((av as Dictionary).get("path", "")) == "video/intro/intro_final.ogv" and bool((av as Dictionary).get("approved", false)) == true and str((av as Dictionary).get("approval_note", "")).find("Apruebo el video del intro") >= 0
+	_check(intro_final_ok and intro_playable_ok and bool((vi as Dictionary).get("approved", false)) == true, "manifest.video_intro registra intro_final.mp4 y el derivado intro_final.ogv (approved:true + approval_note)")
 	_check(FileAccess.file_exists("res://content/tsb/art/video/intro/intro_final.mp4") and FileAccess.file_exists("res://content/tsb/art/video/intro/intro_final.ogv"), "existen intro_final.mp4 y intro_final.ogv")
 	_check(FileAccess.file_exists("res://ui/r5_map_effects.gd") and FileAccess.file_exists("res://ui/r5_march_planner.gd") and FileAccess.file_exists("res://ui/r5_battle_smoke.gd"), "módulos de efectos GK2 R5 existen")
 	var map_src: String = FileAccess.get_file_as_string("res://ui/screens/map_screen.gd") + FileAccess.get_file_as_string("res://ui/map_view.gd")

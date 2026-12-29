@@ -8163,8 +8163,8 @@
   "video_intro": {
     "campaign_id": "dos_coronas_1337",
     "title": "Intro cinemática — Las Dos Coronas (1337)",
-    "approved": false,
-    "approval_note": "Pendiente de preview del usuario (aprobación por preview, mismo flujo que retratos y música CC0). La integración R5 en Godot es provisional y no implica aprobación: todos los assets siguen con approved:false hasta que el usuario confirme el preview.",
+    "approved": true,
+    "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo.",
     "created_utc": "2026-12-29T21:38:51Z",
     "pipeline": {
       "keyframes": {
@@ -8247,8 +8247,9 @@
         "created_utc": "2026-12-29T21:30:28Z",
         "author": "OMG generado",
         "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       },
       {
         "id": "intro_02_keyframe",
@@ -8293,8 +8294,9 @@
         "created_utc": "2026-12-29T21:30:55Z",
         "author": "OMG generado",
         "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       },
       {
         "id": "intro_03_keyframe",
@@ -8325,8 +8327,9 @@
         "created_utc": "2026-12-29T21:31:04Z",
         "author": "OMG generado",
         "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       },
       {
         "id": "intro_01_dos_coronas",
@@ -8361,8 +8364,9 @@
         "created_utc": "2026-12-29T21:33:37Z",
         "author": "DSH vía OpenRouter (google/veo-3.1-lite)",
         "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       },
       {
         "id": "intro_02_acero_y_ceniza",
@@ -8397,8 +8401,9 @@
         "created_utc": "2026-12-29T21:33:43Z",
         "author": "DSH vía OpenRouter (google/veo-3.1-lite)",
         "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       },
       {
         "id": "intro_03_llamado_del_destino",
@@ -8433,8 +8438,9 @@
         "created_utc": "2026-12-29T21:33:54Z",
         "author": "DSH vía OpenRouter (google/veo-3.1-lite)",
         "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       },
       {
         "id": "intro_completa",
@@ -8466,8 +8472,9 @@
         "created_utc": "2026-12-29T21:38:51Z",
         "author": "DSH (ffmpeg)",
         "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       },
       {
         "id": "check_f1_acto1",
@@ -8488,8 +8495,9 @@
         "created_utc": "2026-12-29T21:38:51Z",
         "author": "DSH (ffmpeg)",
         "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       },
       {
         "id": "check_f1_acto2",
@@ -8510,8 +8518,9 @@
         "created_utc": "2026-12-29T21:38:51Z",
         "author": "DSH (ffmpeg)",
         "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       },
       {
         "id": "check_f1_acto3",
@@ -8532,8 +8541,9 @@
         "created_utc": "2026-12-29T21:38:51Z",
         "author": "DSH (ffmpeg)",
         "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       },
       {
         "id": "intro_final",
@@ -8579,8 +8589,9 @@
         "created_utc": "2026-12-29T22:25:27Z",
         "author": "Kimi (montaje y audio) / DSH (copia al repo e integración R5)",
         "originality": "Obra original generada para GK2F/TSB-2; música de dominio público (Cantiga de Santa María nº100, Alfonso X el Sabio, s. XIII, interpretación de Magdalen Kadel vía Wikimedia Commons). Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       },
       {
         "id": "intro_playable",
@@ -8618,8 +8629,9 @@
         "created_utc": "2026-12-29T22:25:27Z",
         "author": "DSH (ffmpeg)",
         "originality": "Derivado técnico del máster original intro_final (ver intro_final); misma obra original y música de dominio público. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
-        "approved": false,
-        "batch": "intro_cinematica"
+        "approved": true,
+        "batch": "intro_cinematica",
+        "approval_note": "Aprobado explícitamente por el usuario el 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z): «Apruebo el video del intro.» Preview confirmado; 12 assets de video_intro pasan a approved:true (keyframes, 3 actos, secuencia, frames de control, intro_final.mp4 y derivado intro_final.ogv). Música provisional: Cantiga de Santa María nº100 (Magdalen Kadel, dominio público vía Wikimedia Commons); sustituible por re-mux con pista CC0 sin re-encode de vídeo."
       }
     ]
   }

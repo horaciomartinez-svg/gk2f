@@ -25,15 +25,15 @@
     "turns": 400,
     "years": 100
   },
-  "date_utc": "2026-12-29T23:08:16Z",
+  "date_utc": "2026-12-29T23:28:50Z",
   "determinism": {
     "equal": true,
     "hash_run1": "c901fed80569c27e415bf453d33dd80bb1be5a24722c3f301d68d3627d823bdb",
     "hash_run2": "c901fed80569c27e415bf453d33dd80bb1be5a24722c3f301d68d3627d823bdb",
     "owner_changes_equal": true
   },
-  "elapsed_ms_run1": 18932,
-  "elapsed_ms_run2": 17399,
+  "elapsed_ms_run1": 33841,
+  "elapsed_ms_run2": 31678,
   "generated_by": "tests/r5/r5_backend_test.gd",
   "harness": "R5 backend",
   "per_faction": {

@@ -172,3 +172,10 @@
 ### 11.5 Archivos tocados (R5, solo intro)
 
 `ui/screens/intro_screen.gd` (nuevo) · `autoload/ui_manager.gd` (`SCREEN_PATHS["intro"]`, `intro_enabled`, `attach()`) · `content/tsb/text/es.json` (sección `intro`) · `content/tsb/art/manifest.json` (solo `video_intro`: 2 assets + `approval_note`) · `content/tsb/schema/art_manifest.schema.json` (solo `video_intro.assets`) · `tests/ui_smoke_r5.gd` y `tests/ui_smoke_r5.tscn` (nuevos) · `tests/ui_smoke.gd`, `tests/ui_smoke_r2.gd`, `tests/ui_smoke_r3.gd`, `tests/ui_smoke_r4.gd` (opt-out `intro_enabled = false`) · `content/tsb/art/video/intro/intro_final.mp4` (copia del máster recibido) · `content/tsb/art/video/intro/intro_final.ogv` (derivado nuevo) · `content/tsb/art/video/intro/intro_final.ogv.uid` (sidecar generado por Godot) · `docs/qa/evidence/r5/**` y esta sección de `docs/qa/evidence/art_intro/art_audit_intro.md`. **Sin commit ni tag.**
+
+## 12. Aprobación del usuario (preview confirmado)
+
+- **Fecha/hora:** 2026-12-29 17:26 America/Mexico_City (2026-12-29T23:26:34Z). **Texto literal:** «Apruebo el video del intro.»
+- **Alcance:** `video_intro.approved = true` y **12/12 assets** de `video_intro.assets` con `approved:true` y `approval_note` (3 keyframes, 3 videos de acto, secuencia completa, 3 frames de control, `intro_final.mp4` máster y derivado `intro_final.ogv`).
+- La música provisional (Cantiga de Santa María nº100, Magdalen Kadel, dominio público vía Wikimedia Commons) queda aceptada como parte del video aprobado; sigue siendo sustituible por re-mux con una pista CC0 sin re-encode de vídeo. El derivado `.ogv` se mantiene por la limitación de MP4 en Godot 4.7.2.
+- El arte de corte (140 retratos) y los 154 `assets`/264 `transferred` no cambian. Commit de aprobación posterior a `gk2f-r5` (sin mover el tag).

@@ -72,3 +72,9 @@ Fallos en el árbol compartido **no atribuibles a la intro** (otros agentes edit
 ## 6. Archivos tocados por la integración
 
 `ui/screens/intro_screen.gd` (nuevo), `autoload/ui_manager.gd`, `content/tsb/text/es.json`, `content/tsb/art/manifest.json` (solo `video_intro`), `content/tsb/schema/art_manifest.schema.json` (solo `video_intro.assets`), `tests/ui_smoke_r5.gd` + `.tscn` (nuevos), `tests/ui_smoke*.gd` R1–R4 (opt-out), `content/tsb/art/video/intro/intro_final.mp4` (copia del máster), `intro_final.ogv` (derivado), `intro_final.ogv.uid` (sidecar de Godot), `docs/qa/evidence/r5/**`, `docs/qa/evidence/art_intro/art_audit_intro.md` (§11). Sin commit ni tag; sin tocar TSB.
+
+## Aprobación del usuario (2026-12-29 17:26 America/Mexico_City)
+
+- Texto literal: «Apruebo el video del intro.»
+- `video_intro.approved = true` y 12/12 assets de `video_intro.assets` con `approved:true` y `approval_note` (incluye `intro_final.mp4` y `intro_final.ogv`).
+- Música provisional aceptada (Cantiga nº100, dominio público); sustituible por re-mux CC0. Derivado `.ogv` se mantiene por limitación MP4 de Godot 4.7.2.

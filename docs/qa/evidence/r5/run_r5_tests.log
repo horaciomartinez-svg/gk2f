@@ -15,7 +15,7 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
   PASS [R5-011] economy.json.ai: impuestos/limosna/obras públicas y colchón de riqueza
 
 === R5 TEST: C2 · IA estratégica 100 años sin jugador (semilla 1337, ai_only, ×2 determinismo) ===
-  [R5-METRIC] sim1 ms=18932 hash=c901fed80569 wars=68 peaces=465 alliances=151 tributes=173 vassalages=11 owner_changes=292 eliminated=[{ "faction": "hre", "by": "poland", "year": 1368, "quarter": 1, "turn": 124, "regions": 4, "mode": "liberar", "prestige_gain": 50 }, { "faction": "hungary", "by": "golden_horde", "year": 1400, "quarter": 3, "turn": 254, "regions": 7, "mode": "liberar", "prestige_gain": 50 }, { "faction": "byzantium", "by": "golden_horde", "year": 1413, "quarter": 2, "turn": 305, "regions": 9, "mode": "liberar", "prestige_gain": 50 }]
+  [R5-METRIC] sim1 ms=33841 hash=c901fed80569 wars=68 peaces=465 alliances=151 tributes=173 vassalages=11 owner_changes=292 eliminated=[{ "faction": "hre", "by": "poland", "year": 1368, "quarter": 1, "turn": 124, "regions": 4, "mode": "liberar", "prestige_gain": 50 }, { "faction": "hungary", "by": "golden_horde", "year": 1400, "quarter": 3, "turn": 254, "regions": 7, "mode": "liberar", "prestige_gain": 50 }, { "faction": "byzantium", "by": "golden_horde", "year": 1413, "quarter": 2, "turn": 305, "regions": 9, "mode": "liberar", "prestige_gain": 50 }]
   PASS [R5-012] determinismo: dos simulaciones de 100 años con semilla 1337 dan el mismo hash canónico final
   PASS [R5-013] determinismo: mismos cambios de dueño en ambas simulaciones
   PASS [R5-014] determinismo: mismo número de guerras únicas
@@ -198,7 +198,7 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
   PASS [R5-182] intro_screen usa el dorado #C9A227
   PASS [R5-183] intro_screen declara Liberation Serif
   PASS [R5-184] manifest.assets sigue en 154 (R2 + corte)
-  PASS [R5-185] manifest.video_intro registra intro_final.mp4 y el derivado intro_final.ogv (approved:false)
+  PASS [R5-185] manifest.video_intro registra intro_final.mp4 y el derivado intro_final.ogv (approved:true + approval_note)
   PASS [R5-186] existen intro_final.mp4 y intro_final.ogv
   PASS [R5-187] módulos de efectos GK2 R5 existen
   PASS [R5-188] mapa N2 integra marcha e iconos de ejército (R5)
