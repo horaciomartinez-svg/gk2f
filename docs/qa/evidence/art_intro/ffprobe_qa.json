@@ -1,0 +1,97 @@
+{
+  "intro_01_dos_coronas.mp4": {
+    "duration": 8.0,
+    "bytes": 1022913,
+    "video_streams": 1,
+    "audio_streams": 0,
+    "width": 854,
+    "height": 480,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "24/1",
+    "avg_frame_rate": "24/1",
+    "nb_frames": 192,
+    "faststart_moov_before_mdat": true,
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ]
+  },
+  "intro_02_acero_y_ceniza.mp4": {
+    "duration": 8.0,
+    "bytes": 2257777,
+    "video_streams": 1,
+    "audio_streams": 0,
+    "width": 854,
+    "height": 480,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "24/1",
+    "avg_frame_rate": "24/1",
+    "nb_frames": 192,
+    "faststart_moov_before_mdat": true,
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ]
+  },
+  "intro_03_llamado_del_destino.mp4": {
+    "duration": 8.0,
+    "bytes": 1653883,
+    "video_streams": 1,
+    "audio_streams": 0,
+    "width": 854,
+    "height": 480,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "24/1",
+    "avg_frame_rate": "24/1",
+    "nb_frames": 192,
+    "faststart_moov_before_mdat": true,
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ]
+  },
+  "intro_completa.mp4": {
+    "duration": 23.208333,
+    "bytes": 4635316,
+    "video_streams": 1,
+    "audio_streams": 0,
+    "width": 854,
+    "height": 480,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "24/1",
+    "avg_frame_rate": "24/1",
+    "nb_frames": 557,
+    "faststart_moov_before_mdat": true,
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ]
+  },
+  "check_f1_acto1.png": {
+    "width": 854,
+    "height": 480,
+    "mode": "RGB"
+  },
+  "check_f1_acto2.png": {
+    "width": 854,
+    "height": 480,
+    "mode": "RGB"
+  },
+  "check_f1_acto3.png": {
+    "width": 854,
+    "height": 480,
+    "mode": "RGB"
+  }
+}

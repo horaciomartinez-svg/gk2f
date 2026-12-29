@@ -1,0 +1,168 @@
+{
+  "takes": [
+    {
+      "job_key": "intro_01_take1",
+      "act": "intro_01",
+      "take": 1,
+      "job_id": "gen-vid-1798579914-I1vMLNYdYkmwlaBLaIKj",
+      "submitted_utc": "2026-12-29T21:31:52Z",
+      "status": "completed",
+      "usage": {
+        "cost": 0.24,
+        "is_byok": false
+      },
+      "raw_downloaded": "C:\\Proyectos\\gk2f_r5_evidence\\art_intro\\takes_raw\\intro_01_take1.mp4",
+      "bytes": 3502253,
+      "raw_sha256": "333c195c11e4fbfd5eb1464640d65489466f8458c6ae1a8ea4b4c8e0a358068b",
+      "selected": false
+    },
+    {
+      "job_key": "intro_01_take2",
+      "act": "intro_01",
+      "take": 2,
+      "job_id": "gen-vid-1798580019-HXuBeZr3WCQZLafGXdl4",
+      "submitted_utc": "2026-12-29T21:33:37Z",
+      "status": "completed",
+      "usage": {
+        "cost": 0.24,
+        "is_byok": false
+      },
+      "raw_downloaded": "C:\\Proyectos\\gk2f_r5_evidence\\art_intro\\takes_raw\\intro_01_take2.mp4",
+      "bytes": 3870365,
+      "raw_sha256": "fa730bff9c727c84a39e52428e52027a331b3b2a63a133d2d153e832c12395aa",
+      "selected": true
+    },
+    {
+      "job_key": "intro_01_take3",
+      "act": "intro_01",
+      "take": 3,
+      "job_id": "gen-vid-1798580022-uy1empkhFfxPESYL2kvj",
+      "submitted_utc": "2026-12-29T21:33:40Z",
+      "status": "completed",
+      "usage": {
+        "cost": 0.24,
+        "is_byok": false
+      },
+      "raw_downloaded": "C:\\Proyectos\\gk2f_r5_evidence\\art_intro\\takes_raw\\intro_01_take3.mp4",
+      "bytes": 3943942,
+      "raw_sha256": "e7862f5af6b11140525bb05bbbf53284923b7cdf842e51cf45a9902ffd715484",
+      "selected": false
+    },
+    {
+      "job_key": "intro_02_take1",
+      "act": "intro_02",
+      "take": 1,
+      "job_id": "gen-vid-1798580025-LhSPE9AV1LJTWwUQD463",
+      "submitted_utc": "2026-12-29T21:33:43Z",
+      "status": "completed",
+      "usage": {
+        "cost": 0.24,
+        "is_byok": false
+      },
+      "raw_downloaded": "C:\\Proyectos\\gk2f_r5_evidence\\art_intro\\takes_raw\\intro_02_take1.mp4",
+      "bytes": 7640404,
+      "raw_sha256": "bc260a5321c5fd652ae5613e6746df4dd71ca5811fe996445939ffdd9ae95a92",
+      "selected": true
+    },
+    {
+      "job_key": "intro_02_take2",
+      "act": "intro_02",
+      "take": 2,
+      "job_id": "gen-vid-1798580027-25StTjzCvYiDNu2l6FQx",
+      "submitted_utc": "2026-12-29T21:33:45Z",
+      "status": "completed",
+      "usage": {
+        "cost": 0.24,
+        "is_byok": false
+      },
+      "raw_downloaded": "C:\\Proyectos\\gk2f_r5_evidence\\art_intro\\takes_raw\\intro_02_take2.mp4",
+      "bytes": 7305053,
+      "raw_sha256": "27b48d5bcd8de14393a30a6750fd03ff11dd098ba631c49e704c804d99bd206d",
+      "selected": false
+    },
+    {
+      "job_key": "intro_02_take3",
+      "act": "intro_02",
+      "take": 3,
+      "job_id": "gen-vid-1798580030-n9wbdtHNGVSwqBYwVB4h",
+      "submitted_utc": "2026-12-29T21:33:48Z",
+      "status": "completed",
+      "usage": {
+        "cost": 0.24,
+        "is_byok": false
+      },
+      "raw_downloaded": "C:\\Proyectos\\gk2f_r5_evidence\\art_intro\\takes_raw\\intro_02_take3.mp4",
+      "bytes": 8311841,
+      "raw_sha256": "8e74b6d8c75e33d2db8e52c464e0803b89c711035cf145b9b700aec114a9183d",
+      "selected": false
+    },
+    {
+      "job_key": "intro_03_take1",
+      "act": "intro_03",
+      "take": 1,
+      "job_id": "gen-vid-1798580033-xhuCJiwdoKRXThEpGsdJ",
+      "submitted_utc": "2026-12-29T21:33:51Z",
+      "status": "completed",
+      "usage": {
+        "cost": 0.24,
+        "is_byok": false
+      },
+      "raw_downloaded": "C:\\Proyectos\\gk2f_r5_evidence\\art_intro\\takes_raw\\intro_03_take1.mp4",
+      "bytes": 5764106,
+      "raw_sha256": "f1d1ef5ee1483f77b537bde5150ae315d393686210f8be1595f31b74be4c02a0",
+      "selected": false
+    },
+    {
+      "job_key": "intro_03_take2",
+      "act": "intro_03",
+      "take": 2,
+      "job_id": "gen-vid-1798580036-ccOjcXUWKFYAQuLNYMUt",
+      "submitted_utc": "2026-12-29T21:33:54Z",
+      "status": "completed",
+      "usage": {
+        "cost": 0.24,
+        "is_byok": false
+      },
+      "raw_downloaded": "C:\\Proyectos\\gk2f_r5_evidence\\art_intro\\takes_raw\\intro_03_take2.mp4",
+      "bytes": 5913256,
+      "raw_sha256": "317fe98cfd741b607b28cc8fa063d224f1c614c64e0f209c79660da888cbbec8",
+      "selected": true
+    },
+    {
+      "job_key": "intro_03_take3",
+      "act": "intro_03",
+      "take": 3,
+      "job_id": "gen-vid-1798580038-0W4hwCmIPruEVjoGXhoZ",
+      "submitted_utc": "2026-12-29T21:33:57Z",
+      "status": "completed",
+      "usage": {
+        "cost": 0.24,
+        "is_byok": false
+      },
+      "raw_downloaded": "C:\\Proyectos\\gk2f_r5_evidence\\art_intro\\takes_raw\\intro_03_take3.mp4",
+      "bytes": 5722443,
+      "raw_sha256": "a2ec2b5916cf0faec3655c8298e84fd4ec7132224a9e9285bdd44b80dff8d445",
+      "selected": false
+    }
+  ],
+  "selected": {
+    "intro_01": {
+      "file": "intro_01_dos_coronas.mp4",
+      "take": 2,
+      "job_id": "gen-vid-1798580019-HXuBeZr3WCQZLafGXdl4",
+      "reason": "Push-in limpio; el rey desenvaina y alza la espada; beat final con las dos coronas enfrentadas sobre las siluetas de la corte. Sin artefactos visibles."
+    },
+    "intro_02": {
+      "file": "intro_02_acero_y_ceniza.mp4",
+      "take": 1,
+      "job_id": "gen-vid-1798580025-LhSPE9AV1LJTWwUQD463",
+      "reason": "Muestra la volea, la caballería francesa con flor de lis, humo y cuervos; el fundido final oscurece a gris con ceniza cayendo y siluetas legibles (mejor que take2, casi abstracta, y take3, tormenta demasiado blanca)."
+    },
+    "intro_03": {
+      "file": "intro_03_llamado_del_destino.mp4",
+      "take": 2,
+      "job_id": "gen-vid-1798580036-ccOjcXUWKFYAQuLNYMUt",
+      "reason": "Soberano francés con estandarte y escudo de flor de lis, ejército levantándose entre hogueras; bloom dorado legible y fundido a negro limpio al final (take3 acaba con un patrón radial extraño)."
+    }
+  }
+}

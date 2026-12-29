@@ -1,0 +1,52 @@
+{
+  "court_assets_unchanged": true,
+  "transferred_unchanged": true,
+  "video_intro_entries": 10,
+  "kinds": {
+    "intro_keyframe": 3,
+    "intro_video": 3,
+    "intro_sequence": 1,
+    "intro_check_frame": 3
+  },
+  "errors": [],
+  "tsb": {
+    "ps_line": "PS: files=6053 added=0 removed=0 changed=0",
+    "files": 6053,
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "root_git": false,
+    "nested_git": true
+  },
+  "git_status": [
+    " M content/tsb/art/manifest.json",
+    " M content/tsb/schema/art_manifest.schema.json",
+    "?? content/tsb/art/video/",
+    "?? docs/gdd/prompt_DSH_GK2F_intro_cinematica_v1.md",
+    "?? docs/qa/evidence/art_intro/"
+  ],
+  "manifest_assets_total": 154,
+  "video_intro_approved": false,
+  "cost": {
+    "currency": "USD",
+    "key_before": 2.418106,
+    "key_after": 4.785582,
+    "key_delta_total": 2.367476,
+    "key_after_keyframes": 2.625582,
+    "keyframes_usd": 0.207476,
+    "keyframes_count": 3,
+    "keyframes_per_image": 0.069158667,
+    "videos_usd": 2.16,
+    "videos_count": 9,
+    "video_per_clip": 0.24,
+    "takes_generated": 9,
+    "takes_selected": 3,
+    "takes_discarded": 6,
+    "selected_takes_usd": 0.72,
+    "discarded_takes_usd": 1.44,
+    "total_usd": 2.367476,
+    "account_total_usage_before": 6.381801846,
+    "account_total_usage_after": 8.853175916,
+    "note": "key usage de OpenRouter (/api/v1/key) antes 2.418106, tras keyframes estabilizados 2.625582, final 4.785582. Cada job de video reporta usage.cost=0.24. Créditos de cuenta: delta +2.471374 (incluye ~0.104 de actividad ajena/ruido)."
+  }
+}

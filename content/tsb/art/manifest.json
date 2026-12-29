@@ -8159,5 +8159,382 @@
     "source_commit": "b9edaf6",
     "source_tag": "fase-5b",
     "decision": "transferido (copia literal); 0 planos y 0 generados en R3"
+  },
+  "video_intro": {
+    "campaign_id": "dos_coronas_1337",
+    "title": "Intro cinemática — Las Dos Coronas (1337)",
+    "approved": false,
+    "approval_note": "Pendiente de preview del usuario (aprobación por preview, mismo flujo que retratos y música CC0). No cablear en Godot hasta aprobación.",
+    "created_utc": "2026-12-29T21:38:51Z",
+    "pipeline": {
+      "keyframes": {
+        "model": "openrouter/google/gemini-3.1-flash-image",
+        "via": "MCP ohmygame gen_image (OMG plugin openrouter 0.1.3)",
+        "resolution": "1K",
+        "aspect_ratio": "16:9",
+        "source_size": "1376x768",
+        "post": "854x480 Lanczos (Pillow 11.3.0)",
+        "references": "ver campo references de cada intro_keyframe"
+      },
+      "video": {
+        "model": "google/veo-3.1-lite",
+        "via": "OpenRouter POST /api/v1/videos (endpoint dedicado, asíncrono)",
+        "duration_s": 8,
+        "resolution": "720p",
+        "aspect_ratio": "16:9",
+        "source_size": "1280x720",
+        "generate_audio": false,
+        "takes_per_act": 3,
+        "selected_takes": {
+          "intro_01": "take2",
+          "intro_02": "take1",
+          "intro_03": "take2"
+        },
+        "candidate_note": "seedance-1-5-pro y minimax/hailuo-3 ausentes del catálogo /api/v1/videos/models; grok-imagine-video-1.5-lite descartado por generar audio; veo-3.1-lite elegido (8 s, first_frame, 720p sin audio, $0.03/s, dentro del tope $0.05/s)."
+      },
+      "postproduction": {
+        "ffmpeg": "9.0.2-full_build-www.gyan.dev",
+        "normalize": "-t 8 -vf scale=854:480 -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart",
+        "sequence": "xfade=transition=fade:duration=0.4 offsets 7.6 y 15.2; 23.208 s; 24 fps constante",
+        "check_frames": "ffmpeg -frames:v 1",
+        "qa": "ffprobe: 4/4 H.264 yuv420p 854x480 24 fps, 0 audio, faststart; ver docs/qa/evidence/art_intro/ffprobe_qa.json"
+      }
+    },
+    "cost": {
+      "currency": "USD",
+      "keyframes_usd": 0.207476,
+      "videos_usd": 2.16,
+      "total_usd": 2.367476,
+      "discarded_takes_usd": 1.44,
+      "selected_takes_usd": 0.72,
+      "takes_total": 9,
+      "takes_discarded": 6,
+      "takes_selected": 3,
+      "key_usage_before": 2.418106,
+      "key_usage_after": 4.785582,
+      "keyframes_per_image_usd": 0.069159,
+      "video_per_clip_usd": 0.24,
+      "method": "OpenRouter GET /api/v1/key usage delta (2.418106 -> 4.785582 = +2.367476) y usage.cost=0.24 por job de video; créditos de cuenta solo como comprobación (ruido ajeno ~$0.104)",
+      "note": "Coste real de la corrida = $2.367476 (3 keyframes $0.207476 + 9 tomas × $0.24). Tomas descartadas: 6 × $0.24 = $1.44. La clave OpenRouter se usó desde el entorno/fichero local, nunca se imprimió ni se versionó."
+    },
+    "assets": [
+      {
+        "id": "intro_01_keyframe",
+        "kind": "intro_keyframe",
+        "act": "intro_01",
+        "path": "video/intro/keyframes/intro_01_keyframe.png",
+        "width": 854,
+        "height": 480,
+        "sha256": "f10f9c8dd17f766b33237f388f2e1d8d88cf76475edef8fd91f3aff27cbbff1b",
+        "bytes": 727058,
+        "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nAct 1 - The Two Crowns. A candlelit medieval war council hall. The English king (match the attached English reference portrait: crowned, stern face, dark hair and beard, deep crimson robe, three-leopard heraldry on his surcoat) stands drawing his sword before a great painted map of France where golden fleur-de-lis banners are planted. At the far end of the hall, the ghostly candlelit silhouette of the French court with a golden crown floating above them. Two crowns - one English, one French - face each other in the air. Embers and dust drift through shafts of light. Composition ready for a slow push-in.\n\nStatic cinematic keyframe, no motion blur.",
+        "tool": "ohmygame gen_image (MCP ohmygame -> OMG plugin openrouter 0.1.3)",
+        "model": "openrouter/google/gemini-3.1-flash-image",
+        "parameters": {
+          "aspect_ratio": "16:9",
+          "resolution": "1K",
+          "source_size": "1376x768",
+          "post_resize": "854x480 Lanczos (Pillow 11.3.0)",
+          "references": [
+            "portraits/edward_iii_plantagenet.png",
+            "portraits/philippe_vi_de_valois.png"
+          ]
+        },
+        "references": [
+          "portraits/edward_iii_plantagenet.png",
+          "portraits/philippe_vi_de_valois.png"
+        ],
+        "created_utc": "2026-12-29T21:30:28Z",
+        "author": "OMG generado",
+        "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      },
+      {
+        "id": "intro_02_keyframe",
+        "kind": "intro_keyframe",
+        "act": "intro_02",
+        "path": "video/intro/keyframes/intro_02_keyframe.png",
+        "width": 854,
+        "height": 480,
+        "sha256": "a84eee239ad2426c850b0c390b4eff0144895e390d6bf051086cc6ef41214bef",
+        "bytes": 755112,
+        "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nAct 2 - Steel and Ash. Epic wide panoramic shot of a muddy battlefield at dawn, 1346. A line of English longbowmen (match the attached sprites: green and brown livery, kettle helmets) loose a single massed volley; hundreds of arrows arc into a stormy slate-blue sky. French knights in full plate armour (match the attached sprite armour) charge through the mud toward camera, blue surcoats with golden fleur-de-lis, banners snapping. Smoke from early cannon drifts across the field, crows circle. The scene darkens to grey as fine ash begins to fall like snow — the shadow of the coming plague.\n\nStatic cinematic keyframe, no motion blur.",
+        "tool": "ohmygame gen_image (MCP ohmygame -> OMG plugin openrouter 0.1.3)",
+        "model": "openrouter/google/gemini-3.1-flash-image",
+        "parameters": {
+          "aspect_ratio": "16:9",
+          "resolution": "1K",
+          "source_size": "1376x768",
+          "post_resize": "854x480 Lanczos (Pillow 11.3.0)",
+          "references": [
+            "portraits/edward_iii_plantagenet.png",
+            "units/longbowman/longbowman_march_1.png",
+            "units/longbowman/longbowman_march_2.png",
+            "units/longbowman/longbowman_march_3.png",
+            "units/men_at_arms/men_at_arms_march_1.png",
+            "tiles/tile_rio.png",
+            "tiles/tile_puente.png",
+            "tiles/tile_puente_villa.png",
+            "tiles/tile_villa.png"
+          ]
+        },
+        "references": [
+          "portraits/edward_iii_plantagenet.png",
+          "units/longbowman/longbowman_march_1.png",
+          "units/longbowman/longbowman_march_2.png",
+          "units/longbowman/longbowman_march_3.png",
+          "units/men_at_arms/men_at_arms_march_1.png",
+          "tiles/tile_rio.png",
+          "tiles/tile_puente.png",
+          "tiles/tile_puente_villa.png",
+          "tiles/tile_villa.png"
+        ],
+        "created_utc": "2026-12-29T21:30:55Z",
+        "author": "OMG generado",
+        "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      },
+      {
+        "id": "intro_03_keyframe",
+        "kind": "intro_keyframe",
+        "act": "intro_03",
+        "path": "video/intro/keyframes/intro_03_keyframe.png",
+        "width": 854,
+        "height": 480,
+        "sha256": "4b3f95d5fcdebf75c1d69b2a550c02a4ae7f242f8264a9ec1dc90cbdb81fae72",
+        "bytes": 713598,
+        "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nAct 3 - The Call of Destiny. A scorched field at dusk: broken lances, torn banners of both kingdoms, ravens taking flight. Exhausted soldiers of two realms kneel in the mud among wisps of smoke. From behind the smoke, a young sovereign of France (match the attached French reference portrait and heraldic shield: golden fleur-de-lis heraldry) walks toward camera carrying a raised war banner; one by one, torches and campfires ignite behind him lighting an army rising to its feet. Frame composed for a slow dolly forward with a slight crane up.\n\nStatic cinematic keyframe, no motion blur.",
+        "tool": "ohmygame gen_image (MCP ohmygame -> OMG plugin openrouter 0.1.3)",
+        "model": "openrouter/google/gemini-3.1-flash-image",
+        "parameters": {
+          "aspect_ratio": "16:9",
+          "resolution": "1K",
+          "source_size": "1376x768",
+          "post_resize": "854x480 Lanczos (Pillow 11.3.0)",
+          "references": [
+            "portraits/edward_iii_plantagenet.png",
+            "portraits/philippe_vi_de_valois.png"
+          ]
+        },
+        "references": [
+          "portraits/edward_iii_plantagenet.png",
+          "portraits/philippe_vi_de_valois.png"
+        ],
+        "created_utc": "2026-12-29T21:31:04Z",
+        "author": "OMG generado",
+        "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      },
+      {
+        "id": "intro_01_dos_coronas",
+        "kind": "intro_video",
+        "act": "intro_01",
+        "path": "video/intro/intro_01_dos_coronas.mp4",
+        "width": 854,
+        "height": 480,
+        "duration_s": 8.0,
+        "fps": 24,
+        "sha256": "8551c7866f3bdaadfe958643c2c3139e974ecb3e82feea768388371a66b5fe25",
+        "bytes": 1022913,
+        "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nSlow cinematic push-in through a dark medieval war council hall lit by candles. The English king (match the reference portrait: crowned, stern face, dark hair and beard, deep crimson robe, three-leopard heraldry on his surcoat) rises from his throne and draws his sword, pointing it toward a great painted map of France where golden fleur-de-lis banners are planted. At the far end of the hall, the ghostly candlelit silhouette of the French court with a golden crown floating above them. Embers and dust drift through shafts of light. Final beat: the two crowns — one English, one French — face each other in the air as the light dims.",
+        "tool": "OpenRouter POST /api/v1/videos (asíncrono, polling cada 30 s) + ffmpeg 9.0.2-full_build",
+        "model": "google/veo-3.1-lite",
+        "parameters": {
+          "duration": 8,
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "source_size": "1280x720",
+          "generate_audio": false,
+          "frame_image": "video/intro/keyframes/intro_01_keyframe.png",
+          "takes_generated": 3,
+          "selected_take": "take2",
+          "job_id": "gen-vid-1798580019-HXuBeZr3WCQZLafGXdl4",
+          "job_usage_cost_usd": 0.24,
+          "raw_take_path": "takes_raw/intro_01_take2.mp4",
+          "raw_take_sha256": "fa730bff9c727c84a39e52428e52027a331b3b2a63a133d2d153e832c12395aa",
+          "normalize": "ffmpeg -t 8 -vf scale=854:480 -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart",
+          "audio_streams": 0
+        },
+        "created_utc": "2026-12-29T21:33:37Z",
+        "author": "DSH vía OpenRouter (google/veo-3.1-lite)",
+        "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      },
+      {
+        "id": "intro_02_acero_y_ceniza",
+        "kind": "intro_video",
+        "act": "intro_02",
+        "path": "video/intro/intro_02_acero_y_ceniza.mp4",
+        "width": 854,
+        "height": 480,
+        "duration_s": 8.0,
+        "fps": 24,
+        "sha256": "39d7329c82edef0b0fe4f4a0a4286799d90b04d188b78983737b71ba4b3125b2",
+        "bytes": 2257777,
+        "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nEpic wide shot of a muddy battlefield at dawn, 1346: a line of English longbowmen (match reference: green and brown livery, kettle helmets) loose a single massed volley; hundreds of arrows arc into a stormy slate-blue sky. French knights in full plate (match reference armor) charge through the mud toward camera, blue surcoats with golden fleur-de-lis, banners snapping. Smoke from early cannon drifts across the field, crows circle. Slow lateral tracking shot from left to right. Final beat: the image darkens to grey as fine ash begins to fall like snow — the shadow of the coming plague.",
+        "tool": "OpenRouter POST /api/v1/videos (asíncrono, polling cada 30 s) + ffmpeg 9.0.2-full_build",
+        "model": "google/veo-3.1-lite",
+        "parameters": {
+          "duration": 8,
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "source_size": "1280x720",
+          "generate_audio": false,
+          "frame_image": "video/intro/keyframes/intro_02_keyframe.png",
+          "takes_generated": 3,
+          "selected_take": "take1",
+          "job_id": "gen-vid-1798580025-LhSPE9AV1LJTWwUQD463",
+          "job_usage_cost_usd": 0.24,
+          "raw_take_path": "takes_raw/intro_02_take1.mp4",
+          "raw_take_sha256": "bc260a5321c5fd652ae5613e6746df4dd71ca5811fe996445939ffdd9ae95a92",
+          "normalize": "ffmpeg -t 8 -vf scale=854:480 -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart",
+          "audio_streams": 0
+        },
+        "created_utc": "2026-12-29T21:33:43Z",
+        "author": "DSH vía OpenRouter (google/veo-3.1-lite)",
+        "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      },
+      {
+        "id": "intro_03_llamado_del_destino",
+        "kind": "intro_video",
+        "act": "intro_03",
+        "path": "video/intro/intro_03_llamado_del_destino.mp4",
+        "width": 854,
+        "height": 480,
+        "duration_s": 8.0,
+        "fps": 24,
+        "sha256": "9ce72a43a361a6bbbf7014c1881c9b974c7a103a8eee5cd48dfd19bf58848e0d",
+        "bytes": 1653883,
+        "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nA scorched field at dusk: broken lances, torn banners of both kingdoms, ravens taking flight. Exhausted soldiers of two realms kneel in the mud among wisps of smoke. From behind the smoke, a young sovereign (match the reference portrait and heraldic shield) walks toward camera carrying a raised war banner; one by one, torches and campfires ignite behind them lighting an army rising to its feet. Slow dolly forward with a slight crane up. Final beat: the sovereign raises the banner high, the frame blooms to gold, then fades to black.",
+        "tool": "OpenRouter POST /api/v1/videos (asíncrono, polling cada 30 s) + ffmpeg 9.0.2-full_build",
+        "model": "google/veo-3.1-lite",
+        "parameters": {
+          "duration": 8,
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "source_size": "1280x720",
+          "generate_audio": false,
+          "frame_image": "video/intro/keyframes/intro_03_keyframe.png",
+          "takes_generated": 3,
+          "selected_take": "take2",
+          "job_id": "gen-vid-1798580036-ccOjcXUWKFYAQuLNYMUt",
+          "job_usage_cost_usd": 0.24,
+          "raw_take_path": "takes_raw/intro_03_take2.mp4",
+          "raw_take_sha256": "317fe98cfd741b607b28cc8fa063d224f1c614c64e0f209c79660da888cbbec8",
+          "normalize": "ffmpeg -t 8 -vf scale=854:480 -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart",
+          "audio_streams": 0
+        },
+        "created_utc": "2026-12-29T21:33:54Z",
+        "author": "DSH vía OpenRouter (google/veo-3.1-lite)",
+        "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      },
+      {
+        "id": "intro_completa",
+        "kind": "intro_sequence",
+        "path": "video/intro/intro_completa.mp4",
+        "width": 854,
+        "height": 480,
+        "duration_s": 23.208333,
+        "fps": 24,
+        "sha256": "82861aa9341997ab8a9bafa206dbdfb1e58e9301df3ca2a306d0a28777de104c",
+        "bytes": 4635316,
+        "prompt": "Secuencia completa de la intro: intro_01_dos_coronas + intro_02_acero_y_ceniza + intro_03_llamado_del_destino con fundidos negros de 0.4 s; prompts y parámetros de cada acto en sus assets intro_video.",
+        "tool": "ffmpeg 9.0.2-full_build (xfade + libx264)",
+        "model": "google/veo-3.1-lite",
+        "parameters": {
+          "fade_s": 0.4,
+          "xfade_offsets_s": [
+            7.6,
+            15.2
+          ],
+          "inputs": [
+            "video/intro/intro_01_dos_coronas.mp4",
+            "video/intro/intro_02_acero_y_ceniza.mp4",
+            "video/intro/intro_03_llamado_del_destino.mp4"
+          ],
+          "command": "ffmpeg -i intro_01_dos_coronas.mp4 -i intro_02_acero_y_ceniza.mp4 -i intro_03_llamado_del_destino.mp4 -filter_complex \"[0:v][1:v]xfade=transition=fade:duration=0.4:offset=7.6[v1];[v1][2:v]xfade=transition=fade:duration=0.4:offset=15.2[v]\" -map \"[v]\" -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart intro_completa.mp4",
+          "audio_streams": 0
+        },
+        "created_utc": "2026-12-29T21:38:51Z",
+        "author": "DSH (ffmpeg)",
+        "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      },
+      {
+        "id": "check_f1_acto1",
+        "kind": "intro_check_frame",
+        "act": "intro_01",
+        "path": "video/intro/check_f1_acto1.png",
+        "width": 854,
+        "height": 480,
+        "sha256": "a98af117e7db7f068054a666b5330213279daa4798a12fed4bdbf9eed148803f",
+        "bytes": 529535,
+        "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nSlow cinematic push-in through a dark medieval war council hall lit by candles. The English king (match the reference portrait: crowned, stern face, dark hair and beard, deep crimson robe, three-leopard heraldry on his surcoat) rises from his throne and draws his sword, pointing it toward a great painted map of France where golden fleur-de-lis banners are planted. At the far end of the hall, the ghostly candlelit silhouette of the French court with a golden crown floating above them. Embers and dust drift through shafts of light. Final beat: the two crowns — one English, one French — face each other in the air as the light dims.",
+        "tool": "ffmpeg 9.0.2-full_build (-frames:v 1)",
+        "model": "google/veo-3.1-lite",
+        "parameters": {
+          "source_video": "intro_01_dos_coronas.mp4",
+          "derived": "primer fotograma"
+        },
+        "created_utc": "2026-12-29T21:38:51Z",
+        "author": "DSH (ffmpeg)",
+        "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      },
+      {
+        "id": "check_f1_acto2",
+        "kind": "intro_check_frame",
+        "act": "intro_02",
+        "path": "video/intro/check_f1_acto2.png",
+        "width": 854,
+        "height": 480,
+        "sha256": "b70e45141d5bad13f96d42f9eb44bc4f5fd9d12b4b382856772832934ec7ebb0",
+        "bytes": 552790,
+        "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nEpic wide shot of a muddy battlefield at dawn, 1346: a line of English longbowmen (match reference: green and brown livery, kettle helmets) loose a single massed volley; hundreds of arrows arc into a stormy slate-blue sky. French knights in full plate (match reference armor) charge through the mud toward camera, blue surcoats with golden fleur-de-lis, banners snapping. Smoke from early cannon drifts across the field, crows circle. Slow lateral tracking shot from left to right. Final beat: the image darkens to grey as fine ash begins to fall like snow — the shadow of the coming plague.",
+        "tool": "ffmpeg 9.0.2-full_build (-frames:v 1)",
+        "model": "google/veo-3.1-lite",
+        "parameters": {
+          "source_video": "intro_02_acero_y_ceniza.mp4",
+          "derived": "primer fotograma"
+        },
+        "created_utc": "2026-12-29T21:38:51Z",
+        "author": "DSH (ffmpeg)",
+        "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      },
+      {
+        "id": "check_f1_acto3",
+        "kind": "intro_check_frame",
+        "act": "intro_03",
+        "path": "video/intro/check_f1_acto3.png",
+        "width": 854,
+        "height": 480,
+        "sha256": "02f9d08ec7b4b08e56b33ea6d67416b529923284dbca05e941547e4d476d6467",
+        "bytes": 510970,
+        "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nA scorched field at dusk: broken lances, torn banners of both kingdoms, ravens taking flight. Exhausted soldiers of two realms kneel in the mud among wisps of smoke. From behind the smoke, a young sovereign (match the reference portrait and heraldic shield) walks toward camera carrying a raised war banner; one by one, torches and campfires ignite behind them lighting an army rising to its feet. Slow dolly forward with a slight crane up. Final beat: the sovereign raises the banner high, the frame blooms to gold, then fades to black.",
+        "tool": "ffmpeg 9.0.2-full_build (-frames:v 1)",
+        "model": "google/veo-3.1-lite",
+        "parameters": {
+          "source_video": "intro_03_llamado_del_destino.mp4",
+          "derived": "primer fotograma"
+        },
+        "created_utc": "2026-12-29T21:38:51Z",
+        "author": "DSH (ffmpeg)",
+        "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      }
+    ]
   }
 }

@@ -1,0 +1,82 @@
+{
+  "created_utc": "2026-12-29T21:30:07Z",
+  "style_block": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.",
+  "keyframe_suffix": "Static cinematic keyframe, no motion blur.",
+  "keyframes": {
+    "intro_01": {
+      "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nAct 1 - The Two Crowns. A candlelit medieval war council hall. The English king (match the attached English reference portrait: crowned, stern face, dark hair and beard, deep crimson robe, three-leopard heraldry on his surcoat) stands drawing his sword before a great painted map of France where golden fleur-de-lis banners are planted. At the far end of the hall, the ghostly candlelit silhouette of the French court with a golden crown floating above them. Two crowns - one English, one French - face each other in the air. Embers and dust drift through shafts of light. Composition ready for a slow push-in.\n\nStatic cinematic keyframe, no motion blur.",
+      "scene": "Act 1 - The Two Crowns. A candlelit medieval war council hall. The English king (match the attached English reference portrait: crowned, stern face, dark hair and beard, deep crimson robe, three-leopard heraldry on his surcoat) stands drawing his sword before a great painted map of France where golden fleur-de-lis banners are planted. At the far end of the hall, the ghostly candlelit silhouette of the French court with a golden crown floating above them. Two crowns - one English, one French - face each other in the air. Embers and dust drift through shafts of light. Composition ready for a slow push-in.",
+      "references": [
+        "content/tsb/art/portraits/edward_iii_plantagenet.png",
+        "content/tsb/art/portraits/philippe_vi_de_valois.png"
+      ],
+      "aspect_ratio": "16:9",
+      "resolution": "1K",
+      "output_size": "854x480",
+      "model": "openrouter/google/gemini-3.1-flash-image"
+    },
+    "intro_02": {
+      "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nAct 2 - Steel and Ash. Epic wide panoramic shot of a muddy battlefield at dawn, 1346. A line of English longbowmen (match the attached sprites: green and brown livery, kettle helmets) loose a single massed volley; hundreds of arrows arc into a stormy slate-blue sky. French knights in full plate armour (match the attached sprite armour) charge through the mud toward camera, blue surcoats with golden fleur-de-lis, banners snapping. Smoke from early cannon drifts across the field, crows circle. The scene darkens to grey as fine ash begins to fall like snow — the shadow of the coming plague.\n\nStatic cinematic keyframe, no motion blur.",
+      "scene": "Act 2 - Steel and Ash. Epic wide panoramic shot of a muddy battlefield at dawn, 1346. A line of English longbowmen (match the attached sprites: green and brown livery, kettle helmets) loose a single massed volley; hundreds of arrows arc into a stormy slate-blue sky. French knights in full plate armour (match the attached sprite armour) charge through the mud toward camera, blue surcoats with golden fleur-de-lis, banners snapping. Smoke from early cannon drifts across the field, crows circle. The scene darkens to grey as fine ash begins to fall like snow — the shadow of the coming plague.",
+      "references": [
+        "content/tsb/art/portraits/edward_iii_plantagenet.png",
+        "content/tsb/art/units/longbowman/longbowman_march_1.png",
+        "content/tsb/art/units/longbowman/longbowman_march_2.png",
+        "content/tsb/art/units/longbowman/longbowman_march_3.png",
+        "content/tsb/art/units/men_at_arms/men_at_arms_march_1.png",
+        "content/tsb/art/tiles/tile_rio.png",
+        "content/tsb/art/tiles/tile_puente.png",
+        "content/tsb/art/tiles/tile_puente_villa.png",
+        "content/tsb/art/tiles/tile_villa.png"
+      ],
+      "aspect_ratio": "16:9",
+      "resolution": "1K",
+      "output_size": "854x480",
+      "model": "openrouter/google/gemini-3.1-flash-image"
+    },
+    "intro_03": {
+      "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nAct 3 - The Call of Destiny. A scorched field at dusk: broken lances, torn banners of both kingdoms, ravens taking flight. Exhausted soldiers of two realms kneel in the mud among wisps of smoke. From behind the smoke, a young sovereign of France (match the attached French reference portrait and heraldic shield: golden fleur-de-lis heraldry) walks toward camera carrying a raised war banner; one by one, torches and campfires ignite behind him lighting an army rising to its feet. Frame composed for a slow dolly forward with a slight crane up.\n\nStatic cinematic keyframe, no motion blur.",
+      "scene": "Act 3 - The Call of Destiny. A scorched field at dusk: broken lances, torn banners of both kingdoms, ravens taking flight. Exhausted soldiers of two realms kneel in the mud among wisps of smoke. From behind the smoke, a young sovereign of France (match the attached French reference portrait and heraldic shield: golden fleur-de-lis heraldry) walks toward camera carrying a raised war banner; one by one, torches and campfires ignite behind him lighting an army rising to its feet. Frame composed for a slow dolly forward with a slight crane up.",
+      "references": [
+        "content/tsb/art/portraits/edward_iii_plantagenet.png",
+        "content/tsb/art/portraits/philippe_vi_de_valois.png"
+      ],
+      "aspect_ratio": "16:9",
+      "resolution": "1K",
+      "output_size": "854x480",
+      "model": "openrouter/google/gemini-3.1-flash-image"
+    }
+  },
+  "videos": {
+    "intro_01": {
+      "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nSlow cinematic push-in through a dark medieval war council hall lit by candles. The English king (match the reference portrait: crowned, stern face, dark hair and beard, deep crimson robe, three-leopard heraldry on his surcoat) rises from his throne and draws his sword, pointing it toward a great painted map of France where golden fleur-de-lis banners are planted. At the far end of the hall, the ghostly candlelit silhouette of the French court with a golden crown floating above them. Embers and dust drift through shafts of light. Final beat: the two crowns — one English, one French — face each other in the air as the light dims.",
+      "scene": "Slow cinematic push-in through a dark medieval war council hall lit by candles. The English king (match the reference portrait: crowned, stern face, dark hair and beard, deep crimson robe, three-leopard heraldry on his surcoat) rises from his throne and draws his sword, pointing it toward a great painted map of France where golden fleur-de-lis banners are planted. At the far end of the hall, the ghostly candlelit silhouette of the French court with a golden crown floating above them. Embers and dust drift through shafts of light. Final beat: the two crowns — one English, one French — face each other in the air as the light dims.",
+      "model": "google/veo-3.1-lite",
+      "duration": 8,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false,
+      "takes": 3
+    },
+    "intro_02": {
+      "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nEpic wide shot of a muddy battlefield at dawn, 1346: a line of English longbowmen (match reference: green and brown livery, kettle helmets) loose a single massed volley; hundreds of arrows arc into a stormy slate-blue sky. French knights in full plate (match reference armor) charge through the mud toward camera, blue surcoats with golden fleur-de-lis, banners snapping. Smoke from early cannon drifts across the field, crows circle. Slow lateral tracking shot from left to right. Final beat: the image darkens to grey as fine ash begins to fall like snow — the shadow of the coming plague.",
+      "scene": "Epic wide shot of a muddy battlefield at dawn, 1346: a line of English longbowmen (match reference: green and brown livery, kettle helmets) loose a single massed volley; hundreds of arrows arc into a stormy slate-blue sky. French knights in full plate (match reference armor) charge through the mud toward camera, blue surcoats with golden fleur-de-lis, banners snapping. Smoke from early cannon drifts across the field, crows circle. Slow lateral tracking shot from left to right. Final beat: the image darkens to grey as fine ash begins to fall like snow — the shadow of the coming plague.",
+      "model": "google/veo-3.1-lite",
+      "duration": 8,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false,
+      "takes": 3
+    },
+    "intro_03": {
+      "prompt": "Cinematic medieval oil-painting style, 14th century France and England, muted earthy palette of ochre, deep crimson, slate blue and charcoal, dramatic chiaroscuro lighting, painterly brush texture like a medieval illuminated manuscript come to life, film grain, historically accurate armor and heraldry, epic and solemn mood, no text, no captions, no watermark, no modern objects.\n\nA scorched field at dusk: broken lances, torn banners of both kingdoms, ravens taking flight. Exhausted soldiers of two realms kneel in the mud among wisps of smoke. From behind the smoke, a young sovereign (match the reference portrait and heraldic shield) walks toward camera carrying a raised war banner; one by one, torches and campfires ignite behind them lighting an army rising to its feet. Slow dolly forward with a slight crane up. Final beat: the sovereign raises the banner high, the frame blooms to gold, then fades to black.",
+      "scene": "A scorched field at dusk: broken lances, torn banners of both kingdoms, ravens taking flight. Exhausted soldiers of two realms kneel in the mud among wisps of smoke. From behind the smoke, a young sovereign (match the reference portrait and heraldic shield) walks toward camera carrying a raised war banner; one by one, torches and campfires ignite behind them lighting an army rising to its feet. Slow dolly forward with a slight crane up. Final beat: the sovereign raises the banner high, the frame blooms to gold, then fades to black.",
+      "model": "google/veo-3.1-lite",
+      "duration": 8,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false,
+      "takes": 3
+    }
+  }
+}
