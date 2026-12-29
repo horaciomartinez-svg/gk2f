@@ -47,7 +47,8 @@ func build() -> void:
 	legend.add_theme_constant_override("h_separation", 14)
 	legend.add_theme_constant_override("v_separation", 4)
 	page.add_child(legend)
-	var faction_ids: Array = state.factions.keys()
+	# R5/D-097: la leyenda solo muestra facciones activas (las eliminadas no son fantasmas).
+	var faction_ids: Array = state.get_active_faction_ids() if state.is_campaign and state.has_method("get_active_faction_ids") else state.factions.keys()
 	faction_ids.sort_custom(func(a: Variant, b: Variant) -> bool:
 		var fa: Dictionary = state.get_faction(str(a))
 		var fb: Dictionary = state.get_faction(str(b))
@@ -83,6 +84,9 @@ func build() -> void:
 	_map_view.dataset_path = CAMPAIGN_REGIONS_PATH if state.is_campaign else SAMPLE_REGIONS_PATH
 	map_panel.add_child(_map_view)
 	_map_view.region_clicked.connect(_on_region_clicked)
+	# R5 — al abrir el mapa se detectan guerras nuevas o ejércitos movidos y se
+	# lanza la marcha animada (Tween) sobre el mapa N2. No bloquea la UI.
+	_map_view.sync_effects(state, military)
 
 	# Panel lateral: gobernante, región y Consejero.
 	var side: VBoxContainer = VBoxContainer.new()

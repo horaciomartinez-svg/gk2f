@@ -5,6 +5,7 @@ extends Node
 const HELP_PATH := "res://data/context_help.json"
 const HUD_HEIGHT := 84
 const SCREEN_PATHS := {
+	"intro": "res://ui/screens/intro_screen.gd",
 	"main_menu": "res://ui/screens/main_menu.gd",
 	"new_game": "res://ui/screens/new_game.gd",
 	"map": "res://ui/screens/map_screen.gd",
@@ -34,6 +35,11 @@ const ADVISOR_PORTRAIT_PATH := "res://content/tsb/art/advisor_economy.png"
 var advisor_enabled: bool = true
 var in_game: bool = false
 var help_contexts: Dictionary = {}
+## R5: al arrancar se muestra la intro cinemática antes del menú principal.
+## Los smokes de UI R1–R4 (que validan el menú como pantalla inicial) la
+## desactivan explícitamente con `intro_enabled = false` antes de instanciar
+## `scenes/main.tscn`; el arranque real la mantiene activa.
+var intro_enabled: bool = true
 
 var _root: Control = null
 var _screen_holder: Control = null
@@ -128,7 +134,10 @@ func attach(root_control: Control) -> void:
 	for child in _root.get_children():
 		child.queue_free()
 	_build_shell()
-	go_to("main_menu")
+	if intro_enabled:
+		go_to("intro")
+	else:
+		go_to("main_menu")
 
 
 func _build_shell() -> void:

@@ -18,6 +18,7 @@ var _message: String = ""
 var _message_ok: bool = true
 var _unit_sprites: Dictionary = {}
 var _tile_count: int = 0
+var _smoke_overlay: R5BattleSmoke = null
 
 
 func get_help_context() -> String:
@@ -38,6 +39,7 @@ func build() -> void:
 	_battle = {}
 	_unit_sprites = {}
 	_tile_count = 0
+	_smoke_overlay = null
 	var report_value: Variant = params.get("report", {})
 	if typeof(report_value) == TYPE_DICTIONARY and not (report_value as Dictionary).is_empty():
 		_report = report_value
@@ -427,6 +429,12 @@ func _build_tactical_body(page: VBoxContainer) -> void:
 					break
 			grid.add_child(_make_tile_cell(c, r, tile, units_in_cell, units))
 			_tile_count += 1
+	# R5 — humo procedural ligero sobre el tablero (columnas en villa/puente/río,
+	# textura generada por código; no intercepta clics ni bloquea la UI).
+	_smoke_overlay = R5BattleSmoke.new()
+	_smoke_overlay.name = "BattleSmokeOverlay"
+	board_panel.add_child(_smoke_overlay)
+	_smoke_overlay.configure(tiles, cols, rows)
 
 	var log_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_BORDER_SOFT, 1, 12, 12))
 	log_panel.custom_minimum_size.y = 148
@@ -885,3 +893,8 @@ func get_sprite_frame_index(unit_idx: int) -> int:
 
 func get_selected_unit() -> int:
 	return _selected_unit
+
+
+## R5 — capa de humo de la batalla táctica (null fuera de N3).
+func get_smoke_overlay() -> R5BattleSmoke:
+	return _smoke_overlay

@@ -31,7 +31,10 @@
     "relations": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["default", "pairs"],
+      "required": [
+        "default",
+        "pairs"
+      ],
       "properties": {
         "default": {
           "type": "number",
@@ -53,125 +56,391 @@
     "acceptance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["marriage", "alliance", "tribute", "vassal", "peace"],
+      "required": [
+        "marriage",
+        "alliance",
+        "tribute",
+        "vassal",
+        "peace"
+      ],
       "properties": {
         "marriage": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["base", "relation_weight", "power_scale", "power_min", "power_max", "posture", "threshold", "relation_bonus", "duration_years"],
+          "required": [
+            "base",
+            "relation_weight",
+            "power_scale",
+            "power_min",
+            "power_max",
+            "posture",
+            "threshold",
+            "relation_bonus",
+            "duration_years"
+          ],
           "properties": {
-            "base": {"type": "number", "minimum": 0, "maximum": 100},
-            "relation_weight": {"type": "number", "minimum": 0, "maximum": 2},
-            "power_scale": {"type": "number", "minimum": 0, "maximum": 100},
-            "power_min": {"type": "number", "minimum": -100, "maximum": 100},
-            "power_max": {"type": "number", "minimum": -100, "maximum": 100},
+            "base": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "relation_weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "power_scale": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "power_min": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "power_max": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
             "posture": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["agresiva", "equilibrada", "defensiva"],
+              "required": [
+                "agresiva",
+                "equilibrada",
+                "defensiva"
+              ],
               "properties": {
-                "agresiva": {"type": "number", "minimum": -100, "maximum": 100},
-                "equilibrada": {"type": "number", "minimum": -100, "maximum": 100},
-                "defensiva": {"type": "number", "minimum": -100, "maximum": 100}
+                "agresiva": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "equilibrada": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "defensiva": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
               }
             },
-            "threshold": {"type": "number", "minimum": 0, "maximum": 100},
-            "relation_bonus": {"type": "integer", "minimum": 0, "maximum": 100},
-            "duration_years": {"type": "integer", "minimum": 1, "maximum": 10}
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "relation_bonus": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "duration_years": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
           }
         },
         "alliance": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["base", "relation_weight", "power_scale", "power_min", "power_max", "posture", "threshold", "min_relation"],
+          "required": [
+            "base",
+            "relation_weight",
+            "power_scale",
+            "power_min",
+            "power_max",
+            "posture",
+            "threshold",
+            "min_relation"
+          ],
           "properties": {
-            "base": {"type": "number", "minimum": 0, "maximum": 100},
-            "relation_weight": {"type": "number", "minimum": 0, "maximum": 2},
-            "power_scale": {"type": "number", "minimum": 0, "maximum": 100},
-            "power_min": {"type": "number", "minimum": -100, "maximum": 100},
-            "power_max": {"type": "number", "minimum": -100, "maximum": 100},
+            "base": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "relation_weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "power_scale": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "power_min": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "power_max": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
             "posture": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["agresiva", "equilibrada", "defensiva"],
+              "required": [
+                "agresiva",
+                "equilibrada",
+                "defensiva"
+              ],
               "properties": {
-                "agresiva": {"type": "number", "minimum": -100, "maximum": 100},
-                "equilibrada": {"type": "number", "minimum": -100, "maximum": 100},
-                "defensiva": {"type": "number", "minimum": -100, "maximum": 100}
+                "agresiva": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "equilibrada": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "defensiva": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
               }
             },
-            "threshold": {"type": "number", "minimum": 0, "maximum": 100},
-            "min_relation": {"type": "number", "minimum": -100, "maximum": 100}
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "min_relation": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
           }
         },
         "tribute": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["base", "relation_weight", "gold_divisor", "gold_cap", "posture", "threshold"],
+          "required": [
+            "base",
+            "relation_weight",
+            "gold_divisor",
+            "gold_cap",
+            "posture",
+            "threshold"
+          ],
           "properties": {
-            "base": {"type": "number", "minimum": 0, "maximum": 100},
-            "relation_weight": {"type": "number", "minimum": 0, "maximum": 2},
-            "gold_divisor": {"type": "number", "minimum": 1, "maximum": 1000},
-            "gold_cap": {"type": "number", "minimum": 0, "maximum": 100},
+            "base": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "relation_weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "gold_divisor": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "gold_cap": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
             "posture": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["agresiva", "equilibrada", "defensiva"],
+              "required": [
+                "agresiva",
+                "equilibrada",
+                "defensiva"
+              ],
               "properties": {
-                "agresiva": {"type": "number", "minimum": -100, "maximum": 100},
-                "equilibrada": {"type": "number", "minimum": -100, "maximum": 100},
-                "defensiva": {"type": "number", "minimum": -100, "maximum": 100}
+                "agresiva": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "equilibrada": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "defensiva": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
               }
             },
-            "threshold": {"type": "number", "minimum": 0, "maximum": 100}
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
           }
         },
         "vassal": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["base", "relation_weight", "ratio_margin", "ratio_scale", "ratio_cap", "posture", "threshold"],
+          "required": [
+            "base",
+            "relation_weight",
+            "ratio_margin",
+            "ratio_scale",
+            "ratio_cap",
+            "posture",
+            "threshold"
+          ],
           "properties": {
-            "base": {"type": "number", "minimum": 0, "maximum": 100},
-            "relation_weight": {"type": "number", "minimum": 0, "maximum": 2},
-            "ratio_margin": {"type": "number", "minimum": 0, "maximum": 100},
-            "ratio_scale": {"type": "number", "minimum": 0, "maximum": 100},
-            "ratio_cap": {"type": "number", "minimum": 0, "maximum": 100},
+            "base": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "relation_weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "ratio_margin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "ratio_scale": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "ratio_cap": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
             "posture": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["agresiva", "equilibrada", "defensiva"],
+              "required": [
+                "agresiva",
+                "equilibrada",
+                "defensiva"
+              ],
               "properties": {
-                "agresiva": {"type": "number", "minimum": -100, "maximum": 100},
-                "equilibrada": {"type": "number", "minimum": -100, "maximum": 100},
-                "defensiva": {"type": "number", "minimum": -100, "maximum": 100}
+                "agresiva": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "equilibrada": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "defensiva": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
               }
             },
-            "threshold": {"type": "number", "minimum": 0, "maximum": 100}
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
           }
         },
         "peace": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["base", "relation_weight", "war_quarter_weight", "war_quarter_cap", "power_scale", "power_min", "power_max", "posture", "threshold"],
+          "required": [
+            "base",
+            "relation_weight",
+            "war_quarter_weight",
+            "war_quarter_cap",
+            "power_scale",
+            "power_min",
+            "power_max",
+            "posture",
+            "threshold"
+          ],
           "properties": {
-            "base": {"type": "number", "minimum": 0, "maximum": 100},
-            "relation_weight": {"type": "number", "minimum": 0, "maximum": 2},
-            "war_quarter_weight": {"type": "number", "minimum": 0, "maximum": 100},
-            "war_quarter_cap": {"type": "integer", "minimum": 1, "maximum": 100},
-            "power_scale": {"type": "number", "minimum": 0, "maximum": 100},
-            "power_min": {"type": "number", "minimum": -100, "maximum": 100},
-            "power_max": {"type": "number", "minimum": -100, "maximum": 100},
+            "base": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "relation_weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "war_quarter_weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "war_quarter_cap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "power_scale": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "power_min": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "power_max": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
             "posture": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["agresiva", "equilibrada", "defensiva"],
+              "required": [
+                "agresiva",
+                "equilibrada",
+                "defensiva"
+              ],
               "properties": {
-                "agresiva": {"type": "number", "minimum": -100, "maximum": 100},
-                "equilibrada": {"type": "number", "minimum": -100, "maximum": 100},
-                "defensiva": {"type": "number", "minimum": -100, "maximum": 100}
+                "agresiva": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "equilibrada": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                },
+                "defensiva": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
               }
             },
-            "threshold": {"type": "number", "minimum": 0, "maximum": 100}
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
           }
         }
       }
@@ -179,175 +448,703 @@
     "alliance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pg_cost", "min_years", "max_years", "default_years", "order_prefix", "relation_gain", "support"],
+      "required": [
+        "pg_cost",
+        "min_years",
+        "max_years",
+        "default_years",
+        "order_prefix",
+        "relation_gain",
+        "support"
+      ],
       "properties": {
-        "pg_cost": {"type": "integer", "minimum": 0, "maximum": 5},
-        "min_years": {"type": "integer", "minimum": 1, "maximum": 10},
-        "max_years": {"type": "integer", "minimum": 1, "maximum": 10},
-        "default_years": {"type": "integer", "minimum": 1, "maximum": 10},
-        "order_prefix": {"type": "string", "minLength": 1, "pattern": "^diplomacy_[a-z_]+:$"},
-        "relation_gain": {"type": "integer", "minimum": -100, "maximum": 100},
-        "support": {"type": "integer", "minimum": -100, "maximum": 100}
+        "pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "min_years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "max_years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "default_years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "order_prefix": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^diplomacy_[a-z_]+:$"
+        },
+        "relation_gain": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "support": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        }
       }
     },
     "tribute": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pg_cost", "min_gold_per_year", "max_gold_per_year", "gold_step", "default_gold_per_year", "default_years", "min_years", "max_years", "order_prefix", "relation_gain", "missed_relation_penalty", "support_paid", "support_received"],
+      "required": [
+        "pg_cost",
+        "min_gold_per_year",
+        "max_gold_per_year",
+        "gold_step",
+        "default_gold_per_year",
+        "default_years",
+        "min_years",
+        "max_years",
+        "order_prefix",
+        "relation_gain",
+        "missed_relation_penalty",
+        "support_paid",
+        "support_received"
+      ],
       "properties": {
-        "pg_cost": {"type": "integer", "minimum": 0, "maximum": 5},
-        "min_gold_per_year": {"type": "integer", "minimum": 0, "maximum": 10000},
-        "max_gold_per_year": {"type": "integer", "minimum": 0, "maximum": 10000},
-        "gold_step": {"type": "integer", "minimum": 1, "maximum": 1000},
-        "default_gold_per_year": {"type": "integer", "minimum": 0, "maximum": 10000},
-        "default_years": {"type": "integer", "minimum": 1, "maximum": 10},
-        "min_years": {"type": "integer", "minimum": 1, "maximum": 10},
-        "max_years": {"type": "integer", "minimum": 1, "maximum": 10},
-        "order_prefix": {"type": "string", "minLength": 1, "pattern": "^diplomacy_[a-z_]+:$"},
-        "relation_gain": {"type": "integer", "minimum": -100, "maximum": 100},
-        "missed_relation_penalty": {"type": "integer", "minimum": -100, "maximum": 100},
-        "support_paid": {"type": "integer", "minimum": -100, "maximum": 100},
-        "support_received": {"type": "integer", "minimum": -100, "maximum": 100}
+        "pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "min_gold_per_year": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "max_gold_per_year": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "gold_step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "default_gold_per_year": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "default_years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "min_years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "max_years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "order_prefix": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^diplomacy_[a-z_]+:$"
+        },
+        "relation_gain": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "missed_relation_penalty": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "support_paid": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "support_received": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        }
       }
     },
     "vassal": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pg_cost", "min_power_ratio", "tribute_per_year", "order_prefix", "support_vassal", "support_lord"],
+      "required": [
+        "pg_cost",
+        "min_power_ratio",
+        "tribute_per_year",
+        "order_prefix",
+        "support_vassal",
+        "support_lord"
+      ],
       "properties": {
-        "pg_cost": {"type": "integer", "minimum": 0, "maximum": 5},
-        "min_power_ratio": {"type": "number", "minimum": 1, "maximum": 100},
-        "tribute_per_year": {"type": "integer", "minimum": 0, "maximum": 10000},
-        "order_prefix": {"type": "string", "minLength": 1, "pattern": "^diplomacy_[a-z_]+:$"},
-        "support_vassal": {"type": "integer", "minimum": -100, "maximum": 100},
-        "support_lord": {"type": "integer", "minimum": -100, "maximum": 100}
+        "pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "min_power_ratio": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "tribute_per_year": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "order_prefix": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^diplomacy_[a-z_]+:$"
+        },
+        "support_vassal": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "support_lord": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        }
       }
     },
     "bribe": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pg_cost", "cost_gold", "base_relation_gain", "diminishing", "min_gain", "order_prefix"],
+      "required": [
+        "pg_cost",
+        "cost_gold",
+        "base_relation_gain",
+        "diminishing",
+        "min_gain",
+        "order_prefix"
+      ],
       "properties": {
-        "pg_cost": {"type": "integer", "minimum": 0, "maximum": 5},
-        "cost_gold": {"type": "integer", "minimum": 0, "maximum": 100000},
-        "base_relation_gain": {"type": "integer", "minimum": 1, "maximum": 100},
-        "diminishing": {"type": "number", "minimum": 0, "maximum": 1},
-        "min_gain": {"type": "integer", "minimum": 0, "maximum": 100},
-        "order_prefix": {"type": "string", "minLength": 1, "pattern": "^diplomacy_[a-z_]+:$"}
+        "pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "cost_gold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "base_relation_gain": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "diminishing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "min_gain": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "order_prefix": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^diplomacy_[a-z_]+:$"
+        }
       }
     },
     "peace": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pg_cost", "forced_years", "order_prefix", "break_prestige_penalty", "break_relation_penalty", "break_support_penalty", "support_signed", "occupied_keep"],
+      "required": [
+        "pg_cost",
+        "forced_years",
+        "order_prefix",
+        "break_prestige_penalty",
+        "break_relation_penalty",
+        "break_support_penalty",
+        "support_signed",
+        "occupied_keep"
+      ],
       "properties": {
-        "pg_cost": {"type": "integer", "minimum": 0, "maximum": 5},
-        "forced_years": {"type": "integer", "minimum": 1, "maximum": 20},
-        "order_prefix": {"type": "string", "minLength": 1, "pattern": "^diplomacy_[a-z_]+:$"},
-        "break_prestige_penalty": {"type": "integer", "minimum": 0, "maximum": 1000},
-        "break_relation_penalty": {"type": "integer", "minimum": 0, "maximum": 100},
-        "break_support_penalty": {"type": "integer", "minimum": 0, "maximum": 100},
-        "support_signed": {"type": "integer", "minimum": -100, "maximum": 100},
-        "occupied_keep": {"type": "boolean"}
+        "pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "forced_years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "order_prefix": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^diplomacy_[a-z_]+:$"
+        },
+        "break_prestige_penalty": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "break_relation_penalty": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "break_support_penalty": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "support_signed": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "occupied_keep": {
+          "type": "boolean"
+        }
       }
     },
     "governor": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pg_cost", "bonus_production", "support_on_assign", "support_per_region_per_quarter", "support_cap_per_quarter", "assign_order_prefix", "remove_order_prefix"],
+      "required": [
+        "pg_cost",
+        "bonus_production",
+        "support_on_assign",
+        "support_per_region_per_quarter",
+        "support_cap_per_quarter",
+        "assign_order_prefix",
+        "remove_order_prefix"
+      ],
       "properties": {
-        "pg_cost": {"type": "integer", "minimum": 0, "maximum": 5},
-        "bonus_production": {"type": "number", "minimum": 0, "maximum": 1},
-        "support_on_assign": {"type": "integer", "minimum": -100, "maximum": 100},
-        "support_per_region_per_quarter": {"type": "integer", "minimum": 0, "maximum": 100},
-        "support_cap_per_quarter": {"type": "integer", "minimum": 0, "maximum": 100},
-        "assign_order_prefix": {"type": "string", "minLength": 1, "pattern": "^diplomacy_[a-z_]+:$"},
-        "remove_order_prefix": {"type": "string", "minLength": 1, "pattern": "^diplomacy_[a-z_]+:$"}
+        "pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "bonus_production": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "support_on_assign": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "support_per_region_per_quarter": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "support_cap_per_quarter": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "assign_order_prefix": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^diplomacy_[a-z_]+:$"
+        },
+        "remove_order_prefix": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^diplomacy_[a-z_]+:$"
+        }
       }
     },
     "commander": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pg_cost", "assign_order_prefix", "remove_order_prefix"],
+      "required": [
+        "pg_cost",
+        "assign_order_prefix",
+        "remove_order_prefix"
+      ],
       "properties": {
-        "pg_cost": {"type": "integer", "minimum": 0, "maximum": 5},
-        "assign_order_prefix": {"type": "string", "minLength": 1, "pattern": "^diplomacy_[a-z_]+:$"},
-        "remove_order_prefix": {"type": "string", "minLength": 1, "pattern": "^diplomacy_[a-z_]+:$"}
+        "pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "assign_order_prefix": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^diplomacy_[a-z_]+:$"
+        },
+        "remove_order_prefix": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^diplomacy_[a-z_]+:$"
+        }
       }
     },
     "support": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["initial", "min", "max", "low_threshold", "high_threshold", "low_pg_penalty", "high_annual_prestige", "annual_drift", "war_declared_attacker", "war_declared_defender", "battle_won", "battle_lost", "region_captured", "region_lost", "shortage", "marriage", "alliance", "tribute_received", "tribute_paid", "vassal_lord", "vassal_vassal", "peace_signed", "peace_broken", "ruler_death", "plague", "governor_assigned"],
+      "required": [
+        "initial",
+        "min",
+        "max",
+        "low_threshold",
+        "high_threshold",
+        "low_pg_penalty",
+        "high_annual_prestige",
+        "annual_drift",
+        "war_declared_attacker",
+        "war_declared_defender",
+        "battle_won",
+        "battle_lost",
+        "region_captured",
+        "region_lost",
+        "shortage",
+        "marriage",
+        "alliance",
+        "tribute_received",
+        "tribute_paid",
+        "vassal_lord",
+        "vassal_vassal",
+        "peace_signed",
+        "peace_broken",
+        "ruler_death",
+        "plague",
+        "governor_assigned"
+      ],
       "properties": {
-        "initial": {"type": "integer", "minimum": 0, "maximum": 100},
-        "min": {"type": "integer", "minimum": 0, "maximum": 100},
-        "max": {"type": "integer", "minimum": 0, "maximum": 100},
-        "low_threshold": {"type": "integer", "minimum": 0, "maximum": 100},
-        "high_threshold": {"type": "integer", "minimum": 0, "maximum": 100},
-        "low_pg_penalty": {"type": "integer", "minimum": 0, "maximum": 100},
-        "high_annual_prestige": {"type": "integer", "minimum": 0, "maximum": 100},
-        "annual_drift": {"type": "integer", "minimum": 0, "maximum": 100},
-        "war_declared_attacker": {"type": "integer", "minimum": -100, "maximum": 100},
-        "war_declared_defender": {"type": "integer", "minimum": -100, "maximum": 100},
-        "battle_won": {"type": "integer", "minimum": -100, "maximum": 100},
-        "battle_lost": {"type": "integer", "minimum": -100, "maximum": 100},
-        "region_captured": {"type": "integer", "minimum": -100, "maximum": 100},
-        "region_lost": {"type": "integer", "minimum": -100, "maximum": 100},
-        "shortage": {"type": "integer", "minimum": -100, "maximum": 100},
-        "marriage": {"type": "integer", "minimum": -100, "maximum": 100},
-        "alliance": {"type": "integer", "minimum": -100, "maximum": 100},
-        "tribute_received": {"type": "integer", "minimum": -100, "maximum": 100},
-        "tribute_paid": {"type": "integer", "minimum": -100, "maximum": 100},
-        "vassal_lord": {"type": "integer", "minimum": -100, "maximum": 100},
-        "vassal_vassal": {"type": "integer", "minimum": -100, "maximum": 100},
-        "peace_signed": {"type": "integer", "minimum": -100, "maximum": 100},
-        "peace_broken": {"type": "integer", "minimum": -100, "maximum": 100},
-        "ruler_death": {"type": "integer", "minimum": -100, "maximum": 100},
-        "plague": {"type": "integer", "minimum": -100, "maximum": 100},
-        "governor_assigned": {"type": "integer", "minimum": -100, "maximum": 100}
+        "initial": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "low_threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "high_threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "low_pg_penalty": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "high_annual_prestige": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "annual_drift": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "war_declared_attacker": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "war_declared_defender": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "battle_won": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "battle_lost": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "region_captured": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "region_lost": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "shortage": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "marriage": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "alliance": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "tribute_received": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "tribute_paid": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "vassal_lord": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "vassal_vassal": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "peace_signed": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "peace_broken": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "ruler_death": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "plague": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "governor_assigned": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        }
       }
     },
     "ai": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["peace_min_quarters", "peace_power_ratio", "peace_max_quarters", "ai_peace_min_quarters", "ai_peace_power_ratio", "ai_peace_max_quarters", "alliance_relation", "tribute_relation", "tribute_offer_gold", "offer_cooldown_years", "governors_per_faction"],
+      "required": [
+        "peace_min_quarters",
+        "peace_power_ratio",
+        "peace_max_quarters",
+        "ai_peace_min_quarters",
+        "ai_peace_power_ratio",
+        "ai_peace_max_quarters",
+        "alliance_relation",
+        "tribute_relation",
+        "tribute_offer_gold",
+        "offer_cooldown_years",
+        "governors_per_faction"
+      ],
       "properties": {
-        "peace_min_quarters": {"type": "integer", "minimum": 1, "maximum": 100},
-        "peace_power_ratio": {"type": "number", "minimum": 0, "maximum": 10},
-        "peace_max_quarters": {"type": "integer", "minimum": 1, "maximum": 100},
-        "ai_peace_min_quarters": {"type": "integer", "minimum": 1, "maximum": 100},
-        "ai_peace_power_ratio": {"type": "number", "minimum": 0, "maximum": 10},
-        "ai_peace_max_quarters": {"type": "integer", "minimum": 1, "maximum": 100},
-        "alliance_relation": {"type": "integer", "minimum": -100, "maximum": 100},
-        "tribute_relation": {"type": "integer", "minimum": -100, "maximum": 100},
-        "tribute_offer_gold": {"type": "integer", "minimum": 0, "maximum": 10000},
-        "offer_cooldown_years": {"type": "integer", "minimum": 0, "maximum": 50},
-        "governors_per_faction": {"type": "integer", "minimum": 0, "maximum": 50}
+        "peace_min_quarters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "peace_power_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "peace_max_quarters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "ai_peace_min_quarters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "ai_peace_power_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "ai_peace_max_quarters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "alliance_relation": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "tribute_relation": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "tribute_offer_gold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "offer_cooldown_years": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "governors_per_faction": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "commanders_per_faction": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "coalition_relation": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "bribe_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "bribe_reserve": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bribe_target_relation": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "max_bribes_per_year": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "ai_tribute_gold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "ai_tribute_years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "ai_tribute_relation": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "tribute_reserve": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vassal_relation": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "note": {
+          "type": "string"
+        },
+        "max_alliances_per_faction": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "ai_peace_exhaustion_quarters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
       }
     },
     "casus_belli": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["tribute_default", "peace_broken", "ai_attack_ratio_bonus"],
+      "required": [
+        "tribute_default",
+        "peace_broken",
+        "ai_attack_ratio_bonus"
+      ],
       "properties": {
         "tribute_default": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["relation_penalty"],
+          "required": [
+            "relation_penalty"
+          ],
           "properties": {
-            "relation_penalty": {"type": "integer", "minimum": -100, "maximum": 100}
+            "relation_penalty": {
+              "type": "integer",
+              "minimum": -100,
+              "maximum": 100
+            }
           }
         },
         "peace_broken": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["relation_penalty"],
+          "required": [
+            "relation_penalty"
+          ],
           "properties": {
-            "relation_penalty": {"type": "integer", "minimum": -100, "maximum": 100}
+            "relation_penalty": {
+              "type": "integer",
+              "minimum": -100,
+              "maximum": 100
+            }
           }
         },
-        "ai_attack_ratio_bonus": {"type": "number", "minimum": 0, "maximum": 10}
+        "ai_attack_ratio_bonus": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
       }
     }
   }

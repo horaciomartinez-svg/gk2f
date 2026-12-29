@@ -31,6 +31,11 @@ var _data: Dictionary = {}
 var _text_sections: Dictionary = {}
 ## Guard anti-recursión de on_war_declared (vasallos que entran en guerra).
 var _war_hook: bool = false
+## R5: caché de poder de facción durante `resolve_quarter` (la IA diplomática
+## evalúa muchos tratados con el mismo estado militar). Fuera de la resolución
+## no se usa, para no devolver valores obsoletos si cambian los ejércitos.
+var _power_cache: Dictionary = {}
+var _power_cache_enabled: bool = false
 
 
 func _ready() -> void:
@@ -225,6 +230,17 @@ func _majority_age() -> int:
 	return DEFAULT_MAJORITY_AGE
 
 
+## R5 (D-097): ¿facción viva a efectos de listados diplomáticos? Existe en
+## `state.factions` y no figura como eliminada. Los tratados de una facción
+## eliminada se limpian en `eliminate_faction`; este filtro es la red de
+## seguridad para que leyenda/listados/ofertas nunca muestren fantasmas.
+func _is_live_faction(fid: String) -> bool:
+	var state: GameState = _state()
+	if state == null or fid == "" or not state.factions.has(fid):
+		return false
+	return not state.is_faction_eliminated(fid)
+
+
 # ---------------------------------------------------------------------------
 # Relaciones
 # ---------------------------------------------------------------------------
@@ -281,6 +297,10 @@ func get_power(fid: String) -> int:
 	var mil: MilitarySystem = _mil()
 	if state == null or mil == null or fid == "":
 		return 0
+	if state.is_faction_eliminated(fid):
+		return 0
+	if _power_cache_enabled and _power_cache.has(fid):
+		return int(_power_cache[fid])
 	var total: float = 0.0
 	for av in mil.get_armies(fid):
 		if typeof(av) != TYPE_DICTIONARY:
@@ -303,7 +323,10 @@ func get_power(fid: String) -> int:
 			else:
 				gp = float(mil.get_army_power({"faction": fid, "units": g}, rid, false, "N1"))
 			total += 0.5 * gp
-	return int(round(total))
+	var power_value: int = int(round(total))
+	if _power_cache_enabled:
+		_power_cache[fid] = power_value
+	return power_value
 
 
 # ---------------------------------------------------------------------------
@@ -414,6 +437,8 @@ func get_alliances(fid: String) -> Array:
 	var state: GameState = _state()
 	if state == null or fid == "":
 		return out
+	if not _is_live_faction(fid):
+		return out
 	for av in _list_read(_dip(), "alliances"):
 		if typeof(av) != TYPE_DICTIONARY:
 			continue
@@ -421,6 +446,8 @@ func get_alliances(fid: String) -> Array:
 		var a: String = str(t.get("a", ""))
 		var b: String = str(t.get("b", ""))
 		if a != fid and b != fid:
+			continue
+		if not _is_live_faction(b if a == fid else a):
 			continue
 		if int(t.get("until_year", 0)) <= state.year:
 			continue
@@ -436,6 +463,8 @@ func get_tributes(fid: String) -> Array:
 	var state: GameState = _state()
 	if state == null or fid == "":
 		return out
+	if not _is_live_faction(fid):
+		return out
 	for tv in _list_read(_dip(), "tributes"):
 		if typeof(tv) != TYPE_DICTIONARY:
 			continue
@@ -443,6 +472,8 @@ func get_tributes(fid: String) -> Array:
 		var payer: String = str(t.get("from", ""))
 		var payee: String = str(t.get("to", ""))
 		if payer != fid and payee != fid:
+			continue
+		if not _is_live_faction(payee if payer == fid else payer):
 			continue
 		if int(t.get("until_year", 0)) <= state.year:
 			continue
@@ -462,6 +493,8 @@ func get_vassalages(fid: String) -> Array:
 	var out: Array = []
 	if fid == "":
 		return out
+	if not _is_live_faction(fid):
+		return out
 	for vv in _list_read(_dip(), "vassalages"):
 		if typeof(vv) != TYPE_DICTIONARY:
 			continue
@@ -469,6 +502,8 @@ func get_vassalages(fid: String) -> Array:
 		var vassal: String = str(v.get("vassal", ""))
 		var lord: String = str(v.get("lord", ""))
 		if vassal != fid and lord != fid:
+			continue
+		if not _is_live_faction(lord if vassal == fid else vassal):
 			continue
 		var item: Dictionary = v.duplicate(true)
 		if vassal == fid:
@@ -488,6 +523,8 @@ func get_peaces(fid: String) -> Array:
 	var state: GameState = _state()
 	if state == null or fid == "":
 		return out
+	if not _is_live_faction(fid):
+		return out
 	for pv in _list_read(_dip(), "peaces"):
 		if typeof(pv) != TYPE_DICTIONARY:
 			continue
@@ -495,6 +532,8 @@ func get_peaces(fid: String) -> Array:
 		var a: String = str(t.get("a", ""))
 		var b: String = str(t.get("b", ""))
 		if a != fid and b != fid:
+			continue
+		if not _is_live_faction(b if a == fid else a):
 			continue
 		if int(t.get("until_year", 0)) <= state.year:
 			continue
@@ -510,6 +549,8 @@ func get_marriages(fid: String) -> Array:
 	var state: GameState = _state()
 	if state == null or fid == "":
 		return out
+	if not _is_live_faction(fid):
+		return out
 	for mv in _list_read(_dip(), "marriages"):
 		if typeof(mv) != TYPE_DICTIONARY:
 			continue
@@ -517,6 +558,8 @@ func get_marriages(fid: String) -> Array:
 		var a: String = str(t.get("a", ""))
 		var b: String = str(t.get("b", ""))
 		if a != fid and b != fid:
+			continue
+		if not _is_live_faction(b if a == fid else a):
 			continue
 		if int(t.get("until_year", 0)) <= state.year:
 			continue
@@ -534,6 +577,8 @@ func get_treaties(fid: String) -> Array:
 	var out: Array = []
 	var state: GameState = _state()
 	if state == null or fid == "":
+		return out
+	if not _is_live_faction(fid):
 		return out
 	# Alianzas.
 	for item in get_alliances(fid):
@@ -595,13 +640,22 @@ func get_treaties(fid: String) -> Array:
 func get_casus_belli(by: String, against: String) -> Dictionary:
 	if by == "" or against == "":
 		return {}
+	# R5: prioridad de casus belli. Los hechos explícitos (paz rota, tributo
+	# impagado) prevalecen sobre reclamaciones y sobre la justificación genérica
+	# de debilidad del vecino ("weak_neighbor") que la IA añade al declarar.
+	var priority: Dictionary = {"tribute_default": 6, "peace_broken": 6, "reclaim": 4, "casus_belli": 3, "claims": 2, "weak_neighbor": 1}
+	var best: Dictionary = {}
+	var best_rank: int = 0
 	for cbv in _list_read(_dip(), "casus_belli"):
 		if typeof(cbv) != TYPE_DICTIONARY:
 			continue
 		var cb: Dictionary = cbv
 		if str(cb.get("by", "")) == by and str(cb.get("against", "")) == against:
-			return cb.duplicate(true)
-	return {}
+			var rank: int = int(priority.get(str(cb.get("reason", "")), 2))
+			if rank > best_rank:
+				best_rank = rank
+				best = cb
+	return best.duplicate(true) if not best.is_empty() else {}
 
 
 func _add_casus_belli(by: String, against: String, reason: String) -> void:
@@ -666,11 +720,15 @@ func get_offers_to(fid: String) -> Array:
 	var out: Array = []
 	if fid == "":
 		return out
+	if not _is_live_faction(fid):
+		return out
 	for ov in _list_read(_dip(), "offers"):
 		if typeof(ov) != TYPE_DICTIONARY:
 			continue
 		var o: Dictionary = ov
 		if str(o.get("to", "")) != fid:
+			continue
+		if not _is_live_faction(str(o.get("from", ""))):
 			continue
 		var item: Dictionary = o.duplicate(true)
 		item["from_name"] = _faction_name(str(o.get("from", "")))
@@ -2003,6 +2061,8 @@ func _prune_offers() -> void:
 		var to_fid: String = str(o.get("to", ""))
 		if from_fid == "" or to_fid == "" or from_fid == to_fid or not state.factions.has(from_fid) or not state.factions.has(to_fid):
 			continue
+		if state.is_faction_eliminated(from_fid) or state.is_faction_eliminated(to_fid):
+			continue
 		var stale: bool = false
 		if kind == "peace":
 			if mil == null or not mil.are_at_war(from_fid, to_fid):
@@ -2017,6 +2077,176 @@ func _prune_offers() -> void:
 			kept.append(ov)
 	if kept.size() != offers.size():
 		d["offers"] = kept
+
+
+## R5 (D-097): limpieza diplomática de una facción eliminada por conquista
+## total. La llama `MilitarySystem._eliminate_faction` cuando `fid` pierde su
+## última región. Hace, en este orden:
+##   - vasallos propios: se liberan (mode "liberar") o pasan al conquistador
+##     (mode "transferir"); si `fid` era vasalla de alguien, se deshace el
+##     vasallaje;
+##   - elimina TODAS las alianzas, tributos, paces, matrimonios, casus belli,
+##     ofertas, sobornos y relaciones en las que participe `fid`;
+##   - retira gobernadores nombrados por `fid` y comandantes de sus ejércitos
+##     (o de personajes suyos);
+##   - registra la desaparición en `diplomacy.eliminated` (orden de caída).
+## Devuelve {ok, removed:{...}, vassals_released:[], vassals_transferred:[]}.
+func eliminate_faction(fid: String, conqueror: String, mode: String = "liberar", extra: Dictionary = {}) -> Dictionary:
+	var state: GameState = _state()
+	var out: Dictionary = {"ok": false, "removed": {}, "vassals_released": [], "vassals_transferred": []}
+	if state == null or not state.has_game or fid == "" or fid == conqueror:
+		return out
+	if not state.factions.has(fid) or not state.factions.has(conqueror):
+		return out
+	if state.is_faction_eliminated(fid):
+		return out
+	var year: int = state.year
+	var d: Dictionary = _dip()
+	var removed: Dictionary = {
+		"alliances": 0, "tributes": 0, "vassalages": 0, "peaces": 0, "marriages": 0,
+		"casus_belli": 0, "offers": 0, "bribes": 0, "relations": 0, "governors": 0, "commanders": 0,
+	}
+	# --- vasallajes: liberar o transferir -----------------------------------
+	var released: Array = []
+	var transferred: Array = []
+	var tribute_per_year: int = _cfg_int("vassal.tribute_per_year", 150)
+	var kept_vas: Array = []
+	for vv in _list_read(d, "vassalages"):
+		if typeof(vv) != TYPE_DICTIONARY:
+			continue
+		var v: Dictionary = vv
+		var vassal: String = str(v.get("vassal", ""))
+		var lord: String = str(v.get("lord", ""))
+		if vassal == fid:
+			removed["vassalages"] = int(removed["vassalages"]) + 1
+			continue
+		if lord == fid:
+			removed["vassalages"] = int(removed["vassalages"]) + 1
+			if mode == "transferir" and vassal != "" and vassal != conqueror and _is_live_faction(vassal) and _is_live_faction(conqueror):
+				var item: Dictionary = v.duplicate(true)
+				item["lord"] = conqueror
+				item["since_year"] = year
+				item["tribute_per_year"] = tribute_per_year
+				item["transferred_from"] = fid
+				var dup: bool = false
+				for kv in kept_vas:
+					if typeof(kv) == TYPE_DICTIONARY and str((kv as Dictionary).get("vassal", "")) == vassal:
+						dup = true
+						break
+				if not dup:
+					kept_vas.append(item)
+					if not transferred.has(vassal):
+						transferred.append(vassal)
+			else:
+				if vassal != "" and not released.has(vassal):
+					released.append(vassal)
+			continue
+		kept_vas.append(vv)
+	d["vassalages"] = kept_vas
+	released.sort()
+	transferred.sort()
+	# --- alianzas / paces / matrimonios (a, b) -------------------------------
+	for key in ["alliances", "peaces", "marriages"]:
+		var kept: Array = []
+		for item in _list_read(d, key):
+			if typeof(item) != TYPE_DICTIONARY:
+				continue
+			var t: Dictionary = item
+			var a: String = str(t.get("a", ""))
+			var b: String = str(t.get("b", ""))
+			if a == fid or b == fid or not _is_live_faction(a) or not _is_live_faction(b):
+				removed[key] = int(removed[key]) + 1
+				continue
+			kept.append(item)
+		d[key] = kept
+	# --- tributos (from, to) -------------------------------------------------
+	var kept_tr: Array = []
+	for item in _list_read(d, "tributes"):
+		if typeof(item) != TYPE_DICTIONARY:
+			continue
+		var t2: Dictionary = item
+		var payer: String = str(t2.get("from", ""))
+		var payee: String = str(t2.get("to", ""))
+		if payer == fid or payee == fid or not _is_live_faction(payer) or not _is_live_faction(payee):
+			removed["tributes"] = int(removed["tributes"]) + 1
+			continue
+		kept_tr.append(item)
+	d["tributes"] = kept_tr
+	# --- casus belli ---------------------------------------------------------
+	var kept_cb: Array = []
+	for item in _list_read(d, "casus_belli"):
+		if typeof(item) != TYPE_DICTIONARY:
+			continue
+		var cb: Dictionary = item
+		if str(cb.get("by", "")) == fid or str(cb.get("against", "")) == fid:
+			removed["casus_belli"] = int(removed["casus_belli"]) + 1
+			continue
+		kept_cb.append(item)
+	d["casus_belli"] = kept_cb
+	# --- ofertas -------------------------------------------------------------
+	var kept_off: Array = []
+	for item in _list_read(d, "offers"):
+		if typeof(item) != TYPE_DICTIONARY:
+			continue
+		var o: Dictionary = item
+		if str(o.get("from", "")) == fid or str(o.get("to", "")) == fid:
+			removed["offers"] = int(removed["offers"]) + 1
+			continue
+		kept_off.append(item)
+	d["offers"] = kept_off
+	# --- sobornos y relaciones (clave "a|b") ---------------------------------
+	var bribes: Dictionary = _dict_read(d, "bribes")
+	for pk in bribes.keys():
+		var parts: PackedStringArray = str(pk).split("|")
+		if parts.has(fid):
+			bribes.erase(pk)
+			removed["bribes"] = int(removed["bribes"]) + 1
+	var relations: Dictionary = _dict_read(d, "relations")
+	for rk in relations.keys():
+		var parts2: PackedStringArray = str(rk).split("|")
+		if parts2.has(fid):
+			relations.erase(rk)
+			removed["relations"] = int(removed["relations"]) + 1
+	# --- gobernadores y comandantes ------------------------------------------
+	var governors: Dictionary = _dict_read(d, "governors")
+	for rid in governors.keys():
+		var gv: Variant = governors[rid]
+		if typeof(gv) == TYPE_DICTIONARY and str((gv as Dictionary).get("faction", "")) == fid:
+			governors.erase(rid)
+			removed["governors"] = int(removed["governors"]) + 1
+	var commanders: Dictionary = _dict_read(d, "commanders")
+	var mil: MilitarySystem = _mil()
+	for aid in commanders.keys():
+		var cid: String = str(commanders[aid])
+		var drop: bool = false
+		if mil != null:
+			var army: Dictionary = mil.get_army(str(aid))
+			if army.is_empty() or str(army.get("faction", "")) == fid:
+				drop = true
+		if not drop and cid != "" and not _character(fid, cid).is_empty():
+			drop = true
+		if drop:
+			commanders.erase(aid)
+			removed["commanders"] = int(removed["commanders"]) + 1
+	# --- registro de la desaparición ------------------------------------------
+	var elim: Array = _arr(d, "eliminated")
+	var record: Dictionary = {
+		"faction": fid,
+		"by": conqueror,
+		"year": year,
+		"quarter": state.quarter,
+		"turn": _turn_index(),
+		"regions": state.get_owned_region_ids(conqueror).size(),
+		"mode": mode,
+	}
+	for ek in extra.keys():
+		record[str(ek)] = extra[ek]
+	elim.append(record)
+	out["ok"] = true
+	out["removed"] = removed
+	out["vassals_released"] = released
+	out["vassals_transferred"] = transferred
+	return out
 
 
 # ---------------------------------------------------------------------------
@@ -2051,6 +2281,9 @@ func resolve_quarter(econ_result: Dictionary = {}) -> Dictionary:
 	var state: GameState = _state()
 	if state == null or not state.has_game or not state.is_campaign:
 		return {}
+	# R5: el poder militar no cambia durante la fase diplomática; se cachea.
+	_power_cache.clear()
+	_power_cache_enabled = true
 	var player: String = state.player_faction
 	var year: int = state.year
 	var quarter: int = state.quarter
@@ -2069,6 +2302,15 @@ func resolve_quarter(econ_result: Dictionary = {}) -> Dictionary:
 		"ai_peaces": 0,
 		"alliances": 0,
 		"governors": 0,
+		# R5: métricas de la IA estratégica (sobornos, tributos y vasallajes
+		# IA–IA, alianzas anti-líder, comandantes, líder en prestigio).
+		"bribes": 0,
+		"ai_tributes": 0,
+		"ai_vassals": 0,
+		"coalition_alliances": 0,
+		"commanders": 0,
+		"prestige_leader": "",
+		"exhaustion_peaces": 0,
 	}
 	if quarter == 4:
 		_resolve_annual_tributes(player)
@@ -2076,12 +2318,16 @@ func resolve_quarter(econ_result: Dictionary = {}) -> Dictionary:
 		_annual_support_drift_and_prestige()
 		_prune_offers()
 		_ai_diplomacy(player, summary, year, quarter)
+		# R5: primero mandos militares (si hay personaje con más Mando que el
+		# gobernante) y después gobernadores con los candidatos restantes.
+		_ai_commanders(summary)
 		_ai_governments(summary)
 	_dip()["ai_last"] = summary.duplicate(true)
 	var player_events: Array = []
 	for ev in _list_read(_dip(), "quarter_events"):
 		if typeof(ev) == TYPE_DICTIONARY and bool((ev as Dictionary).get("player", false)):
 			player_events.append((ev as Dictionary).duplicate(true))
+	_power_cache_enabled = false
 	return {
 		"events": player_events,
 		"support": {player: get_support(player)},
@@ -2355,14 +2601,232 @@ func _annual_support_drift_and_prestige() -> void:
 
 ## IA diplomática de cierre de año: (5a) paz IA–IA, (5b) alianzas IA–IA,
 ## (5c) ofertas al jugador. Determinista, sin RNG.
+## R5: ¿participa `fid` en la IA diplomática? En partida normal solo las
+## facciones no jugadoras; con `State.ai_only` también la del jugador.
+func _ai_is_diplomacy_faction(fid: String, include_player: bool, player: String) -> bool:
+	if fid == "":
+		return false
+	if fid == player and not include_player:
+		return false
+	var state: GameState = _state()
+	if state == null or not state.is_faction_active(fid):
+		return false
+	return true
+
+
+## R5: soborno de la IA a otra facción. Mismo coste y rendimiento decreciente
+## que el soborno del jugador (`bribe.cost_gold`, `bribe.base_relation_gain`,
+## `bribe.diminishing`), pero la IA paga solo oro (la IA no usa PG en ninguna
+## de sus acciones, igual que en R3/R4). Devuelve la relación ganada (0 si no
+## se pudo pagar).
+func _ai_bribe(fid: String, target: String, cost: int) -> int:
+	var state: GameState = _state()
+	if state == null or fid == "" or target == "" or fid == target:
+		return 0
+	if _faction_treasury(fid) < cost:
+		return 0
+	var pair: String = _pair_key(fid, target)
+	var bribes: Dictionary = _dict(_dip(), "bribes")
+	var count: int = 0
+	var rec_v: Variant = bribes.get(pair, null)
+	if typeof(rec_v) == TYPE_DICTIONARY and int((rec_v as Dictionary).get("year", -1)) == state.year:
+		count = int((rec_v as Dictionary).get("count", 0))
+	var base_gain: float = float(_cfg_int("bribe.base_relation_gain", 20))
+	var diminishing: float = _cfg_float("bribe.diminishing", 0.5)
+	var min_gain: int = _cfg_int("bribe.min_gain", 1)
+	var gain: int = maxi(min_gain, int(round(base_gain * pow(diminishing, float(count)))))
+	bribes[pair] = {"year": state.year, "count": count + 1}
+	_add_relation(fid, target, gain)
+	_change_faction_treasury(fid, -cost)
+	return gain
+
+
+## R5: construcción anual de relaciones. Cada facción IA independiente gasta
+## oro en agasajar/sobornar a sus socios potenciales (hasta `max_bribes_per_year`
+## por año) hasta llevar la relación a `bribe_target_relation`. Evita al líder
+## en prestigio (así se preparan las alianzas anti-líder). Determinista.
+func _ai_improve_relations(fids: Array, include_player: bool, player: String, summary: Dictionary, leader: String) -> void:
+	var cost: int = _cfg_int("ai.bribe_cost", _cfg_int("bribe.cost_gold", 200))
+	var reserve: int = _cfg_int("ai.bribe_reserve", 1200)
+	var target_rel: int = _cfg_int("ai.bribe_target_relation", 35)
+	var max_bribes: int = _cfg_int("ai.max_bribes_per_year", 1)
+	if max_bribes <= 0 or cost <= 0:
+		return
+	for fv in fids:
+		var fid: String = str(fv)
+		if not _ai_is_diplomacy_faction(fid, include_player, player):
+			continue
+		if get_liege(fid) != "":
+			continue
+		var count: int = 0
+		while count < max_bribes:
+			if _faction_treasury(fid) < reserve + cost:
+				break
+			var best: String = ""
+			var best_score: float = -9999.0
+			for ov in fids:
+				var other: String = str(ov)
+				if other == fid or not _ai_is_diplomacy_faction(other, include_player, player):
+					continue
+				if get_liege(other) != "":
+					continue
+				if _mil().are_at_war(fid, other) or are_allied(fid, other):
+					continue
+				if get_liege(fid) == other or is_vassal_of(other, fid):
+					continue
+				var rel: int = get_relation(fid, other)
+				if rel >= target_rel:
+					continue
+				var score: float = float(rel)
+				if other == leader:
+					score -= 30.0
+				# Preferir socios del mismo vecindario (frontera) sin alejarse del
+				# criterio de relación: desempate determinista por id.
+				if score > best_score or (score == best_score and (best == "" or other < best)):
+					best_score = score
+					best = other
+			if best == "":
+				break
+			var gain: int = _ai_bribe(fid, best, cost)
+			if gain <= 0:
+				break
+			summary["bribes"] = int(summary.get("bribes", 0)) + 1
+			count += 1
+
+
+## R5: tratados de tributo IA–IA. Una facción independiente más débil que otra
+## (en poder militar) y con relación suficiente ofrece tributo anual por
+## `ai_tribute_years`; se exige `evaluate_tribute` (misma aceptación que el
+## jugador). Como máximo un tributo pagado por facción y año.
+func _ai_tributes(fids: Array, include_player: bool, player: String, year: int, summary: Dictionary) -> void:
+	var gold: int = _cfg_int("ai.ai_tribute_gold", _cfg_int("ai.tribute_offer_gold", 150))
+	var years: int = maxi(1, _cfg_int("ai.ai_tribute_years", _cfg_int("alliance.default_years", 3)))
+	var reserve: int = _cfg_int("ai.tribute_reserve", 1500)
+	var rel_min: int = _cfg_int("ai.ai_tribute_relation", 0)
+	for fv in fids:
+		var fid: String = str(fv)
+		if not _ai_is_diplomacy_faction(fid, include_player, player):
+			continue
+		if get_liege(fid) != "":
+			continue
+		var already_pays: bool = false
+		for tv in get_tributes(fid):
+			if str((tv as Dictionary).get("direction", "")) == "out":
+				already_pays = true
+				break
+		if already_pays:
+			continue
+		if _faction_treasury(fid) < reserve:
+			continue
+		var pf: float = float(get_power(fid))
+		var best: String = ""
+		var best_power: float = -1.0
+		for ov in fids:
+			var other: String = str(ov)
+			if other == fid or not _ai_is_diplomacy_faction(other, include_player, player):
+				continue
+			if get_liege(other) != "":
+				continue
+			if _mil().are_at_war(fid, other) or are_allied(fid, other):
+				continue
+			if get_liege(fid) == other or is_vassal_of(other, fid):
+				continue
+			if get_relation(fid, other) < rel_min:
+				continue
+			var pw: float = float(get_power(other))
+			if pw <= pf:
+				continue
+			if pw > best_power:
+				best_power = pw
+				best = other
+		if best == "":
+			continue
+		var ev: Dictionary = evaluate_tribute(fid, best, gold, years)
+		if not bool(ev.get("ok", false)):
+			continue
+		var treaty: Dictionary = {"from": fid, "to": best, "gold_per_year": gold, "since_year": year, "until_year": year + years, "years": years}
+		_arr(_dip(), "tributes").append(treaty)
+		_add_relation(fid, best, _cfg_int("tribute.relation_gain", 5))
+		summary["ai_tributes"] = int(summary.get("ai_tributes", 0)) + 1
+
+
+## R5: vasallajes IA–IA. Una facción independiente sin vasallos propios puede
+## ofrecerse como vasalla de una potencia mucho mayor (evaluate_vassalage exige
+## poder ≥ 2× y relación suficiente), con la misma aceptación que el jugador.
+func _ai_vassalages(fids: Array, include_player: bool, player: String, year: int, summary: Dictionary) -> void:
+	var min_rel: int = _cfg_int("ai.vassal_relation", 25)
+	for fv in fids:
+		var fid: String = str(fv)
+		if not _ai_is_diplomacy_faction(fid, include_player, player):
+			continue
+		if get_liege(fid) != "" or not get_vassals(fid).is_empty():
+			continue
+		var pf: float = float(get_power(fid))
+		if pf <= 0.0:
+			continue
+		var best: String = ""
+		var best_power: float = -1.0
+		for ov in fids:
+			var other: String = str(ov)
+			if other == fid or not _ai_is_diplomacy_faction(other, include_player, player):
+				continue
+			if get_liege(other) != "":
+				continue
+			if _mil().are_at_war(fid, other) or are_allied(fid, other):
+				continue
+			if is_vassal_of(other, fid):
+				continue
+			if get_relation(fid, other) < min_rel:
+				continue
+			var pw: float = float(get_power(other))
+			if pw <= best_power:
+				continue
+			var ev: Dictionary = evaluate_vassalage(fid, other)
+			if not bool(ev.get("ok", false)):
+				continue
+			best_power = pw
+			best = other
+		if best == "":
+			continue
+		var entry: Dictionary = {"vassal": fid, "lord": best, "since_year": year, "tribute_per_year": _cfg_int("vassal.tribute_per_year", 150)}
+		_arr(_dip(), "vassalages").append(entry)
+		add_support(fid, _cfg_int("vassal.support_vassal", _cfg_int("support.vassal_vassal", -5)), "vassal")
+		add_support(best, _cfg_int("vassal.support_lord", _cfg_int("support.vassal_lord", 2)), "vassal")
+		summary["ai_vassals"] = int(summary.get("ai_vassals", 0)) + 1
+
+
+## IA diplomática de cierre de año (R4 + R5). Determinista, sin RNG.
+##   (0) construcción de relaciones con oro (sobornos IA);
+##   (1) paz IA–IA (guerra larga o ratio adverso; evaluate_peace en ambos sentidos);
+##   (2) alianzas anti-líder en prestigio (nunca con el líder; evaluate_alliance
+##       en ambos sentidos y relación ≥ ai.coalition_relation);
+##   (3) tributos IA–IA;
+##   (4) vasallajes IA–IA;
+##   (5) ofertas al jugador (solo en partida normal).
+## Con `State.ai_only` la facción del jugador entra como una IA más y no se
+## generan ofertas al jugador.
 func _ai_diplomacy(player: String, summary: Dictionary, year: int, quarter: int) -> void:
 	var state: GameState = _state()
 	var mil: MilitarySystem = _mil()
 	if state == null or mil == null:
 		return
-	# (5a) Paz IA–IA: con guerra suficientemente larga o ratio adverso, el bando
-	# más fuerte propone y el débil acepta; se exige que ambos sentidos de la
-	# fórmula de paz alcancen su umbral.
+	var include_player: bool = bool(state.get("ai_only"))
+	var fids: Array = state.get_active_faction_ids()
+	# Líder en prestigio (empate: id alfabético menor).
+	var leader: String = ""
+	var leader_prestige: int = -1
+	for fv in fids:
+		var fid: String = str(fv)
+		if not _ai_is_diplomacy_faction(fid, include_player, player):
+			continue
+		var p: int = int(state.get_faction(fid).get("prestige", 0))
+		if p > leader_prestige or (p == leader_prestige and (leader == "" or fid < leader)):
+			leader_prestige = p
+			leader = fid
+	summary["prestige_leader"] = leader
+	# (0) Relaciones: sobornos/agasajos con oro.
+	_ai_improve_relations(fids, include_player, player, summary, leader)
+	# (1) Paz IA–IA.
 	var ai_peace_min: int = _cfg_int("ai.ai_peace_min_quarters", 2)
 	var ai_peace_ratio: float = _cfg_float("ai.ai_peace_power_ratio", 0.8)
 	var ai_peace_max: int = _cfg_int("ai.ai_peace_max_quarters", 8)
@@ -2372,12 +2836,25 @@ func _ai_diplomacy(player: String, summary: Dictionary, year: int, quarter: int)
 		var w: Dictionary = wv
 		var a: String = str(w.get("a", ""))
 		var b: String = str(w.get("b", ""))
-		if a == "" or b == "" or a == player or b == player or a == b:
+		if a == "" or b == "" or a == b:
+			continue
+		if not include_player and (a == player or b == player):
+			continue
+		if not state.is_faction_active(a) or not state.is_faction_active(b):
 			continue
 		if not mil.are_at_war(a, b):
 			continue
 		var wq: int = get_war_quarters(a, b)
 		if wq < ai_peace_min:
+			continue
+		# R5: paz blanca por agotamiento. Si la guerra lleva demasiado tiempo
+		# sin resolverse (p. ej. ambos bandos agotados o sin ventaja), la IA
+		# cesa las hostilidades al cierre del año (decisión estratégica de la
+		# IA; el jugador conserva propose_peace con evaluate_peace).
+		if wq >= _cfg_int("ai.ai_peace_exhaustion_quarters", 12):
+			_sign_peace(a, b, wq, 0)
+			summary["ai_peaces"] = int(summary.get("ai_peaces", 0)) + 1
+			summary["exhaustion_peaces"] = int(summary.get("exhaustion_peaces", 0)) + 1
 			continue
 		var pa: float = float(get_power(a))
 		var pb: float = float(get_power(b))
@@ -2394,29 +2871,32 @@ func _ai_diplomacy(player: String, summary: Dictionary, year: int, quarter: int)
 			continue
 		_sign_peace(a, b, wq, int(ev_prop.get("score", 0)))
 		summary["ai_peaces"] = int(summary.get("ai_peaces", 0)) + 1
-	# (5b) Alianzas IA–IA de cierre de año.
-	var fids: Array = state.factions.keys()
-	fids.sort()
-	var alliance_relation: int = _cfg_int("ai.alliance_relation", 45)
+	# (2) Alianzas anti-líder: los no-líderes se alían entre sí; nunca con el líder.
 	var default_years: int = _cfg_int("alliance.default_years", 3)
+	var coalition_relation: int = _cfg_int("ai.coalition_relation", 15)
+	var max_alliances: int = _cfg_int("ai.max_alliances_per_faction", 2)
 	for i in range(fids.size()):
 		for j in range(i + 1, fids.size()):
 			var ai: String = str(fids[i])
 			var aj: String = str(fids[j])
-			if ai == player or aj == player:
+			if not _ai_is_diplomacy_faction(ai, include_player, player) or not _ai_is_diplomacy_faction(aj, include_player, player):
+				continue
+			if ai == leader or aj == leader:
 				continue
 			if mil.are_at_war(ai, aj):
 				continue
 			if are_allied(ai, aj):
 				continue
-			if _posture_of(ai) == "agresiva" or _posture_of(aj) == "agresiva":
-				continue
 			if is_vassal_of(ai, aj) or is_vassal_of(aj, ai):
 				continue
-			var rel: int = get_relation(ai, aj)
-			if rel < alliance_relation:
+			if get_liege(ai) != "" or get_liege(aj) != "":
 				continue
-			if not (rel >= 55 or (year + i + j) % 2 == 0):
+			# R5: bloques pequeños (máx. N alianzas activas por facción); evita
+			# que todo el mapa acabe aliado entre sí y desaparezcan las guerras.
+			if get_alliances(ai).size() >= max_alliances or get_alliances(aj).size() >= max_alliances:
+				continue
+			var rel: int = get_relation(ai, aj)
+			if rel < coalition_relation:
 				continue
 			var ev1: Dictionary = evaluate_alliance(ai, aj, default_years)
 			if not bool(ev1.get("ok", false)):
@@ -2431,13 +2911,22 @@ func _ai_diplomacy(player: String, summary: Dictionary, year: int, quarter: int)
 			add_support(ai, sup, "alliance_ai")
 			add_support(aj, sup, "alliance_ai")
 			summary["alliances"] = int(summary.get("alliances", 0)) + 1
-	# (5c) Ofertas al jugador.
-	_ai_offers_to_player(player, mil, year, quarter, summary)
+			summary["coalition_alliances"] = int(summary.get("coalition_alliances", 0)) + 1
+	# (3) Tributos IA–IA.
+	_ai_tributes(fids, include_player, player, year, summary)
+	# (4) Vasallajes IA–IA.
+	_ai_vassalages(fids, include_player, player, year, summary)
+	# (5) Ofertas al jugador (solo partida normal).
+	if not include_player:
+		_ai_offers_to_player(player, mil, year, quarter, summary)
 
 
 func _ai_offers_to_player(player: String, mil: MilitarySystem, year: int, quarter: int, summary: Dictionary) -> void:
 	var state: GameState = _state()
 	if state == null or mil == null:
+		return
+	# R5: en modo sin jugador no hay ofertas al jugador.
+	if bool(state.get("ai_only")):
 		return
 	var peace_min: int = _cfg_int("ai.peace_min_quarters", 4)
 	var peace_ratio: float = _cfg_float("ai.peace_power_ratio", 0.9)
@@ -2458,6 +2947,8 @@ func _ai_offers_to_player(player: String, mil: MilitarySystem, year: int, quarte
 		var other: String = wb if wa == player else wa
 		if other == player or not state.factions.has(other) or not mil.are_at_war(other, player):
 			continue
+		if not state.is_faction_active(other):
+			continue
 		var wq: int = get_war_quarters(other, player)
 		if wq < peace_min:
 			continue
@@ -2471,8 +2962,7 @@ func _ai_offers_to_player(player: String, mil: MilitarySystem, year: int, quarte
 		summary["peace_offers"] = int(summary.get("peace_offers", 0)) + 1
 	# (ii)/(iii) Ofertas de alianza y de tributo (solo IA no agresivas, en paz y
 	# sin alianza con el jugador).
-	var fids: Array = state.factions.keys()
-	fids.sort()
+	var fids: Array = state.get_active_faction_ids()
 	for fid_var in fids:
 		var ai: String = str(fid_var)
 		if ai == player:
@@ -2498,25 +2988,81 @@ func _ai_offers_to_player(player: String, mil: MilitarySystem, year: int, quarte
 			summary["tribute_offers"] = int(summary.get("tribute_offers", 0)) + 1
 
 
-## IA de gobierno: cada facción IA asigna hasta ai.governors_per_faction
-## gobernadores (candidato adulto disponible de mayor vigor → región propia sin
-## gobernador de mayor base_wealth; empates por id alfabético). Sin PG ni
-## eventos del jugador; +support_on_assign para la facción IA.
+## R5: nombramientos militares básicos de la IA: cada facción asigna hasta
+## `ai.commanders_per_faction` comandantes a sus ejércitos sin mando, eligiendo
+## al personaje disponible con mayor Mando SOLO si supera al del gobernante
+## (un comandante peor no aportaría factor de mando). Sin PG, como el resto de
+## la IA; determinista (empates por id).
+func _ai_commanders(summary: Dictionary) -> void:
+	var state: GameState = _state()
+	var mil: MilitarySystem = _mil()
+	if state == null or mil == null:
+		return
+	var include_player: bool = bool(state.get("ai_only"))
+	var player: String = state.player_faction
+	var limit: int = _cfg_int("ai.commanders_per_faction", 2)
+	if limit <= 0:
+		return
+	var commanders: Dictionary = _dict(_dip(), "commanders")
+	var fids: Array = state.factions.keys()
+	fids.sort()
+	for fv in fids:
+		var fid: String = str(fv)
+		if not _ai_is_diplomacy_faction(fid, include_player, player):
+			continue
+		if state.is_faction_eliminated(fid):
+			continue
+		if get_liege(fid) != "":
+			continue
+		var ruler_cmd: int = mil.get_commander_command(fid)
+		var armies: Array = mil.get_armies(fid)
+		armies.sort_custom(func(x: Variant, y: Variant) -> bool: return str((x as Dictionary).get("id", "")) < str((y as Dictionary).get("id", "")))
+		var assigned: int = 0
+		for av in armies:
+			if assigned >= limit:
+				break
+			var aid: String = str((av as Dictionary).get("id", ""))
+			if aid == "":
+				continue
+			if commanders.has(aid) and str(commanders[aid]) != "":
+				continue
+			var best: Dictionary = {}
+			for cv in get_commander_candidates(fid):
+				if typeof(cv) != TYPE_DICTIONARY:
+					continue
+				var ch: Dictionary = cv
+				if int(ch.get("command", 0)) <= ruler_cmd:
+					continue
+				if best.is_empty() or int(ch.get("command", 0)) > int(best.get("command", 0)) or (int(ch.get("command", 0)) == int(best.get("command", 0)) and str(ch.get("id", "")) < str(best.get("id", ""))):
+					best = ch
+			if best.is_empty():
+				break
+			commanders[aid] = str(best.get("id", ""))
+			assigned += 1
+			summary["commanders"] = int(summary.get("commanders", 0)) + 1
+
+
 func _ai_governments(summary: Dictionary) -> void:
 	var state: GameState = _state()
 	var fam: Node = _family()
 	if state == null or fam == null:
 		return
 	var player: String = state.player_faction
+	var include_player: bool = bool(state.get("ai_only"))
 	var limit: int = _cfg_int("ai.governors_per_faction", 2)
 	if limit <= 0:
 		return
+	# R5: facciones existentes no eliminadas (un señor sin regiones propias
+	# —p. ej. fixture O-1 de R4— sigue pudiendo nombrar gobernador en las
+	# regiones de su vasallo); con `ai_only` también la del jugador.
 	var fids: Array = state.factions.keys()
 	fids.sort()
 	var governors: Dictionary = _dict(_dip(), "governors")
 	for fid_var in fids:
 		var fid: String = str(fid_var)
-		if fid == player:
+		if fid == player and not include_player:
+			continue
+		if state.is_faction_eliminated(fid):
 			continue
 		var guard: int = 0
 		while guard < limit + 2:

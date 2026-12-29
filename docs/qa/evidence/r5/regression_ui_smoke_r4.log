@@ -1,0 +1,603 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[R4_UI_SMOKE] R4 UI_SMOKE start; viewport=(1920.0, 1080.0) screen=main_menu
+  PASS: pantalla inicial main_menu
+  PASS: HUD oculto fuera de partida
+[R4_UI_SMOKE] press NewGameButton
+  PASS: pantalla actual = new_game (fue new_game)
+  PASS: new_game_r4: cero botones habilitados sin conexión (3 habilitados)
+[R4_UI_SMOKE] press StartGameButton
+  PASS: pantalla actual = map (fue map)
+  PASS: partida iniciada activa HUD
+  PASS: la nueva partida inicia la campaña TSB-2
+  PASS: nueva partida en Primavera 1337
+  PASS: tesoro inicial 8000
+  PASS: prestigio inicial 80
+  PASS: HUD exacto: Primavera 1337 — Tesoro: 8000 oro — PG: 38/38
+  PASS: HUD: cero botones habilitados sin conexión (8 habilitados)
+  PASS: map_inicial: cero botones habilitados sin conexión (1 habilitados)
+  PASS: MapView con las 47 regiones de campaña
+  PASS: mapa: retrato TSB de Felipe VI presente y visible
+  PASS: mapa: retrato del soberano 256×256
+  PASS: mapa: nombre del soberano: nodo RulerNameLabel presente
+  PASS: mapa: nombre del soberano
+  PASS: mapa: línea de gobernante con Mando 74: nodo RulerMetaLabel presente
+  PASS: mapa: línea de gobernante con Mando 74
+  PASS: mapa: SupportLabel con apoyo popular 50/100
+  PASS: mapa: RegionTreatiesLabel presente en la ficha de región
+  PASS: relación inicial Francia–Escocia 45
+  PASS: relación inicial Francia–Inglaterra −60
+  PASS: relación inicial Francia–Papado 10
+  PASS: apoyo popular inicial 50
+  PASS: Military expone el retrato transferido de Francia
+  PASS: UIManager fusiona las 13 ayudas R4 de es.json
+  CAPTURE: r4_mapa_campana_1337.png (1920x1080)
+[R4_UI_SMOKE] press HudCouncilButton
+  PASS: pantalla actual = council (fue council)
+  PASS: el Consejo abre en Familia
+  PASS: Family.get_council_actions() devuelve 3 acciones
+  PASS: Consejo Familia: acción Revisar árbol dinástico (family_tree)
+  PASS: Consejo Familia: acción Contraer matrimonio (family_marriage)
+  PASS: Consejo Familia: acción Educar hijo (family_educate)
+  PASS: acción de Familia habilitada y conectada: family_tree
+  PASS: acción de Familia habilitada y conectada: family_marriage
+  PASS: acción de Familia habilitada y conectada: family_educate
+  PASS: Consejo Familia: resumen desde es.json
+  PASS: Consejo Familia: sin retrato del Consejero de economía
+  PASS: Consejo Familia: Consejero con texto de help.family.advisor
+  PASS: council_familia_r4: cero botones habilitados sin conexión (9 habilitados)
+  CAPTURE: r4_consejo_familia.png (1920x1080)
+[R4_UI_SMOKE] press Action_family_tree_Button
+  PASS: pantalla actual = family (fue family)
+  PASS: pantalla Familia abre en la pestaña Árbol
+  PASS: FamilyScreen.get_help_context() = family
+  PASS: árbol: RulerPortrait con textura TSB
+  PASS: árbol: retrato del gobernante 256×256
+  PASS: árbol: RulerPortrait con EXPAND_IGNORE_SIZE y KEEP_ASPECT_CENTERED
+  PASS: árbol: sin placeholder de iniciales cuando hay retrato TSB
+  PASS: árbol: nombre del gobernante: nodo RulerNameLabel presente
+  PASS: árbol: nombre del gobernante
+  PASS: árbol: RulerMetaLabel con edad, Mando y vigor: nodo RulerMetaLabel presente
+  PASS: árbol: RulerMetaLabel con edad, Mando y vigor
+  PASS: árbol: RulerEducationLabel con formación
+  PASS: árbol: cónyuge Juana de Borgoña: nodo SpouseNameLabel presente
+  PASS: árbol: cónyuge Juana de Borgoña
+  PASS: árbol: meta del cónyuge con edad
+  PASS: árbol: heredera Juana: nodo HeirNameLabel presente
+  PASS: árbol: heredera Juana
+  PASS: árbol: HeirMetaLabel con Mando esperado 54
+  PASS: árbol: SuccessionLabel con orden de sucesión Juana → Juan
+  PASS: árbol: RegencyNote presente y oculta (sin regencia)
+  PASS: árbol: ChildrenList con ChildRow de Juana y Juan
+  PASS: árbol: ChildName/ChildEducation de Juana
+  PASS: árbol: educación de Juan (Cortesana)
+  PASS: árbol: RelativesList con RelativeRow de Carlos de Valois
+  PASS: árbol: pariente Carlos con relación hermano
+  PASS: árbol: CourtiersList con Godofredo y Mateo
+  PASS: árbol: cortesano Godofredo con Mando 84
+  PASS: árbol: FamilyHelpButton_Tree presente
+  PASS: árbol: resumen con apoyo 50/100: nodo FamilySupportLabel presente
+  PASS: árbol: resumen con apoyo 50/100
+  PASS: árbol: resumen con 0 tratados: nodo FamilyTreatiesLabel presente
+  PASS: árbol: resumen con 0 tratados
+  PASS: árbol: resumen con heredera Juana
+  PASS: árbol: Consejero con texto de family
+  PASS: family_arbol: cero botones habilitados sin conexión (6 habilitados)
+  PASS: viewport: RulerPortrait del árbol visible y dentro de 1920x1080 (rect=[P: (64.0, 288.0), S: (256.0, 256.0)])
+  PASS: viewport: SuccessionLabel del árbol visible y dentro de 1920x1080 (rect=[P: (58.0, 560.0), S: (1342.0, 27.0)])
+  PASS: viewport: BackButton del árbol visible y dentro de 1920x1080 (rect=[P: (1654.0, 104.0), S: (230.0, 90.0)])
+  CAPTURE: r4_familia_arbol.png (1920x1080)
+[R4_UI_SMOKE] press FamilyTab_marriage
+  PASS: pestaña Matrimonio activa
+  PASS: matrimonio: Juana (18) listada como casadera
+  PASS: matrimonio: Juan (12) no es casadero
+  PASS: matrimonio: sin botón de gobernante viudo (Felipe VI tiene cónyuge)
+  PASS: matrimonio: 13 Casas objetivo (14 − Francia)
+  PASS: matrimonio: Francia no aparece como objetivo propio
+  PASS: family_matrimonio_inicial: cero botones habilitados sin conexión (21 habilitados)
+[R4_UI_SMOKE] press MarriageChild_france_child_1_Button
+[R4_UI_SMOKE] press MarriageTarget_england_Button
+  PASS: matrimonio: sigue en la pestaña tras seleccionar Juana e Inglaterra
+  PASS: matrimonio: previsión de rechazo 19/50 (no alcanza el umbral)
+  PASS: matrimonio: Inglaterra mostrada con relación −60 (Hostil)
+  PASS: family_matrimonio_rechazo_previo: cero botones habilitados sin conexión (21 habilitados)
+  PASS: viewport: MarryButton (rechazo) visible y dentro de 1920x1080 (rect=[P: (1102.0, 1002.0), S: (320.0, 50.0)])
+[R4_UI_SMOKE] press MarryButton
+  PASS: pantalla actual = family (fue family)
+  PASS: matrimonio rechazado: feedback con errors.relation_too_low
+  PASS: matrimonio rechazado: texto relation_too_low visible
+  PASS: matrimonio rechazado: no gasta PG (38)
+  PASS: matrimonio rechazado: no gasta oro (8000)
+  PASS: matrimonio rechazado: relación con Inglaterra sigue en −60
+  PASS: matrimonio rechazado: sin tratado de matrimonio
+  PASS: family_matrimonio_rechazado: cero botones habilitados sin conexión (21 habilitados)
+  CAPTURE: r4_matrimonio_rechazado.png (1920x1080)
+[R4_UI_SMOKE] press MarriageTarget_scotland_Button
+  PASS: matrimonio: previsión de aceptación 66/50 con Escocia
+  PASS: matrimonio: Juana sigue seleccionada
+  PASS: family_matrimonio_escoscia_previo: cero botones habilitados sin conexión (21 habilitados)
+  PASS: viewport: MarryButton (Escocia) visible y dentro de 1920x1080 (rect=[P: (1102.0, 1002.0), S: (320.0, 50.0)])
+  CAPTURE: r4_familia_matrimonio.png (1920x1080)
+[R4_UI_SMOKE] press MarryButton
+  PASS: pantalla actual = family (fue family)
+  PASS: matrimonio aceptado: feedback «Juana casa con la Casa de Reino de Escocia: relación +25 durante 3 años.»
+  PASS: matrimonio aceptado: 1 PG gastado (38→37)
+  PASS: matrimonio aceptado: relación Francia–Escocia 45→70 (+25)
+  PASS: matrimonio aceptado: apoyo popular 50→54 (+4)
+  PASS: matrimonio aceptado: Juana marcada como casada
+  PASS: matrimonio aceptado: tratado de enlace con Juana y 3 años de cuenta regresiva
+  PASS: matrimonio aceptado: Juana ya no figura como casadera
+  PASS: family_matrimonio_aceptado: cero botones habilitados sin conexión (20 habilitados)
+  CAPTURE: r4_matrimonio_aceptado.png (1920x1080)
+[R4_UI_SMOKE] press FamilyHelpButton_Marriage
+  PASS: ayuda abierta para family_marriage
+  PASS: contexto de ayuda = family_marriage
+  PASS: título de ayuda family_marriage
+  PASS: texto de ayuda family_marriage
+  PASS: ayuda de matrimonio con PASO 1/2/3
+  PASS: ayuda de matrimonio explica +25 relación y +4 apoyo
+  PASS: ayuda_family_marriage: cero botones habilitados sin conexión (29 habilitados)
+  CAPTURE: r4_ayuda_familia.png (1920x1080)
+[R4_UI_SMOKE] press HelpCloseButton
+[R4_UI_SMOKE] press FamilyTab_educate
+  PASS: pestaña Educación activa
+  PASS: educación: Juan (12) listado como hijo menor
+  PASS: educación: Juana (18) no es menor
+  PASS: educación: 3 formaciones (marcial, cortesana, eclesiástica)
+  PASS: educación: sin aviso de vacío (hay menores)
+  PASS: family_educar_inicial: cero botones habilitados sin conexión (11 habilitados)
+[R4_UI_SMOKE] press EducateChild_france_child_2_Button
+  PASS: educación: formación actual de Juan (Cortesana)
+[R4_UI_SMOKE] press EducateOption_marcial_Button
+  PASS: viewport: EducateButton visible y dentro de 1920x1080 (rect=[P: (1102.0, 1002.0), S: (320.0, 50.0)])
+[R4_UI_SMOKE] press EducateButton
+  PASS: pantalla actual = family (fue family)
+  PASS: educación: feedback «Juan recibirá formación Marcial.»
+  PASS: educación: 1 PG gastado (37→36)
+  PASS: educación: Juan pasa a formación marcial
+  PASS: educación: la ficha muestra la formación aplicada (Marcial)
+  PASS: family_educar_hecho: cero botones habilitados sin conexión (11 habilitados)
+  CAPTURE: r4_familia_educar.png (1920x1080)
+[R4_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+  PASS: volver de Familia lleva al Consejo de Familia
+[R4_UI_SMOKE] press MinistryTab_diplomacy
+  PASS: pestaña Diplomacia activa
+  PASS: Diplomacy.get_council_actions() devuelve 5 acciones
+  PASS: acción de Diplomacia habilitada y conectada: diplomacy_alliance
+  PASS: acción de Diplomacia habilitada y conectada: diplomacy_tribute
+  PASS: acción de Diplomacia habilitada y conectada: diplomacy_vassal
+  PASS: acción de Diplomacia habilitada y conectada: diplomacy_bribe
+  PASS: acción de Diplomacia habilitada y conectada: diplomacy_peace
+  PASS: Consejo Diplomacia: GovernmentButton habilitado y conectado
+  PASS: Consejo Diplomacia: texto del botón Gobernadores y comandantes
+  PASS: Consejo Diplomacia: resumen desde es.json
+  PASS: Consejo Diplomacia: Consejero con texto de help.diplomacy.advisor
+  PASS: council_diplomacia_r4: cero botones habilitados sin conexión (12 habilitados)
+  CAPTURE: r4_consejo_diplomacia.png (1920x1080)
+[R4_UI_SMOKE] press Action_diplomacy_alliance_Button
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: Diplomacia abre en la pestaña Alianza desde la acción del Consejo
+  PASS: DiplomacyScreen.get_help_context() = diplomacy
+  PASS: Diplomacia: SupportLabel con apoyo 54/100
+  PASS: Diplomacia: PrestigioLabel con 80: nodo PrestigeLabel presente
+  PASS: Diplomacia: PrestigioLabel con 80
+  PASS: Diplomacia: retrato TSB de la Casa en la columna derecha
+  PASS: diplomacy_alianza_inicial: cero botones habilitados sin conexión (24 habilitados)
+[R4_UI_SMOKE] press DiplomacyTab_treaties
+  PASS: pestaña Resumen activa
+  PASS: resumen: RelationsList con las 13 Casas
+  PASS: resumen: Escocia con relación 70 (Muy cordial)
+  PASS: resumen: Inglaterra con relación −60 (Hostil)
+  PASS: resumen: TreatyRow_0 presente
+  PASS: resumen: enlace dinástico con Escocia y cuenta regresiva de 3 años
+  PASS: resumen: sin ofertas pendientes (OffersEmptyLabel)
+  PASS: resumen: SupportDetailLabel neutro con apoyo 54/100: nodo SupportDetailLabel presente
+  PASS: resumen: SupportDetailLabel neutro con apoyo 54/100
+  PASS: resumen: CasusBelliLabel oculto sin casus belli
+  PASS: resumen: Consejero con texto de diplomacy
+  PASS: diplomacy_resumen_inicial: cero botones habilitados sin conexión (9 habilitados)
+  CAPTURE: r4_diplomacia_resumen.png (1920x1080)
+[R4_UI_SMOKE] press DiplomacyTab_alliance
+  PASS: alianza: AllianceYearsSpin presente
+[R4_UI_SMOKE] press Target_scotland_Button
+  PASS: alianza: previsión 82/55 con Escocia
+  PASS: viewport: AllianceProposeButton visible y dentro de 1920x1080 (rect=[P: (1152.0, 1002.0), S: (270.0, 50.0)])
+[R4_UI_SMOKE] press AllianceProposeButton
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: alianza: feedback «Alianza firmada con Reino de Escocia durante 3 años.»
+  PASS: alianza: 1 PG gastado (36→35)
+  PASS: alianza: relación con Escocia 70→75 (+5)
+  PASS: alianza: apoyo popular 54→57 (+3)
+  PASS: alianza: Francia y Escocia aliadas
+  PASS: alianza: tratado con 3 años de cuenta regresiva
+  PASS: diplomacy_alianza_hecha: cero botones habilitados sin conexión (24 habilitados)
+  CAPTURE: r4_diplomacia_alianza.png (1920x1080)
+[R4_UI_SMOKE] press DiplomacyTab_tribute
+[R4_UI_SMOKE] press TributeTarget_papacy_Button
+  PASS: tributo: previsión 63/55 con el Papado (200 oro/año, 3 años)
+  PASS: tributo: TributeGoldSpin 200 (rango 100–400, paso 50)
+  PASS: tributo: TributeYearsSpin 3 (rango 1–5)
+  PASS: viewport: TributeProposeButton visible y dentro de 1920x1080 (rect=[P: (1170.0, 1002.0), S: (252.0, 50.0)])
+  CAPTURE: r4_diplomacia_tributo_previo.png (1920x1080)
+[R4_UI_SMOKE] press TributeProposeButton
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: tributo: feedback «Tributo de 200 oro al año a Papado de Aviñón durante 3 años.»
+  PASS: tributo: 1 PG gastado (35→34)
+  PASS: tributo: relación con el Papado 10→15 (+5)
+  PASS: tributo: tratado 200 oro/año durante 3 años con el Papado
+  PASS: diplomacy_tributo_hecho: cero botones habilitados sin conexión (24 habilitados)
+  CAPTURE: r4_diplomacia_tributo.png (1920x1080)
+[R4_UI_SMOKE] press DiplomacyTab_bribe
+[R4_UI_SMOKE] press BribeTarget_england_Button
+  PASS: soborno: ganancia estimada +20 para Inglaterra
+  PASS: soborno: coste 200 oro visible
+  PASS: soborno: Inglaterra con relación −60
+  PASS: viewport: BribeButton visible y dentro de 1920x1080 (rect=[P: (1102.0, 1002.0), S: (320.0, 50.0)])
+[R4_UI_SMOKE] press BribeButton
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: soborno: feedback «Soborno a Reino de Inglaterra: +20 de relación por 200 oro.»
+  PASS: soborno: 1 PG gastado (34→33)
+  PASS: soborno: tesoro −200 oro
+  PASS: soborno: tesoro 8000→7800
+  PASS: soborno: relación con Inglaterra −60→−40 (+20)
+  PASS: soborno: delta de apoyo del trimestre acumulado
+  PASS: diplomacy_soborno_hecho: cero botones habilitados sin conexión (24 habilitados)
+  CAPTURE: r4_diplomacia_soborno.png (1920x1080)
+[R4_UI_SMOKE] press HudMapButton
+  PASS: pantalla actual = map (fue map)
+  PASS: mapa: clic real selecciona Edimburgo (Escocia)
+  PASS: mapa: RegionTreatiesLabel visible al seleccionar región
+  PASS: mapa: tratado de alianza de Escocia (con Francia) y cuenta regresiva de 3 años
+  PASS: mapa: enlace dinástico de Escocia (con Francia) y cuenta regresiva de 3 años
+  PASS: mapa: apoyo popular actualizado a 57/100
+  PASS: map_tratados: cero botones habilitados sin conexión (1 habilitados)
+  CAPTURE: r4_tratados_mapa.png (1920x1080)
+[R4_UI_SMOKE] press HudCouncilButton
+  PASS: pantalla actual = council (fue council)
+  PASS: HUD: Consejo abre en Familia con las pestañas R4
+[R4_UI_SMOKE] press MinistryTab_military
+[R4_UI_SMOKE] press Action_military_recruit_Button
+  PASS: pantalla actual = recruit (fue recruit)
+[R4_UI_SMOKE] press RecruitRegion_region_normandia
+[R4_UI_SMOKE] press RecruitButton
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: preparación: 2 milicias en guarnición de Normandía
+  PASS: reclutar 2 milicias: 1 PG gastado (33→32)
+  PASS: reclutar 2 milicias: 90 oro (7800→7710)
+[R4_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+[R4_UI_SMOKE] press Action_military_armies_Button
+  PASS: pantalla actual = armies (fue armies)
+[R4_UI_SMOKE] press FormArmy_region_normandia
+  PASS: pantalla actual = armies (fue armies)
+  PASS: preparación: army_1 formado en Normandía con 2 unidades
+  PASS: formar army_1: 1 PG gastado (32→31)
+  PASS: preparación: poder base de army_1 = 8.20 (Mando del gobernante 74)
+[R4_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+[R4_UI_SMOKE] press MinistryTab_diplomacy
+[R4_UI_SMOKE] press GovernmentButton
+  PASS: pantalla actual = governors (fue governors)
+  PASS: GovernorsScreen.get_help_context() = governors
+  PASS: Gobernadores y comandantes abre en la pestaña Gobernadores
+  PASS: gobernadores: Normandía listada como región gobernable
+  PASS: gobernadores: 5 personajes adultos libres (cónyuge, hija, pariente y 2 cortesanos)
+  PASS: governors_inicial: cero botones habilitados sin conexión (17 habilitados)
+[R4_UI_SMOKE] press GovTab_commanders
+  PASS: pestaña Comandantes activa
+  PASS: comandantes: army_1 listado con poder 8.20 y comandante por defecto el gobernante (Mando 74)
+  PASS: comandantes: Godofredo de Charny (cortesano, Mando 84) disponible
+  PASS: comandantes: sin candidato muestra «Poder actual: 8.20»
+[R4_UI_SMOKE] press CmdCandidate_france_courtier_1_Button
+  PASS: comandantes: previsión 8.20 → 8.50 con Godofredo (Mando 84)
+  PASS: comandantes: candidato seleccionado Godofredo de Charny
+  PASS: comandantes: Mando 84 del candidato
+  PASS: commanders_antes: cero botones habilitados sin conexión (11 habilitados)
+  PASS: viewport: AssignCommanderButton visible y dentro de 1920x1080 (rect=[P: (52.0, 996.0), S: (250.0, 40.0)])
+  CAPTURE: r4_comandantes_antes.png (1920x1080)
+[R4_UI_SMOKE] press AssignCommanderButton
+  PASS: pantalla actual = governors (fue governors)
+  PASS: comandantes: sigue en la pestaña tras asignar
+  PASS: comandantes: feedback «Godofredo de Charny asume el mando de army_1 (Mando 84).»
+  PASS: comandante asignado: 1 PG gastado (31→30)
+  PASS: comandantes: get_commander_assignment(army_1) = Godofredo de Charny, Mando 84
+  PASS: comandantes: poder de army_1 8.20→8.50 con Godofredo (Mando 84)
+  PASS: comandantes: fila de army_1 con poder 8.50 y comandante Godofredo de Charny (Mando 84)
+  PASS: comandantes: tras asignar, «Poder actual: 8.50»
+  PASS: comandantes: Godofredo ya no figura como candidato libre
+  PASS: commanders_asignado: cero botones habilitados sin conexión (11 habilitados)
+  CAPTURE: r4_comandantes.png (1920x1080)
+[R4_UI_SMOKE] press RemoveCommanderButton
+  PASS: pantalla actual = governors (fue governors)
+  PASS: comandantes: feedback «army_1 vuelve al mando del gobernante.»
+  PASS: comandante cesado: 1 PG gastado (30→29)
+  PASS: comandantes: army_1 sin comandante asignado tras el cese
+  PASS: comandantes: poder de army_1 vuelve a 8.20
+[R4_UI_SMOKE] press GovTab_governors
+  PASS: pestaña Gobernadores activa
+[R4_UI_SMOKE] press GovRegion_region_normandia_Button
+  PASS: gobernadores: Normandía seleccionada con producción base 14/1/6/4 y previsión +10 %
+  PASS: gobernadores: Godofredo de Charny disponible de nuevo como candidato
+[R4_UI_SMOKE] press GovCandidate_france_courtier_1_Button
+  PASS: governors_antes: cero botones habilitados sin conexión (17 habilitados)
+  PASS: viewport: AssignGovernorButton visible y dentro de 1920x1080 (rect=[P: (52.0, 996.0), S: (243.0, 40.0)])
+[R4_UI_SMOKE] press AssignGovernorButton
+  PASS: pantalla actual = governors (fue governors)
+  PASS: gobernadores: sigue en la pestaña tras asignar
+  PASS: gobernadores: feedback «Godofredo de Charny es gobernador de Normandía: +10 % de producción.»
+  PASS: gobernador asignado: 1 PG gastado (29→28)
+  PASS: gobernadores: Godofredo de Charny es gobernador de Normandía
+  PASS: gobernadores: get_governor_bonus(Normandía) = 0.10
+  PASS: gobernadores: producción de grano en Normandía 14→16 (+10 %)
+  PASS: gobernadores: producción de lana en Normandía 6→7 (+10 %)
+  PASS: gobernadores: producción de sal se mantiene en 1
+  PASS: gobernadores: producción de vino se mantiene en 4
+  PASS: gobernadores: apoyo popular 57→58 (+1 por nombrar gobernador)
+  PASS: gobernadores: ficha con producción base 14/1/6/4 y con gobernador 16/1/7/4
+  PASS: gobernadores: GovCurrent_region_normandia en el resumen
+  PASS: gobernadores: la región muestra a su gobernador
+  PASS: governors_asignado: cero botones habilitados sin conexión (17 habilitados)
+  CAPTURE: r4_gobernadores.png (1920x1080)
+[R4_UI_SMOKE] press BackButton
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: fixture vasallaje: 4 caballeros teutónicos de Castilla en Burgos
+  PASS: fixture vasallaje: potencia de Castilla (55) ≥ 2× Francia (8)
+  PASS: fixture vasallaje: evaluate_vassalage 85/55 aceptable (relación +20, ratio 6.88)
+[R4_UI_SMOKE] press DiplomacyTab_vassal
+  PASS: vasallaje: sin VassalStatusLabel visible antes de ser vasallo
+[R4_UI_SMOKE] press VassalTarget_castile_Button
+  PASS: vasallaje: previsión 85/55 con Castilla
+  PASS: vasallaje: botón de Castilla con su potencia (55)
+  PASS: viewport: VassalProposeButton visible y dentro de 1920x1080 (rect=[P: (1137.0, 1002.0), S: (285.0, 50.0)])
+[R4_UI_SMOKE] press VassalProposeButton
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: vasallaje: feedback «Vasallaje firmado: Reino de Castilla es tu señor (tributo 150 oro/año).»
+  PASS: vasallaje: 2 PG gastados (28→26)
+  PASS: vasallaje: Francia es vasalla de Castilla
+  PASS: vasallaje: apoyo popular 58→53 (−5)
+  PASS: vasallaje: tratado «Vasallo de Reino de Castilla (tributo 150 oro/año)» en get_treaties
+  PASS: vasallaje: VassalStatusLabel visible tras el tratado
+  PASS: diplomacy_vasallaje_hecho: cero botones habilitados sin conexión (24 habilitados)
+  CAPTURE: r4_diplomacia_vasallaje.png (1920x1080)
+[R4_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+[R4_UI_SMOKE] press MinistryTab_military
+[R4_UI_SMOKE] press Action_military_attack_Button
+  PASS: pantalla actual = attack (fue attack)
+  PASS: attack_paso1: cero botones habilitados sin conexión (3 habilitados)
+  PASS: ataque: Sur de Inglaterra listado como objetivo (sin defensores → N1)
+[R4_UI_SMOKE] press AttackTarget_region_inglaterra_sur_Button
+  PASS: pantalla actual = attack (fue attack)
+  PASS: ataque: PASO 2 declaración de guerra a Inglaterra
+  PASS: attack_paso2: cero botones habilitados sin conexión (3 habilitados)
+[R4_UI_SMOKE] press DeclareWarButton
+  PASS: pantalla actual = attack (fue attack)
+  PASS: ataque: PASO 3 selección de ejércitos
+  PASS: ataque: la guerra aún no se declaró antes de confirmar
+[R4_UI_SMOKE] press AttackArmy_army_1_Button
+[R4_UI_SMOKE] press AttackReviewButton
+  PASS: pantalla actual = attack (fue attack)
+  PASS: ataque: PASO 4 confirmar
+  PASS: attack_paso4: cero botones habilitados sin conexión (3 habilitados)
+[R4_UI_SMOKE] press ConfirmAttackButton
+  PASS: pantalla actual = battle (fue battle)
+  PASS: ataque N1: pantalla de batalla en modo informe
+  PASS: battle_n1: cero botones habilitados sin conexión (2 habilitados)
+  PASS: ataque N1: victoria de Francia con región capturada
+  PASS: ataque N1: victoria en 0 rondas (0 defensores)
+  PASS: ataque N1: poder atacante 8.20 (ruler Mando 74; comandante retirado)
+  PASS: ataque N1: guerra declarada con Inglaterra
+  PASS: ataque N1: Sur de Inglaterra pasa a Francia
+  PASS: ataque N1: prestigio 80→95 (+15)
+  PASS: ataque N1: tesoro 7710 + botín 28 = 7738
+  PASS: ataque N1: 2 PG de coste; el prestigio 95 eleva el máximo a 39 ⇒ 39−14=25 PG restantes
+  PASS: ataque N1: PG máximos 38→39 con el prestigio 95
+  PASS: ataque N1: apoyo inmediato 53→49 (−4 por declarar guerra)
+[R4_UI_SMOKE] press BattleContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: ataque N1: sin batalla activa tras continuar
+[R4_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+[R4_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: boletín: tras resolver Primavera 1337 sigue el año 1337
+  PASS: boletín: el trimestre avanza a Q2 1337
+  PASS: boletín: tesoro 7624 tras el cierre de Q1
+  PASS: boletín: prestigio 95
+  PASS: boletín: apoyo popular 58/100 tras resolver Q1
+  PASS: boletín: PG 39/39 (máximo elevado por prestigio 95)
+  PASS: boletín muestra categoría Ingresos y gastos
+  PASS: boletín muestra categoría Apoyo
+  PASS: boletín muestra categoría Acciones
+  PASS: boletín muestra categoría Corte
+  PASS: boletín muestra categoría Eventos
+  PASS: boletín: categoría «Apoyo» con 2 líneas
+  PASS: boletín: línea «Apoyo popular: 58/100 (+8 este trimestre).»
+  PASS: boletín: evento de ocupación de Sur de Inglaterra
+  PASS: boletín: evento de guerra con Inglaterra
+  PASS: boletín: evento de enlace dinástico con Escocia
+  PASS: boletín: evento de gobernador de Normandía
+  PASS: boletín: evento de vasallaje con Castilla
+  PASS: boletín: ContinueButton visible («Continuar»)
+  PASS: viewport: ContinueButton del boletín visible y dentro de 1920x1080 (rect=[P: (1414.0, 996.0), S: (470.0, 56.0)])
+  PASS: bulletin_apoyo: cero botones habilitados sin conexión (2 habilitados)
+  CAPTURE: r4_boletin_apoyo.png (1920x1080)
+[R4_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: paz: la IA de Inglaterra envía oferta de paz (offer_id=offer_1; 5 cierres de trimestre)
+  PASS: paz: oferta recibida en Q1 1339 (Primavera 1339)
+[R4_UI_SMOKE] oferta de paz offer_1 recibida en 1339 Q1 tras 5 end_turn
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: paz: OfferRow_offer_1 presente en el resumen
+  PASS: paz: botones OfferAccept/OfferReject de la oferta
+  PASS: paz: la oferta muestra «Reino de Inglaterra propone la paz»
+  PASS: diplomacy_oferta_paz: cero botones habilitados sin conexión (11 habilitados)
+  CAPTURE: r4_diplomacia_oferta.png (1920x1080)
+[R4_UI_SMOKE] press OfferAccept_offer_1_Button
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: paz: feedback «Paz firmada con Reino de Inglaterra: paz forzosa durante 5 años.»
+  PASS: paz: paz forzosa activa entre Francia e Inglaterra
+  PASS: paz: sin guerra con Inglaterra tras firmar
+  PASS: paz: tratado de paz forzosa con Inglaterra y 5 años de cuenta regresiva
+  PASS: paz: resumen con «Paz forzosa con Reino de Inglaterra · 5 años»
+  PASS: paz: la oferta aceptada desaparece de la lista
+  PASS: diplomacy_paz: cero botones habilitados sin conexión (9 habilitados)
+  CAPTURE: r4_diplomacia_paz.png (1920x1080)
+[R4_UI_SMOKE] press DiplomacyTab_peace
+[R4_UI_SMOKE] press DiplomacyHelpButton_Peace
+  PASS: ayuda abierta para diplomacy_peace
+  PASS: contexto de ayuda = diplomacy_peace
+  PASS: título de ayuda diplomacy_peace
+  PASS: texto de ayuda diplomacy_peace
+  PASS: ayuda de paz con PASO 1/PASO 2
+  PASS: ayuda de paz explica la paz forzosa de 5 años y las penalizaciones por romperla
+  PASS: ayuda_diplomacy_peace: cero botones habilitados sin conexión (23 habilitados)
+  CAPTURE: r4_ayuda_diplomacia.png (1920x1080)
+[R4_UI_SMOKE] press HelpCloseButton
+  PASS: paz rota: hay región inglesa adyacente a una francesa (["region_inglaterra_sur", "region_londres"])
+  PASS: paz rota: ejército disponible en region_inglaterra_sur para atacar region_londres (id=army_1)
+[R4_UI_SMOKE] romper paz: ataque region_londres desde region_inglaterra_sur con army_1; antes={ "prestige": 67, "relation": -40, "support": 26, "pg": 36 }; objetivo tipo N2
+  PASS: pantalla actual = attack (fue attack)
+  PASS: paz rota: PASO 1 muestra el aviso de paz forzosa en el objetivo inglés
+  PASS: attack_paz_paso1: cero botones habilitados sin conexión (5 habilitados)
+[R4_UI_SMOKE] press AttackTarget_region_londres_Button
+  PASS: pantalla actual = attack (fue attack)
+  PASS: paz rota: PASO 2 (declaración de guerra contra Inglaterra)
+  PASS: paz rota: AttackPeaceWarning visible en PASO 2 con el texto de screens.diplomacy.peace_warning
+  PASS: paz rota: el aviso detalla −20 prestigio, −30 relación y −10 apoyo
+  PASS: attack_paz_paso2: cero botones habilitados sin conexión (3 habilitados)
+  CAPTURE: r4_paz_rota_aviso.png (1920x1080)
+[R4_UI_SMOKE] press DeclareWarButton
+  PASS: pantalla actual = attack (fue attack)
+  PASS: paz rota: PASO 3 ejércitos
+[R4_UI_SMOKE] press AttackArmy_army_1_Button
+[R4_UI_SMOKE] press AttackReviewButton
+  PASS: pantalla actual = attack (fue attack)
+  PASS: paz rota: PASO 4 confirmar
+  PASS: paz rota: AttackPeaceWarning visible en PASO 4 (antes de confirmar)
+  PASS: attack_paz_paso4: cero botones habilitados sin conexión (3 habilitados)
+  CAPTURE: r4_paz_rota.png (1920x1080)
+[R4_UI_SMOKE] press ConfirmAttackButton
+  PASS: pantalla actual = battle (fue battle)
+  PASS: battle_paz_rota_resultado: cero botones habilitados sin conexión (2 habilitados)
+  PASS: paz rota: batalla resuelta con informe (N2)
+  PASS: paz rota: la paz forzosa con Inglaterra desaparece
+  PASS: paz rota: guerra de nuevo activa con Inglaterra
+  PASS: paz rota: relación con Inglaterra -40→-70 (−30)
+  PASS: paz rota: apoyo popular 26→12 (−10 por romper la paz, −4 por declarar la guerra)
+  PASS: paz rota: prestigio 67→62 (−20 por romper la paz; +15 por capturar la región)
+  PASS: paz rota: el apoyo 12 (<25) penaliza −2 PG máximos (36→34 por la penalización)
+  PASS: paz rota: atacar gasta 2 PG y el máximo queda en 34 ⇒ 32 PG restantes (antes 36/36)
+  PASS: paz rota: PG gastados en el trimestre = 2 (solo el ataque)
+[R4_UI_SMOKE] paz rota: informe=N2; ganó=true capturó=true; prestigio=62 relación=-70 apoyo=12
+[R4_UI_SMOKE] press BattleContinueButton
+  PASS: pantalla actual = map (fue map)
+[R4_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+[R4_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: paz rota: boletín del trimestre con el evento «rompe la paz con Reino de Inglaterra»
+  PASS: paz rota: boletín con las penalizaciones −20 prestigio, −30 relación, −10 apoyo
+  PASS: boletín muestra categoría Ingresos y gastos
+  PASS: boletín muestra categoría Apoyo
+  PASS: boletín muestra categoría Acciones
+  PASS: boletín muestra categoría Corte
+  PASS: boletín muestra categoría Eventos
+  PASS: bulletin_paz_rota: cero botones habilitados sin conexión (2 habilitados)
+  CAPTURE: r4_paz_rota_boletin.png (1920x1080)
+[R4_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+[R4_UI_SMOKE] press HudCouncilButton
+  PASS: pantalla actual = council (fue council)
+[R4_UI_SMOKE] press MinistryTab_diplomacy
+[R4_UI_SMOKE] press Action_diplomacy_peace_Button
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: paz rota: Diplomacia → Paz tras la ruptura
+  PASS: diplomacy_paz_tras_ruptura: cero botones habilitados sin conexión (15 habilitados)
+[R4_UI_SMOKE] press DiplomacyTab_treaties
+  PASS: resumen tras ruptura: Inglaterra con la relación penalizada (-70)
+  PASS: resumen tras ruptura: Inglaterra marcada «En guerra»
+  PASS: resumen tras ruptura: ya no hay tratado de paz con Inglaterra
+  PASS: resumen tras ruptura: CasusBelliLabel oculto (el casus belli lo gana Inglaterra contra Francia, no el jugador)
+  PASS: paz rota: Inglaterra gana casus belli contra Francia (peace_broken)
+  PASS: diplomacy_tras_ruptura: cero botones habilitados sin conexión (9 habilitados)
+  CAPTURE: r4_diplomacia_tras_ruptura.png (1920x1080)
+  PASS: herencia: en Q4 tras avanzar 2 trimestres
+  PASS: herencia: heredera prevista Juana (Mando esperado 56)
+  PASS: herencia: el gobernante cambia de Felipe VI de Valois a Juana
+  PASS: herencia: hereda la heredera prevista (Juana)
+  PASS: herencia: el año avanza a 1340
+  PASS: herencia: el trimestre vuelve a Q1
+  PASS: herencia: Juana no tiene retrato TSB (get_ruler_portrait_path vacío)
+  PASS: herencia: Military.get_commander_portrait_path vacío tras heredar
+  PASS: herencia: Military.get_commander_name = Juana
+  PASS: herencia: Military.get_commander_command coincide con el Mando nuevo (57)
+  PASS: herencia: Mando nuevo de Juana = 57 (cortesana, 21 años)
+  PASS: herencia: Juana tiene 21 años en 1340
+  PASS: herencia: evento de muerte del gobernante (86 años)
+  PASS: herencia: evento de sucesión «Juana sucede en el trono de Reino de Francia con Mando 57.»
+  PASS: pantalla actual = map (fue map)
+  PASS: herencia/mapa: panel del gobernante presente
+  PASS: herencia/mapa: sin retrato TSB para Juana (PortraitTexture ausente)
+  PASS: herencia/mapa: iniciales dinámicas del nombre nuevo («J» para Juana, no «FV»)
+  PASS: herencia/mapa: placeholder de iniciales visible
+  PASS: herencia/mapa: RulerNameLabel = Juana: nodo RulerNameLabel presente
+  PASS: herencia/mapa: RulerNameLabel = Juana
+  PASS: herencia/mapa: RulerMetaLabel con el Mando nuevo 57: nodo RulerMetaLabel presente
+  PASS: herencia/mapa: RulerMetaLabel con el Mando nuevo 57
+  PASS: map_herencia: cero botones habilitados sin conexión (1 habilitados)
+  CAPTURE: r4_herencia_mapa.png (1920x1080)
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: herencia/boletín: línea de muerte del gobernante
+  PASS: herencia/boletín: línea de sucesión de Juana
+  PASS: herencia/boletín: ContinueButton presente
+  PASS: bulletin_herencia: cero botones habilitados sin conexión (2 habilitados)
+  CAPTURE: r4_herencia_boletin.png (1920x1080)
+  PASS: pantalla actual = council (fue council)
+  PASS: muestra R1: partida fuera de la campaña
+  PASS: muestra R1: pestaña Familia del Consejo
+  PASS: muestra R1: aviso council.family.unavailable visible
+  PASS: muestra R1: las 3 acciones de Familia deshabilitadas con aviso de campaña
+  PASS: council_familia_muestra_r1: cero botones habilitados sin conexión (6 habilitados)
+  CAPTURE: r4_consejo_muestra_r1.png (1920x1080)
+[R4_UI_SMOKE] press MinistryTab_diplomacy
+  PASS: muestra R1: pestaña Diplomacia del Consejo
+  PASS: muestra R1: aviso council.diplomacy.unavailable visible
+  PASS: muestra R1: las 5 acciones de Diplomacia deshabilitadas con aviso de campaña
+  PASS: muestra R1: GovernmentButton deshabilitado
+  PASS: council_diplomacia_muestra_r1: cero botones habilitados sin conexión (6 habilitados)
+  CAPTURE: r4_consejo_muestra_r1_diplomacia.png (1920x1080)
+[R4_UI_SMOKE] manifest: 31 captures; UTC=2026-12-29T23:00:16Z
+  PASS: capture_manifest.json de R4 escrito
+  PASS: SHA256SUMS de R4 escrito
+  PASS: UI smoke R4 con al menos 23 capturas (31)
+  PASS: captura mínima presente: r4_mapa_campana_1337.png
+  PASS: captura mínima presente: r4_consejo_familia.png
+  PASS: captura mínima presente: r4_consejo_diplomacia.png
+  PASS: captura mínima presente: r4_familia_arbol.png
+  PASS: captura mínima presente: r4_familia_matrimonio.png
+  PASS: captura mínima presente: r4_matrimonio_aceptado.png
+  PASS: captura mínima presente: r4_matrimonio_rechazado.png
+  PASS: captura mínima presente: r4_familia_educar.png
+  PASS: captura mínima presente: r4_diplomacia_resumen.png
+  PASS: captura mínima presente: r4_diplomacia_alianza.png
+  PASS: captura mínima presente: r4_diplomacia_tributo.png
+  PASS: captura mínima presente: r4_diplomacia_vasallaje.png
+  PASS: captura mínima presente: r4_diplomacia_soborno.png
+  PASS: captura mínima presente: r4_diplomacia_paz.png
+  PASS: captura mínima presente: r4_paz_rota.png
+  PASS: captura mínima presente: r4_gobernadores.png
+  PASS: captura mínima presente: r4_comandantes.png
+  PASS: captura mínima presente: r4_herencia_mapa.png
+  PASS: captura mínima presente: r4_boletin_apoyo.png
+  PASS: captura mínima presente: r4_ayuda_familia.png
+  PASS: captura mínima presente: r4_ayuda_diplomacia.png
+  PASS: captura mínima presente: r4_consejo_muestra_r1.png
+  PASS: captura mínima presente: r4_tratados_mapa.png
+
+=== R4 UI SMOKE SUMMARY ===
+PASS=508 FAIL=0 CAPTURES=31
+GK2F_R4_UI_SMOKE_OK captures=31

@@ -1017,10 +1017,16 @@ func resolve_ai_economy() -> Dictionary:
 	var sell_fraction: float = float(ai_cfg.get("sell_fraction", 0.5))
 	var sell_factor: float = float(ai_cfg.get("sell_price_factor", 0.85))
 	var grain_reserve: int = int(ai_cfg.get("grain_reserve", 11))
+	# R5: en modo sin jugador (`State.ai_only`) la facción del jugador recibe
+	# exactamente el mismo trato que el resto de facciones IA.
+	var include_player: bool = bool(state.get("ai_only"))
+	var mil_node: Node = get_node_or_null("/root/Military")
 	var report: Dictionary = {}
-	for fid_var in state.factions.keys():
+	var fids: Array = state.factions.keys()
+	fids.sort()
+	for fid_var in fids:
 		var fid: String = str(fid_var)
-		if fid == state.player_faction:
+		if fid == state.player_faction and not include_player:
 			continue
 		var owned: Array = state.get_owned_region_ids(fid)
 		if owned.is_empty():
@@ -1028,6 +1034,22 @@ func resolve_ai_economy() -> Dictionary:
 		var treasury_before: int = _faction_treasury(fid)
 		var production: Dictionary = _produce_faction(fid)
 		var upkeep: int = _apply_upkeep(fid)
+		# R5 — política fiscal de la IA según tesoro (paridad GK2: impuestos y
+		# limosna). Si el tesoro está bajo, sube impuestos (+tax_low_bonus sobre
+		# el oro producido); si está alto, los baja (−tax_high_relief). No es
+		# un privilegio: es una decisión de la IA documentada en economy.json.
+		var treasury_now: int = _faction_treasury(fid)
+		var tax_adjust: int = 0
+		var tax_policy: String = "neutral"
+		var production_gold: int = int(production.get("gold", 0))
+		if treasury_now < int(ai_cfg.get("tax_low_threshold", 1500)):
+			tax_adjust = int(round(float(production_gold) * float(ai_cfg.get("tax_low_bonus", 0.15))))
+			tax_policy = "subir"
+		elif treasury_now > int(ai_cfg.get("tax_high_threshold", 6000)):
+			tax_adjust = -int(round(float(production_gold) * float(ai_cfg.get("tax_high_relief", 0.10))))
+			tax_policy = "bajar"
+		if tax_adjust != 0:
+			_set_faction_treasury(fid, treasury_now + tax_adjust)
 		var sold_gold: int = 0
 		for gid in _good_order:
 			var stock: int = get_stock(fid, gid)
@@ -1048,26 +1070,129 @@ func resolve_ai_economy() -> Dictionary:
 			if hub != "":
 				var price: float = get_market_price("grano", hub)
 				var cost: int = int(ceilf(price * float(missing)))
-				var treasury_now: int = _faction_treasury(fid)
-				if treasury_now >= cost:
-					_set_faction_treasury(fid, treasury_now - cost)
+				var treasury_buy_grain: int = _faction_treasury(fid)
+				if treasury_buy_grain >= cost:
+					_set_faction_treasury(fid, treasury_buy_grain - cost)
 					_set_stock(fid, "grano", grain_stock + missing)
 					bought_grain = missing
+		# R5 — mantenimiento de ejércitos IA: misma fórmula que el jugador
+		# (10 oro/ejército + 2 oro/unidad por trimestre, military.json).
+		var army_upkeep: int = 0
+		if mil_node != null and mil_node.has_method("apply_army_upkeep"):
+			army_upkeep = int(mil_node.call("apply_army_upkeep", fid))
+		# R5 — obras públicas: la IA invierte parte del superávit en mejoras.
+		var built: String = _ai_try_build(fid, ai_cfg)
+		# R5 — limosna/corte: en Q4 la IA gasta una fracción del exceso sobre el
+		# colchón de riqueza (evita tesoros irreversibles; documentado en
+		# economy.json `ai.wealth_soft_cap` / `alms_fraction`).
+		var alms: int = 0
+		if state.quarter == 4:
+			alms = _ai_apply_alms(fid, ai_cfg)
 		report[fid] = {
 			"production": production,
 			"upkeep": upkeep,
+			"tax_adjust": tax_adjust,
+			"tax_policy": tax_policy,
 			"sold_gold": sold_gold,
 			"bought_grain": bought_grain,
+			"army_upkeep": army_upkeep,
+			"built": built,
+			"alms": alms,
 			"treasury_before": treasury_before,
 			"treasury_after": _faction_treasury(fid),
 		}
 	return report
 
 
+## R5: la IA encola una mejora si su tesoro supera `ai.build_threshold`.
+## Elige la mejora más barata aún no construida ni en cola, en la región de
+## mayor `base_wealth` (empates por id). Misma relación coste/efecto que el
+## jugador (`economy.json.improvements`); la IA no usa PG. Devuelve el id de la
+## mejora encolada o "".
+func _ai_try_build(fid: String, ai_cfg: Dictionary) -> String:
+	var state: GameState = _state()
+	if state == null:
+		return ""
+	var threshold: int = int(ai_cfg.get("build_threshold", 5000))
+	if _faction_treasury(fid) < threshold:
+		return ""
+	var owned: Array = state.get_owned_region_ids(fid)
+	if owned.is_empty():
+		return ""
+	var improvements: Dictionary = _economy.get("improvements", {})
+	var order: Array = _economy.get("improvement_order", [])
+	for imp_var in order:
+		var imp_id: String = str(imp_var)
+		var imp_v: Variant = improvements.get(imp_id, {})
+		if typeof(imp_v) != TYPE_DICTIONARY:
+			continue
+		var cost: int = int((imp_v as Dictionary).get("cost_gold", 0))
+		if cost <= 0 or _faction_treasury(fid) < threshold + cost:
+			continue
+		# Región determinista: mayor riqueza base; empate por id alfabético.
+		var best_rid: String = ""
+		var best_wealth: int = -1
+		for rid_var in owned:
+			var rid: String = str(rid_var)
+			var region: Dictionary = state.get_region(rid)
+			var buildings: Array = region.get("buildings", []) if typeof(region.get("buildings", [])) == TYPE_ARRAY else []
+			if buildings.has(imp_id):
+				continue
+			var queued: bool = false
+			var queue: Array = region.get("build_queue", []) if typeof(region.get("build_queue", [])) == TYPE_ARRAY else []
+			for qv in queue:
+				if typeof(qv) == TYPE_DICTIONARY and str((qv as Dictionary).get("improvement", "")) == imp_id:
+					queued = true
+					break
+			if queued:
+				continue
+			var wealth: int = int(region.get("base_wealth", 0))
+			if wealth > best_wealth or (wealth == best_wealth and (best_rid == "" or rid < best_rid)):
+				best_wealth = wealth
+				best_rid = rid
+		if best_rid == "":
+			continue
+		var region_ref: Dictionary = state.get_region(best_rid)
+		var queue2: Array = region_ref.get("build_queue", []) if typeof(region_ref.get("build_queue", [])) == TYPE_ARRAY else []
+		queue2.append({
+			"improvement": imp_id,
+			"remaining_quarters": int((imp_v as Dictionary).get("build_quarters", 1)),
+			"cost_gold": cost,
+			"cost_pg": 0,
+			"started_year": state.year,
+			"started_quarter": state.quarter,
+		})
+		region_ref["build_queue"] = queue2
+		_set_faction_treasury(fid, _faction_treasury(fid) - cost)
+		return imp_id
+	return ""
+
+
+## R5: limosna/corte anual de la IA. Gasta `alms_fraction` del tesoro que
+## exceda `wealth_soft_cap` y lo registra en el reporte (`alms`). Mantiene la
+## banda de riqueza acotada sin tocar las reglas del jugador.
+func _ai_apply_alms(fid: String, ai_cfg: Dictionary) -> int:
+	var soft_cap: int = int(ai_cfg.get("wealth_soft_cap", 12000))
+	var fraction: float = float(ai_cfg.get("alms_fraction", 0.4))
+	if fraction <= 0.0:
+		return 0
+	var treasury: int = _faction_treasury(fid)
+	if treasury <= soft_cap:
+		return 0
+	var spend: int = int(floor(float(treasury - soft_cap) * fraction))
+	if spend <= 0:
+		return 0
+	_set_faction_treasury(fid, treasury - spend)
+	return spend
+
+
 func _resolve_events_and_ai(summary: Dictionary) -> void:
 	var state: GameState = _state()
 	var events: Array = []
-	events.append(_roll_event())
+	# R5: en modo sin jugador no hay eventos del jugador (la facción del
+	# jugador es una IA más); se conserva la misma secuencia determinista.
+	if not bool(state.get("ai_only")):
+		events.append(_roll_event())
 	state.economy["last_events"] = events.duplicate(true)
 	summary["events"] = events
 	summary["ai"] = resolve_ai_economy()
@@ -1098,11 +1223,26 @@ func resolve_quarter() -> Dictionary:
 	var turn_index: int = _turn_index()
 	var summary: Dictionary = {}
 	summary["turn_index"] = turn_index
-	summary["completed_builds"] = process_build_queue()
-	var production: Dictionary = _produce_faction(state.player_faction)
+	# R5: las obras de la IA también se completan, pero el boletín del jugador
+	# solo anuncia las terminadas en regiones del jugador (como antes de R5).
+	var completed_all: Array = process_build_queue()
+	var completed_player: Array = []
+	for item in completed_all:
+		if typeof(item) != TYPE_DICTIONARY:
+			continue
+		var completed_rid: String = str((item as Dictionary).get("region_id", ""))
+		if str(state.get_region(completed_rid).get("faction", "")) == state.player_faction:
+			completed_player.append(item)
+	summary["completed_builds"] = completed_player
+	var production: Dictionary = {}
+	var upkeep: int = 0
+	# R5: con `ai_only` la facción del jugador se resuelve en el bloque IA
+	# (producción, mantenimiento, impuestos, ejército), igual que las demás.
+	if not bool(state.get("ai_only")):
+		production = _produce_faction(state.player_faction)
+		upkeep = _apply_upkeep(state.player_faction)
 	summary["production"] = production.get("goods", {})
 	summary["production_gold"] = int(production.get("gold", 0))
-	var upkeep: int = _apply_upkeep(state.player_faction)
 	summary["upkeep"] = upkeep
 	summary["expeditions"] = process_expeditions(turn_index)
 	_resolve_events_and_ai(summary)

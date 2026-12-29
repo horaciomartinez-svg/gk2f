@@ -61,6 +61,12 @@ var military: Dictionary = {}
 # comandantes). Ver docs/plans/r4_ag0_plan.md §4.1 y §4.2.
 var dynasty: Dictionary = {}
 var diplomacy: Dictionary = {}
+## R5: simulación sin jugador. Con `ai_only = true` las 14 facciones (incluida
+## la facción `player_faction`) se comportan como IA en economía, ejército,
+## diplomacia y gobierno. Se activa desde `Engine.start_new_game(..., true)` o
+## `State.new_campaign_game(..., true)`; se persiste en el save (v5). Por
+## defecto false (partida normal: el jugador controla `player_faction`).
+var ai_only: bool = false
 
 ## Estado efímero de sesión (no se serializa en el estado del mundo).
 var has_game: bool = false
@@ -72,9 +78,9 @@ func _ready() -> void:
 	new_game(START_FACTION, START_SEED, START_DIFFICULTY)
 
 
-func new_game(faction_id: String = START_FACTION, seed_value: int = START_SEED, difficulty_value: String = START_DIFFICULTY) -> void:
+func new_game(faction_id: String = START_FACTION, seed_value: int = START_SEED, difficulty_value: String = START_DIFFICULTY, ai_only_value: bool = false) -> void:
 	if _is_campaign_faction(faction_id):
-		new_campaign_game(faction_id, seed_value, difficulty_value)
+		new_campaign_game(faction_id, seed_value, difficulty_value, ai_only_value)
 		return
 	var dataset: Dictionary = _load_dataset()
 	factions = dataset.get("factions", {}).duplicate(true)
@@ -98,6 +104,7 @@ func new_game(faction_id: String = START_FACTION, seed_value: int = START_SEED, 
 	pg_penalties = 0
 	campaign_id = SAMPLE_CAMPAIGN_ID
 	is_campaign = false
+	ai_only = ai_only_value
 	enabled_campaigns = ENABLED_CAMPAIGNS.duplicate()
 	rng_state = ""
 	rng_position = 0
@@ -112,7 +119,7 @@ func new_game(faction_id: String = START_FACTION, seed_value: int = START_SEED, 
 	has_game = true
 
 
-func new_campaign_game(faction_id: String = "france", seed_value: int = START_SEED, difficulty_value: String = START_DIFFICULTY) -> void:
+func new_campaign_game(faction_id: String = "france", seed_value: int = START_SEED, difficulty_value: String = START_DIFFICULTY, ai_only_value: bool = false) -> void:
 	var dataset: Dictionary = _load_campaign_dataset()
 	factions = dataset.get("factions", {}).duplicate(true)
 	regions = dataset.get("regions", {}).duplicate(true)
@@ -136,6 +143,7 @@ func new_campaign_game(faction_id: String = "france", seed_value: int = START_SE
 	pg_penalties = 0
 	campaign_id = CAMPAIGN_ID
 	is_campaign = true
+	ai_only = ai_only_value
 	enabled_campaigns = ENABLED_CAMPAIGNS.duplicate()
 	rng_state = ""
 	rng_position = 0
@@ -479,6 +487,35 @@ func _ensure_military_state() -> void:
 		military["last_battle"] = {}
 	if typeof(military.get("ai_last", {})) != TYPE_DICTIONARY:
 		military["ai_last"] = {}
+	# R5: memoria anual de la IA militar (ataques/guerras por facción y año);
+	# se reinicia al cambiar de año. Los saves v4 no traen el campo: {}.
+	var ai_year_out: Dictionary = {}
+	if typeof(military.get("ai_year")) == TYPE_DICTIONARY:
+		for fid_var in (military["ai_year"] as Dictionary).keys():
+			var yv: Variant = (military["ai_year"] as Dictionary)[fid_var]
+			if typeof(yv) != TYPE_DICTIONARY:
+				continue
+			ai_year_out[str(fid_var)] = {
+				"year": int((yv as Dictionary).get("year", -1)),
+				"attacks": int((yv as Dictionary).get("attacks", 0)),
+				"wars": int((yv as Dictionary).get("wars", 0)),
+			}
+	military["ai_year"] = ai_year_out
+	# R5: registro persistente de conquistas (para el tope de botín por guerra
+	# de la IA y para auditoría). Los saves v4 no traen el campo: [].
+	var clog_out: Array = []
+	if typeof(military.get("conquest_log")) == TYPE_ARRAY:
+		for item in (military["conquest_log"] as Array):
+			if typeof(item) != TYPE_DICTIONARY:
+				continue
+			clog_out.append({
+				"by": str((item as Dictionary).get("by", "")),
+				"from": str((item as Dictionary).get("from", "")),
+				"region": str((item as Dictionary).get("region", "")),
+				"turn": int((item as Dictionary).get("turn", 0)),
+				"year": int((item as Dictionary).get("year", START_YEAR)),
+			})
+	military["conquest_log"] = clog_out
 	# --- batalla táctica en curso ---
 	if not military.has("battle") or typeof(military["battle"]) != TYPE_DICTIONARY:
 		military["battle"] = {}
@@ -568,6 +605,10 @@ func _empty_diplomacy_state() -> Dictionary:
 		"quarter_events": [],
 		"offer_counter": 0,
 		"ai_last": {},
+		# R5 (D-097): facciones eliminadas por conquista total, en orden de
+		# desaparición. Cada entrada: {faction, by, year, quarter, turn,
+		# regions, mode}. Los saves v4 no traen el campo: default [].
+		"eliminated": [],
 	}
 
 
@@ -878,6 +919,22 @@ func _ensure_diplomacy_state(initial_mode: int = 0) -> void:
 	diplomacy["offer_counter"] = int(diplomacy.get("offer_counter", 0))
 	if typeof(diplomacy.get("ai_last")) != TYPE_DICTIONARY:
 		diplomacy["ai_last"] = {}
+	# R5 (D-097): facciones eliminadas. Los saves v4 no traen el campo: [].
+	var elim_out: Array = []
+	if typeof(diplomacy.get("eliminated")) == TYPE_ARRAY:
+		for item in (diplomacy["eliminated"] as Array):
+			if typeof(item) != TYPE_DICTIONARY:
+				continue
+			var d: Dictionary = (item as Dictionary).duplicate(true)
+			d["faction"] = str(d.get("faction", ""))
+			d["by"] = str(d.get("by", ""))
+			d["mode"] = str(d.get("mode", "liberar"))
+			for ik in ["year", "quarter", "turn", "regions"]:
+				if d.has(ik):
+					d[ik] = int(d[ik])
+			if d["faction"] != "":
+				elim_out.append(d)
+	diplomacy["eliminated"] = elim_out
 
 
 func to_dict() -> Dictionary:
@@ -907,6 +964,7 @@ func to_dict() -> Dictionary:
 		"military": military.duplicate(true),
 		"dynasty": dynasty.duplicate(true),
 		"diplomacy": diplomacy.duplicate(true),
+		"ai_only": ai_only,
 	}
 
 
@@ -1025,6 +1083,8 @@ func from_dict(data: Dictionary) -> void:
 	var raw_diplomacy: Variant = data.get("diplomacy", null)
 	diplomacy = (raw_diplomacy as Dictionary).duplicate(true) if typeof(raw_diplomacy) == TYPE_DICTIONARY else {}
 	_ensure_diplomacy_state(0)
+	# R5: modo sin jugador (save v5). Los saves v4/v3 no traen el campo: false.
+	ai_only = bool(data.get("ai_only", false))
 	has_game = true
 
 
@@ -1071,6 +1131,77 @@ func get_owned_region_ids(owner: String = "") -> Array:
 			out.append(str(rid_var))
 	out.sort()
 	return out
+
+
+# ---------------------------------------------------------------------------
+# R5 (D-097): facciones activas / eliminadas
+# ---------------------------------------------------------------------------
+
+## ¿La facción sigue en el juego? Activa = existe en `factions`, no figura en
+## `diplomacy.eliminated` y conserva al menos una región. Una facción sin
+## regiones (p. ej. fantasma de un save v4) nunca cuenta como activa.
+func is_faction_active(faction_id: String) -> bool:
+	if faction_id == "" or not factions.has(faction_id):
+		return false
+	if is_faction_eliminated(faction_id):
+		return false
+	return not get_owned_region_ids(faction_id).is_empty()
+
+
+## ¿La facción fue eliminada formalmente por conquista total (D-097)?
+func is_faction_eliminated(faction_id: String) -> bool:
+	if faction_id == "":
+		return false
+	var list_value: Variant = diplomacy.get("eliminated", []) if typeof(diplomacy) == TYPE_DICTIONARY else []
+	if typeof(list_value) == TYPE_ARRAY:
+		for item in (list_value as Array):
+			if typeof(item) == TYPE_DICTIONARY and str((item as Dictionary).get("faction", "")) == faction_id:
+				return true
+	return false
+
+
+## Ids de facciones activas, en orden alfabético (determinista). API para que
+## UI (leyenda, diplomacia, listados) deje de mostrar facciones desaparecidas.
+func get_active_faction_ids() -> Array:
+	var out: Array = []
+	for fid_var in factions.keys():
+		var fid: String = str(fid_var)
+		if is_faction_active(fid):
+			out.append(fid)
+	out.sort()
+	return out
+
+
+## Ids de facciones eliminadas, en orden de desaparición.
+func get_eliminated_faction_ids() -> Array:
+	var out: Array = []
+	var list_value: Variant = diplomacy.get("eliminated", []) if typeof(diplomacy) == TYPE_DICTIONARY else []
+	if typeof(list_value) == TYPE_ARRAY:
+		for item in (list_value as Array):
+			if typeof(item) == TYPE_DICTIONARY:
+				var fid: String = str((item as Dictionary).get("faction", ""))
+				if fid != "" and not out.has(fid):
+					out.append(fid)
+	return out
+
+
+## Añade una entrada inmediata a la crónica (D-097: desaparición de facción,
+## conquista total). Mantiene las claves de las entradas anuales (year, title,
+## lines, treasury, prestige) y añade `kind` para distinguirla.
+func add_chronicle_entry(title: String, lines: Array, extra: Dictionary = {}) -> Dictionary:
+	var entry: Dictionary = {
+		"year": year,
+		"title": title,
+		"lines": lines.duplicate(true),
+		"treasury": treasury,
+		"prestige": prestige,
+		"kind": str(extra.get("kind", "event")),
+	}
+	for key in extra.keys():
+		if key != "kind":
+			entry[str(key)] = extra[key]
+	chronicle.append(entry.duplicate(true))
+	return entry
 
 
 func canonical_json() -> String:

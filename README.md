@@ -94,6 +94,9 @@ $godot = "C:\Godot\Godot_v4.7.2-stable_win64_console.exe"
 & $godot --headless --path . --script res://tests/run_r2_tests.gd   # harness R2 (regresión, 308 aserciones)
 & $godot --headless --path . --script res://tests/run_r3_tests.gd   # harness R3 (militar y batallas, 412 aserciones)
 & $godot --headless --path . --script res://tests/run_r4_tests.gd   # harness R4 (familia, diplomacia, gobernadores, save v4, IA, textos, arte; numerado R4-001…)
+& $godot --headless --path . --script res://tests/run_r5_tests.gd   # harness R5 (IA 100 años, N3, D-097, save v5, contrato intro/efectos)
+& $godot --path . --resolution 640x360 --position 40,40 res://tests/ui_smoke_r5.tscn   # UI smoke R5 (intro, textos, skip, 7 capturas)
+& $godot --path . --resolution 1280x720 --position 40,40 res://tests/r5/r5_effects_test.tscn   # QA visual efectos GK2 (marcha/iconos N2, humo N3)
 & $godot --headless --path . res://tests/loop_smoke_r2.tscn         # loop R2: 2 años de economía
 & $godot --headless --path . res://tests/loop_smoke_r3.tscn         # loop R3: 2 años con economía + IA militar
 & $godot --headless --path . res://tests/loop_smoke_r4.tscn         # loop R4: 2 años con economía + militar + familia + diplomacia + IA

@@ -219,3 +219,14 @@
 - **Evidencia R4:** `tests/run_r4_tests.gd` (C2/C4/C5/C8/C10), `harness.log`, `loop_r4.log`, [reporte R4](qa/r4_report.md) §5.
 
 - **AG-4 (R4, M-1/m-3/m-4):** al desaparecer un ejército (disuelto o aniquilado en N1/N2/N3) `_remove_army` limpia su entrada en `diplomacy.commanders` y el personaje queda libre; además, los cargos caducados (ejército inexistente, región perdida o no vasalla, personaje muerto) no ocupan al personaje ni cuentan para el apoyo de gobernadores ni para el tope de 2 de la IA, y se limpian al reasignar. Un personaje con Mando 0 (hijo aún no graduado en Q4) no es candidato a comandante ni asignable (`invalid_character`, sin gasto de PG); como gobernador sí es candidato (el bonus no depende del Mando). El harness R4 añade una sección de regresiones AG-4 (R4-522…).
+
+## D-097 — Eliminación por conquista total (R5)
+
+Una facción sin regiones se elimina: se disuelven sus ejércitos, se cierran sus guerras y tratados con entrada en crónica (`conquest`), sus vasallos se **liberan** por defecto (`CONQUERED_VASSALS = "liberar"`, conmutable a `"transferir"` en `content/tsb/data/military.json.conquest.conquered_vassals`), el conquistador recibe **+50 de prestigio** (`conquest.prestige_gain`), y la facción deja de aparecer en leyenda/diplomacia (`State.get_active_faction_ids()`, `is_faction_active`, `is_faction_eliminated`). Save v5 persiste `diplomacy.eliminated`, `military.ai_year`, `military.conquest_log` y `ai_only`, con migración desde v4.
+
+## R5 — IA estratégica, calibración y efectos
+
+- IA estratégica determinista: casus belli ligero (`claims`/`weak_neighbor`), paz por agotamiento, alianzas anti-líder, tributos/vasallajes/sobornos, objetivos de ejército, reclutamiento, política fiscal (impuestos/limosna) y mantenimiento de ejércitos IA con la fórmula del jugador. Parámetros finales en `content/tsb/data/{{military,diplomacy,economy}}.json` y `docs/qa/evidence/r5/reporte_r5_backend.md`.
+- Calibración: bandas año 5 (`≥3000` + unidades), año 50 (`[3000,30000]`, ≤25 % del total), año 100 (`[3000,40000]`, ≤25 %).
+- Efectos: marcha animada e iconos de ejército en mapa N2; humo ligero por partículas en N3 (FPS sin caída >10 %).
+- Intro: textos desde `es.json` (`intro.*`), ventanas 0.8–7.0 / 8.8–14.8 / 16.8–22.4; OGV derivado para `VideoStreamPlayer` (Godot 4.7.2 no reproduce MP4).

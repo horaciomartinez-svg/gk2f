@@ -377,7 +377,7 @@
         "assets": {
           "type": "array",
           "minItems": 10,
-          "maxItems": 10,
+          "maxItems": 12,
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -407,7 +407,9 @@
                   "intro_keyframe",
                   "intro_video",
                   "intro_sequence",
-                  "intro_check_frame"
+                  "intro_check_frame",
+                  "intro_final",
+                  "intro_playable"
                 ]
               },
               "act": {
@@ -419,7 +421,7 @@
               },
               "path": {
                 "type": "string",
-                "pattern": "^video/intro/(keyframes/intro_0[1-3]_keyframe\\.png|intro_0[1-3]_[a-z_]+\\.mp4|intro_completa\\.mp4|check_f1_acto[1-3]\\.png)$"
+                "pattern": "^video/intro/(keyframes/intro_0[1-3]_keyframe\\.png|intro_0[1-3]_[a-z_]+\\.mp4|intro_completa\\.mp4|check_f1_acto[1-3]\\.png|intro_final\\.mp4|intro_final\\.ogv)$"
               },
               "width": {
                 "type": "integer",

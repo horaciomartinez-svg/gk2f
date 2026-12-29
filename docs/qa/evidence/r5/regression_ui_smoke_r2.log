@@ -1,0 +1,346 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[R2_UI_SMOKE] R2 UI_SMOKE start; viewport=(1920.0, 1080.0) screen=main_menu
+  PASS: pantalla inicial main_menu
+  PASS: HUD oculto fuera de partida
+[R2_UI_SMOKE] press NewGameButton
+  PASS: pantalla actual = new_game (fue new_game)
+  PASS: new_game_r2: cero botones habilitados sin conexión (3 habilitados)
+  PASS: semilla inicial 1337
+[R2_UI_SMOKE] press StartGameButton
+  PASS: pantalla actual = map (fue map)
+  PASS: partida iniciada activa HUD
+  PASS: la nueva partida inicia la campaña TSB-2
+  PASS: campaña con 47 regiones
+  PASS: Francia posee 6 regiones
+  PASS: nueva partida en Primavera 1337
+  PASS: tesoro inicial 8000 y prestigio 80
+  PASS: HUD exacto: Primavera 1337 — Tesoro: 8000 oro — PG: 38/38
+  PASS: HUD: cero botones habilitados sin conexión (8 habilitados)
+  PASS: map: cero botones habilitados sin conexión (1 habilitados)
+  PASS: MapView presente en el mapa de campaña
+  PASS: MapView carga las 47 regiones de campaña
+  PASS: MapView carga las 14 facciones de campaña
+  CAPTURE: r2_mapa_campana_1337.png (1920x1080)
+  PASS: clic real en el mapa selecciona Londres (Inglaterra)
+  PASS: ficha muestra la facción ajena (Inglaterra)
+  PASS: tesoro oculto en región no propia
+  PASS: clic real en el mapa selecciona Borgoña (Francia)
+  PASS: ficha muestra el nombre Borgoña
+  PASS: ficha muestra Francia como dueña
+  PASS: tesoro propio 8000 oro visible en la ficha
+  PASS: ficha de región propia muestra oficio y mejoras
+  CAPTURE: r2_mapa_region_propia.png (1920x1080)
+  PASS: Consejero visible por defecto en el mapa
+[R2_UI_SMOKE] press HudAdvisorButton
+  PASS: HUD toggle desactiva Consejero en UI y State
+  PASS: panel de Consejero se oculta al desactivarlo
+[R2_UI_SMOKE] press HudAdvisorButton
+  PASS: HUD toggle reactiva Consejero
+[R2_UI_SMOKE] press HudCouncilButton
+  PASS: pantalla actual = council (fue council)
+  PASS: council_familia: cero botones habilitados sin conexión (9 habilitados)
+[R2_UI_SMOKE] press MinistryTab_economy
+  PASS: pestaña Economía activa
+  PASS: título del ministerio Economía
+  PASS: acción de Economía habilitada: economy_market
+  PASS: acción de Economía habilitada: economy_jobs
+  PASS: acción de Economía habilitada: economy_expedition
+  PASS: acción de Economía habilitada: economy_build
+  PASS: las 4 acciones de Economía están habilitadas
+  PASS: council_economia: cero botones habilitados sin conexión (10 habilitados)
+[R2_UI_SMOKE] press HelpButton
+  PASS: ayuda abierta para council
+  PASS: contexto de ayuda = council
+  PASS: título de ayuda council
+  PASS: texto de ayuda council
+  PASS: ayuda del Consejo menciona R2/Economía
+[R2_UI_SMOKE] press HelpCloseButton
+[R2_UI_SMOKE] press MinistryHelpButton
+  PASS: ayuda abierta para economy
+  PASS: contexto de ayuda = economy
+  PASS: título de ayuda economy
+  PASS: texto de ayuda economy
+  PASS: ayuda de Economía explica las 4 órdenes
+[R2_UI_SMOKE] press HelpCloseButton
+  CAPTURE: r2_consejo_economia.png (1920x1080)
+[R2_UI_SMOKE] press MinistryTab_family
+  PASS: pestaña family activa
+  PASS: family lista al menos 3 acciones
+  FAIL: acciones de family siguen deshabilitadas y etiquetadas R4
+  PASS: council_family: cero botones habilitados sin conexión (9 habilitados)
+[R2_UI_SMOKE] press MinistryTab_military
+  PASS: pestaña military activa
+  PASS: military lista al menos 3 acciones
+  FAIL: acciones de military siguen deshabilitadas y etiquetadas R3
+  PASS: council_military: cero botones habilitados sin conexión (10 habilitados)
+[R2_UI_SMOKE] press MinistryTab_diplomacy
+  PASS: pestaña diplomacy activa
+  PASS: diplomacy lista al menos 3 acciones
+  FAIL: acciones de diplomacy siguen deshabilitadas y etiquetadas R4
+  PASS: council_diplomacy: cero botones habilitados sin conexión (12 habilitados)
+[R2_UI_SMOKE] press MinistryTab_economy
+  PASS: vuelta a la pestaña Economía
+[R2_UI_SMOKE] press Action_economy_market_Button
+  PASS: pantalla actual = council (fue council)
+  PASS: mercado NO se abre sin mercaderes
+  PASS: el intento bloqueado no gasta PG (38/38)
+  PASS: EconomyFeedback muestra el motivo sin mercaderes
+  PASS: el Consejero explica el bloqueo por falta de mercaderes
+  CAPTURE: r2_mercado_bloqueado_sin_mercaderes.png (1920x1080)
+[R2_UI_SMOKE] press Action_economy_market_Button
+  PASS: pantalla actual = market (fue market)
+  PASS: abrir mercado consume 1 PG (38→37)
+  PASS: mercado abierto para el trimestre
+  PASS: market: cero botones habilitados sin conexión (26 habilitados)
+  PASS: panel de tesoro presente en el mercado
+  PASS: el mercado lista los 12 bienes con botones Comprar/Vender
+  PASS: precio regional de grano en el mercado: 10.00 oro
+  PASS: precio regional de seda importada: 75.60 oro (recargo interzonal)
+  PASS: stock inicial de grano = 12
+  PASS: fondo de mercado OMG integrado en la pantalla
+  PASS: los 12 iconos de bienes OMG se muestran en el mercado
+  PASS: retrato OMG del Consejero de economía integrado en el mercado
+  CAPTURE: r2_mercado_bienes.png (1920x1080)
+[R2_UI_SMOKE] press Buy_grano
+  PASS: pantalla actual = market (fue market)
+  PASS: comprar 1 grano: tesoro 8000→7990
+  PASS: comprar 1 grano: stock 12→13
+  PASS: feedback de compra visible
+  CAPTURE: r2_mercado_operacion.png (1920x1080)
+[R2_UI_SMOKE] press Sell_grano
+  PASS: pantalla actual = market (fue market)
+  PASS: vender 1 grano: tesoro 7990→8000
+  PASS: vender 1 grano: stock 13→12
+  PASS: feedback de venta visible
+[R2_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+  PASS: volver del mercado lleva al Consejo de Economía
+  PASS: retrato del Consejero de economía visible en el Consejo de Economía
+[R2_UI_SMOKE] press Action_economy_jobs_Button
+  PASS: pantalla actual = crafts (fue crafts)
+  PASS: crafts: cero botones habilitados sin conexión (8 habilitados)
+  PASS: Bretaña (propia) aparece con selector de oficio
+  PASS: una región ajena no aparece en la lista de oficios
+  PASS: Consejero de oficios explica que las regiones ajenas se rechazan
+  PASS: OptionButton de Bretaña encontrado
+[R2_UI_SMOKE] press AssignCraft_region_bretana
+  PASS: pantalla actual = crafts (fue crafts)
+  PASS: Bretaña queda asignada a comercio
+  PASS: asignar oficio consume 1 PG (37→36)
+  PASS: feedback de oficio asignado visible
+  CAPTURE: r2_oficios.png (1920x1080)
+[R2_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+[R2_UI_SMOKE] press Action_economy_expedition_Button
+  PASS: pantalla actual = expedition (fue expedition)
+  PASS: expedición en paso 1
+  PASS: StepIndicator = Paso 1 de 3
+  PASS: destinos incluyen Burgos y El Cairo
+  PASS: expedition_step1: cero botones habilitados sin conexión (43 habilitados)
+  CAPTURE: r2_expedicion_paso_1_destinos.png (1920x1080)
+[R2_UI_SMOKE] press HelpButton
+  PASS: ayuda abierta para expedition
+  PASS: contexto de ayuda = expedition
+  PASS: título de ayuda expedition
+  PASS: texto de ayuda expedition
+  PASS: la ayuda «?» de expedición contiene PASO 1, PASO 2 y PASO 3
+  CAPTURE: r2_ayuda_expedicion.png (1920x1080)
+[R2_UI_SMOKE] press HelpCloseButton
+  PASS: ayuda de expedición se cierra
+[R2_UI_SMOKE] press ChooseDest_region_burgos
+  PASS: pantalla actual = expedition (fue expedition)
+  PASS: expedición en paso 2 tras elegir Burgos
+  PASS: StepIndicator = Paso 2 de 3
+  PASS: Consejero de paso 2 visible
+  PASS: expedition_step2: cero botones habilitados sin conexión (4 habilitados)
+  PASS: MerchantsSpin por defecto = 2
+  PASS: CapitalSpin por defecto = 500 oro
+  PASS: estimación: mejor bien = Caballos
+  PASS: estimación: capital usado = 480 oro
+  PASS: estimación: beneficio esperado = 151 oro
+  PASS: estimación: riesgo = 20 % (medio)
+  CAPTURE: r2_expedicion_paso_2_estimacion.png (1920x1080)
+[R2_UI_SMOKE] press NextButton
+  PASS: pantalla actual = expedition (fue expedition)
+  PASS: expedición en paso 3
+  PASS: StepIndicator = Paso 3 de 3
+  PASS: Consejero de paso 3 visible
+  PASS: expedition_step3: cero botones habilitados sin conexión (4 habilitados)
+  CAPTURE: r2_expedicion_paso_3_confirmar.png (1920x1080)
+[R2_UI_SMOKE] press ConfirmExpeditionButton
+  PASS: pantalla actual = expedition (fue expedition)
+  PASS: enviar expedición consume 2 PG (36→34)
+  PASS: el capital usado (480) se descuenta del tesoro
+  PASS: la expedición queda activa
+  PASS: 2 mercaderes quedan reservados (4→2 disponibles)
+  PASS: pantalla de éxito de expedición
+  PASS: texto de éxito: destino Burgos y retorno Otoño 1337
+  PASS: expedition_enviada: cero botones habilitados sin conexión (2 habilitados)
+  CAPTURE: r2_expedicion_enviada.png (1920x1080)
+[R2_UI_SMOKE] press ExpeditionDoneButton
+  PASS: pantalla actual = map (fue map)
+  PASS: el mapa sigue en Primavera 1337 tras enviar la expedición
+[R2_UI_SMOKE] press HudCouncilButton
+  PASS: pantalla actual = council (fue council)
+[R2_UI_SMOKE] press MinistryTab_economy
+[R2_UI_SMOKE] press Action_economy_build_Button
+  PASS: pantalla actual = build (fue build)
+  PASS: build: cero botones habilitados sin conexión (17 habilitados)
+  PASS: Borgoña aparece en la lista de construcción
+  PASS: una región ajena no aparece en la lista de construcción
+  PASS: botón Construir Talleres en Borgoña disponible
+[R2_UI_SMOKE] press Build_region_borgona_workshops
+  PASS: pantalla actual = build (fue build)
+  PASS: construir talleres consume 3 PG (34→31)
+  PASS: construir talleres descuenta 500 oro
+  PASS: la cola de obra de Borgoña tiene 1 entrada
+  PASS: talleres: 3 trimestres de obra
+  PASS: talleres aún no está activo en la obra
+  PASS: feedback de obra iniciada visible
+  PASS: cola visible en la ficha de Borgoña
+  PASS: el botón de talleres queda deshabilitado mientras está en cola
+  CAPTURE: r2_construccion_cola.png (1920x1080)
+[R2_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+[R2_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+[R2_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: Q1 resuelto: Verano 1337
+  PASS: boletín muestra categoría Ingresos y gastos
+  PASS: boletín muestra categoría Apoyo
+  PASS: boletín muestra categoría Acciones
+  PASS: boletín muestra categoría Corte
+  PASS: boletín muestra categoría Eventos
+  PASS: boletín: «Producción del trimestre»
+  PASS: boletín: «Oro de comercio producido»
+  PASS: boletín: «Mercado:» con ventas y compras
+  PASS: boletín: «Salarios y mantenimiento»
+  PASS: boletín: «Construcción» con el importe del trimestre
+  PASS: boletín: «Resultado del trimestre»
+  PASS: boletín: tesoro tras el resultado
+  PASS: Q1: madera de Borgoña = 10 (talleres aún en obra)
+  PASS: Q1: Bretaña en comercio produce seda además de Isla de Francia
+  PASS: Q1: ninguna obra terminada
+  PASS: Q1: la expedición no se resuelve todavía
+  PASS: Q1: expedición activa
+  PASS: Q1: talleres quedan en 2 trimestres
+  PASS: bulletin_q1: cero botones habilitados sin conexión (2 habilitados)
+  CAPTURE: r2_boletin_trimestral_q1.png (1920x1080)
+[R2_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+[R2_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+[R2_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: Q2 resuelto: Otoño 1337
+  PASS: Q2: madera sigue en 10 (talleres sin terminar)
+  PASS: Q2: la expedición sigue activa
+  PASS: Q2: talleres quedan en 1 trimestre
+  PASS: bulletin_q2: cero botones habilitados sin conexión (2 habilitados)
+[R2_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+[R2_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+[R2_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: Q3 resuelto: Invierno 1337
+  PASS: Q3: la expedición se resuelve al tercer trimestre (N=2)
+  PASS: Q3: no quedan expediciones activas
+  PASS: Q3: los mercaderes quedan libres (4 disponibles)
+  PASS: Q3: resultado de la expedición en {oro, mercancías, pérdida}: gold
+  PASS: Q3: retorno en oro con tesoro incrementado
+  PASS: Q3: talleres termina la obra
+  PASS: Q3: talleres pasa a edificios construidos
+  PASS: Q3: la cola de obra de Borgoña queda vacía
+  PASS: Q3: la producción de madera pasa a 12 con talleres activos
+  PASS: Q3: la producción de hierro pasa a 3 con talleres activos
+  PASS: boletín muestra categoría Ingresos y gastos
+  PASS: boletín muestra categoría Apoyo
+  PASS: boletín muestra categoría Acciones
+  PASS: boletín muestra categoría Corte
+  PASS: boletín muestra categoría Eventos
+  PASS: boletín: «Producción del trimestre»
+  PASS: boletín: «Oro de comercio producido»
+  PASS: boletín: «Mercado:» con ventas y compras
+  PASS: boletín: «Salarios y mantenimiento»
+  PASS: boletín: «Construcción» con el importe del trimestre
+  PASS: boletín: «Resultado del trimestre»
+  PASS: boletín: tesoro tras el resultado
+  PASS: Q3: el boletín anuncia la obra terminada
+  PASS: Q3: el boletín muestra el desglose de expediciones
+  PASS: Q3: el boletín muestra la franja de iconos OMG de producción
+  PASS: bulletin_q3: cero botones habilitados sin conexión (2 habilitados)
+  CAPTURE: r2_boletin_economico.png (1920x1080)
+[R2_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+  CAPTURE: r2_mapa_campana_invierno_1337.png (1920x1080)
+[R2_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+[R2_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: Q4 resuelto: Invierno cierra 1337 y abre 1338
+  PASS: crónica anual añadida al estado
+  PASS: boletín anual ofrece Ver crónica del año 1337
+  PASS: bulletin_q4: cero botones habilitados sin conexión (2 habilitados)
+[R2_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = chronicle (fue chronicle)
+  PASS: pantalla Crónica del año 1337
+  PASS: chronicle: cero botones habilitados sin conexión (2 habilitados)
+[R2_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: año 1338 en Primavera
+  CAPTURE: r2_mapa_campana_1338.png (1920x1080)
+[R2_UI_SMOKE] press HudSaveButton
+  PASS: pantalla actual = save_load (fue save_load)
+  PASS: save_load_save: cero botones habilitados sin conexión (5 habilitados)
+[R2_UI_SMOKE] press SlotButton_slot_1
+  PASS: pantalla actual = save_load (fue save_load)
+  PASS: feedback de guardado en Ranura 1
+  FAIL: Ranura 1 guardada con SAVE_VERSION 2 (actual=5 esperado=2)
+  CAPTURE: r2_guardar_partida.png (1920x1080)
+[R2_UI_SMOKE] press CancelButton
+  PASS: pantalla actual = map (fue map)
+[R2_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+[R2_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: un trimestre después: Verano 1338
+[R2_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+[R2_UI_SMOKE] press HudLoadButton
+  PASS: pantalla actual = save_load (fue save_load)
+  PASS: save_load_load: cero botones habilitados sin conexión (4 habilitados)
+[R2_UI_SMOKE] press SlotButton_slot_1
+  PASS: pantalla actual = map (fue map)
+  PASS: Cargar Ranura 1 restaura año/trimestre (1338 Primavera)
+  PASS: Cargar Ranura 1 restaura tesoro (7299 oro)
+  PASS: Cargar Ranura 1 restaura el estado del RNG
+  PASS: Cargar Ranura 1 restaura rng_position
+  PASS: Cargar Ranura 1 restaura stock de grano
+  PASS: Cargar Ranura 1 restaura stock de caballos
+  PASS: Cargar Ranura 1 restaura edificios construidos (talleres)
+  PASS: Cargar Ranura 1 restaura expediciones activas
+  PASS: Cargar Ranura 1 restaura event_log
+  PASS: HUD idéntico tras cargar Ranura 1
+  PASS: map_after_load: cero botones habilitados sin conexión (1 habilitados)
+  CAPTURE: r2_cargar_partida.png (1920x1080)
+[R2_UI_SMOKE] manifest: 19 captures; UTC=2026-12-29T22:59:44Z
+  PASS: UI smoke R2 con al menos 8 capturas nuevas (19)
+  PASS: capture_manifest.json de R2 escrito
+  PASS: SHA256SUMS de R2 escrito
+
+=== R2 UI SMOKE SUMMARY ===
+PASS=274 FAIL=4 CAPTURES=19
+FAILED: acciones de family siguen deshabilitadas y etiquetadas R4
+FAILED: acciones de military siguen deshabilitadas y etiquetadas R3
+FAILED: acciones de diplomacy siguen deshabilitadas y etiquetadas R4
+FAILED: Ranura 1 guardada con SAVE_VERSION 2 (actual=5 esperado=2)
+GK2F_R2_UI_SMOKE_FAILED

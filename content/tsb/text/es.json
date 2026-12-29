@@ -1220,6 +1220,12 @@
         "tribute_default": "Impago de tributo de {from_name} a {to_name}.",
         "vassal_tribute": "Tributo de vasallaje de {from_name} a {to_name}: {gold} oro."
       }
+    },
+    "intro": {
+      "act_1": "1337 — Por la corona de Francia, dos reinos entran en guerra.",
+      "act_2": "1346–1351 — En Crécy cae la caballería; la peste diezma ambos reinos.",
+      "act_3": "Dos coronas exhaustas... un soberano se alza a forjar su destino.",
+      "hint": "Pulsa cualquier tecla para continuar"
     }
   }
 }

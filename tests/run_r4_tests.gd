@@ -1106,7 +1106,7 @@ func _test_orders_rejections() -> void:
 
 func _test_save_v4() -> void:
 	_begin("C5 · save v4: roundtrip complejo, batalla N3 activa, herencia pendiente y migraciones v3/v2/v1/v0")
-	_check_eq(SaveManager.SAVE_VERSION, 4, "SAVE_VERSION = 4")
+	_check_eq(SaveManager.SAVE_VERSION, 5, "SAVE_VERSION = 5 (R5)")
 	save.clear_all_saves()
 	# --- roundtrip complejo ---
 	_reset()
@@ -1128,13 +1128,13 @@ func _test_save_v4() -> void:
 	var treasury_before: int = state.treasury
 	_check(bool(save.save_game("r4_v4")), "guardar partida con estado R4 complejo (r4_v4)")
 	var header: Dictionary = save._read_header("r4_v4")
-	_check_eq(int(header.get("version", -1)), 4, "cabecera del save nuevo: versión 4")
+	_check_eq(int(header.get("version", -1)), 5, "cabecera del save nuevo: versión 5 (R5)")
 	var listed: Array = save.get_save_slots()
 	var listed_v4: bool = false
 	for sv in listed:
 		if str((sv as Dictionary).get("slot", "")) == "r4_v4":
-			listed_v4 = int((sv as Dictionary).get("version", -1)) == 4
-	_check(listed_v4, "el save v4 se lista con versión 4")
+			listed_v4 = int((sv as Dictionary).get("version", -1)) == 5
+	_check(listed_v4, "el save v5 se lista con versión 5")
 	var r_no_load: Dictionary = engine.end_turn()
 	var hash_no_load: String = state.canonical_hash()
 	_check(bool(save.load_game("r4_v4")), "cargar el save v4")
@@ -1240,7 +1240,7 @@ func _test_save_v4() -> void:
 	_check(dip.get_treaties("france").is_empty(), "v3→v4: sin tratados")
 	_check_eq(mil.get_commander_command("france"), 74, "v3→v4: Mando de facción = 74")
 	_check(save.save_game("r4_v3b"), "v3→v4: el estado migrado se guarda")
-	_check_eq(int(save._read_header("r4_v3b").get("version", -1)), 4, "v3→v4: al volver a guardar, cabecera versión 4")
+	_check_eq(int(save._read_header("r4_v3b").get("version", -1)), 5, "v3→v5: al volver a guardar, cabecera versión 5")
 	# --- migración v2 → v4 ---
 	_reset()
 	engine.end_turn()

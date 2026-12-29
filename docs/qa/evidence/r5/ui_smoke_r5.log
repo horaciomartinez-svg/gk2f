@@ -1,0 +1,253 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[R5_UI_SMOKE] R5 UI_SMOKE start; viewport=(1920.0, 1080.0) screen=intro
+[R5_UI_SMOKE] Godot features=["4.7", "GL Compatibility"]; display driver=Windows; audio driver=WASAPI
+  PASS: es.json: sección 'intro' presente en sections
+  PASS: es.json intro.act_1 = texto exacto del GDD
+  PASS: es.json intro.act_2 = texto exacto del GDD
+  PASS: es.json intro.act_3 = texto exacto del GDD
+  PASS: es.json intro.hint = texto exacto
+  PASS: arranque: la primera pantalla es 'intro' (fue 'intro')
+  PASS: pantalla intro instanciada
+  PASS: pantalla intro = ui/screens/intro_screen.gd
+  PASS: IntroScreen extiende BaseScreen
+  PASS: UIManager.SCREEN_PATHS['intro'] registrado
+  PASS: intro: fuera de partida (in_game=false)
+  PASS: intro: HUD oculto
+  PASS: intro expone get_elapsed() para tests
+  PASS: intro expone get_active_text() para tests
+  PASS: intro expone get_hint_visible() para tests
+  PASS: intro expone skip() para tests
+  PASS: intro expone force_elapsed() para tests
+  PASS: intro expone is_finished() para tests
+  PASS: intro expone get_video_player() para tests
+  PASS: intro_final.ogv presente
+  PASS: intro_final.mp4 (máster) presente
+  PASS: sha256 del máster intro_final.mp4 = 7870…b42b
+[R5_UI_SMOKE] sha256 ogv=3de2c55b0983b6a343a42a5e1f0a1bfeafee5d2b22a59b109605d6673c466918 bytes=8868125; sha256 mp4=787087752e3c211f7ccb44bc40288dc602dfac3db97ca79e8dc259b90df9b42b bytes=5118312
+  PASS: intro: VideoStreamPlayer presente (IntroVideo)
+  PASS: intro: stream asignado
+  PASS: intro: stream es VideoStreamTheora (.ogv)
+  PASS: VideoStreamPlayer.loop = false
+  PASS: VideoStreamPlayer.expand = true (llena la pantalla)
+  PASS: VideoStreamPlayer.autoplay = false (play explícito)
+  PASS: intro: el video ya está reproduciéndose tras el arranque
+  PASS: intro: duración real del stream ≈ 23.208 s (23.208 s)
+  PASS: intro: get_duration() ≈ 23.208 s (23.208 s)
+  PASS: intro: textura de video disponible
+  PASS: intro: la reproducción avanza (posición 0.033 → 0.129 s)
+  PASS: manifest: video_intro.approved = false (pendiente de preview del usuario)
+  PASS: manifest: video_intro.assets = 10 previos + intro_final + intro_playable
+  PASS: manifest.assets sigue con 154 entradas
+  PASS: manifest.transferred sigue con 264 entradas
+  PASS: manifest: todos los assets de video_intro siguen approved:false
+  PASS: manifest: asset kind 'intro_final' registrado
+  PASS: manifest: asset kind 'intro_playable' registrado
+  PASS: manifest intro_final.path
+  PASS: manifest intro_final.sha256 = sha real del MP4
+  PASS: manifest intro_final.bytes = bytes reales del MP4
+  PASS: manifest intro_final.approved = false
+  PASS: manifest intro_final.duration_s = 23.208333
+  PASS: manifest intro_final.fps = 24
+  PASS: manifest intro_final.width = 854
+  PASS: manifest intro_final.height = 480
+  PASS: manifest intro_final: música = Cantiga de Santa María nº100
+  PASS: manifest intro_final: atribución Alfonso X el Sabio
+  PASS: manifest intro_final: intérprete Magdalen Kadel
+  PASS: manifest intro_final: música en dominio público vía Wikimedia Commons
+  PASS: manifest intro_final: nota provisional (re-mux con una de las 6 pistas CC0)
+  PASS: manifest intro_playable.path
+  PASS: manifest intro_playable.sha256 = sha real del OGV
+  PASS: manifest intro_playable.bytes = bytes reales del OGV
+  PASS: manifest intro_playable.approved = false
+  PASS: manifest intro_playable: documenta la desviación (solo VideoStreamTheora; sin VideoStreamMP4)
+  PASS: manifest intro_playable: params transcode Theora/Vorbis
+  PASS: manifest intro_playable: derived_from_sha256 = sha del máster
+  PASS: overlay: Label IntroCaption presente
+  PASS: overlay: Label IntroHint presente
+  PASS: overlay: ColorRect IntroBand presente
+  PASS: caption: fuente SystemFont
+  PASS: caption: font_names = Liberation Serif → Georgia → serif (fallback)
+[R5_UI_SMOKE] fuente solicitada: Liberation Serif; fallback del sistema disponible vía Georgia=true
+  PASS: caption: tamaño de fuente 36
+  PASS: caption: dorado #C9A227
+  PASS: caption: alineación centrada
+  PASS: caption: centrado vertical en la banda
+  PASS: banda: negra al 40 % (alpha=0.4)
+  PASS: banda: ancho completo (rect=[P: (0.0, 908.0), S: (1920.0, 172.0)])
+  PASS: banda: anclada abajo (rect=[P: (0.0, 908.0), S: (1920.0, 172.0)])
+  PASS: banda: altura legible sin tapar el video (172 px)
+  PASS: intro: al inicio (0.138 s) el reloj aún no llega a 1 s
+  PASS: hint oculto antes de 1.0 s
+  PASS: intro: el reloj real alcanza 1.0 s (1.060 s)
+  PASS: hint visible tras 1.0 s de reproducción real
+  PASS: hint: texto desde es.json (intro.hint)
+  PASS: hint: visible en el árbol
+  PASS: hint: alineado a la derecha (arriba)
+  PASS: a ~1.05 s el texto activo ya es el acto 1
+  PASS: Label del caption muestra el acto 1 a ~1.05 s
+  PASS: inicio: sin texto ni hint: get_elapsed() forzado = 0.00 s (0.0000)
+  PASS: inicio: sin texto ni hint (t=0.00): ventana activa
+  PASS: inicio: sin texto ni hint (t=0.00): get_active_text()
+  PASS: inicio: sin texto ni hint (t=0.00): caption.visible=false
+  PASS: inicio: sin texto ni hint (t=0.00): hint.visible=false
+  PASS: 0.79 s: aún sin texto: get_elapsed() forzado = 0.79 s (0.7900)
+  PASS: 0.79 s: aún sin texto (t=0.79): ventana activa
+  PASS: 0.79 s: aún sin texto (t=0.79): get_active_text()
+  PASS: 0.79 s: aún sin texto (t=0.79): caption.visible=false
+  PASS: 0.79 s: aún sin texto (t=0.79): hint.visible=false
+  PASS: 0.80 s: abre ventana 1: get_elapsed() forzado = 0.80 s (0.8000)
+  PASS: 0.80 s: abre ventana 1 (t=0.80): ventana activa
+  PASS: 0.80 s: abre ventana 1 (t=0.80): get_active_text()
+  PASS: 0.80 s: abre ventana 1 (t=0.80): caption.visible=true
+  PASS: 0.80 s: abre ventana 1 (t=0.80): texto exacto en el Label
+  PASS: 0.80 s: abre ventana 1 (t=0.80): hint.visible=false
+  PASS: 0.99 s: texto 1, hint aún oculto: get_elapsed() forzado = 0.99 s (0.9900)
+  PASS: 0.99 s: texto 1, hint aún oculto (t=0.99): ventana activa
+  PASS: 0.99 s: texto 1, hint aún oculto (t=0.99): get_active_text()
+  PASS: 0.99 s: texto 1, hint aún oculto (t=0.99): caption.visible=true
+  PASS: 0.99 s: texto 1, hint aún oculto (t=0.99): texto exacto en el Label
+  PASS: 0.99 s: texto 1, hint aún oculto (t=0.99): hint.visible=false
+  PASS: 1.00 s: hint visible: get_elapsed() forzado = 1.00 s (1.0000)
+  PASS: 1.00 s: hint visible (t=1.00): ventana activa
+  PASS: 1.00 s: hint visible (t=1.00): get_active_text()
+  PASS: 1.00 s: hint visible (t=1.00): caption.visible=true
+  PASS: 1.00 s: hint visible (t=1.00): texto exacto en el Label
+  PASS: 1.00 s: hint visible (t=1.00): hint.visible=true
+  PASS: 1.00 s: hint visible (t=1.00): texto del hint
+  PASS: 2.00 s: texto 1: get_elapsed() forzado = 2.00 s (2.0000)
+  PASS: 2.00 s: texto 1 (t=2.00): ventana activa
+  PASS: 2.00 s: texto 1 (t=2.00): get_active_text()
+  PASS: 2.00 s: texto 1 (t=2.00): caption.visible=true
+  PASS: 2.00 s: texto 1 (t=2.00): texto exacto en el Label
+  PASS: 2.00 s: texto 1 (t=2.00): hint.visible=true
+  PASS: 2.00 s: texto 1 (t=2.00): texto del hint
+  CAPTURE: r5_intro_texto1.png (1920x1080)
+  PASS: viewport: hint visible y dentro de 1920x1080 (rect=[P: (36.0, 26.0), S: (1848.0, 36.0)])
+  PASS: viewport: caption (t=2.0) visible y dentro de 1920x1080 (rect=[P: (60.0, 916.0), S: (1800.0, 156.0)])
+  PASS: hint no se solapa con el texto de acto (hint=[P: (36.0, 26.0), S: (1848.0, 36.0)]; caption=[P: (60.0, 916.0), S: (1800.0, 156.0)])
+  PASS: hint arriba (no invade la banda inferior; rect=[P: (36.0, 26.0), S: (1848.0, 36.0)])
+  PASS: caption dentro de la banda inferior (rect=[P: (60.0, 916.0), S: (1800.0, 156.0)])
+  PASS: 7.00 s: fin inclusivo ventana 1: get_elapsed() forzado = 7.00 s (7.0000)
+  PASS: 7.00 s: fin inclusivo ventana 1 (t=7.00): ventana activa
+  PASS: 7.00 s: fin inclusivo ventana 1 (t=7.00): get_active_text()
+  PASS: 7.00 s: fin inclusivo ventana 1 (t=7.00): caption.visible=true
+  PASS: 7.00 s: fin inclusivo ventana 1 (t=7.00): texto exacto en el Label
+  PASS: 7.00 s: fin inclusivo ventana 1 (t=7.00): hint.visible=true
+  PASS: 7.00 s: fin inclusivo ventana 1 (t=7.00): texto del hint
+  PASS: 7.01 s: cerrada ventana 1: get_elapsed() forzado = 7.01 s (7.0100)
+  PASS: 7.01 s: cerrada ventana 1 (t=7.01): ventana activa
+  PASS: 7.01 s: cerrada ventana 1 (t=7.01): get_active_text()
+  PASS: 7.01 s: cerrada ventana 1 (t=7.01): caption.visible=false
+  PASS: 7.01 s: cerrada ventana 1 (t=7.01): hint.visible=true
+  PASS: 7.01 s: cerrada ventana 1 (t=7.01): texto del hint
+  PASS: 8.79 s: sin texto antes de ventana 2: get_elapsed() forzado = 8.79 s (8.7900)
+  PASS: 8.79 s: sin texto antes de ventana 2 (t=8.79): ventana activa
+  PASS: 8.79 s: sin texto antes de ventana 2 (t=8.79): get_active_text()
+  PASS: 8.79 s: sin texto antes de ventana 2 (t=8.79): caption.visible=false
+  PASS: 8.79 s: sin texto antes de ventana 2 (t=8.79): hint.visible=true
+  PASS: 8.79 s: sin texto antes de ventana 2 (t=8.79): texto del hint
+  PASS: 8.80 s: abre ventana 2: get_elapsed() forzado = 8.80 s (8.8000)
+  PASS: 8.80 s: abre ventana 2 (t=8.80): ventana activa
+  PASS: 8.80 s: abre ventana 2 (t=8.80): get_active_text()
+  PASS: 8.80 s: abre ventana 2 (t=8.80): caption.visible=true
+  PASS: 8.80 s: abre ventana 2 (t=8.80): texto exacto en el Label
+  PASS: 8.80 s: abre ventana 2 (t=8.80): hint.visible=true
+  PASS: 8.80 s: abre ventana 2 (t=8.80): texto del hint
+  PASS: 10.00 s: texto 2: get_elapsed() forzado = 10.00 s (10.0000)
+  PASS: 10.00 s: texto 2 (t=10.00): ventana activa
+  PASS: 10.00 s: texto 2 (t=10.00): get_active_text()
+  PASS: 10.00 s: texto 2 (t=10.00): caption.visible=true
+  PASS: 10.00 s: texto 2 (t=10.00): texto exacto en el Label
+  PASS: 10.00 s: texto 2 (t=10.00): hint.visible=true
+  PASS: 10.00 s: texto 2 (t=10.00): texto del hint
+  CAPTURE: r5_intro_texto2.png (1920x1080)
+  PASS: 14.80 s: fin inclusivo ventana 2: get_elapsed() forzado = 14.80 s (14.8000)
+  PASS: 14.80 s: fin inclusivo ventana 2 (t=14.80): ventana activa
+  PASS: 14.80 s: fin inclusivo ventana 2 (t=14.80): get_active_text()
+  PASS: 14.80 s: fin inclusivo ventana 2 (t=14.80): caption.visible=true
+  PASS: 14.80 s: fin inclusivo ventana 2 (t=14.80): texto exacto en el Label
+  PASS: 14.80 s: fin inclusivo ventana 2 (t=14.80): hint.visible=true
+  PASS: 14.80 s: fin inclusivo ventana 2 (t=14.80): texto del hint
+  PASS: 14.81 s: cerrada ventana 2: get_elapsed() forzado = 14.81 s (14.8100)
+  PASS: 14.81 s: cerrada ventana 2 (t=14.81): ventana activa
+  PASS: 14.81 s: cerrada ventana 2 (t=14.81): get_active_text()
+  PASS: 14.81 s: cerrada ventana 2 (t=14.81): caption.visible=false
+  PASS: 14.81 s: cerrada ventana 2 (t=14.81): hint.visible=true
+  PASS: 14.81 s: cerrada ventana 2 (t=14.81): texto del hint
+  PASS: 15.50 s: sin texto entre ventanas: get_elapsed() forzado = 15.50 s (15.5000)
+  PASS: 15.50 s: sin texto entre ventanas (t=15.50): ventana activa
+  PASS: 15.50 s: sin texto entre ventanas (t=15.50): get_active_text()
+  PASS: 15.50 s: sin texto entre ventanas (t=15.50): caption.visible=false
+  PASS: 15.50 s: sin texto entre ventanas (t=15.50): hint.visible=true
+  PASS: 15.50 s: sin texto entre ventanas (t=15.50): texto del hint
+  CAPTURE: r5_intro_sin_texto.png (1920x1080)
+  PASS: 16.79 s: sin texto antes de ventana 3: get_elapsed() forzado = 16.79 s (16.7900)
+  PASS: 16.79 s: sin texto antes de ventana 3 (t=16.79): ventana activa
+  PASS: 16.79 s: sin texto antes de ventana 3 (t=16.79): get_active_text()
+  PASS: 16.79 s: sin texto antes de ventana 3 (t=16.79): caption.visible=false
+  PASS: 16.79 s: sin texto antes de ventana 3 (t=16.79): hint.visible=true
+  PASS: 16.79 s: sin texto antes de ventana 3 (t=16.79): texto del hint
+  PASS: 16.80 s: abre ventana 3: get_elapsed() forzado = 16.80 s (16.8000)
+  PASS: 16.80 s: abre ventana 3 (t=16.80): ventana activa
+  PASS: 16.80 s: abre ventana 3 (t=16.80): get_active_text()
+  PASS: 16.80 s: abre ventana 3 (t=16.80): caption.visible=true
+  PASS: 16.80 s: abre ventana 3 (t=16.80): texto exacto en el Label
+  PASS: 16.80 s: abre ventana 3 (t=16.80): hint.visible=true
+  PASS: 16.80 s: abre ventana 3 (t=16.80): texto del hint
+  PASS: 18.00 s: texto 3: get_elapsed() forzado = 18.00 s (18.0000)
+  PASS: 18.00 s: texto 3 (t=18.00): ventana activa
+  PASS: 18.00 s: texto 3 (t=18.00): get_active_text()
+  PASS: 18.00 s: texto 3 (t=18.00): caption.visible=true
+  PASS: 18.00 s: texto 3 (t=18.00): texto exacto en el Label
+  PASS: 18.00 s: texto 3 (t=18.00): hint.visible=true
+  PASS: 18.00 s: texto 3 (t=18.00): texto del hint
+  CAPTURE: r5_intro_texto3.png (1920x1080)
+  PASS: 22.40 s: fin inclusivo ventana 3: get_elapsed() forzado = 22.40 s (22.4000)
+  PASS: 22.40 s: fin inclusivo ventana 3 (t=22.40): ventana activa
+  PASS: 22.40 s: fin inclusivo ventana 3 (t=22.40): get_active_text()
+  PASS: 22.40 s: fin inclusivo ventana 3 (t=22.40): caption.visible=true
+  PASS: 22.40 s: fin inclusivo ventana 3 (t=22.40): texto exacto en el Label
+  PASS: 22.40 s: fin inclusivo ventana 3 (t=22.40): hint.visible=true
+  PASS: 22.40 s: fin inclusivo ventana 3 (t=22.40): texto del hint
+  PASS: 22.41 s: cerrada ventana 3 (hint aún visible): get_elapsed() forzado = 22.41 s (22.4100)
+  PASS: 22.41 s: cerrada ventana 3 (hint aún visible) (t=22.41): ventana activa
+  PASS: 22.41 s: cerrada ventana 3 (hint aún visible) (t=22.41): get_active_text()
+  PASS: 22.41 s: cerrada ventana 3 (hint aún visible) (t=22.41): caption.visible=false
+  PASS: 22.41 s: cerrada ventana 3 (hint aún visible) (t=22.41): hint.visible=true
+  PASS: 22.41 s: cerrada ventana 3 (hint aún visible) (t=22.41): texto del hint
+  PASS: skip por tecla ESC → main_menu (fue 'main_menu')
+  PASS: main_menu construido tras skip por teclado (NewGameButton)
+  PASS: la intro se libera al saltar (sin IntroVideo en el árbol)
+  CAPTURE: r5_main_menu_tras_skip.png (1920x1080)
+  PASS: go_to('intro') reabre la intro (2.º skip)
+  PASS: skip por teclado con una letra (A) → main_menu
+  PASS: go_to('intro') reabre la intro (skip por clic)
+  PASS: antes del clic, la intro reabierta está reproduciéndose
+  PASS: skip por clic izquierdo → main_menu (fue 'main_menu')
+  PASS: main_menu construido tras skip por clic
+  CAPTURE: r5_main_menu_tras_click.png (1920x1080)
+  PASS: go_to('intro') reabre la intro (fin natural)
+  PASS: intro reabierta: video reproduciéndose para el fin natural
+  PASS: fin natural del video → main_menu (fue 'main_menu' tras 23.17 s)
+  PASS: fin natural dentro de lo esperado: ~23.2 s + margen (medido 23.17 s)
+  PASS: fin natural por la señal 'finished' del VideoStreamPlayer (motivo observado='video_finished')
+[R5_UI_SMOKE] fin natural: motivo='video_finished'; 23.17 s
+  PASS: main_menu construido tras el fin natural
+  PASS: el menú tras la intro es funcional (NewGameButton conectado)
+  CAPTURE: r5_main_menu_tras_fin.png (1920x1080)
+[R5_UI_SMOKE] manifest: 7 captures; UTC=2026-12-29T22:44:31Z
+  PASS: ui_smoke_r5_manifest.json escrito
+  PASS: ui_smoke_r5_SHA256SUMS escrito
+  PASS: capturas >= 6 (7)
+  PASS: captura mínima presente: r5_intro_texto1.png
+  PASS: captura mínima presente: r5_intro_texto2.png
+  PASS: captura mínima presente: r5_intro_texto3.png
+  PASS: captura mínima presente: r5_intro_sin_texto.png
+  PASS: captura mínima presente: r5_main_menu_tras_skip.png
+  PASS: captura mínima presente: r5_main_menu_tras_fin.png
+
+=== R5 UI SMOKE SUMMARY ===
+PASS=240 FAIL=0 CAPTURES=7
+GK2F_R5_UI_SMOKE_OK captures=7

@@ -1,0 +1,140 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[R5_EFFECTS] R5 EFFECTS start; viewport=(1920.0, 1080.0) screen=intro
+[R5_EFFECTS] intro saltada con IntroScreen.skip(); screen=main_menu
+  PASS: pantalla actual = main_menu (fue main_menu)
+[R5_EFFECTS] press NewGameButton
+  PASS: pantalla actual = new_game (fue new_game)
+[R5_EFFECTS] press StartGameButton
+  PASS: pantalla actual = map (fue map)
+  PASS: la nueva partida inicia la campaña Dos Coronas 1337
+  PASS: nueva partida en Primavera 1337
+  PASS: HUD visible en partida
+  PASS: MapView con las 47 regiones de campaña
+  PASS: sin marcha al abrir el mapa por primera vez (no hay guerras nuevas)
+  PASS: sync_effects es idempotente sin cambios de estado (0 planes)
+[R5_EFFECTS] press HudCouncilButton
+  PASS: pantalla actual = council (fue council)
+[R5_EFFECTS] press MinistryTab_military
+[R5_EFFECTS] press Action_military_recruit_Button
+  PASS: pantalla actual = recruit (fue recruit)
+[R5_EFFECTS] press RecruitRegion_region_ile_de_france
+[R5_EFFECTS] press RecruitButton
+  PASS: pantalla actual = recruit (fue recruit)
+[R5_EFFECTS] press RecruitRegion_region_normandia
+[R5_EFFECTS] press RecruitButton
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: reclutadas 2 milicias en Normandía
+  PASS: reclutada 1 milicia en Isla de Francia (guarnición)
+[R5_EFFECTS] press BackButton
+  PASS: pantalla actual = council (fue council)
+[R5_EFFECTS] press Action_military_armies_Button
+  PASS: pantalla actual = armies (fue armies)
+[R5_EFFECTS] press FormArmy_region_normandia
+  PASS: pantalla actual = armies (fue armies)
+  PASS: formado army_1 en Normandía con 2 unidades reales
+  PASS: fixtures QA: ejércitos de Castilla (Burgos), HRE (Renania) e Inglaterra (Londres)
+[R5_EFFECTS] press BackButton
+  PASS: pantalla actual = council (fue council)
+[R5_EFFECTS] press HudMapButton
+  PASS: pantalla actual = map (fue map)
+  PASS: MapView presente tras formar el ejército
+  PASS: formar un ejército no dispara marcha (solo guerras nuevas o movimientos)
+  PASS: iconos de ejército/guarnición con datos reales: 5 iconos
+  PASS: iconos de ejército de varias facciones: 4
+  PASS: icono de army_1: facción Francia, 2 unidades y hombres reales
+  PASS: MapView dibuja los 5 iconos (drawn=5)
+  CAPTURE: r5_mapa_iconos_ejercito.png (1920x1080)
+[R5_EFFECTS] press HudCouncilButton
+  PASS: pantalla actual = council (fue council)
+[R5_EFFECTS] press MinistryTab_military
+[R5_EFFECTS] press Action_military_attack_Button
+  PASS: pantalla actual = attack (fue attack)
+  PASS: ataque: Sur de Inglaterra listado como objetivo (N1 sin defensores)
+[R5_EFFECTS] press AttackTarget_region_inglaterra_sur_Button
+  PASS: pantalla actual = attack (fue attack)
+  PASS: ataque: PASO 2 declaración de guerra a Inglaterra
+  PASS: antes de declarar no hay guerra con Inglaterra
+[R5_EFFECTS] press DeclareWarButton
+  PASS: pantalla actual = attack (fue attack)
+  PASS: ataque: PASO 3 selección de ejércitos
+[R5_EFFECTS] press AttackArmy_army_1_Button
+[R5_EFFECTS] press AttackReviewButton
+  PASS: pantalla actual = attack (fue attack)
+  PASS: ataque: PASO 4 confirmar
+[R5_EFFECTS] press ConfirmAttackButton
+  PASS: pantalla actual = battle (fue battle)
+  PASS: ataque N1: pantalla de batalla en modo informe
+  PASS: ataque N1: victoria de Francia con Sur de Inglaterra capturada
+  PASS: ataque N1: guerra declarada con Inglaterra
+  PASS: ataque N1: Sur de Inglaterra pasa a Francia
+[R5_EFFECTS] press BattleContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: MapView reconstruido al volver de la batalla
+  PASS: MARCHA: arranca sola al abrir el mapa tras declarar la guerra
+  PASS: MARCHA: una marcha activa (guerra nueva Francia→Inglaterra)
+  PASS: MARCHA: un plan generado desde state.military.wars/last_battle/armies
+  PASS: MARCHA: motivo = guerra declarada (war)
+  PASS: MARCHA: ejército real army_1
+  PASS: MARCHA: origen = Normandía (posición previa registrada de army_1)
+  PASS: MARCHA: objetivo = Sur de Inglaterra (región atacada, last_battle.region_id)
+  PASS: MARCHA: rival = Inglaterra (war France|England)
+  PASS: MARCHA: 2 unidades reales
+  PASS: MARCHA: hombres reales > 0 (200)
+  PASS: MARCHA: estado visual disponible durante la animación
+  PASS: MARCHA: progreso a mitad de ruta = 0.307 (0 < p < 1)
+  PASS: MARCHA: el estandarte está entre origen (319.5931, 271.6667) y objetivo (279.7326, 239.5027) (marcador (330.6215, 232.9731))
+  CAPTURE: r5_mapa_marcha.png (1920x1080)
+  PASS: MARCHA: termina sola y no bloquea la UI (esperados 195 frames)
+  CAPTURE: r5_mapa_marcha_fin.png (1920x1080)
+  PASS: MARCHA: la captura en ruta difiere de la final un 0.44 % de píxeles (efecto visible)
+  PASS: fixture QA: army_1 disponible de nuevo tras begin_turn() (sin avanzar el mundo)
+  PASS: fixture N3: ejército inglés defensor en Norte de Inglaterra
+  PASS: Norte de Inglaterra (bosque) con defensor ⇒ batalla N3
+  PASS: pantalla actual = attack (fue attack)
+  PASS: N3: Norte de Inglaterra listado como objetivo (Francia ya en guerra con Inglaterra)
+[R5_EFFECTS] press AttackTarget_region_inglaterra_norte_Button
+  PASS: pantalla actual = attack (fue attack)
+  PASS: N3: PASO 3 directo (ya en guerra)
+[R5_EFFECTS] press AttackArmy_army_1_Button
+[R5_EFFECTS] press AttackReviewButton
+  PASS: pantalla actual = attack (fue attack)
+  PASS: N3: PASO 4 confirmar
+[R5_EFFECTS] press ConfirmAttackButton
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: tablero táctico activo
+  PASS: N3: batalla táctica pendiente en state.military.battle
+  PASS: N3: tablero 4×3 con 12 tiles
+  PASS: N3: capa de humo BattleSmokeOverlay presente
+  PASS: N3: nodo BattleSmokeOverlay con el nombre estable
+  PASS: N3: humo activo y visible en el árbol
+  PASS: N3: humo con 4 columnas (villa/puente/río)
+  PASS: N3: humo con 44 bocanadas ligeras (pufts)
+  PASS: N3: el humo dibuja 44 bocanadas en el último frame
+  CAPTURE: r5_n3_humo.png (1920x1080)
+[R5_EFFECTS] bench off: 324.9 fps · 3.08 ms/frame · process 267.78 ms · draw_calls 124.0
+[R5_EFFECTS] bench on: 497.5 fps · 2.01 ms/frame · process 84.43 ms · draw_calls 136.0
+[R5_EFFECTS] bench off: 460.9 fps · 2.17 ms/frame · process 5.85 ms · draw_calls 124.0
+[R5_EFFECTS] bench on: 451.8 fps · 2.21 ms/frame · process 5.82 ms · draw_calls 136.0
+  PASS: BENCHMARK: medición FPS válida (sin=392.9 fps, con=474.6 fps, caída=-20.80 %)
+  PASS: BENCHMARK: caída de FPS con humo = -20.80 % ≤ 10.0 % (criterio R5)
+  PASS: N3: humo desactivado para la captura comparativa
+  CAPTURE: r5_n3_sin_humo.png (1920x1080)
+  PASS: N3: humo reactivado tras el benchmark
+  PASS: HUMO: la captura con humo difiere de la comparativa sin humo un 2.78 % de píxeles (efecto visible)
+[R5_EFFECTS] manifest: 5 captures; UTC=2026-12-29T23:02:09Z
+  PASS: effects_metrics.json escrito
+  PASS: capture_manifest.json escrito
+  PASS: SHA256SUMS escrito
+  PASS: al menos 5 capturas generadas (5)
+  PASS: captura mínima presente: r5_mapa_iconos_ejercito.png
+  PASS: captura mínima presente: r5_mapa_marcha.png
+  PASS: captura mínima presente: r5_mapa_marcha_fin.png
+  PASS: captura mínima presente: r5_n3_humo.png
+  PASS: captura mínima presente: r5_n3_sin_humo.png
+
+=== R5 EFFECTS SUMMARY ===
+PASS=98 FAIL=0 CAPTURES=5
+R5_EFFECTS_FPS smoke_off=392.91 smoke_on=474.64 drop_pct=-20.80 draw_calls_off=124.0 draw_calls_on=136.0 puffs=44
+GK2F_R5_EFFECTS_OK captures=5

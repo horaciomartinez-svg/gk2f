@@ -25,7 +25,7 @@
 | `content/tsb/data/regions.json` | `dc9b76956343f44a82863f849dd24605174abefa85e8a1a4a554d71963db0b19` |
 | `content/tsb/data/factions.json` | `5de4531c2be934d16c90aba5f2c5353d03a50c5014201a864db4bf1ec16cd71a` |
 | `content/tsb/data/goods.json` | `11979f7a995a794f9b7b79e0c5a44eb04fd44d7c2d2be4b127349e3cb5b0e074` |
-| `content/tsb/data/economy.json` | `4ddcf41897fb5ae09ad15b16f8e355722951c18c49a0a12342db7958ad113eff` |
+| `content/tsb/data/economy.json` | `c5a2c735e7f2a7f2b903e53fbee41b53f9f873d5746e214a5dff84ca5fcb37e0` |
 | `content/tsb/data/culture_zones.json` | `757eca0bc3e9d6c8829cea9efcbcf9bfabefb97402ac4d12428b06ce483c3740` |
 | `content/tsb/data/campaigns.json` | `dbb91e1b53aa6e64ff60520afca55e132c1b41c318e3b68830698501d2fa23f9` |
 
@@ -315,3 +315,23 @@ Cada archivo se copió byte a byte; el SHA-256 de origen y destino coincide. El 
 | `assets/art/portraits/benedict_xii.png` | `e5d167b38582001159a284cf819c84ab9f997969cce9966834ed6477b501deae` | `content/tsb/art/portraits/benedict_xii.png` | `e5d167b38582001159a284cf819c84ab9f997969cce9966834ed6477b501deae` |
 | `assets/art/portraits/kazimierz_iii_piast.png` | `be53573e93a87aed91164dee8c31de9ff3f20da72bcd3e0a9b03082ffe47cbd4` | `content/tsb/art/portraits/kazimierz_iii_piast.png` | `be53573e93a87aed91164dee8c31de9ff3f20da72bcd3e0a9b03082ffe47cbd4` |
 | `assets/art/portraits/david_ii_bruce.png` | `adf0fe1278b215bbea141719dd648cdaff74896d556e65ec7feb1198d63b9a50` | `content/tsb/art/portraits/david_ii_bruce.png` | `adf0fe1278b215bbea141719dd648cdaff74896d556e65ec7feb1198d63b9a50` |
+
+
+## Actualización R5 (IA estratégica, calibración, N3, D-097, save v5)
+
+**Fecha:** 2026-12-29 (America/Mexico_City) · Sin transferencias nuevas desde TSB: solo se ajustan datos originales del pack.
+
+- `military.json`: nuevos parámetros de IA estratégica (reclutamiento según tesoro/guerra, umbrales de declaración/ataque por postura, casus belli ligero, topes de guerras/ataques/conquistas), bloque `conquest` (D-097: `conquered_vassals = "liberar"`, `prestige_gain = 50`), malla táctica N3 con río y dos cruces (`puente`, `puente_villa`, defensa 1) y nota de interpretación (el GDD del repo no contiene §10.4).
+- `diplomacy.json`: IA anual (sobornos con oro, tributos/vasallajes IA–IA, alianzas anti-líder con tope por facción, paz por agotamiento, comandantes). No cambian las tablas de aceptación ni las parejas de relación iniciales.
+- `economy.json`: política fiscal/gasto IA (impuestos según tesoro, limosna/corte, obras públicas) y colchón de riqueza. No cambia ninguna regla del jugador.
+- Schemas `military.schema.json` y `diplomacy.schema.json` actualizados para las claves nuevas; `economy.schema.json` no requería cambios (su bloque `ai` ya admitía claves adicionales).
+
+Hashes finales de los datasets modificados en R5:
+
+| Archivo | SHA-256 |
+|---|---|
+| `content/tsb/data/military.json` | `f8e006869d3d6d1586a52d14e7e8d477226920f0479b2cef7b7bbcb9dde31726` |
+| `content/tsb/data/diplomacy.json` | `f53673c83408980ffc2a41397c09c844add7b4b73cf527741424ab45ba3bacf2` |
+| `content/tsb/data/economy.json` | `c5a2c735e7f2a7f2b903e53fbee41b53f9f873d5746e214a5dff84ca5fcb37e0` |
+
+Evidencia y detalle en `docs/qa/evidence/r5/reporte_r5_backend.md`, `docs/qa/evidence/r5/backend_test.log` y `docs/qa/evidence/r5/ai_calibration.json`.

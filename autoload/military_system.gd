@@ -11,12 +11,37 @@ const UNITS_PATH := "res://content/tsb/data/units.json"
 const MILITARY_PATH := "res://content/tsb/data/military.json"
 const TEXT_PATH := "res://content/tsb/text/es.json"
 const START_YEAR := 1337
+## R5 (D-097): qué ocurre con los vasallos de una facción eliminada por
+## conquista total. "liberar" (por defecto) los independiza; "transferir" los
+## pasa al conquistador. Conmutable aquí o, sin tocar código, en
+## military.json → "conquest": {"conquered_vassals": "transferir"}.
+const CONQUERED_VASSALS := "liberar"
+# Valores válidos del conmutador D-097.
+const CONQUERED_VASSALS_MODES := ["liberar", "transferir"]
 
 var _loaded: bool = false
 var _units: Dictionary = {}
 var _unit_order: Array[String] = []
 var _military: Dictionary = {}
 var _text_sections: Dictionary = {}
+## R5: cachés efímeras de la IA militar (no se serializan). Se limpian al
+## empezar cada resolución trimestral y tras cada conquista.
+var _ai_power_cache: Dictionary = {}
+var _ai_owned_cache: Dictionary = {}
+var _ai_dist_cache: Dictionary = {}
+var _ai_allowed_cache: Dictionary = {}
+var _ai_conquest_cache: Dictionary = {}
+var _ai_cand_cache: Dictionary = {}
+
+
+## R5: invalida las cachés de la IA (cambio de dueño, conquista, nuevo turno).
+func _ai_clear_caches() -> void:
+	_ai_power_cache.clear()
+	_ai_owned_cache.clear()
+	_ai_dist_cache.clear()
+	_ai_allowed_cache.clear()
+	_ai_conquest_cache.clear()
+	_ai_cand_cache.clear()
 
 
 func _ready() -> void:
@@ -494,15 +519,20 @@ func get_army_power(army: Dictionary, region_id: String, is_defender: bool = fal
 func _defender_units_for_region(region_id: String, defender: String) -> Dictionary:
 	var out: Array = []
 	var army_ids: Array = []
-	for av in (get_armies("") as Array):
-		var a: Dictionary = av
-		if str(a.get("faction", "")) == defender and str(a.get("region", "")) == region_id:
-			var units: Variant = a.get("units", [])
-			if typeof(units) == TYPE_ARRAY and not (units as Array).is_empty():
-				army_ids.append(str(a.get("id", "")))
-				for uv in (units as Array):
-					if typeof(uv) == TYPE_DICTIONARY:
-						out.append(_unit_copy(uv, str(a.get("id", ""))))
+	# R5: se itera el array persistente sin duplicarlo (camino caliente de la IA).
+	var armies_v: Variant = _mil().get("armies", [])
+	if typeof(armies_v) == TYPE_ARRAY:
+		for av in (armies_v as Array):
+			if typeof(av) != TYPE_DICTIONARY:
+				continue
+			var a: Dictionary = av
+			if str(a.get("faction", "")) == defender and str(a.get("region", "")) == region_id:
+				var units: Variant = a.get("units", [])
+				if typeof(units) == TYPE_ARRAY and not (units as Array).is_empty():
+					army_ids.append(str(a.get("id", "")))
+					for uv in (units as Array):
+						if typeof(uv) == TYPE_DICTIONARY:
+							out.append(_unit_copy(uv, str(a.get("id", ""))))
 	for uv in _garrison_read(defender, region_id):
 		if typeof(uv) == TYPE_DICTIONARY:
 			out.append(_unit_copy(uv, "garrison"))
@@ -571,6 +601,10 @@ func get_region_owner(region_id: String) -> String:
 func _declare_war(a: String, b: String) -> Dictionary:
 	_ensure_loaded()
 	if a == "" or b == "" or a == b:
+		return {"ok": false, "reason": "invalid_faction"}
+	var state_w: GameState = _state()
+	if state_w != null and (not state_w.is_faction_active(a) or not state_w.is_faction_active(b)):
+		# R5 (D-097): una facción eliminada no puede declarar ni recibir guerra.
 		return {"ok": false, "reason": "invalid_faction"}
 	if are_at_war(a, b):
 		return {"ok": false, "reason": "already_at_war"}
@@ -1309,15 +1343,161 @@ func _apply_conquest_and_prestige(attacker: String, defender: String, region_id:
 			"since_year": state.year,
 			"since_quarter": state.quarter,
 		}
+		# R5: historial de conquistas (tope de botín por guerra de la IA).
+		if typeof(_mil().get("conquest_log")) != TYPE_ARRAY:
+			_mil()["conquest_log"] = []
+		(_mil()["conquest_log"] as Array).append({
+			"by": attacker,
+			"from": defender,
+			"region": region_id,
+			"turn": _turn_index(),
+			"year": state.year,
+		})
 		_change_treasury(attacker, loot)
 		if attacker == state.player_faction:
 			_add_ledger_military_gold(loot)
 		_change_prestige(attacker, gain)
 		_change_prestige(defender, -loss)
+		# R5 (D-097): si el defensor se queda sin regiones, desaparece del juego
+		# (ejércitos disueltos, guerras/tratados finiquitados, crónica).
+		if state.get_owned_region_ids(defender).is_empty():
+			_eliminate_faction(defender, attacker)
 	else:
 		_change_prestige(defender, gain)
 		_change_prestige(attacker, -loss)
 	return {"captured": captured, "loot": loot, "gain": gain, "loss": loss, "winner": attacker if attacker_won else defender, "loser": defender if attacker_won else attacker}
+
+
+## R5 (D-097): modo vigente para vasallos de una facción conquistada.
+## Prioridad: military.json → conquest.conquered_vassals; si falta o es
+## inválido, la constante CONQUERED_VASSALS ("liberar").
+func get_conquered_vassals_mode() -> String:
+	var value: String = str(_cfg("conquest.conquered_vassals", CONQUERED_VASSALS))
+	return value if CONQUERED_VASSALS_MODES.has(value) else CONQUERED_VASSALS
+
+
+## R5 (D-097): eliminación por conquista total de `defender` a manos de
+## `conqueror` (que acaba de tomar su última región). Pasos:
+##   1) disuelve sus ejércitos y borra sus guarniciones;
+##   2) finiquita sus guerras (state.military.wars/quarter_wars);
+##   3) Diplomacy.eliminate_faction limpia tratados, ofertas, casus belli,
+##      gobernadores, relaciones y libera/transfiere vasallos;
+##   4) +conquest.prestige_gain (50 por defecto) al conquistador;
+##   5) marca la facción como eliminada (factions[fid].eliminated=true) y la
+##      registra en diplomacy.eliminated (orden de desaparición);
+##   6) entrada inmediata en la crónica (kind="conquest").
+## Devuelve el acta de la eliminación o {"ok": false}.
+func _eliminate_faction(defender: String, conqueror: String, mode_override: String = "") -> Dictionary:
+	var state: GameState = _state()
+	if state == null or defender == "" or conqueror == "" or defender == conqueror:
+		return {"ok": false, "reason": "invalid_faction"}
+	if not state.factions.has(defender) or not state.factions.has(conqueror):
+		return {"ok": false, "reason": "invalid_faction"}
+	if not state.get_owned_region_ids(defender).is_empty():
+		return {"ok": false, "reason": "still_has_regions"}
+	if state.is_faction_eliminated(defender):
+		return {"ok": false, "reason": "already_eliminated"}
+	var m: Dictionary = _mil()
+	var mode: String = get_conquered_vassals_mode()
+	if mode_override != "" and CONQUERED_VASSALS_MODES.has(mode_override):
+		mode = mode_override
+	# 1) ejércitos y guarniciones
+	var armies_removed: int = 0
+	for av in get_armies(defender):
+		var aid: String = str((av as Dictionary).get("id", ""))
+		if aid != "" and not _army_ref(aid).is_empty():
+			_remove_army(aid)
+			armies_removed += 1
+	if typeof(m.get("garrisons")) == TYPE_DICTIONARY:
+		(m["garrisons"] as Dictionary).erase(defender)
+	# 2) guerras (y su reflejo del trimestre)
+	var wars_ended: Array = []
+	for key in ["wars", "quarter_wars"]:
+		if typeof(m.get(key)) != TYPE_ARRAY:
+			continue
+		var kept: Array = []
+		for wv in (m[key] as Array):
+			if typeof(wv) != TYPE_DICTIONARY:
+				kept.append(wv)
+				continue
+			var w: Dictionary = wv
+			var wa: String = str(w.get("a", ""))
+			var wb: String = str(w.get("b", ""))
+			if wa == defender or wb == defender:
+				var other: String = wb if wa == defender else wa
+				if key == "wars" and other != "" and not wars_ended.has(other):
+					wars_ended.append(other)
+				continue
+			kept.append(wv)
+		m[key] = kept
+	wars_ended.sort()
+	# 4) prestigio al conquistador (se calcula antes de la limpieza diplomática
+	# para dejarlo registrado también en diplomacy.eliminated).
+	var prestige_gain: int = _cfg_int("conquest.prestige_gain", 50)
+	# 3) diplomacia (tratados, ofertas, vasallos, gobernadores…)
+	var dip_result: Dictionary = {"ok": true, "removed": {}, "vassals_released": [], "vassals_transferred": []}
+	var dip: Node = get_node_or_null("/root/Diplomacy")
+	if dip != null and dip.has_method("eliminate_faction"):
+		dip_result = dip.call("eliminate_faction", defender, conqueror, mode, {"prestige_gain": prestige_gain})
+	# 4) prestigio al conquistador
+	if prestige_gain != 0:
+		_change_prestige(conqueror, prestige_gain)
+	# 5) marca de facción eliminada
+	var faction: Dictionary = state.get_faction(defender)
+	if not faction.is_empty():
+		faction["eliminated"] = true
+		faction["eliminated_year"] = state.year
+		faction["eliminated_by"] = conqueror
+		faction["eliminated_mode"] = mode
+		state.factions[defender] = faction
+	# 6) crónica (entrada inmediata; no espera al cierre del año)
+	var defender_name: String = state.get_faction_name(defender)
+	var conqueror_name: String = state.get_faction_name(conqueror)
+	var released: Array = dip_result.get("vassals_released", [])
+	var transferred: Array = dip_result.get("vassals_transferred", [])
+	var lines: Array = []
+	lines.append("El %s desaparece del mapa: sus últimas tierras pasan a %s." % [defender_name, conqueror_name])
+	if armies_removed > 0:
+		lines.append("Se disuelven sus ejércitos (%d)." % armies_removed)
+	if not wars_ended.is_empty():
+		var war_names: Array = []
+		for other_fid in wars_ended:
+			war_names.append(state.get_faction_name(str(other_fid)))
+		lines.append("Terminan sus guerras con %s." % ", ".join(war_names))
+	if not released.is_empty():
+		var rel_names: Array = []
+		for vfid in released:
+			rel_names.append(state.get_faction_name(str(vfid)))
+		lines.append("Sus vasallos quedan liberados: %s." % ", ".join(rel_names))
+	if not transferred.is_empty():
+		var tr_names: Array = []
+		for vfid2 in transferred:
+			tr_names.append(state.get_faction_name(str(vfid2)))
+		lines.append("Sus vasallos pasan a %s: %s." % [conqueror_name, ", ".join(tr_names)])
+	if prestige_gain != 0:
+		lines.append("%s recibe +%d de prestigio por la conquista total." % [conqueror_name, prestige_gain])
+	state.add_chronicle_entry("Desaparición de %s" % defender_name, lines, {
+		"kind": "conquest",
+		"faction": defender,
+		"by": conqueror,
+		"prestige_gain": prestige_gain,
+		"armies_removed": armies_removed,
+		"wars_ended": wars_ended.duplicate(),
+		"vassals_released": released.duplicate(),
+		"vassals_transferred": transferred.duplicate(),
+	})
+	return {
+		"ok": true,
+		"faction": defender,
+		"by": conqueror,
+		"mode": mode,
+		"armies_removed": armies_removed,
+		"wars_ended": wars_ended,
+		"vassals_released": released,
+		"vassals_transferred": transferred,
+		"prestige_gain": prestige_gain,
+		"diplomacy": dip_result,
+	}
 
 
 func _record_battle(report: Dictionary) -> void:
@@ -1560,8 +1740,24 @@ func _create_tactical_battle(attacker: String, defender: String, region_id: Stri
 				"defense": int(tdef.get("defense", 0)),
 				"passable": bool(tdef.get("passable", true)),
 			})
+	# R5: filas de despliegue válidas (solo celdas pasables) para cada bando.
+	# Nunca se despliega una unidad sobre agua/montaña.
+	var atk_spawn_rows: Array = []
+	var def_spawn_rows: Array = []
+	for r2 in range(rows):
+		var atk_tile: Dictionary = _tile_at({"tiles": tiles}, 0, r2)
+		if not atk_tile.is_empty() and bool(atk_tile.get("passable", true)):
+			atk_spawn_rows.append(r2)
+		var def_tile: Dictionary = _tile_at({"tiles": tiles}, cols - 1, r2)
+		if not def_tile.is_empty() and bool(def_tile.get("passable", true)):
+			def_spawn_rows.append(r2)
+	if atk_spawn_rows.is_empty():
+		atk_spawn_rows = [0]
+	if def_spawn_rows.is_empty():
+		def_spawn_rows = [0]
 	var units: Array = []
 	var idx: int = 0
+	var atk_idx: int = 0
 	for aid in attacker_army_ids:
 		var a: Dictionary = _army_ref(str(aid))
 		for uv in (a.get("units", []) as Array):
@@ -1576,10 +1772,11 @@ func _create_tactical_battle(attacker: String, defender: String, region_id: Stri
 				"attack": int(unit.get("attack", 1)), "defense": int(unit.get("defense", 1)),
 				"morale": int((uv as Dictionary).get("morale", 70)),
 				"training": int(unit.get("training", 50)),
-				"col": 0, "row": idx % rows,
+				"col": 0, "row": atk_spawn_rows[atk_idx % atk_spawn_rows.size()],
 				"moved": false, "acted": false, "holding": false, "retreated": false, "alive": true,
 			})
 			idx += 1
+			atk_idx += 1
 	var def_idx: int = 0
 	var def_army_id: String = ""
 	for av in (get_armies(defender) as Array):
@@ -1603,7 +1800,7 @@ func _create_tactical_battle(attacker: String, defender: String, region_id: Stri
 				"attack": int(unit2.get("attack", 1)), "defense": int(unit2.get("defense", 1)),
 				"morale": int((uv as Dictionary).get("morale", 70)),
 				"training": int(unit2.get("training", 50)),
-				"col": cols - 1, "row": def_idx % rows,
+				"col": cols - 1, "row": def_spawn_rows[def_idx % def_spawn_rows.size()],
 				"moved": false, "acted": false, "holding": false, "retreated": false, "alive": true,
 			})
 			idx += 1
@@ -1620,7 +1817,7 @@ func _create_tactical_battle(attacker: String, defender: String, region_id: Stri
 			"attack": int(unit3.get("attack", 1)), "defense": int(unit3.get("defense", 1)),
 			"morale": int((uv as Dictionary).get("morale", 70)),
 			"training": int(unit3.get("training", 50)),
-			"col": cols - 1, "row": def_idx % rows,
+			"col": cols - 1, "row": def_spawn_rows[def_idx % def_spawn_rows.size()],
 			"moved": false, "acted": false, "holding": false, "retreated": false, "alive": true,
 		})
 		idx += 1
@@ -1762,17 +1959,22 @@ func _tactical_winner(battle: Dictionary) -> String:
 
 
 func _try_tactical_move(battle: Dictionary, u: Dictionary, forward: bool) -> String:
+	# R5 (N3): avance/retirada con enrutado BFS de 4 vecinos por la malla.
+	# Motivo: con el río en la columna 1, las filas sin puente no pueden cruzar
+	# en línea recta; la unidad debe rodear hasta el puente (1,0) o el
+	# puente-villa (1,2). Orden de vecinos determinista: primero el paso hacia
+	# el frente, luego vertical (arriba, abajo) y por último el paso atrás.
+	# Reglas heredadas de R3: una celda infranqueable o con enemigo vivo bloquea;
+	# las unidades propias pueden compartir celda (no bloquean).
 	var cols: int = int(battle.get("cols", 4))
-	var dc: int = 1 if forward else -1
-	if str(u.get("side", "")) == "defender":
-		dc = -dc
-	var nc: int = int(u.get("col", 0)) + dc
-	var row: int = int(u.get("row", 0))
-	if nc < 0 or nc >= cols:
+	var rows: int = int(battle.get("rows", 3))
+	var side: String = str(u.get("side", ""))
+	var start_c: int = int(u.get("col", 0))
+	var start_r: int = int(u.get("row", 0))
+	var goal_col: int = (cols - 1) if ((side == "attacker") == forward) else 0
+	if start_c == goal_col:
 		return "edge"
-	var tile: Dictionary = _tile_at(battle, nc, row)
-	if not bool(tile.get("passable", true)):
-		return "blocked"
+	var blocked: Dictionary = {}
 	for ov in _battle_units(battle):
 		if typeof(ov) != TYPE_DICTIONARY:
 			continue
@@ -1781,9 +1983,51 @@ func _try_tactical_move(battle: Dictionary, u: Dictionary, forward: bool) -> Str
 			continue
 		if not bool(o.get("alive", true)) or bool(o.get("retreated", false)):
 			continue
-		if str(o.get("side", "")) != str(u.get("side", "")) and int(o.get("col", -1)) == nc and int(o.get("row", -1)) == row:
-			return "blocked"
-	u["col"] = nc
+		if str(o.get("side", "")) == side:
+			continue
+		blocked["%d,%d" % [int(o.get("col", -1)), int(o.get("row", -1))]] = true
+	var dc: int = 1 if forward else -1
+	if side == "defender":
+		dc = -dc
+	var dirs: Array = [[dc, 0], [0, -1], [0, 1], [-dc, 0]]
+	var start_key: String = "%d,%d" % [start_c, start_r]
+	var queue: Array = [[start_c, start_r]]
+	var parent: Dictionary = {start_key: ""}
+	var found_key: String = ""
+	var guard: int = 0
+	while not queue.is_empty() and guard < 512:
+		guard += 1
+		var cur: Array = queue.pop_front()
+		var cc: int = int(cur[0])
+		var cr: int = int(cur[1])
+		var ckey: String = "%d,%d" % [cc, cr]
+		if ckey != start_key and cc == goal_col:
+			found_key = ckey
+			break
+		for d_v in dirs:
+			var nc: int = cc + int((d_v as Array)[0])
+			var nr: int = cr + int((d_v as Array)[1])
+			if nc < 0 or nc >= cols or nr < 0 or nr >= rows:
+				continue
+			var nkey: String = "%d,%d" % [nc, nr]
+			if parent.has(nkey):
+				continue
+			var tile: Dictionary = _tile_at(battle, nc, nr)
+			if tile.is_empty() or not bool(tile.get("passable", true)):
+				continue
+			if blocked.has(nkey):
+				continue
+			parent[nkey] = ckey
+			queue.append([nc, nr])
+	if found_key == "":
+		return "blocked"
+	# Primer paso del camino encontrado.
+	var node: String = found_key
+	while str(parent[node]) != start_key:
+		node = str(parent[node])
+	var parts: PackedStringArray = node.split(",")
+	u["col"] = int(parts[0])
+	u["row"] = int(parts[1])
 	return "moved"
 
 
@@ -2165,22 +2409,40 @@ func on_turn_begin() -> void:
 				(av as Dictionary)["moved"] = false
 
 
+## R5: mantenimiento de ejércitos de una facción (misma fórmula que el
+## jugador): `gold_per_army_per_quarter` por ejército + `gold_per_unit_per_quarter`
+## por unidad. Las guarniciones no pagan (igual que el jugador).
+func get_army_upkeep(faction_id: String) -> int:
+	var count: int = 0
+	var units: int = 0
+	for a in get_armies(faction_id):
+		count += 1
+		units += ((a as Dictionary).get("units", []) as Array).size()
+	return count * _cfg_int("maintenance.gold_per_army_per_quarter", 10) + units * _cfg_int("maintenance.gold_per_unit_per_quarter", 2)
+
+
+## R5: aplica el mantenimiento de ejércitos de `faction_id` (IA o jugador) con
+## tope en el tesoro disponible. Devuelve lo pagado.
+func apply_army_upkeep(faction_id: String) -> int:
+	var state: GameState = _state()
+	if state == null or faction_id == "":
+		return 0
+	var upkeep: int = get_army_upkeep(faction_id)
+	if upkeep <= 0:
+		return 0
+	var available: int = maxi(0, _faction_treasury(faction_id))
+	var paid: int = mini(upkeep, available)
+	if paid > 0:
+		_change_treasury(faction_id, -paid)
+	return paid
+
+
 func _apply_player_army_upkeep() -> int:
 	var state: GameState = _state()
 	if state == null:
 		return 0
-	var count: int = 0
-	var units: int = 0
-	for a in get_armies(state.player_faction):
-		count += 1
-		units += (a.get("units", []) as Array).size()
-	var upkeep: int = count * _cfg_int("maintenance.gold_per_army_per_quarter", 10) + units * _cfg_int("maintenance.gold_per_unit_per_quarter", 2)
-	if upkeep <= 0:
-		return 0
-	# No se paga más oro del que hay: el ledger debe cuadrar con el tesoro real.
-	var paid: int = mini(upkeep, maxi(0, state.treasury))
-	state.treasury = maxi(0, state.treasury - paid)
-	if typeof(state.economy) == TYPE_DICTIONARY:
+	var paid: int = apply_army_upkeep(state.player_faction)
+	if paid > 0 and typeof(state.economy) == TYPE_DICTIONARY:
 		var ledger: Variant = state.economy.get("quarter_ledger", null)
 		if typeof(ledger) == TYPE_DICTIONARY:
 			(ledger as Dictionary)["upkeep_gold"] = int((ledger as Dictionary).get("upkeep_gold", 0)) + paid
@@ -2188,93 +2450,826 @@ func _apply_player_army_upkeep() -> int:
 
 
 func _ai_unit_choice(faction_id: String, posture: String, budget: int) -> String:
+	# R5: preferencia por postura; elige la primera unidad asequible con el
+	# presupuesto disponible (oro de reclutamiento, igual que el jugador).
 	var prefs: Array = []
 	if posture == "agresiva":
-		prefs = ["militia_spearman", "mounted_sergeants", "crossbowmen", "men_at_arms"]
+		if budget >= 150:
+			prefs = ["men_at_arms", "mounted_sergeants", "crossbowmen", "militia_spearman"]
+		else:
+			prefs = ["mounted_sergeants", "militia_spearman"]
 	elif posture == "defensiva":
-		prefs = ["militia_spearman", "crossbowmen", "longbowman"]
+		prefs = ["crossbowmen", "militia_spearman", "longbowman"]
 	else:
-		prefs = ["militia_spearman", "crossbowmen", "militia_spearman"]
+		prefs = ["crossbowmen", "mounted_sergeants", "militia_spearman"]
 	for uid in prefs:
 		var unit: Dictionary = get_unit(str(uid))
 		if not unit.is_empty() and int(unit.get("cost_gold", 999999)) <= budget:
 			return str(unit.get("id", ""))
+	for uid2 in _unit_order:
+		var u2: Dictionary = get_unit(str(uid2))
+		if not u2.is_empty() and int(u2.get("cost_gold", 999999)) <= budget:
+			return str(uid2)
 	return ""
 
 
+## R5: facciones que juegan el turno militar de IA. En partida normal son las
+## 13 facciones no jugadoras con regiones; con `State.ai_only` también la
+## facción del jugador (simulación sin jugador).
 func _resolve_ai_military(turn: int) -> Dictionary:
 	var state: GameState = _state()
 	var summary: Dictionary = {}
 	if state == null:
 		return summary
+	_ai_clear_caches()
+	var include_player: bool = bool(state.get("ai_only"))
 	var ai_ids: Array = []
-	for fid_var in state.factions.keys():
-		var fid: String = str(fid_var)
-		if fid != state.player_faction and not state.get_owned_region_ids(fid).is_empty():
-			ai_ids.append(fid)
+	for fid_v in state.factions.keys():
+		var fid: String = str(fid_v)
+		if not state.is_faction_active(fid):
+			continue
+		if fid == state.player_faction and not include_player:
+			continue
+		ai_ids.append(fid)
 	ai_ids.sort()
-	for fid in ai_ids:
-		summary[fid] = _ai_faction_turn(fid, turn)
+	for fid2 in ai_ids:
+		summary[fid2] = _ai_faction_turn(fid2, turn)
 	return summary
 
 
+## R5: potencia militar de la facción (ejércitos + 50 % de guarniciones, misma
+## fórmula que Diplomacy.get_power). Sin RNG.
+func _ai_power(faction_id: String) -> float:
+	if _ai_power_cache.has(faction_id):
+		return float(_ai_power_cache[faction_id])
+	var total: float = 0.0
+	for av in get_armies(faction_id):
+		var army: Dictionary = av
+		var rid: String = str(army.get("region", ""))
+		total += get_army_power(army, rid, false, "N1")
+	for rid_var in _ai_owned(faction_id):
+		var rid2: String = str(rid_var)
+		var g: Array = get_garrison(faction_id, rid2)
+		if not g.is_empty():
+			total += 0.5 * _units_power(faction_id, g, rid2, false, "N1")
+	_ai_power_cache[faction_id] = total
+	return total
+
+
+## R5: regiones propias de `fid` con caché por trimestre (se invalida al
+## conquistar). Devuelve el array canónico de `GameState.get_owned_region_ids`.
+func _ai_owned(fid: String) -> Array:
+	if _ai_owned_cache.has(fid):
+		return _ai_owned_cache[fid] as Array
+	var state: GameState = _state()
+	var owned: Array = state.get_owned_region_ids(fid) if state != null else []
+	_ai_owned_cache[fid] = owned
+	return owned
+
+
+## R5: distancias por territorio propio desde `from_rid` (BFS determinista con
+## vecinos ordenados), cacheadas por facción y origen. {rid: pasos}.
+func _ai_distances(fid: String, from_rid: String) -> Dictionary:
+	if _ai_dist_cache.has(fid):
+		var per_from: Dictionary = _ai_dist_cache[fid]
+		if per_from.has(from_rid):
+			return per_from[from_rid] as Dictionary
+	var state: GameState = _state()
+	var dists: Dictionary = {}
+	if state == null or from_rid == "":
+		return dists
+	dists[from_rid] = 0
+	var frontier: Array = [from_rid]
+	var dist: int = 0
+	while not frontier.is_empty():
+		dist += 1
+		var next_frontier: Array = []
+		for cur_v in frontier:
+			var cur: String = str(cur_v)
+			var neighbors: Array = (state.get_region(cur).get("adjacent", []) as Array).duplicate()
+			neighbors.sort()
+			for nb_v in neighbors:
+				var nb: String = str(nb_v)
+				if dists.has(nb):
+					continue
+				if str(state.get_region(nb).get("faction", "")) != fid:
+					continue
+				dists[nb] = dist
+				next_frontier.append(nb)
+		frontier = next_frontier
+	if not _ai_dist_cache.has(fid):
+		_ai_dist_cache[fid] = {}
+	(_ai_dist_cache[fid] as Dictionary)[from_rid] = dists
+	return dists
+
+
+## R5: región núcleo (capital si sigue en poder de la facción; si no, la región
+## propia de mayor base_wealth, empate por id). Es el objetivo de la defensa
+## del núcleo.
+func _ai_capital_region(fid: String) -> String:
+	var state: GameState = _state()
+	if state == null:
+		return ""
+	var owned: Array = _ai_owned(fid)
+	if owned.is_empty():
+		return ""
+	var cap: String = str(state.get_faction(fid).get("capital", ""))
+	if cap != "" and owned.has(cap):
+		return cap
+	var best_rid: String = ""
+	var best_wealth: int = -1
+	for rid_var in owned:
+		var rid: String = str(rid_var)
+		var wealth: int = int(state.get_region(rid).get("base_wealth", 0))
+		if wealth > best_wealth or (wealth == best_wealth and (best_rid == "" or rid < best_rid)):
+			best_wealth = wealth
+			best_rid = rid
+	return best_rid
+
+
+func _ai_is_border_region(fid: String, rid: String) -> bool:
+	var state: GameState = _state()
+	if state == null:
+		return false
+	var region: Dictionary = state.get_region(rid)
+	for nb in (region.get("adjacent", []) as Array):
+		var owner: String = str(state.get_region(str(nb)).get("faction", ""))
+		if owner != "" and owner != fid:
+			return true
+	return false
+
+
+## Regiones extranjeras (activas) adyacentes a `rid`, orden alfabético.
+func _ai_foreign_neighbors(fid: String, rid: String) -> Array:
+	var state: GameState = _state()
+	var out: Array = []
+	if state == null:
+		return out
+	var region: Dictionary = state.get_region(rid)
+	for nb in (region.get("adjacent", []) as Array):
+		var nrid: String = str(nb)
+		var nregion: Dictionary = state.get_region(nrid)
+		if nregion.is_empty():
+			continue
+		var owner: String = str(nregion.get("faction", ""))
+		if owner == "" or owner == fid:
+			continue
+		if state.is_faction_eliminated(owner) or _ai_owned(owner).is_empty():
+			continue
+		out.append(nrid)
+	out.sort()
+	return out
+
+
+## R5: ¿puede la IA atacar a `owner`? (no aliado, no vasallo/señor, no paz forzosa).
+func _ai_target_allowed(fid: String, owner: String) -> bool:
+	if owner == "" or owner == fid:
+		return false
+	var key: String = fid + "|" + owner
+	if _ai_allowed_cache.has(key):
+		return bool(_ai_allowed_cache[key])
+	var state: GameState = _state()
+	if state == null or not state.factions.has(owner):
+		return false
+	if state.is_faction_eliminated(owner) or _ai_owned(owner).is_empty():
+		return false
+	var allowed: bool = true
+	var dip: Node = get_node_or_null("/root/Diplomacy")
+	if dip != null:
+		if dip.has_method("are_allied") and bool(dip.call("are_allied", fid, owner)):
+			allowed = false
+		if dip.has_method("are_peace_forced") and bool(dip.call("are_peace_forced", fid, owner)):
+			allowed = false
+		if dip.has_method("get_liege") and str(dip.call("get_liege", fid)) == owner:
+			allowed = false
+		if dip.has_method("is_vassal_of") and bool(dip.call("is_vassal_of", owner, fid)):
+			allowed = false
+	_ai_allowed_cache[key] = allowed
+	return allowed
+
+
+## R5: casus belli ligero de la IA contra `owner`:
+##   - casus ya registrado en diplomacia (tributo impagado, paz rota, …);
+##   - "reclaim": una región arrebatada a `fid` sigue en poder de `owner`;
+##   - "weak_neighbor": nuestro poder supera al suyo por weak_neighbor_ratio.
+## Devuelve "" si no hay justificación.
+func _ai_casus_reason(fid: String, owner: String) -> String:
+	var state: GameState = _state()
+	if state == null:
+		return ""
+	var dip: Node = get_node_or_null("/root/Diplomacy")
+	if dip != null and dip.has_method("get_casus_belli"):
+		var cb: Dictionary = dip.call("get_casus_belli", fid, owner)
+		if not cb.is_empty():
+			return str(cb.get("reason", "casus_belli"))
+	var occ_v: Variant = _mil().get("occupations", {})
+	if typeof(occ_v) == TYPE_DICTIONARY:
+		for rid_var in (occ_v as Dictionary).keys():
+			var o: Variant = (occ_v as Dictionary)[rid_var]
+			if typeof(o) != TYPE_DICTIONARY:
+				continue
+			if str((o as Dictionary).get("by", "")) == owner and str((o as Dictionary).get("from", "")) == fid:
+				if str(state.get_region(str(rid_var)).get("faction", "")) == owner:
+					return "reclaim"
+	var pf: float = _ai_power(fid)
+	var po: float = _ai_power(owner)
+	if pf > 0.0 and po * _cfg_float("ai.weak_neighbor_ratio", 1.25) <= pf:
+		return "weak_neighbor"
+	# Reclamación fronteriza: un vecino con el que no hay relación cordial.
+	# Es el casus belli ligero de GK2; las relaciones altas (agasajos/alianzas)
+	# lo neutralizan.
+	if dip != null and dip.has_method("get_relation"):
+		var rel: int = int(dip.call("get_relation", fid, owner))
+		if rel < _cfg_int("ai.claim_relation_threshold", 20):
+			return "claims"
+	return ""
+
+
+## R5: ratio de ataque mínimo para DECLARAR la guerra según postura (las
+## defensivas solo declaran con superioridad clara y casus belli; las agresivas
+## se conforman con una ventaja ligera).
+func _ai_declare_ratio(posture: String) -> float:
+	if posture == "agresiva":
+		return _cfg_float("ai.declare_ratio_agresiva", 1.15)
+	if posture == "defensiva":
+		return _cfg_float("ai.declare_ratio_defensiva", 1.60)
+	return _cfg_float("ai.declare_ratio_equilibrada", 1.30)
+
+
+## R5: memoria anual de la IA militar para `fid` ({year, attacks, wars}).
+## Se reinicia sola al cambiar el año; persiste en `military.ai_year`.
+func _ai_year_ref(fid: String) -> Dictionary:
+	var state: GameState = _state()
+	var m: Dictionary = _mil()
+	if typeof(m.get("ai_year")) != TYPE_DICTIONARY:
+		m["ai_year"] = {}
+	var table: Dictionary = m["ai_year"]
+	var year_now: int = state.year if state != null else START_YEAR
+	if not table.has(fid) or typeof(table[fid]) != TYPE_DICTIONARY:
+		table[fid] = {"year": year_now, "attacks": 0, "wars": 0}
+	var ref: Dictionary = table[fid]
+	if int(ref.get("year", -1)) != year_now:
+		ref["year"] = year_now
+		ref["attacks"] = 0
+		ref["wars"] = 0
+	return ref
+
+
+## R5: guerras declaradas por `fid` en el año en curso (cupo anual).
+func _ai_wars_declared_year(fid: String) -> int:
+	return int(_ai_year_ref(fid).get("wars", 0))
+
+
+## R5: ataques ejecutados por `fid` en el año en curso (cupo anual).
+func _ai_attacks_year(fid: String) -> int:
+	return int(_ai_year_ref(fid).get("attacks", 0))
+
+
+## R5: conquistas de `fid` a `owner` en la guerra actual (ocupaciones con
+## `by=fid`, `from=owner` desde `since_turn` de la guerra). Limita el botín de
+## cada guerra (`ai.max_conquests_per_war`) para que la IA busque paz en vez
+## de aniquilar sistemáticamente al vecino.
+func _ai_conquests_in_war(fid: String, owner: String) -> int:
+	var ckey: String = fid + "|" + owner
+	if _ai_conquest_cache.has(ckey):
+		return int(_ai_conquest_cache[ckey])
+	var war_since: int = -1
+	for wv in get_wars(fid):
+		if typeof(wv) != TYPE_DICTIONARY:
+			continue
+		var w: Dictionary = wv
+		var wa: String = str(w.get("a", ""))
+		var wb: String = str(w.get("b", ""))
+		if (wa == fid and wb == owner) or (wa == owner and wb == fid):
+			war_since = int(w.get("since_turn", 0))
+			break
+	if war_since < 0:
+		_ai_conquest_cache[ckey] = 0
+		return 0
+	var count: int = 0
+	var state: GameState = _state()
+	if state == null:
+		return 0
+	var clog_v: Variant = _mil().get("conquest_log", [])
+	if typeof(clog_v) == TYPE_ARRAY:
+		for item in (clog_v as Array):
+			if typeof(item) != TYPE_DICTIONARY:
+				continue
+			var e: Dictionary = item
+			if str(e.get("by", "")) == fid and str(e.get("from", "")) == owner and int(e.get("turn", -1)) >= war_since:
+				count += 1
+	_ai_conquest_cache[ckey] = count
+	return count
+
+
+## R5: tipo de batalla headless que usa la IA: N2 en ciudad, N1 en campo
+## (N3 queda para el jugador; la IA no deja batallas pendientes).
+func _ai_battle_type(target_region_id: String) -> String:
+	var state: GameState = _state()
+	if state == null:
+		return "N1"
+	if str(state.get_region(target_region_id).get("terrain", "")) == str(_cfg("battle.selector.siege_terrain", "city")):
+		return "N2"
+	return "N1"
+
+
+## R5: ids de ejércitos con unidades de `fid` en `rid` (orden alfabético).
+func _ai_army_ids_in_region(fid: String, rid: String, only_unmoved: bool = true) -> Array:
+	var out: Array = []
+	for av in get_armies(fid):
+		var a: Dictionary = av
+		if str(a.get("region", "")) != rid:
+			continue
+		if only_unmoved and bool(a.get("moved", false)):
+			continue
+		if (a.get("units", []) as Array).is_empty():
+			continue
+		out.append(str(a.get("id", "")))
+	out.sort()
+	return out
+
+
+## R5: ratio de poder atacante/defensor para `army_ids` contra `target_rid`
+## (misma fórmula de poder N1/N2 que la batalla real; sin RNG).
+func _ai_ratio(fid: String, target_rid: String, army_ids: Array, battle_type: String) -> float:
+	var state: GameState = _state()
+	if state == null:
+		return 0.0
+	var owner: String = str(state.get_region(target_rid).get("faction", ""))
+	var atk_units: Array = []
+	for aid in army_ids:
+		var a: Dictionary = _army_ref(str(aid))
+		for uv in (a.get("units", []) as Array):
+			if typeof(uv) == TYPE_DICTIONARY:
+				atk_units.append(_unit_copy(uv, str(aid)))
+	if atk_units.is_empty():
+		return 0.0
+	var def_units: Array = (_defender_units_for_region(target_rid, owner).get("units", []) as Array)
+	var atk_power: float = _units_power(fid, atk_units, target_rid, false, battle_type)
+	var def_power: float = _units_power(owner, def_units, target_rid, true, battle_type)
+	if def_power <= 0.001:
+		return 999.0 if atk_power > 0.0 else 0.0
+	return atk_power / def_power
+
+
+## R5: elige el mejor ataque disponible para `fid` (guerra ya en curso con
+## ratio >= at_war_ratio; guerra nueva solo con casus belli, cupo anual y ratio
+## >= declare_ratio de la postura). Devuelve {} si no hay ataque rentable.
+## R5: poder defensivo actual de `target_rid` (unidades defensoras + terreno +
+## muro/ciudad si es N2), con la misma fórmula que la batalla real. Sin RNG.
+func _ai_defense_power(target_rid: String) -> float:
+	var state: GameState = _state()
+	if state == null:
+		return 0.01
+	var owner: String = str(state.get_region(target_rid).get("faction", ""))
+	var def_units: Array = (_defender_units_for_region(target_rid, owner).get("units", []) as Array)
+	var btype: String = _ai_battle_type(target_rid)
+	var total: float = _units_power(owner, def_units, target_rid, true, btype)
+	return maxf(total, 0.01)
+
+
+## R5: candidatos de ataque de `fid` (uno por región enemiga fronteriza):
+##   - solo objetivos permitidos (no aliado, no vasallo/señor, no paz forzosa);
+##   - guerra en curso con botín disponible (`max_conquests_per_war`) o guerra
+##     nueva con casus belli y cupo anual (`max_new_wars_per_year`);
+##   - `army_ids`: todos los ejércitos propios sin mover adyacentes al objetivo
+##     (pueden concentrarse desde varias regiones propias);
+##   - `ratio`: poder atacante / poder defensor con la fórmula N1/N2 real.
+func _ai_build_attack_candidates(fid: String, turn: int, posture: String) -> Array:
+	var state: GameState = _state()
+	var out: Array = []
+	if state == null:
+		return out
+	var quotas: int = _cfg_int("ai.max_new_wars_per_year_aggressive", 2) if posture == "agresiva" else _cfg_int("ai.max_new_wars_per_year", 1)
+	var used_wars: int = _ai_wars_declared_year(fid)
+	var min_turn: int = _cfg_int("ai.attack_min_turn", 6)
+	var conquest_cap: int = _cfg_int("ai.max_conquests_per_war", 1)
+	var seen: Dictionary = {}
+	for rid_v in _ai_owned(fid):
+		var rid: String = str(rid_v)
+		for tgt_v in _ai_foreign_neighbors(fid, rid):
+			var tgt: String = str(tgt_v)
+			if seen.has(tgt):
+				continue
+			var owner: String = str(state.get_region(tgt).get("faction", ""))
+			if not _ai_target_allowed(fid, owner):
+				continue
+			# R5: la IA no mueve tropas ofensivas en los primeros trimestres
+			# (attack_min_turn); así no altera los escenarios cortos de R2/R3.
+			if turn < min_turn:
+				continue
+			var at_war: bool = are_at_war(fid, owner)
+			var casus: String = ""
+			if at_war:
+				if _ai_conquests_in_war(fid, owner) >= conquest_cap:
+					continue
+			else:
+				if used_wars >= quotas:
+					continue
+				casus = _ai_casus_reason(fid, owner)
+				if casus == "":
+					continue
+			seen[tgt] = true
+			# Regiones propias adyacentes al objetivo (zonas de concentración).
+			var adj_own: Array = []
+			var tgt_adj: Array = state.get_region(tgt).get("adjacent", []) if typeof(state.get_region(tgt).get("adjacent", [])) == TYPE_ARRAY else []
+			for r2_v in _ai_owned(fid):
+				var r2: String = str(r2_v)
+				if tgt_adj.has(r2):
+					adj_own.append(r2)
+			adj_own.sort()
+			var ids: Array = []
+			for r3_v in adj_own:
+				for aid_v in _ai_army_ids_in_region(fid, str(r3_v), true):
+					var aid: String = str(aid_v)
+					if not ids.has(aid):
+						ids.append(aid)
+			ids.sort()
+			var btype: String = _ai_battle_type(tgt)
+			out.append({
+				"target": tgt,
+				"owner": owner,
+				"at_war": at_war,
+				"casus": casus,
+				"btype": btype,
+				"adjacent_regions": adj_own,
+				"army_ids": ids,
+				"ratio": _ai_ratio(fid, tgt, ids, btype),
+				"defense": _ai_defense_power(tgt),
+				"wealth": float(state.get_region(tgt).get("base_wealth", 0)),
+			})
+	return out
+
+
+## R5: candidatos de ataque con caché por facción (se invalida al conquistar
+## o al empezar el trimestre). Evita recalcular el poder defensor en el mismo
+## turno para la fase de ataque y la de movimiento.
+func _ai_attack_candidates(fid: String, turn: int, posture: String) -> Array:
+	if _ai_cand_cache.has(fid):
+		return _ai_cand_cache[fid] as Array
+	var out: Array = _ai_build_attack_candidates(fid, turn, posture)
+	_ai_cand_cache[fid] = out
+	return out
+
+
+## R5: elige el mejor ataque disponible para `fid`:
+##   - guerra ya en curso con ratio >= at_war_ratio;
+##   - guerra nueva solo con casus belli, cupo anual y ratio >= declare_ratio.
+## El ataque concentra todos los ejércitos sin mover adyacentes al objetivo.
+func _ai_choose_attack(fid: String, turn: int, posture: String) -> Dictionary:
+	if _ai_attacks_year(fid) >= _cfg_int("ai.max_attacks_per_year", 2):
+		return {}
+	var declare_ratio: float = _ai_declare_ratio(posture)
+	var at_war_ratio: float = _cfg_float("ai.at_war_ratio", 1.3)
+	var best: Dictionary = {}
+	for c_v in _ai_attack_candidates(fid, turn, posture):
+		var c: Dictionary = c_v
+		if (c.get("army_ids", []) as Array).is_empty():
+			continue
+		var at_war: bool = bool(c.get("at_war", false))
+		var threshold: float = at_war_ratio if at_war else declare_ratio
+		var ratio: float = float(c.get("ratio", 0.0))
+		if ratio < threshold:
+			continue
+		var score: float = ratio + float(c.get("wealth", 0)) * 0.005 + (0.35 if at_war else 0.0)
+		var casus: String = str(c.get("casus", ""))
+		if casus == "reclaim":
+			score += 0.5
+		elif casus == "weak_neighbor":
+			score += 0.25
+		if best.is_empty() or score > float(best.get("score", -999.0)):
+			best = c.duplicate(true)
+			best["score"] = score
+	return best
+
+
+## R5: plan de movimiento del turno. Prioridades:
+##   1) defensa del núcleo si un ejército enemigo amenaza la capital (las
+##      defensivas concentran todo; el resto envía al menos un ejército);
+##   2) reparto greedy de ejércitos entre los objetivos más débiles (menor
+##      poder defensivo), hasta `ai.armies_per_objective` por objetivo, para
+##      concentrar fuerzas y no apelotonar todo el ejército en una sola plaza;
+##   3) ejércitos sobrantes: frontera más cercana (defensivas, la más cercana
+##      al núcleo).
+## Devuelve {moves: {army_id: region_destino}, objective: region_id}.
+func _ai_plan_movements(fid: String, turn: int, posture: String) -> Dictionary:
+	var state: GameState = _state()
+	var plan: Dictionary = {}
+	var result: Dictionary = {"moves": plan, "objective": ""}
+	if state == null:
+		return result
+	var core: String = _ai_capital_region(fid)
+	var threatened: String = _ai_core_threatened(fid)
+	var my_armies: Array = get_armies(fid)
+	my_armies.sort_custom(func(x: Variant, y: Variant) -> bool: return str((x as Dictionary).get("id", "")) < str((y as Dictionary).get("id", "")))
+	var movable: Array = []
+	var sent_to_core: bool = false
+	for av in my_armies:
+		var a: Dictionary = av
+		if bool(a.get("moved", false)) or (a.get("units", []) as Array).is_empty():
+			continue
+		movable.append(a)
+		if str(a.get("region", "")) == core:
+			sent_to_core = true
+	var reserved: Dictionary = {}
+	if threatened != "":
+		for av in movable:
+			var a: Dictionary = av
+			var aid: String = str(a.get("id", ""))
+			if str(a.get("region", "")) == threatened:
+				sent_to_core = true
+				continue
+			if posture == "defensiva" or not sent_to_core:
+				var step: String = _ai_path_next(fid, str(a.get("region", "")), threatened)
+				if step != "":
+					plan[aid] = step
+					reserved[aid] = true
+				sent_to_core = true
+	# --- reparto greedy entre objetivos (más débiles primero) ----------------
+	var candidates: Array = _ai_attack_candidates(fid, turn, posture)
+	candidates.sort_custom(func(x: Variant, y: Variant) -> bool:
+		var dx: float = float((x as Dictionary).get("defense", 0.0))
+		var dy: float = float((y as Dictionary).get("defense", 0.0))
+		if absf(dx - dy) > 0.001:
+			return dx < dy
+		var wx: float = float((x as Dictionary).get("wealth", 0.0))
+		var wy: float = float((y as Dictionary).get("wealth", 0.0))
+		if wx != wy:
+			return wx > wy
+		return str((x as Dictionary).get("target", "")) < str((y as Dictionary).get("target", ""))
+	)
+	if not candidates.is_empty():
+		result["objective"] = str((candidates[0] as Dictionary).get("target", ""))
+	var max_per_target: int = maxi(1, _cfg_int("ai.armies_per_objective", 3))
+	var free_ids: Array = []
+	for av in movable:
+		var aid2: String = str((av as Dictionary).get("id", ""))
+		if not reserved.has(aid2) and not plan.has(aid2):
+			free_ids.append(aid2)
+	for c_v in candidates:
+		if free_ids.is_empty():
+			break
+		var c: Dictionary = c_v
+		var adj: Array = c.get("adjacent_regions", [])
+		var adjacent_count: int = 0
+		for av in movable:
+			var a2: Dictionary = av
+			if free_ids.has(str(a2.get("id", ""))) and adj.has(str(a2.get("region", ""))):
+				adjacent_count += 1
+		var capacity: int = max_per_target - adjacent_count
+		if capacity <= 0:
+			continue
+		# Ejércitos libres más cercanos a alguna región de concentración del objetivo.
+		var pool: Array = []
+		for av in movable:
+			var a3: Dictionary = av
+			var aid3: String = str(a3.get("id", ""))
+			if not free_ids.has(aid3):
+				continue
+			var from: String = str(a3.get("region", ""))
+			if adj.has(from):
+				continue
+			var best_stage: String = ""
+			var best_dist: int = 9999
+			for r_v in adj:
+				var d: int = _ai_region_distance(fid, from, str(r_v))
+				if d >= 0 and (d < best_dist or (d == best_dist and (best_stage == "" or str(r_v) < best_stage))):
+					best_dist = d
+					best_stage = str(r_v)
+			if best_stage != "":
+				pool.append({"aid": aid3, "from": from, "stage": best_stage, "dist": best_dist})
+		pool.sort_custom(func(x: Variant, y: Variant) -> bool:
+			if int((x as Dictionary).get("dist", 0)) != int((y as Dictionary).get("dist", 0)):
+				return int((x as Dictionary).get("dist", 0)) < int((y as Dictionary).get("dist", 0))
+			return str((x as Dictionary).get("aid", "")) < str((y as Dictionary).get("aid", ""))
+		)
+		var take: int = mini(capacity, pool.size())
+		for i in range(take):
+			var p: Dictionary = pool[i]
+			var step2: String = _ai_path_next(fid, str(p.get("from", "")), str(p.get("stage", "")))
+			if step2 != "":
+				plan[str(p.get("aid", ""))] = step2
+				free_ids.erase(str(p.get("aid", "")))
+	# --- sobrantes: apostarse en frontera --------------------------------------
+	for av in movable:
+		var a4: Dictionary = av
+		var aid4: String = str(a4.get("id", ""))
+		if not free_ids.has(aid4) or plan.has(aid4):
+			continue
+		var from4: String = str(a4.get("region", ""))
+		if threatened != "" and from4 == threatened:
+			continue
+		var border_dest: String = _ai_nearest_border(fid, from4, core if posture == "defensiva" else "")
+		if border_dest != "" and border_dest != from4:
+			var step3: String = _ai_path_next(fid, from4, border_dest)
+			if step3 != "":
+				plan[aid4] = step3
+	return result
+
+
+func _ai_region_distance(fid: String, from_rid: String, to_rid: String) -> int:
+	if from_rid == to_rid:
+		return 0
+	return int(_ai_distances(fid, from_rid).get(to_rid, -1))
+
+
+## R5: primer paso del camino más corto por territorio propio de `from_rid` a
+## `dest_rid` ("" si ya está o no hay camino).
+func _ai_path_next(fid: String, from_rid: String, dest_rid: String) -> String:
+	if from_rid == dest_rid:
+		return ""
+	var state: GameState = _state()
+	if state == null:
+		return ""
+	var dists: Dictionary = _ai_distances(fid, dest_rid)
+	if not dists.has(from_rid):
+		return ""
+	var wanted: int = int(dists[from_rid]) - 1
+	var neighbors: Array = (state.get_region(from_rid).get("adjacent", []) as Array).duplicate()
+	neighbors.sort()
+	for nb_v in neighbors:
+		var nb: String = str(nb_v)
+		if dists.has(nb) and int(dists[nb]) == wanted:
+			return nb
+	return ""
+
+
+## R5: región propia adyacente al objetivo donde debe apostarse el ejército
+## (mínima distancia por territorio propio desde `from_rid`; empate por id).
+func _ai_staging_region(fid: String, target_rid: String, from_rid: String) -> String:
+	var state: GameState = _state()
+	if state == null:
+		return ""
+	var target: Dictionary = state.get_region(target_rid)
+	var target_adj: Array = target.get("adjacent", []) if typeof(target.get("adjacent", [])) == TYPE_ARRAY else []
+	var best: String = ""
+	var best_dist: int = 9999
+	var dists: Dictionary = _ai_distances(fid, from_rid)
+	for rid_v in _ai_owned(fid):
+		var rid: String = str(rid_v)
+		if not target_adj.has(rid):
+			continue
+		var d: int = int(dists.get(rid, -1))
+		if d < 0:
+			continue
+		if d < best_dist or (d == best_dist and (best == "" or rid < best)):
+			best_dist = d
+			best = rid
+	return best
+
+
+## R5: frontera propia más cercana. Defensiva: la más cercana al núcleo
+## (`prefer_core`); resto: la más cercana a `from_rid`.
+func _ai_nearest_border(fid: String, from_rid: String, prefer_core: String = "") -> String:
+	var state: GameState = _state()
+	if state == null:
+		return ""
+	var best: String = ""
+	var best_dist: int = 9999
+	var origin: String = prefer_core if prefer_core != "" else from_rid
+	var dists: Dictionary = _ai_distances(fid, origin)
+	for rid_v in _ai_owned(fid):
+		var rid: String = str(rid_v)
+		if not _ai_is_border_region(fid, rid):
+			continue
+		var d: int = int(dists.get(rid, -1))
+		if d < 0:
+			continue
+		if d < best_dist or (d == best_dist and (best == "" or rid < best)):
+			best_dist = d
+			best = rid
+	return best
+
+
+## R5: ¿el núcleo está amenazado? Devuelve su id si hay algún ejército enemigo
+## (de una facción en guerra) en una región adyacente; "" si no.
+func _ai_core_threatened(fid: String) -> String:
+	var state: GameState = _state()
+	if state == null:
+		return ""
+	var core: String = _ai_capital_region(fid)
+	if core == "":
+		return ""
+	var war_fids: Array = []
+	for wv in get_wars(fid):
+		if typeof(wv) != TYPE_DICTIONARY:
+			continue
+		var w: Dictionary = wv
+		var wa: String = str(w.get("a", ""))
+		var wb: String = str(w.get("b", ""))
+		var other: String = wb if wa == fid else wa
+		if other != "" and not war_fids.has(other):
+			war_fids.append(other)
+	if war_fids.is_empty():
+		return ""
+	var core_adj: Array = (state.get_region(core).get("adjacent", []) as Array)
+	var armies_v: Variant = _mil().get("armies", [])
+	if typeof(armies_v) == TYPE_ARRAY:
+		for av in (armies_v as Array):
+			if typeof(av) != TYPE_DICTIONARY:
+				continue
+			var a: Dictionary = av
+			if not war_fids.has(str(a.get("faction", ""))):
+				continue
+			if (a.get("units", []) as Array).is_empty():
+				continue
+			if core_adj.has(str(a.get("region", ""))):
+				return core
+	return ""
+
+
+## R5 — turno estratégico trimestral de una facción IA. Prioridades:
+##   1) tesoro/ejército: recluta según tesoro y guerra (reserva, cupo, tope de
+##      unidades), forma ejércitos hasta el máximo;
+##   2) guerra: ataca si el ratio local supera el umbral (más exigente para
+##      declarar; con casus belli y cupo anual de guerras nuevas);
+##   3) defensa del núcleo: si un ejército enemigo amenaza el núcleo, las
+##      defensivas concentran fuerzas allí y el resto deja al menos un ejército;
+##   4) movimiento con objetivo: los ejércitos marchan por territorio propio
+##      hacia la región de concentración frente al objetivo elegido;
+##   5) sin objetivo: se aposta en la frontera (defensivas cerca del núcleo).
+## Determinista: sin RNG; desempates por id/orden alfabético.
 func _ai_faction_turn(fid: String, turn: int) -> Dictionary:
 	var state: GameState = _state()
+	var info: Dictionary = {"recruited": 0, "formed": 0, "moved": 0, "attacks": 0, "wars_declared": 0, "armies": 0, "objective": ""}
+	if state == null or not state.is_faction_active(fid):
+		return info
 	var posture: String = get_faction_posture(fid)
-	var info: Dictionary = {"recruited": 0, "formed": 0, "moved": 0, "attacks": 0, "wars_declared": 0, "armies": 0}
-	var reserve: int = _cfg_int("ai.reserve_gold", 3000)
-	var recruit_min: int = _cfg_int("ai.recruit_gold_min", 3200)
-	var owned: Array = state.get_owned_region_ids(fid)
-	# --- recluta ---
-	var target_region: String = str(state.get_faction(fid).get("capital", ""))
-	if posture == "agresiva" and not owned.is_empty():
-		for rid_var in owned:
-			var rid: String = str(rid_var)
-			var r: Dictionary = state.get_region(rid)
-			var is_border: bool = false
-			for nb in (r.get("adjacent", []) as Array):
-				if str(state.get_region(str(nb)).get("faction", "")) != fid:
-					is_border = true
-					break
-			if is_border:
-				target_region = rid
+	var owned: Array = _ai_owned(fid)
+	if owned.is_empty():
+		return info
+	var reserve: int = _cfg_int("ai.reserve_gold", 800)
+	var recruit_min: int = _cfg_int("ai.recruit_gold_min", 1000)
+	var at_war: bool = not get_wars(fid).is_empty()
+	var rich: bool = _faction_treasury(fid) >= _cfg_int("ai.rich_treasury", 5000)
+	# --- 1) reclutamiento -----------------------------------------------------
+	var max_recruit: int = _cfg_int("ai.recruit_max_per_quarter", 2)
+	if at_war:
+		max_recruit = maxi(max_recruit, _cfg_int("ai.recruit_max_war", 4))
+	if rich:
+		max_recruit = maxi(max_recruit, _cfg_int("ai.recruit_max_rich", 6))
+	var total_units: int = 0
+	for a0 in get_armies(fid):
+		total_units += ((a0 as Dictionary).get("units", []) as Array).size()
+	for rid0 in owned:
+		total_units += _garrison_read(fid, str(rid0)).size()
+	var unit_cap: int = _cfg_int("ai.max_units_total", 36)
+	# Orden de preferencia: regiones fronterizas primero, luego interiores;
+	# dentro de cada grupo, orden alfabético.
+	var recruit_regions: Array = []
+	var inner_regions: Array = []
+	for rid_v in owned:
+		var rid: String = str(rid_v)
+		if _ai_is_border_region(fid, rid):
+			recruit_regions.append(rid)
+		else:
+			inner_regions.append(rid)
+	recruit_regions.sort()
+	inner_regions.sort()
+	recruit_regions.append_array(inner_regions)
+	var cap_garrison: int = _cfg_int("recruitment.max_garrison_per_region", 6)
+	var guard_recruit: int = 0
+	while int(info["recruited"]) < max_recruit and total_units < unit_cap and guard_recruit < max_recruit * 4:
+		guard_recruit += 1
+		var treasury: int = _faction_treasury(fid)
+		if treasury < recruit_min or treasury - reserve <= 0:
+			break
+		var uid: String = _ai_unit_choice(fid, posture, treasury - reserve)
+		if uid == "":
+			break
+		var cost: int = int(get_unit(uid).get("cost_gold", 0))
+		if cost <= 0 or cost > treasury - reserve:
+			break
+		var recruit_region: String = ""
+		for rid2 in recruit_regions:
+			if _garrison_read(fid, str(rid2)).size() < cap_garrison:
+				recruit_region = str(rid2)
 				break
-	if target_region == "" and not owned.is_empty():
-		target_region = str(owned[0])
-	if target_region != "" and str(state.get_region(target_region).get("faction", "")) != fid:
-		# La capital puede haber sido ocupada: nunca se recluta en tierra ajena.
-		target_region = ""
-	if target_region == "" and not owned.is_empty():
-		target_region = str(owned[0])
-	if target_region != "" and state.get_region(target_region).size() > 0:
-		for n in range(_cfg_int("ai.recruit_max_per_quarter", 2)):
-			var treasury: int = _faction_treasury(fid)
-			if treasury < recruit_min:
-				break
-			var garrison: Array = _garrison_ref(fid, target_region)
-			if garrison.size() >= _cfg_int("recruitment.max_garrison_per_region", 6):
-				break
-			var uid: String = _ai_unit_choice(fid, posture, treasury - reserve)
-			if uid == "":
-				break
-			var cost: int = int(get_unit(uid).get("cost_gold", 0))
-			if cost <= 0 or cost > treasury:
-				break
-			_change_treasury(fid, -cost)
-			garrison.append(_new_unit_instance(uid))
-			info["recruited"] = int(info["recruited"]) + 1
-	# --- forma ejércitos ---
-	var max_armies: int = mini(_cfg_int("ai.max_armies", 3), _cfg_int("recruitment.max_armies_per_faction", 4))
-	for rid_var in owned:
-		var rid2: String = str(rid_var)
+		if recruit_region == "":
+			break
+		_change_treasury(fid, -cost)
+		_garrison_ref(fid, recruit_region).append(_new_unit_instance(uid))
+		info["recruited"] = int(info["recruited"]) + 1
+		total_units += 1
+	# --- 2) formación de ejércitos --------------------------------------------
+	var max_armies: int = _cfg_int("ai.max_armies", 3)
+	if rich:
+		max_armies = maxi(max_armies, _cfg_int("ai.max_armies_rich", 4))
+	max_armies = mini(max_armies, _cfg_int("recruitment.max_armies_per_faction", 4))
+	var max_units_army: int = _cfg_int("ai.max_units_per_army", 6)
+	if rich:
+		max_units_army = maxi(max_units_army, _cfg_int("ai.max_units_per_army_rich", 8))
+	max_units_army = mini(max_units_army, _cfg_int("recruitment.max_units_per_army", 8))
+	for rid3_v in recruit_regions:
 		if _faction_army_count(fid) >= max_armies:
 			break
-		var garrison2: Array = _garrison_ref(fid, rid2)
+		var rid3: String = str(rid3_v)
+		var garrison2: Array = _garrison_ref(fid, rid3)
 		if garrison2.is_empty():
 			continue
 		if garrison2.size() < 2 and _faction_army_count(fid) > 0:
 			continue
-		var take: int = mini(garrison2.size(), _cfg_int("ai.max_units_per_army", 6))
+		var take: int = mini(garrison2.size(), max_units_army)
 		var units: Array = []
 		for i in range(take):
 			var uv: Variant = garrison2.pop_front()
@@ -2283,122 +3278,74 @@ func _ai_faction_turn(fid: String, turn: int) -> Dictionary:
 		if units.is_empty():
 			continue
 		var army_id: String = _next_army_id()
-		var army: Dictionary = {"id": army_id, "faction": fid, "region": rid2, "units": units, "moved": false, "morale": _cfg_int("army.base_morale", 70), "created_turn": turn}
+		var army: Dictionary = {"id": army_id, "faction": fid, "region": rid3, "units": units, "moved": false, "morale": _cfg_int("army.base_morale", 70), "created_turn": turn}
 		if typeof(_mil().get("armies")) != TYPE_ARRAY:
 			_mil()["armies"] = []
 		(_mil()["armies"] as Array).append(army)
 		info["formed"] = int(info["formed"]) + 1
-	# --- mueve y ataca ---
-	var my_armies: Array = get_armies(fid)
-	my_armies.sort_custom(func(x: Variant, y: Variant) -> bool: return str((x as Dictionary).get("id", "")) < str((y as Dictionary).get("id", "")))
-	for av in my_armies:
-		var a: Dictionary = av
-		var aid: String = str(a.get("id", ""))
+	# --- 3) ataques (guerra en curso o declaración con casus belli) -----------
+	var attack_cap: int = _cfg_int("ai.max_attacks_per_quarter", 2)
+	var attack_guard: int = 0
+	while attack_guard < attack_cap:
+		attack_guard += 1
+		var plan: Dictionary = _ai_choose_attack(fid, turn, posture)
+		if plan.is_empty():
+			break
+		var was_at_war: bool = bool(plan.get("at_war", false))
+		if not was_at_war:
+			var dip_cb: Node = get_node_or_null("/root/Diplomacy")
+			if dip_cb != null and dip_cb.has_method("_add_casus_belli"):
+				dip_cb.call("_add_casus_belli", fid, str(plan.get("owner", "")), str(plan.get("casus", "weak_neighbor")))
+		var ok_atk: bool = _ai_attack(fid, str(plan.get("target", "")), plan.get("army_ids", []), not was_at_war)
+		if not ok_atk:
+			break
+		info["attacks"] = int(info["attacks"]) + 1
+		_ai_year_ref(fid)["attacks"] = int(_ai_year_ref(fid).get("attacks", 0)) + 1
+		if not was_at_war:
+			info["wars_declared"] = int(info["wars_declared"]) + 1
+			_ai_year_ref(fid)["wars"] = int(_ai_year_ref(fid).get("wars", 0)) + 1
+		info["objective"] = str(plan.get("target", ""))
+	# --- 4) movimiento con objetivo / defensa del núcleo ----------------------
+	var plan_info: Dictionary = _ai_plan_movements(fid, turn, posture)
+	if str(plan_info.get("objective", "")) != "":
+		info["objective"] = str(plan_info.get("objective", ""))
+	var moves: Dictionary = plan_info.get("moves", {})
+	var move_reserve: int = _cfg_int("ai.move_gold_reserve", 200)
+	var move_cost: int = _cfg_int("move.gold_per_region", 30)
+	var move_ids: Array = moves.keys()
+	move_ids.sort()
+	for aid_v in move_ids:
+		var aid: String = str(aid_v)
 		var army_ref: Dictionary = _army_ref(aid)
 		if army_ref.is_empty() or bool(army_ref.get("moved", false)):
 			continue
 		var from_rid: String = str(army_ref.get("region", ""))
-		var from_region: Dictionary = state.get_region(from_rid)
-		if from_region.is_empty():
+		var dest: String = str(moves[aid_v])
+		if dest == "" or dest == from_rid:
 			continue
-		var did_attack: bool = false
-		if turn >= _cfg_int("ai.attack_min_turn", 6):
-			var atk_power: float = get_army_power(army_ref, from_rid, false, "N1")
-			var best_target: String = ""
-			var best_ratio: float = 0.0
-			var best_declare: bool = false
-			var neighbors: Array = (from_region.get("adjacent", []) as Array).duplicate()
-			neighbors.sort()
-			for nb in neighbors:
-				var rid3: String = str(nb)
-				var r3: Dictionary = state.get_region(rid3)
-				if r3.is_empty():
-					continue
-				var owner: String = str(r3.get("faction", ""))
-				if owner == "" or owner == fid:
-					continue
-				# R4 (AG-4 m-5): la IA no ataca a su señor ni a sus propios vasallos.
-				var dip_rel: Node = get_node_or_null("/root/Diplomacy")
-				if dip_rel != null:
-					if dip_rel.has_method("get_liege") and str(dip_rel.call("get_liege", fid)) == owner:
-						continue
-					if dip_rel.has_method("is_vassal_of") and bool(dip_rel.call("is_vassal_of", owner, fid)):
-						continue
-				# R4: la IA no ataca a sus aliados ni rompe paz forzosa.
-				var dip_ai: Node = get_node_or_null("/root/Diplomacy")
-				if dip_ai != null:
-					if dip_ai.has_method("are_allied") and bool(dip_ai.call("are_allied", fid, owner)):
-						continue
-					if dip_ai.has_method("are_peace_forced") and bool(dip_ai.call("are_peace_forced", fid, owner)):
-						continue
-				var at_war: bool = are_at_war(fid, owner)
-				if not at_war and posture == "defensiva":
-					continue
-				var def_units: Array = (_defender_units_for_region(rid3, owner).get("units", []) as Array)
-				var btype: String = "N2" if str(r3.get("terrain", "")) == str(_cfg("battle.selector.siege_terrain", "city")) else "N1"
-				var def_power: float = _units_power(owner, def_units, rid3, true, btype)
-				var ratio: float = atk_power / maxf(def_power, 1.0)
-				if ratio >= _cfg_float("ai.attack_ratio", 1.35) and ratio > best_ratio:
-					best_ratio = ratio
-					best_target = rid3
-					best_declare = not at_war
-			if best_target != "":
-				did_attack = _ai_attack(fid, best_target, [aid], best_declare)
-				if did_attack:
-					info["attacks"] = int(info["attacks"]) + 1
-					if best_declare:
-						info["wars_declared"] = int(info["wars_declared"]) + 1
-		if did_attack:
+		if str(state.get_region(dest).get("faction", "")) != fid:
 			continue
-		# movimiento defensivo: hacia la capital (defensiva) o hacia una frontera (agresiva/equilibrada)
-		if _faction_treasury(fid) < _cfg_int("ai.move_gold_reserve", 500):
+		if _faction_treasury(fid) < move_reserve + move_cost:
 			continue
-		var dest: String = ""
-		var neighbors2: Array = (from_region.get("adjacent", []) as Array).duplicate()
-		neighbors2.sort()
-		var want_border: bool = posture != "defensiva"
-		if want_border:
-			var currently_border: bool = false
-			for nb2 in (from_region.get("adjacent", []) as Array):
-				if str(state.get_region(str(nb2)).get("faction", "")) != fid:
-					currently_border = true
-					break
-			if not currently_border:
-				for nb3 in neighbors2:
-					var rid4: String = str(nb3)
-					var r4: Dictionary = state.get_region(rid4)
-					if str(r4.get("faction", "")) != fid:
-						continue
-					var is_border2: bool = false
-					for nb4 in (r4.get("adjacent", []) as Array):
-						if str(state.get_region(str(nb4)).get("faction", "")) != fid:
-							is_border2 = true
-							break
-					if is_border2:
-						dest = rid4
-						break
-		else:
-			var capital: String = str(state.get_faction(fid).get("capital", ""))
-			if capital != "" and from_rid != capital and (from_region.get("adjacent", []) as Array).has(capital) and str(state.get_region(capital).get("faction", "")) == fid:
-				dest = capital
-		if dest != "":
-			var mcost: int = _cfg_int("move.gold_per_region", 30)
-			if _faction_treasury(fid) >= mcost:
-				_change_treasury(fid, -mcost)
-				army_ref["region"] = dest
-				army_ref["moved"] = true
-				info["moved"] = int(info["moved"]) + 1
+		_change_treasury(fid, -move_cost)
+		army_ref["region"] = dest
+		army_ref["moved"] = true
+		info["moved"] = int(info["moved"]) + 1
 	info["armies"] = (get_armies(fid) as Array).size()
 	return info
 
 
+## R5: resuelve el ataque IA de forma headless (N1/N2, sin RNG). Si la facción
+## no estaba en guerra, declara la guerra (auto-declare, como el jugador).
 func _ai_attack(fid: String, target_rid: String, army_ids: Array, declare_war: bool) -> bool:
 	var state: GameState = _state()
+	if state == null:
+		return false
 	var target: Dictionary = state.get_region(target_rid)
 	if target.is_empty():
 		return false
 	var owner: String = str(target.get("faction", ""))
-	if owner == "" or owner == fid:
+	if owner == "" or owner == fid or not state.is_faction_active(fid) or not state.is_faction_active(owner):
 		return false
 	var dip_ai2: Node = get_node_or_null("/root/Diplomacy")
 	if dip_ai2 != null:
@@ -2406,20 +3353,27 @@ func _ai_attack(fid: String, target_rid: String, army_ids: Array, declare_war: b
 			return false
 		if dip_ai2.has_method("are_peace_forced") and bool(dip_ai2.call("are_peace_forced", fid, owner)):
 			return false
+		if dip_ai2.has_method("get_liege") and str(dip_ai2.call("get_liege", fid)) == owner:
+			return false
+		if dip_ai2.has_method("is_vassal_of") and bool(dip_ai2.call("is_vassal_of", owner, fid)):
+			return false
 	var war_declared: bool = false
 	if not are_at_war(fid, owner):
 		if not declare_war:
 			return false
 		var res: Dictionary = _declare_war(fid, owner)
 		war_declared = bool(res.get("ok", false))
-	var btype: String = "N2" if str(target.get("terrain", "")) == str(_cfg("battle.selector.siege_terrain", "city")) else "N1"
+		if not war_declared:
+			return false
+	var btype: String = _ai_battle_type(target_rid)
 	for aid in army_ids:
 		var a: Dictionary = _army_ref(str(aid))
 		if not a.is_empty():
 			a["moved"] = true
 	_resolve_field_battle(fid, owner, target_rid, army_ids, btype, false, war_declared)
+	# R5: la conquista cambia dueños y poderes; se invalidan las cachés IA.
+	_ai_clear_caches()
 	return true
-
 
 func resolve_quarter() -> Dictionary:
 	_ensure_loaded()
@@ -2429,7 +3383,10 @@ func resolve_quarter() -> Dictionary:
 	var turn: int = _turn_index()
 	var ai_summary: Dictionary = _resolve_ai_military(turn)
 	_mil()["ai_last"] = ai_summary.duplicate(true)
-	var upkeep: int = _apply_player_army_upkeep()
+	# R5: con `ai_only` la facción del jugador es una IA más; su mantenimiento
+	# de ejércitos se aplicó en `Economy.resolve_ai_economy` (apply_army_upkeep),
+	# igual que el del resto de facciones. Sin duplicar cargos.
+	var upkeep: int = 0 if bool(state.get("ai_only")) else _apply_player_army_upkeep()
 	var reports: Array = []
 	var qr: Variant = _mil().get("quarter_reports", [])
 	if typeof(qr) == TYPE_ARRAY:

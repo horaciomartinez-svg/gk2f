@@ -539,7 +539,15 @@
     "sell_reserve": 8,
     "sell_fraction": 0.5,
     "grain_reserve": 11,
-    "sell_price_factor": 0.85
+    "sell_price_factor": 0.85,
+    "tax_low_threshold": 6000,
+    "tax_low_bonus": 0.15,
+    "tax_high_threshold": 12000,
+    "tax_high_relief": 0.1,
+    "build_threshold": 5000,
+    "wealth_soft_cap": 12000,
+    "alms_fraction": 0.4,
+    "note": "R5 — política fiscal y de gasto de la IA: si el tesoro baja de tax_low_threshold sube impuestos (+tax_low_bonus sobre el oro producido); si supera tax_high_threshold los baja (-tax_high_relief); con tesoro > build_threshold encola mejoras (mismo coste/efecto que el jugador, sin PG); en Q4 gasta alms_fraction del exceso sobre wealth_soft_cap en limosna/corte. El mantenimiento de ejércitos IA usa la misma fórmula que el jugador."
   },
   "events": [
     {

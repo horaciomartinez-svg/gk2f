@@ -1,0 +1,102 @@
+{
+  "audio_driver": "WASAPI",
+  "captured_by": "tests/ui_smoke_r5.gd (SubViewport 1920x1080 del árbol real de escena y autoloads)",
+  "checks_failed_before_manifest": 0,
+  "checks_passed_before_manifest": 231,
+  "count": 7,
+  "display_driver": "Windows",
+  "godot_features": [
+    "4.7",
+    "GL Compatibility"
+  ],
+  "hint_delay_s": 1.0,
+  "phase": "R5",
+  "scope": "intro cinemática: arranque → intro → textos/hint/skip → main_menu → fin natural",
+  "screenshots": [
+    {
+      "bytes": 1860759,
+      "description": "Intro (t≈15.5 s): entre actos no hay texto superpuesto (el video no lleva texto quemado); el hint sigue visible",
+      "file": "r5_intro_sin_texto.png",
+      "height": 1080,
+      "sha256": "90277fa8104c6adeccd0fd3cd53b82e555190b2eac4e834e1c6d977d3dd39a76",
+      "width": 1920
+    },
+    {
+      "bytes": 2122694,
+      "description": "Intro (t≈2.0 s): acto 1 «1337 — Por la corona de Francia, dos reinos entran en guerra.» en dorado sobre banda negra al 40 % y hint arriba a la derecha",
+      "file": "r5_intro_texto1.png",
+      "height": 1080,
+      "sha256": "bda6b3eb632d5858e4357d981fd3666f125be9d3397b83112c64f79a4e6ceab3",
+      "width": 1920
+    },
+    {
+      "bytes": 2284512,
+      "description": "Intro (t≈10.0 s): acto 2 «1346–1351 — En Crécy cae la caballería; la peste diezma ambos reinos.» sobre el campo de batalla",
+      "file": "r5_intro_texto2.png",
+      "height": 1080,
+      "sha256": "9d8194a2996206305fd4f524cf681aceaf2bf1d694d1a58161959d706cbbe231",
+      "width": 1920
+    },
+    {
+      "bytes": 2066598,
+      "description": "Intro (t≈18.0 s): acto 3 «Dos coronas exhaustas... un soberano se alza a forjar su destino.»",
+      "file": "r5_intro_texto3.png",
+      "height": 1080,
+      "sha256": "fd5a62e081073ff11119f9f79e49946ef0b73dd401bd41a6320bfd5978eab150",
+      "width": 1920
+    },
+    {
+      "bytes": 52230,
+      "description": "Menú principal tras saltar la intro con un clic",
+      "file": "r5_main_menu_tras_click.png",
+      "height": 1080,
+      "sha256": "bebe9350b84f192325bf7b3494243ad97dc35c04359280ec440c69ecc7e041b9",
+      "width": 1920
+    },
+    {
+      "bytes": 52230,
+      "description": "Menú principal al terminar la intro de forma natural (~23.2 s)",
+      "file": "r5_main_menu_tras_fin.png",
+      "height": 1080,
+      "sha256": "bebe9350b84f192325bf7b3494243ad97dc35c04359280ec440c69ecc7e041b9",
+      "width": 1920
+    },
+    {
+      "bytes": 52230,
+      "description": "Menú principal tras saltar la intro con teclado",
+      "file": "r5_main_menu_tras_skip.png",
+      "height": 1080,
+      "sha256": "bebe9350b84f192325bf7b3494243ad97dc35c04359280ec440c69ecc7e041b9",
+      "width": 1920
+    }
+  ],
+  "startup_screen": "intro",
+  "text_windows_s": [
+    [
+      0.8,
+      7.0
+    ],
+    [
+      8.8,
+      14.8
+    ],
+    [
+      16.8,
+      22.4
+    ]
+  ],
+  "texts_source": "content/tsb/text/es.json → sections.intro.{act_1,act_2,act_3,hint}",
+  "timestamp_local": "2026-12-29T16:44:31",
+  "timestamp_utc": "2026-12-29T22:44:31Z",
+  "video": {
+    "duration_s": 23.208333,
+    "master_bytes": 5118312,
+    "master_path": "res://content/tsb/art/video/intro/intro_final.mp4",
+    "master_sha256": "787087752e3c211f7ccb44bc40288dc602dfac3db97ca79e8dc259b90df9b42b",
+    "natural_finish_observed_reason": "video_finished",
+    "playable_bytes": 8868125,
+    "playable_path": "res://content/tsb/art/video/intro/intro_final.ogv",
+    "playable_sha256": "3de2c55b0983b6a343a42a5e1f0a1bfeafee5d2b22a59b109605d6673c466918",
+    "stream_class": "VideoStreamTheora"
+  }
+}

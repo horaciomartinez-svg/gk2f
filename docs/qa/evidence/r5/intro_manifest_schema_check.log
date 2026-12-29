@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCHEMA_CHECK art_manifest.json -> errors=0
+SCHEMA_CHECK video_intro.assets=12 approved=false kinds=["intro_keyframe", "intro_keyframe", "intro_keyframe", "intro_video", "intro_video", "intro_video", "intro_sequence", "intro_check_frame", "intro_check_frame", "intro_check_frame", "intro_final", "intro_playable"]
+SCHEMA_CHECK manifest.assets=154 transferred=264

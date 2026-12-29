@@ -1,0 +1,346 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== R2 TEST: C1/C7 · content pack TSB-2, schemas 2020-12, textos y manifiesto ===
+  PASS [R2-001] schema 2020-12 válido para goods.json
+  PASS [R2-002] schema 2020-12 válido para culture_zones.json
+  PASS [R2-003] schema 2020-12 válido para economy.json
+  PASS [R2-004] schema 2020-12 válido para factions.json
+  PASS [R2-005] schema 2020-12 válido para regions.json
+  PASS [R2-006] schema 2020-12 válido para campaigns.json
+  PASS [R2-007] schema 2020-12 válido para text/es.json
+  PASS [R2-008] schema art_manifest.schema.json presente
+  PASS [R2-009] 12 bienes en goods.json
+  PASS [R2-010] precio base ancla de grano = 10
+  PASS [R2-011] precio base ancla de pescado = 12
+  PASS [R2-012] precio base ancla de sal = 15
+  PASS [R2-013] precio base ancla de madera = 15
+  PASS [R2-014] precio base ancla de lana = 25
+  PASS [R2-015] precio base ancla de vino = 30
+  PASS [R2-016] precio base ancla de hierro = 35
+  PASS [R2-017] precio base ancla de pieles = 40
+  PASS [R2-018] precio base ancla de armas = 60
+  PASS [R2-019] precio base ancla de caballos = 60
+  PASS [R2-020] precio base ancla de seda = 70
+  PASS [R2-021] precio base ancla de especias = 80
+  PASS [R2-022] los 12 ids de bien son únicos
+  PASS [R2-023] orden de bienes estable y determinista
+  PASS [R2-024] recargo interzonal 0,20 en culture_zones.json
+  PASS [R2-025] 6 zonas culturales
+  PASS [R2-026] cada zona cultural define los 12 factores de bien
+  PASS [R2-027] 14 facciones activas en la campaña 1337
+  PASS [R2-028] única facción jugable: Francia
+  PASS [R2-029] todas las facciones tienen tesoro y mercaderes iniciales positivos
+  PASS [R2-030] 47 regiones en el mapa de campaña
+  PASS [R2-031] ids de región únicos
+  PASS [R2-032] la capital de cada facción es una región propia
+  PASS [R2-033] todas las adyacencias son simétricas
+  PASS [R2-034] adyacencias válidas y sin auto-referencias
+  PASS [R2-035] 130 referencias de adyacencia (65 enlaces)
+  PASS [R2-036] grafo de regiones conexo
+  PASS [R2-037] terreno, cultura, Köppen y facción válidos en las 47 regiones
+  PASS [R2-038] polígonos completos y dentro del lienzo 1000×760
+  PASS [R2-039] label_pos de cada región cae dentro de su polígono
+  PASS [R2-040] initial_buildings solo usa mejoras R2
+  PASS [R2-041] campaigns.json: enabled_campaigns = [dos_coronas_1337]
+  PASS [R2-042] GameState.ENABLED_CAMPAIGNS = [dos_coronas_1337]
+  PASS [R2-043] economy.json: enabled_campaigns coherente
+  PASS [R2-044] solo una campaña está habilitada
+  PASS [R2-045] escenarios 1402 y 1453 congelados (enabled=false, frozen=true)
+  PASS [R2-046] text/es.json tiene todas las secciones requeridas
+  PASS [R2-047] nombres de los 12 bienes externalizados en es.json
+  PASS [R2-048] nombres de los 3 oficios externalizados en es.json
+  PASS [R2-049] nombres y efectos de las 4 mejoras externalizados
+  PASS [R2-050] todos los códigos de error del motor tienen texto en es.json
+  PASS [R2-051] ayuda y Consejero externalizados para economía, mercado, oficios, expedición y construcción
+  PASS [R2-052] la ayuda «?» de expedición es un paso a paso (PASO 1/2/3)
+  PASS [R2-053] etiquetas y descripciones de las 4 acciones de Economía externalizadas
+  PASS [R2-054] content/tsb/IMPORT_MANIFEST.md existe
+  FAIL [R2-055] IMPORT_MANIFEST.md contiene el SHA-256 actual de los 6 datasets
+  PASS [R2-056] IMPORT_MANIFEST.md contiene el SHA-256 de origen de los 3 archivos TSB transferidos
+  PASS [R2-057] el manifiesto deja constancia de que no se leyó REA
+  PASS [R2-058] existen las 4 pantallas nuevas de Economía
+
+=== R2 TEST: C2 · paridad económica: precios, recargo interzonal, producción, mejor comercio ===
+  PASS [R2-059] start_new_game('france') inicia la campaña TSB-2
+  PASS [R2-060] campaign_id = dos_coronas_1337
+  PASS [R2-061] estado de campaña con 47 regiones
+  PASS [R2-062] Francia posee 6 regiones en 1337
+  PASS [R2-063] tesoro inicial de Francia = 8000
+  PASS [R2-064] prestigio inicial de Francia = 80
+  PASS [R2-065] PG iniciales = 38/38
+  PASS [R2-066] HUD inicial de campaña idéntico a R1
+  PASS [R2-067] centro de mercado de Francia = Isla de Francia
+  PASS [R2-068] precio regional de grano en Isla de Francia = 10.00
+  PASS [R2-069] precio regional de pescado en Isla de Francia = 13.20
+  PASS [R2-070] precio regional de sal en Isla de Francia = 15.00
+  PASS [R2-071] precio regional de madera en Isla de Francia = 15.00
+  PASS [R2-072] precio regional de lana en Isla de Francia = 28.75
+  PASS [R2-073] precio regional de vino en Isla de Francia = 34.65
+  PASS [R2-074] precio regional de hierro en Isla de Francia = 36.75
+  PASS [R2-075] precio regional de pieles en Isla de Francia = 40.00
+  PASS [R2-076] precio regional de armas en Isla de Francia = 69.00
+  PASS [R2-077] precio regional de caballos en Isla de Francia = 60.00
+  PASS [R2-078] precio regional de seda en Isla de Francia = 75.60
+  PASS [R2-079] precio regional de especias en Isla de Francia = 86.40
+  PASS [R2-080] seda importada cotiza distinto según zona de mercado
+  PASS [R2-081] grano en Burgos (ibérica, bsk) = 8,55 oro
+  PASS [R2-082] grano interzonal occidental→ibérica = 10,26 oro
+  PASS [R2-083] grano intrazonal ibérica→ibérica = 8,55 oro (sin recargo)
+  PASS [R2-084] recargo interzonal exacto = ×1,20 con cifras
+  PASS [R2-085] producción de Isla de Francia: comercio (2 seda, 1 especias, 18 oro con mercado)
+  PASS [R2-086] producción de Normandía: agricultura + granero (+25 % grano)
+  PASS [R2-087] producción de Borgoña: artesanía (bosque, occidental, cfb)
+  PASS [R2-088] get_best_trade devuelve una operación para Isla de Francia → Burgos
+  PASS [R2-089] mejor bien determinista: caballos
+  PASS [R2-090] precio origen de caballos = 60 oro
+  PASS [R2-091] precio destino de caballos = 91,08 oro (ibérica, bsk, ×1,20)
+  PASS [R2-092] unidades: 4 mercaderes × 4 = 16
+  PASS [R2-093] capital usado = 960 oro
+  PASS [R2-094] ingreso estimado = 1457 oro
+  PASS [R2-095] margen bruto = 497 oro
+  PASS [R2-096] riesgo Isla de Francia → Burgos = 0,20
+  PASS [R2-097] beneficio esperado = 302 oro
+  PASS [R2-098] get_best_trade rechaza origen = destino
+  PASS [R2-099] get_best_trade rechaza capital insuficiente
+  PASS [R2-100] estimate_expedition coincide con get_best_trade
+  PASS [R2-101] estimate_expedition informa 4 mercaderes disponibles
+
+=== R2 TEST: C2/C3 · mercado bloqueado sin mercaderes, compra/venta real, gating y PG ===
+  PASS [R2-102] comprar con el mercado cerrado se rechaza (market_closed)
+  PASS [R2-103] abrir mercado sin mercaderes devuelve no_merchants
+  PASS [R2-104] el intento bloqueado no gasta PG
+  PASS [R2-105] el intento bloqueado no marca la orden
+  PASS [R2-106] abrir mercado con mercaderes y PG suficientes funciona
+  PASS [R2-107] abrir mercado consume 1 PG (38→37)
+  PASS [R2-108] la orden economy_market queda marcada en el trimestre
+  PASS [R2-109] el mercado queda abierto para el trimestre
+  PASS [R2-110] segunda apertura en el mismo trimestre rechazada por gating
+  PASS [R2-111] el rechazo de gating no gasta PG adicional
+  PASS [R2-112] comprar 2 grano en el mercado abierto funciona
+  PASS [R2-113] coste de compra: 2 × 10 = 20 oro
+  PASS [R2-114] la compra resta 20 oro al tesoro
+  PASS [R2-115] la compra suma 2 al stock de grano
+  PASS [R2-116] vender 3 grano en el mercado abierto funciona
+  PASS [R2-117] ingreso de venta: 3 × 10 = 30 oro
+  PASS [R2-118] la venta suma 30 oro al tesoro
+  PASS [R2-119] la venta resta 3 al stock de grano
+  PASS [R2-120] volumen máximo = mercaderes × 5 = 20: 21 se rechaza
+  PASS [R2-121] vender más que el stock se rechaza (insufficient_stock)
+  PASS [R2-122] operar en región ajena se rechaza (foreign_region)
+  PASS [R2-123] bien inexistente se rechaza (invalid_good)
+  PASS [R2-124] cantidad 0 se rechaza (invalid_quantity)
+  PASS [R2-125] ledger: compras de mercado = 20 oro
+  PASS [R2-126] ledger: ventas de mercado = 30 oro
+  PASS [R2-127] precio de caballos en el mercado de Francia = 60 oro
+
+=== R2 TEST: C3 · asignar oficios: solo regiones propias, coste PG y efecto en producción ===
+  PASS [R2-128] Borgoña antes: artesanía sin oro de comercio
+  PASS [R2-129] asignar agricultura a Borgoña funciona
+  PASS [R2-130] asignar oficio consume 1 PG (38→37)
+  PASS [R2-131] el oficio de Borgoña queda en agriculture
+  PASS [R2-132] gating por región: economy_jobs:region_borgona marcado
+  PASS [R2-133] producción de Borgoña tras asignar agricultura (bosque/cfb, granero +25 %)
+  PASS [R2-134] segunda asignación en la misma región y trimestre se rechaza por gating
+  PASS [R2-135] el rechazo por gating no gasta PG
+  PASS [R2-136] reasignar una región de facción ajena se rechaza (foreign_region)
+  PASS [R2-137] el rechazo en región ajena no gasta PG
+  PASS [R2-138] la región ajena conserva su oficio original
+  PASS [R2-139] asignar el mismo oficio actual se rechaza (same_craft)
+  PASS [R2-140] oficio inexistente se rechaza (invalid_craft)
+  PASS [R2-141] los rechazos no consumen PG
+  PASS [R2-142] asignar artesanía a Flandes funciona en el mismo trimestre
+  PASS [R2-143] cada región propia consume su propio PG (37→36)
+
+=== R2 TEST: C2 · función de mejor comercio y estimación de expedición ===
+  PASS [R2-144] mejor comercio Isla de Francia → El Cairo calculable
+  PASS [R2-145] mejor bien hacia El Cairo: especias
+  PASS [R2-146] beneficio esperado hacia El Cairo = 810 oro
+  PASS [R2-147] riesgo hacia El Cairo = 0,22
+  PASS [R2-148] get_best_trade rechaza destino inexistente
+  PASS [R2-149] un camino en origen reduce el riesgo un 20 % (0,20→0,16)
+  PASS [R2-150] caminos en origen y destino aplican ambos factores (0,16×0,8=0,128)
+
+=== R2 TEST: C3/C4 · trimestre completo: mercado + producción + mantenimiento + boletín + eventos ===
+  PASS [R2-151] abrir mercado en el trimestre
+  PASS [R2-152] comprar grano antes de cerrar el trimestre
+  PASS [R2-153] vender grano antes de cerrar el trimestre
+  PASS [R2-154] end_turn devuelve boletín
+  PASS [R2-155] el boletín incluye economy_result
+  PASS [R2-156] boletín conserva 5 categorías
+  PASS [R2-157] títulos de las 5 categorías del boletín R2
+  PASS [R2-158] «Ingresos y gastos» muestra la producción real de bienes
+  PASS [R2-159] «Ingresos y gastos» muestra el oro de comercio (18)
+  PASS [R2-160] «Ingresos y gastos» desglosa compras y ventas de mercado
+  PASS [R2-161] «Ingresos y gastos» descuenta salarios/mantenimiento (134)
+  PASS [R2-162] «Ingresos y gastos» incluye construcción
+  PASS [R2-163] «Ingresos y gastos» incluye resultado y tesoro
+  PASS [R2-164] un evento económico por trimestre
+  PASS [R2-165] evento económico válido del catálogo RNG
+  PASS [R2-166] «Eventos» del boletín contiene el evento del trimestre
+  PASS [R2-167] el texto del evento no está vacío
+  PASS [R2-168] event_log registra el evento
+  PASS [R2-169] producción total: seda +2
+  PASS [R2-170] producción total: especias +1
+  PASS [R2-171] producción total: grano +37
+  PASS [R2-172] cada bien producido se suma al stock de Francia
+  PASS [R2-173] tesoro = tesoro inicial del trimestre (8000) + resultado del ledger
+  PASS [R2-174] mantenimiento del trimestre = 134 oro
+  PASS [R2-175] oro de comercio de producción = 18
+  PASS [R2-176] autosave tras resolver el trimestre
+  PASS [R2-177] begin_turn limpia el gating tras el trimestre
+  PASS [R2-178] los PG se renuevan al trimestre siguiente
+  PASS [R2-179] el ledger se reinicia para el trimestre nuevo
+
+=== R2 TEST: C3/C4 · expedición guiada en 3 pasos y resolución a los N=2 trimestres ===
+  PASS [R2-180] estimación de expedición con 2 mercaderes y 500 oro
+  PASS [R2-181] mejor bien para 2 mercaderes/500 oro: caballos
+  PASS [R2-182] unidades estimadas = 8
+  PASS [R2-183] capital usado estimado = 480 oro
+  PASS [R2-184] beneficio esperado = 151 oro
+  PASS [R2-185] enviar expedición funciona
+  PASS [R2-186] enviar expedición consume 2 PG (38→36)
+  PASS [R2-187] el capital usado (480) se descuenta del tesoro
+  PASS [R2-188] gating economy_expedition marcado
+  PASS [R2-189] 2 mercaderes quedan reservados (4→2 disponibles)
+  PASS [R2-190] 1 expedición activa
+  PASS [R2-191] return_turn = turno actual (0) + 2
+  PASS [R2-192] retorno indicado: Otoño 1337
+  PASS [R2-193] segunda expedición en el mismo trimestre rechazada por gating
+  PASS [R2-194] el rechazo no reserva mercaderes adicionales
+  PASS [R2-195] tras Q1 la expedición sigue activa (no resuelve aún)
+  PASS [R2-196] expedición activa tras Q1
+  PASS [R2-197] tras Q2 la expedición sigue activa
+  PASS [R2-198] expedición activa tras Q2
+  PASS [R2-199] tras Q3 (N=2) la expedición se resuelve
+  PASS [R2-200] no quedan expediciones activas
+  PASS [R2-201] los 2 mercaderes quedan libres al retorno
+  PASS [R2-202] resultado de expedición en {oro, mercancías, pérdida}
+  PASS [R2-203] retorno en oro: tesoro incrementado
+  PASS [R2-204] ledger de Q3: retornos de expedición = oro devuelto
+  PASS [R2-205] el boletín de Q3 muestra capital −0 y el retorno de la expedición
+  PASS [R2-206] gating de expedición limpio para el trimestre siguiente
+
+=== R2 TEST: C3 · construir: coste oro+PG, cola visible, gating y efecto al terminar ===
+  PASS [R2-207] construir en región ajena se rechaza (foreign_region)
+  PASS [R2-208] mejora ya construida se rechaza (already_built)
+  PASS [R2-209] mejora fuera de R2 se rechaza (invalid_improvement)
+  PASS [R2-210] oro insuficiente se rechaza (insufficient_gold)
+  PASS [R2-211] los rechazos de construcción no consumen PG
+  PASS [R2-212] Borgoña antes de talleres: madera 10
+  PASS [R2-213] iniciar talleres en Borgoña funciona
+  PASS [R2-214] construir talleres consume 3 PG (38→35)
+  PASS [R2-215] construir talleres descuenta 500 oro
+  PASS [R2-216] la cola de obra de Borgoña tiene 1 entrada
+  PASS [R2-217] talleres: 3 trimestres de obra
+  PASS [R2-218] la mejora aún no está activa mientras está en cola
+  PASS [R2-219] repetir la misma mejora en cola se rechaza (in_queue)
+  PASS [R2-220] el rechazo in_queue no gasta PG
+  PASS [R2-221] ledger: construcción = 500 oro en el trimestre
+  PASS [R2-222] tras Q1 quedan 2 trimestres de talleres
+  PASS [R2-223] tras Q1 talleres aún no está activo
+  PASS [R2-224] Q1: madera de Borgoña sigue en 10 (sin talleres)
+  PASS [R2-225] tras Q2 queda 1 trimestre de talleres
+  PASS [R2-226] Q2: madera sigue en 10 (obra sin terminar)
+  PASS [R2-227] tras Q3 la cola de talleres queda vacía
+  PASS [R2-228] tras Q3 talleres pasa a edificios construidos
+  FAIL [R2-229] Q3 informa 1 obra terminada — esperado=1 actual=14
+  FAIL [R2-230] obra terminada: workshops — esperado=workshops actual=granary
+  PASS [R2-231] Q3: madera pasa a 12 con talleres activos (9,9×1,25=12,375→12)
+  PASS [R2-232] Q3: hierro pasa a 3 (2×1,25=2,5→3)
+  PASS [R2-233] Q3: pieles pasa a 6 (5×1,25=6,25→6)
+  FAIL [R2-234] el boletín de Q3 anuncia la obra terminada con el nombre de la región
+
+=== R2 TEST: C8 · facciones IA: economía mínima automática (producen y comercian) ===
+  PASS [R2-235] hay al menos 10 facciones IA con regiones
+  PASS [R2-236] el reporte de IA cubre todas las facciones con regiones
+  PASS [R2-237] tras 6 trimestres al menos 3 facciones IA cambian su tesoro
+  PASS [R2-238] tras 6 trimestres al menos 3 facciones IA cambian su stock
+  PASS [R2-239] la IA no cambia la facción jugadora
+  PASS [R2-240] la IA paga mantenimiento según sus regiones/edificios
+  PASS [R2-241] la IA produce bienes y/o oro con la misma función
+  PASS [R2-242] tesoro inicial de Inglaterra = 9000
+  PASS [R2-243] la economía IA es determinista: dos partidas con la misma semilla dan los mismos tesoros
+
+=== R2 TEST: C5 · RNG persistido, save v2, secuencia idéntica tras save→load ===
+  PASS [R2-244] SAVE_VERSION = 4 (R4)
+  PASS [R2-245] nueva partida inicializa rng_state
+  PASS [R2-246] rng_position avanza con eventos/expediciones (pos=3)
+  PASS [R2-247] guardar partida con RNG y economía
+  PASS [R2-248] cabecera del save nuevo: versión 4 (R4)
+  PASS [R2-249] cargar el save v2
+  PASS [R2-250] roundtrip save→load del estado R2: hash canónico idéntico
+  PASS [R2-251] load restaura rng_state exacto
+  PASS [R2-252] load restaura rng_position exacto
+  PASS [R2-253] save cargado en el trimestre esperado (Invierno 1337)
+  PASS [R2-254] estado restaurado en Invierno 1337 con HUD coherente con el tesoro
+  PASS [R2-255] continuar tras cargar reproduce la misma secuencia de eventos que sin cargar
+  PASS [R2-256] hash final idéntico: cargar y continuar = no cargar
+  PASS [R2-257] event_log acumula 7 eventos tras 3+4 trimestres
+  PASS [R2-258] el event_log sobrevive al save→load
+  PASS [R2-259] rng_float reproduce la misma secuencia tras recargar
+
+=== R2 TEST: C5 · migración v1→v2 con un save v1 real archivado de gk2f-r1 (cabecera 1, sin campos R2) ===
+  PASS [R2-260] fixture de save v1 real archivado (generado con el tag gk2f-r1)
+  PASS [R2-261] el fixture v1 real declara cabecera versión 1
+  PASS [R2-262] puede escribirse el fixture de save v1 real
+  PASS [R2-263] el save v1 real aparece listado con versión 1
+  PASS [R2-264] un save v1 real carga en R2
+  PASS [R2-265] save v1 sin campaign_id → camino de muestra R1
+  PASS [R2-266] save v1 no se convierte en campaña TSB-2
+  PASS [R2-267] save v1: RNG re-sembrado con la semilla 777
+  PASS [R2-268] save v1: rng_position inicial = 0
+  PASS [R2-269] save v1: economy.stock inicializado por defaults
+  PASS [R2-270] save v1: stock inicial de 12 unidades por bien para la facción jugadora
+  PASS [R2-271] save v1: regiones propias reciben oficio, edificios y cola por defecto
+  PASS [R2-272] save v1: el trimestre guardado se conserva
+  PASS [R2-273] save v1: el tesoro guardado se conserva
+
+=== R2 TEST: C5/C3 · partida de muestra R1 / save v1: Economía deshabilitada, sin gasto de PG ni oro ===
+  PASS [R2-274] la partida de muestra R1 no es campaña TSB-2
+  PASS [R2-275] muestra R1: abrir mercado se rechaza con campaign_only
+  PASS [R2-276] muestra R1: asignar oficio se rechaza con campaign_only
+  PASS [R2-277] muestra R1: enviar expedición se rechaza con campaign_only
+  PASS [R2-278] muestra R1: construir se rechaza con campaign_only
+  PASS [R2-279] muestra R1: ninguna acción de Economía gasta PG
+  PASS [R2-280] muestra R1: ninguna acción de Economía gasta oro
+  PASS [R2-281] muestra R1: no se reasigna el oficio
+  PASS [R2-282] muestra R1: no se encola ninguna obra
+
+=== R2 TEST: C6/C10 · arte original OMG: 14 assets, manifiesto, aprobación y uso en UI ===
+  PASS [R2-283] content/tsb/art/manifest.json existe
+  PASS [R2-284] manifiesto de arte válido contra art_manifest.schema.json
+  PASS [R2-285] manifiesto con 14 assets aprobados de R2 (+ 140 court_portrait del encargo de arte)
+  PASS [R2-286] sin assets rechazados en R2
+  PASS [R2-287] reparto de assets: 12 íconos + 1 fondo + 1 retrato
+  PASS [R2-288] lotes aprobados a=12, b=1, c=1
+  PASS [R2-289] los 14 assets de R2 están aprobados y firmados como «OMG generado»
+  PASS [R2-290] todos los assets OMG usan el modelo aprobado openrouter/openai/gpt-image-2.5-flare
+  PASS [R2-291] los archivos de arte OMG existen en content/tsb/art/
+  PASS [R2-292] el SHA-256 de los archivos de arte OMG coincide con el manifiesto
+  PASS [R2-293] dimensiones de los archivos de arte OMG coinciden con el manifiesto
+  PASS [R2-294] prompts completos y sin referencias a Koei/GK2/franquicias
+  PASS [R2-295] los 12 íconos cubren exactamente los 12 bienes del content pack
+  PASS [R2-296] fondo de mercado final: 1920×1080
+  PASS [R2-297] ícono de bien: 1024×1024
+  PASS [R2-298] retrato del Consejero: 1024×1024
+  PASS [R2-299] art_previews/ conserva prompts.json y approval.json con aprobado=true para los 3 lotes
+  PASS [R2-300] los previews de los 3 lotes están archivados en docs/qa/evidence/r2/art_previews/
+  PASS [R2-301] la pantalla de mercado referencia el fondo y los íconos OMG
+  PASS [R2-302] el boletín integra los íconos OMG de producción
+  PASS [R2-303] el Consejero de economía integra su retrato OMG
+
+=== R2 TEST: C10 · reglas inmutables (comprobaciones automatizables) ===
+  PASS [R2-304] REA_GK2_report.md no está en la raíz del repo
+  PASS [R2-305] REA_GK2_report.md no está en docs/
+  PASS [R2-306] Militar, Familia y Diplomacia conservan sus fases R3/R4 en council_actions.json
+  PASS [R2-307] facciones 1402/1453 no están activas en la campaña 1337
+  PASS [R2-308] skill de proyecto gk2f-godot-harness presente
+
+=== R2 HARNESS SUMMARY ===
+PASS=304 FAIL=4
+FAILED: [R2-055] IMPORT_MANIFEST.md contiene el SHA-256 actual de los 6 datasets
+FAILED: [R2-229] Q3 informa 1 obra terminada — esperado=1 actual=14
+FAILED: [R2-230] obra terminada: workshops — esperado=workshops actual=granary
+FAILED: [R2-234] el boletín de Q3 anuncia la obra terminada con el nombre de la región
+R2_HARNESS_FAILED

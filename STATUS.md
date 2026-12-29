@@ -1,6 +1,23 @@
 # Estado del proyecto GK2F
 
-**Última actualización:** 2026-12-29 (America/Mexico_City, UTC−06:00).
+**Última actualización:** 2026-12-29 (America/Mexico_City).
+
+## Fase actual — R5: CERRADA
+
+**Fase R5 — Intro cinemática integrada (textos desde Godot, skip, OGV Theora por limitación MP4 de Godot 4.7.2), IA estratégica (100 años: 68 guerras, 465 paces, 151 alianzas anti-líder, 292 cambios de dueño; 14/14 con guerra y tratado en 25 años), calibración económica (bandas y5/y50/y100), N3 refinado (río/puentes/BFS/spawns), efectos GK2 (marcha N2, iconos de ejército, humo N3; FPS sin caída), D-097 conquista total con `CONQUERED_VASSALS="liberar"` conmutable, save v5 con migración v4: CERRADA.**
+
+| Criterio | Resultado |
+|---|---|
+| §2 Intro | PASS — UI smoke R5 240/0, 7 capturas; `intro_final.mp4` máster + `intro_final.ogv` derivado; textos `intro.*` en es.json, ventanas exactas, skip tecla/clic |
+| §3 IA estratégica | PASS — `run_r5_tests.gd` 191/0; simulación ai_only 100 años determinista (hash c901fed8…), 68 guerras, 465 paces, 151 alianzas, 292 cambios de dueño; 14/14 con guerra y tratado ≤25 años |
+| §4 N3/calibración | PASS — malla 4×3 río/puentes, BFS, spawns; tesoros y5 ≥5546, y50 12588–24900 (≤25 %), y100 12569–31697 (≤25 %) |
+| §5 Efectos GK2 | PASS — QA visual 98/0, 5 capturas; marcha, iconos y humo visibles; FPS 392.91 → 474.64 (sin caída) |
+| §6 D-097 | PASS — conquista Escocia: ejércitos/guerras/tratados disueltos, vasalla Polonia liberada, +80 prestigio, crónica, no fantasma; conmutador a transferir |
+| §7 Regresión/cierre | PASS — R5 191/0; R1 194/0; R2 308/0; R3 412/0; R4 553/0; UI smoke R4 508/0/31; TSB 6053/0 cambios; save v5 con migración v4; tag `gk2f-r5` |
+
+**Entregables R5:** [reporte QA R5](docs/qa/r5_report.md), [evidencia R5](docs/qa/evidence/r5/), `tests/run_r5_tests.gd`, `ui/screens/intro_screen.gd`, `content/tsb/art/video/intro/intro_final.{{mp4,ogv}}`, backend en `autoload/`, efectos en `ui/r5_*.gd`, [decisiones](docs/decisions.md), [README](README.md), [STATUS](STATUS.md), tag **`gk2f-r5`**.
+
+**Baseline R5:** `613008d` + tag `gk2f-r4-art`; arte de intro aterrizado en `b0d5f2c`.
 
 ## Fase actual — R4: CERRADA
 

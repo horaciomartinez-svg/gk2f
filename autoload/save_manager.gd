@@ -2,7 +2,11 @@ class_name SaveManager
 extends Node
 ## Guardado JSON versionado en user://saves/ (autoload `Save`).
 
-const SAVE_VERSION := 4
+## R5: v5 añade al estado `ai_only` (modo sin jugador) y, en diplomacia,
+## `eliminated` (facciones eliminadas por conquista total, D-097), además de
+## `military.ai_year`/`military.conquest_log`. `from_dict`/`_ensure_*` dan
+## defaults a los saves v4/v3/v2/v1/v0 (sin esos campos) sin ruptura.
+const SAVE_VERSION := 5
 const SAVE_DIR := "user://saves"
 
 

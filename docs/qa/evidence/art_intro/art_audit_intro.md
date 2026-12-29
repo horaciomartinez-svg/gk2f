@@ -3,6 +3,8 @@
 **Fecha:** 2026-12-29 (America/Mexico_City). **Base:** commit `613008de80d066d45ed08618842a9d69e2ddcf2b` (`main`, tras el encargo de retratos de corte). **Encargo:** `docs/gdd/prompt_DSH_GK2F_intro_cinematica_v1.md` (v1.4).
 **Estado:** **GENERADO Y VERIFICADO — PENDIENTE DE PREVIEW/APROBACIÓN DEL USUARIO.** `video_intro.approved: false`. No se hizo commit ni tag de este encargo; no se tocó código del juego, UI ni TSB; no se implementó la integración Godot (§8 es referencia).
 
+> **Actualización R5 (2026-12-29):** la intro ya está integrada en Godot con un derivado `intro_final.ogv` (Theora/Vorbis) porque Godot 4.7.2 solo reproduce `VideoStreamTheora`; los textos de acto se superponen desde `es.json` (`intro.*`), con skip, hint y flujo intro → menú principal. `video_intro.approved` **sigue en `false`** (preview del usuario aún pendiente): la integración es provisional y no implica aprobación. Detalle completo en **§11**.
+
 ## 1. Decisión y alcance
 
 - **Objetivo:** intro de la Guerra de los Cien Años en **3 videos de 8 s** (actos «Las Dos Coronas», «Acero y Ceniza», «El Llamado del Destino») + secuencia completa con fundidos. Pipeline: keyframes (imagen) → animación (video imagen-a-video) → post-producción ffmpeg.
@@ -115,3 +117,58 @@
 ## 10. Evidencias
 
 `docs/qa/evidence/art_intro/`: `art_audit_intro.md`, `verification_intro.json`, `ffprobe_qa.json`, `cost.json`, `takes_state.json`, `prompts.json`, `c10_tsb_integrity_intro.txt`, `harnesses/r1..r4.log`, `previews/` (hojas de revisión por acto y hoja de tomas seleccionadas). Copias de trabajo (fuera del repo): `C:\Proyectos\gk2f_r5_evidence\art_intro\` (keyframes 1K crudos, 9 tomas crudas, prompts, estado de jobs, scripts).
+
+## 11. Integración R5 en Godot (2026-12-29) — desviación técnica y evidencias
+
+> Esta sección documenta la integración posterior (encargo R5, `docs/gdd/prompt_DSH_GK2F_R5_v1.md` §2 y §8). El estado de aprobación **no cambia**: `video_intro.approved: false` y los 12 assets de `video_intro.assets` con `approved: false`; el usuario aún no ha confirmado el preview. Los §§1–10 describen el encargo de arte original (10 assets, sin integración); §11 añade la capa de integración.
+
+### 11.1 Desviación técnica: Godot 4.7.2 no reproduce MP4 → derivado `intro_final.ogv`
+
+- **Comprobación** (`docs/qa/evidence/r5/godot_video_capabilities_probe.log`, sonda `tests/_r5_probe.gd`): `ClassDB.get_inheriters_from_class("VideoStream")` devuelve solo `["VideoStreamTheora"]`; `VideoStreamMP4=false`, `VideoStreamWebm=false`; `load("res://content/tsb/art/video/intro/intro_final.mp4")` devuelve `null` con `ERROR: No loader found for resource: ... (expected type: unknown)`.
+- **Decisión:** se conserva `intro_final.mp4` como **máster** (sin re-encode) y se crea el derivado reproducible `intro_final.ogv` (Ogg Theora + Vorbis), que es el que carga `VideoStreamPlayer` (`VideoStreamTheora`). `load()` del `.ogv` devuelve `VideoStreamTheora` y reproduce en Godot 4.7.2 (GUI Windows/WASAPI y headless); el `VideoStreamPlayer` expone 23.208333 s.
+- **Máster (`intro_final.mp4`):** 854×480, 24 fps, 23.208333 s, 557 frames, H.264 (yuv420p) + AAC estéreo 96 kHz, 5 118 312 bytes, sha256 `787087752e3c211f7ccb44bc40288dc602dfac3db97ca79e8dc259b90df9b42b` (coincide con el recibido; copiado tal cual a `content/tsb/art/video/intro/intro_final.mp4`).
+- **Derivado (`intro_final.ogv`):** Ogg Theora (yuv420p) + Vorbis estéreo 96 kHz, 854×480, 24 fps, 557 frames, 23.208333 s, 8 868 125 bytes, sha256 `3de2c55b0983b6a343a42a5e1f0a1bfeafee5d2b22a59b109605d6673c466918`.
+- **Comando de transcode** (ffmpeg 9.0.2-full_build; `-q:v 7 -g 48` y `-q:a 5 -ac 2`):
+  ```
+  ffmpeg -hide_banner -y -i intro_final.mp4 -map 0:v:0 -map 0:a:0 \
+    -c:v libtheora -q:v 7 -vf "scale=854:480" -r 24 -g 48 \
+    -c:a libvorbis -q:a 5 -ac 2 intro_final.ogv
+  ```
+- **Audio audible y fades:** `ebur128` del `.ogv` = **−14.9 LUFS** integrado, LRA 7.6 LU, true peak **−1.2 dBFS**; el máster da −14.9 LUFS / −1.4 dBFS (misma música, fades y nivel; `docs/qa/evidence/r5/intro_audio_loudness.txt`). La curva ebur128 muestra el fade-in (arranque desde ~−41 dBFS hasta el nivel pleno hacia 1.8 s) y el fade-out final (caída a ~−43 dBFS en 23.2 s). El .ogv lleva 2 canales Vorbis (no silencio). No se re-encodea el vídeo del máster; el .ogv es un transcode completo (vídeo+audio) del máster.
+- **Provisionalidad de la música:** el máster lleva la Cantiga de Santa María nº100 «Santa Maria, strela do Dia» (Alfonso X el Sabio, s. XIII; interpretación de Magdalen Kadel, dominio público vía Wikimedia Commons; normalizada a −14 LUFS con fades 0.5 s/2 s). Cuando el usuario aporte una de las 6 pistas CC0 se hará **re-mux** del audio sobre el vídeo del máster (sin re-encode de vídeo) y se regenerará el `.ogv`; `approved` sigue en `false`. Constancia en `manifest.video_intro.assets[intro_final].parameters.music.status` y `intro_playable.parameters.godot_compat`.
+
+### 11.2 Manifest y schema
+
+- `content/tsb/art/manifest.json` → `video_intro.assets` pasa de 10 a **12** entradas; se añaden:
+  - **`intro_final`** (kind `intro_final`, `path: video/intro/intro_final.mp4`, `duration_s: 23.208333`, `fps: 24`, 854×480, sha256/bytes del máster, `approved: false`). `parameters.music` documenta título, atribución, intérprete, licencia (dominio público vía Wikimedia Commons), normalización (−14 LUFS, fades 0.5 s/2 s) y estado provisional (re-mux con pista CC0 cuando el usuario la aporte; vídeo sin re-encode). `parameters.godot_note` remite al derivado `.ogv` por la limitación de Godot 4.7.2.
+  - **`intro_playable`** (kind `intro_playable`, `path: video/intro/intro_final.ogv`, `duration_s: 23.208333`, `fps: 24`, 854×480, sha256/bytes del derivado, `approved: false`). `parameters.transcode` incluye contenedor/códecs/calidades/comando; `parameters.godot_compat` documenta la desviación (solo `VideoStreamTheora`, sin `VideoStreamMP4`; `load()` del `.mp4` = null); `derived_from_sha256` = sha del máster.
+- `approval_note` de `video_intro`: la integración R5 es provisional y no implica aprobación; todo sigue `approved: false` hasta que el usuario confirme el preview.
+- `content/tsb/schema/art_manifest.schema.json` (bloque `video_intro.assets`): `maxItems` 10→**12** (`minItems` sigue 10); enum de `kind` += `intro_final`, `intro_playable`; patrón de `path` += `intro_final\.mp4|intro_final\.ogv`. Resto de `required` sin cambios: los dos assets nuevos cumplen todos los campos obligatorios.
+- **Sin roturas:** `manifest.assets` sigue con **154** entradas y `manifest.transferred` con **264**; validación con el validador del proyecto (`tests/r2/schema_validator.gd`): **0 errores** (`docs/qa/evidence/r5/intro_manifest_schema_check.log`: `video_intro.assets=12`, `approved=false`, `manifest.assets=154`, `transferred=264`). Los 12 assets de `video_intro` siguen `approved: false`.
+
+### 11.3 UI y flujo de arranque
+
+- **`ui/screens/intro_screen.gd`** (nuevo; `extends BaseScreen`), registrado en `UIManager.SCREEN_PATHS["intro"]`. `UIManager.attach()` navega a `intro` antes que a `main_menu` (`intro_enabled = true` por defecto). Al terminar el vídeo (señal `finished` de `VideoStreamPlayer`; fallback de seguridad a duración + 0.4 s si la señal no llegara) o al saltar → `go_to("main_menu")`.
+- **Reproducción:** `VideoStreamPlayer` (`IntroVideo`) con `intro_final.ogv`, `loop = false`, `expand = true`, `autoplay = false` + `play()` en `_ready()`, `volume_db = 0`; el reloj de la secuencia sigue la posición del vídeo (`get_stream_position()`, sin retroceder).
+- **Skip:** cualquier tecla (sin eco), clic/botón de ratón o botón de mando → `main_menu` (`_input` + `accept_event()`). El skip es idempotente (`_finished`).
+- **Hint:** «Pulsa cualquier tecla para continuar» (desde `es.json` → `intro.hint`), visible a partir de **1.0 s** de reproducción, arriba a la derecha con outline oscuro; no solapa la banda ni el texto (comprobado por rects en el smoke).
+- **Textos desde Godot (no quemados):** viven en `content/tsb/text/es.json` → nueva sección `sections.intro` con `act_1`, `act_2`, `act_3`, `hint` (UTF-8, JSON válido); `intro_screen.gd` los lee de ahí. `Label` `IntroCaption` con `SystemFont` (`font_names = ["Liberation Serif", "Georgia", "serif"]`, `allow_system_fallback = true`; en este Windows no hay Liberation Serif → fallback Georgia), 36 px, color **#C9A227**, centrado sobre `IntroBand` (ColorRect negro **alpha 0.4**, 172 px, anclado abajo a todo el ancho).
+- **Ventanas exactas** (segundos, **inclusivas en ambos extremos**; la comparación se hace en milisegundos enteros para evitar el redondeo float32 de `Vector2`):
+  | Ventana (s) | Clave es.json | Texto (exacto) |
+  |---|---|---|
+  | 0.80 – 7.00 | `intro.act_1` | 1337 — Por la corona de Francia, dos reinos entran en guerra. |
+  | 8.80 – 14.80 | `intro.act_2` | 1346–1351 — En Crécy cae la caballería; la peste diezma ambos reinos. |
+  | 16.80 – 22.40 | `intro.act_3` | Dos coronas exhaustas... un soberano se alza a forjar su destino. |
+- **API observable para tests:** `get_elapsed()`, `get_active_text()`, `get_active_window()`, `get_hint_visible()`, `get_duration()`, `is_finished()`, `get_finish_reason()` (`"video_finished"` / `"skip"` / `"timeout_fallback"`), `get_finish_count()`, `get_video_player()`, `skip()`, `force_elapsed(s)` (congela el reloj y desactiva el fin automático mientras esté forzado) y `clear_forced_elapsed()`.
+- **Tests antiguos:** los smokes de UI R1–R4 (que validan `main_menu` como pantalla inicial) fijan `_ui.intro_enabled = false` antes de instanciar `scenes/main.tscn` (una línea por archivo, sin relajar aserciones). Los harnesses headless R1–R4 no instancian `main.tscn` y no se ven afectados.
+
+### 11.4 Verificación
+
+- **UI smoke R5** (`tests/ui_smoke_r5.gd` + `.tscn`, GUI Windows/WASAPI, SubViewport 1920×1080): **240 PASS / 0 FAIL, 7 capturas**, **sin `ERROR` ni `WARNING`** en el log; fin natural por señal `finished` a los **23.16 s**; skip con ESC, con letra A, con clic izquierdo y fin natural → `main_menu`; hint real a los ~1.06 s; textos y ventanas exactos en 0.79/0.80/0.99/1.00/7.00/7.01/8.79/8.80/14.80/14.81/16.79/16.80/22.40/22.41 s. Log `docs/qa/evidence/r5/ui_smoke_r5.log`; capturas `r5_intro_texto1.png`, `r5_intro_texto2.png`, `r5_intro_texto3.png`, `r5_intro_sin_texto.png`, `r5_main_menu_tras_skip.png`, `r5_main_menu_tras_click.png`, `r5_main_menu_tras_fin.png`; `ui_smoke_r5_manifest.json` y `ui_smoke_r5_SHA256SUMS`.
+- **Repetición en copia aislada** (`b0d5f2c` + solo los cambios de intro, sin ediciones concurrentes de otros agentes): UI smoke R5 **240/0** (`intro_isolated_ui_smoke_r5.log`); UI smoke R4 **508/0, 31 capturas** con el opt-out (`intro_isolated_ui_smoke_r4.log`, `GK2F_R4_UI_SMOKE_OK`). El smoke R1 legado (`tests/ui_smoke.tscn`) arranca en `main_menu` con el opt-out (aserción de pantalla inicial OK), pero el resto de sus aserciones de mapa/HUD/save fallan de forma no determinista ya en el baseline (161–162/240, ajenas a la intro; no se relajó nada).
+- **Harnesses R1–R4:** en la copia aislada `b0d5f2c` + solo intro: **R1 194/0 · R2 308/0 · R3 412/0 · R4 553/0** (`intro_isolated_r1..r4.log`; `HARNESS_OK`). En el árbol compartido, en el momento de esta verificación (con otros agentes editando R5 en paralelo): R1 **194/0** y R4 **553/0**; R2 **304/4** y R3 **410/2** por cambios concurrentes ajenos a la intro en `autoload/economy_system.gd`, `autoload/diplomacy_system.gd`, `autoload/military_system.gd`, `autoload/turn_engine.gd` y `content/tsb/data/*.json` (fallos R2-055/229/230/234 y R3-140/142; logs `intro_harness_r*.log`). La copia aislada demuestra que los cambios de intro **no alteran** los conteos 194/308/412/553.
+- **Otras evidencias en `docs/qa/evidence/r5/`:** `godot_video_capabilities_probe.log` (VideoStreamTheora sí; VideoStreamMP4 no; load mp4 = null), `intro_final_ogv_ffprobe.json`, `intro_final_mp4_ffprobe.json`, `intro_audio_loudness.txt`, `intro_manifest_schema_check.log`, `intro_evidence.md` (resumen), logs de harnesses aislados/compartidos.
+
+### 11.5 Archivos tocados (R5, solo intro)
+
+`ui/screens/intro_screen.gd` (nuevo) · `autoload/ui_manager.gd` (`SCREEN_PATHS["intro"]`, `intro_enabled`, `attach()`) · `content/tsb/text/es.json` (sección `intro`) · `content/tsb/art/manifest.json` (solo `video_intro`: 2 assets + `approval_note`) · `content/tsb/schema/art_manifest.schema.json` (solo `video_intro.assets`) · `tests/ui_smoke_r5.gd` y `tests/ui_smoke_r5.tscn` (nuevos) · `tests/ui_smoke.gd`, `tests/ui_smoke_r2.gd`, `tests/ui_smoke_r3.gd`, `tests/ui_smoke_r4.gd` (opt-out `intro_enabled = false`) · `content/tsb/art/video/intro/intro_final.mp4` (copia del máster recibido) · `content/tsb/art/video/intro/intro_final.ogv` (derivado nuevo) · `content/tsb/art/video/intro/intro_final.ogv.uid` (sidecar generado por Godot) · `docs/qa/evidence/r5/**` y esta sección de `docs/qa/evidence/art_intro/art_audit_intro.md`. **Sin commit ni tag.**

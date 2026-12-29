@@ -681,8 +681,14 @@
         "max_armies",
         "max_units_per_army",
         "attack_min_turn",
-        "attack_ratio",
-        "defense_ratio",
+        "at_war_ratio",
+        "declare_ratio_agresiva",
+        "declare_ratio_equilibrada",
+        "declare_ratio_defensiva",
+        "weak_neighbor_ratio",
+        "max_new_wars_per_year",
+        "max_new_wars_per_year_aggressive",
+        "max_attacks_per_quarter",
         "move_gold_reserve"
       ],
       "properties": {
@@ -699,7 +705,26 @@
           "minimum": 0,
           "maximum": 10
         },
+        "recruit_max_war": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "recruit_max_rich": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "rich_treasury": {
+          "type": "integer",
+          "minimum": 0
+        },
         "max_armies": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "max_armies_rich": {
           "type": "integer",
           "minimum": 0,
           "maximum": 10
@@ -709,7 +734,81 @@
           "minimum": 1,
           "maximum": 12
         },
+        "max_units_per_army_rich": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "max_units_total": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
         "attack_min_turn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "at_war_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "declare_ratio_agresiva": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "declare_ratio_equilibrada": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "declare_ratio_defensiva": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "weak_neighbor_ratio": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 10
+        },
+        "claim_relation_threshold": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "armies_per_objective": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "max_new_wars_per_year": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "max_new_wars_per_year_aggressive": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "max_attacks_per_quarter": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "max_attacks_per_year": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "max_conquests_per_war": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "move_gold_reserve": {
           "type": "integer",
           "minimum": 0
         },
@@ -722,10 +821,6 @@
           "type": "number",
           "minimum": 0.1,
           "maximum": 10
-        },
-        "move_gold_reserve": {
-          "type": "integer",
-          "minimum": 0
         },
         "note": {
           "type": "string"
@@ -777,6 +872,31 @@
     },
     "tactical_grid_note": {
       "type": "string"
+    },
+    "conquest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conquered_vassals",
+        "prestige_gain"
+      ],
+      "properties": {
+        "conquered_vassals": {
+          "type": "string",
+          "enum": [
+            "liberar",
+            "transferir"
+          ]
+        },
+        "prestige_gain": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "note": {
+          "type": "string"
+        }
+      }
     }
   }
 }

@@ -8164,7 +8164,7 @@
     "campaign_id": "dos_coronas_1337",
     "title": "Intro cinemática — Las Dos Coronas (1337)",
     "approved": false,
-    "approval_note": "Pendiente de preview del usuario (aprobación por preview, mismo flujo que retratos y música CC0). No cablear en Godot hasta aprobación.",
+    "approval_note": "Pendiente de preview del usuario (aprobación por preview, mismo flujo que retratos y música CC0). La integración R5 en Godot es provisional y no implica aprobación: todos los assets siguen con approved:false hasta que el usuario confirme el preview.",
     "created_utc": "2026-12-29T21:38:51Z",
     "pipeline": {
       "keyframes": {
@@ -8532,6 +8532,92 @@
         "created_utc": "2026-12-29T21:38:51Z",
         "author": "DSH (ffmpeg)",
         "originality": "Obra original generada para GK2F/TSB-2 con OhMyGame/OpenRouter. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      },
+      {
+        "id": "intro_final",
+        "kind": "intro_final",
+        "path": "video/intro/intro_final.mp4",
+        "width": 854,
+        "height": 480,
+        "duration_s": 23.208333,
+        "fps": 24,
+        "sha256": "787087752e3c211f7ccb44bc40288dc602dfac3db97ca79e8dc259b90df9b42b",
+        "bytes": 5118312,
+        "prompt": "Intro cinemática final «Las Dos Coronas»: secuencia de 23.208 s con los tres actos, fundidos de 0.4 s y música incorporada. El video no lleva texto quemado: las líneas de acto se superponen desde Godot (content/tsb/text/es.json, sección intro.*).",
+        "tool": "ffmpeg (mux de audio H.264+AAC; máster final recibido y copiado tal cual)",
+        "model": "google/veo-3.1-lite (video) + Cantiga de Santa María nº100 (música, dominio público)",
+        "parameters": {
+          "video": {
+            "codec": "h264",
+            "pix_fmt": "yuv420p",
+            "width": 854,
+            "height": 480,
+            "fps": 24,
+            "frames": 557,
+            "faststart": true,
+            "audio_streams": 1
+          },
+          "audio": {
+            "codec": "aac",
+            "sample_rate": 96000,
+            "channels": 2,
+            "mastering": "normalizada a −14 LUFS con fades de 0.5 s (entrada) y 2 s (salida)"
+          },
+          "music": {
+            "title": "Cantiga de Santa María nº100 «Santa Maria, strela do Dia»",
+            "attribution": "Alfonso X el Sabio, s. XIII",
+            "performer": "Magdalen Kadel",
+            "license": "dominio público vía Wikimedia Commons",
+            "normalization": "−14 LUFS; fades 0.5 s / 2 s",
+            "status": "provisional: se reemplazará por re-mux con una de las 6 pistas CC0 cuando el usuario la aporte; el video no se re-encodea"
+          },
+          "text_policy": "sin texto quemado; textos de acto desde Godot (es.json → intro.act_1..3) y hint intro.hint",
+          "godot_note": "Godot 4.7.2 no reproduce MP4 (no existe VideoStreamMP4 y load() del .mp4 devuelve null); este MP4 es el máster. La reproducción usa el derivado intro_playable (intro_final.ogv)."
+        },
+        "created_utc": "2026-12-29T22:25:27Z",
+        "author": "Kimi (montaje y audio) / DSH (copia al repo e integración R5)",
+        "originality": "Obra original generada para GK2F/TSB-2; música de dominio público (Cantiga de Santa María nº100, Alfonso X el Sabio, s. XIII, interpretación de Magdalen Kadel vía Wikimedia Commons). Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
+        "approved": false,
+        "batch": "intro_cinematica"
+      },
+      {
+        "id": "intro_playable",
+        "kind": "intro_playable",
+        "path": "video/intro/intro_final.ogv",
+        "width": 854,
+        "height": 480,
+        "duration_s": 23.208333,
+        "fps": 24,
+        "sha256": "3de2c55b0983b6a343a42a5e1f0a1bfeafee5d2b22a59b109605d6673c466918",
+        "bytes": 8868125,
+        "prompt": "Derivado reproducido por Godot 4.7.2 (VideoStreamPlayer / VideoStreamTheora): transcodificación Theora+Vorbis de intro_final.mp4, 854×480, 24 fps, 23.208 s y audio audible (misma música y fades). El máster MP4 se conserva sin re-encode.",
+        "tool": "ffmpeg 9.0.2-full_build (libtheora + libvorbis)",
+        "model": "N/A (transcode del máster intro_final.mp4)",
+        "parameters": {
+          "purpose": "intro_playable para VideoStreamPlayer (VideoStreamTheora) en Godot 4.7.2",
+          "derived_from": "video/intro/intro_final.mp4",
+          "derived_from_sha256": "787087752e3c211f7ccb44bc40288dc602dfac3db97ca79e8dc259b90df9b42b",
+          "transcode": {
+            "container": "ogg",
+            "video_codec": "theora (libtheora, yuv420p)",
+            "audio_codec": "vorbis (libvorbis, estéreo, 96000 Hz)",
+            "video_quality": "-q:v 7 -g 48",
+            "audio_quality": "-q:a 5 -ac 2",
+            "frames": 557,
+            "command": "ffmpeg -hide_banner -y -i intro_final.mp4 -map 0:v:0 -map 0:a:0 -c:v libtheora -q:v 7 -vf \"scale=854:480\" -r 24 -g 48 -c:a libvorbis -q:a 5 -ac 2 intro_final.ogv"
+          },
+          "godot_compat": {
+            "godot": "4.7.2-stable",
+            "video_stream_class": "VideoStreamTheora",
+            "note": "Godot 4.7.2 solo trae VideoStreamTheora; VideoStreamMP4 no existe y load('res://content/tsb/art/video/intro/intro_final.mp4') devuelve null. Por eso se reproduce este .ogv; el .mp4 se conserva como máster."
+          },
+          "audio_check": "ffmpeg ebur128: ≈ −14.9 LUFS integrado, true peak −1.2 dBFS; Vorbis estéreo de 2 canales"
+        },
+        "created_utc": "2026-12-29T22:25:27Z",
+        "author": "DSH (ffmpeg)",
+        "originality": "Derivado técnico del máster original intro_final (ver intro_final); misma obra original y música de dominio público. Sin referencias a Koei, GK2, franquicias, artistas vivos ni obras protegidas",
         "approved": false,
         "batch": "intro_cinematica"
       }

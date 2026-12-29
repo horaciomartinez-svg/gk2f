@@ -1,0 +1,50 @@
+{
+  "campaign": "dos_coronas_1337 / france / seed 1337",
+  "captured_by": "tests/r5/r5_effects_test.gd (SubViewport 1920x1080 del árbol real de escena y autoloads)",
+  "count": 5,
+  "phase": "R5",
+  "screenshots": [
+    {
+      "bytes": 332781,
+      "description": "Mapa N2: iconos en miniatura de ejército (escudo/estandarte con color de facción + número de unidades + pastilla de hombres) junto a cada región; guarnición como torre. army_1 en Normandía junto a ejércitos de Castilla, HRE e Inglaterra",
+      "file": "r5_mapa_iconos_ejercito.png",
+      "height": 1080,
+      "sha256": "5a708fcdbd566e6cf7c0c3fad00a3530a8026ba4c70ea67fe7d6ce82cd3c254c",
+      "width": 1920
+    },
+    {
+      "bytes": 336906,
+      "description": "Mapa N2: marcha visible al declarar la guerra. Ruta dorada Normandía→Sur de Inglaterra, estandarte de Francia con army_1 y columna de soldados avanzando (progreso 0.31), con anillo de origen y retícula de objetivo",
+      "file": "r5_mapa_marcha.png",
+      "height": 1080,
+      "sha256": "6e638477f8f62c69e15dcede494ad2e7c11be4da0ff4ef3fde365edfc59e66a6",
+      "width": 1920
+    },
+    {
+      "bytes": 333405,
+      "description": "Mapa N2 tras completarse la marcha: la ruta y el estandarte desaparecen; permanecen los iconos de ejército y la región Sur de Inglaterra ya en poder de Francia",
+      "file": "r5_mapa_marcha_fin.png",
+      "height": 1080,
+      "sha256": "9aabd430c2ae4704090b28e0697ee7d4b380b5e97b014dfb2eeef9a7e9fbb921",
+      "width": 1920
+    },
+    {
+      "bytes": 2049729,
+      "description": "Batalla táctica N3 (Norte de Inglaterra): columnas de humo procedural sobre las villas y el puente del tablero 4×3, con unidades, ronda y registro de combate",
+      "file": "r5_n3_humo.png",
+      "height": 1080,
+      "sha256": "be8d0d7daeed2e6930e8758ac90d60e62a42a43197588df3aae236da95826eb9",
+      "width": 1920
+    },
+    {
+      "bytes": 2057995,
+      "description": "Batalla táctica N3 sin humo (comparativa del benchmark): mismo tablero y unidades, capa BattleSmokeOverlay desactivada",
+      "file": "r5_n3_sin_humo.png",
+      "height": 1080,
+      "sha256": "090d2906af318f140cea62ffe484e81f45d84d31455100c78625ddef6d655166",
+      "width": 1920
+    }
+  ],
+  "timestamp_local": "2026-12-29T17:02:09",
+  "timestamp_utc": "2026-12-29T23:02:09Z"
+}

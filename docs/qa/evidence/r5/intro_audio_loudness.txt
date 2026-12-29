@@ -1,0 +1,28 @@
+== intro_final.ogv ==
+  Integrated loudness:
+    I:         -14.9 LUFS
+    Threshold: -25.9 LUFS
+  Loudness range:
+    LRA:         7.6 LU
+    Threshold: -35.6 LUFS
+    LRA low:   -20.8 LUFS
+    LRA high:  -13.2 LUFS
+  True peak:
+    Peak:       -1.2 dBFS
+[out#0/null @ 000001677a7eee80] video:0KiB audio:8700KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:23.20 bitrate=N/A speed=37.4x elapsed=0:00:00.62
+
+== intro_final.mp4 ==
+  Integrated loudness:
+    I:         -14.9 LUFS
+    Threshold: -25.9 LUFS
+  Loudness range:
+    LRA:         7.6 LU
+    Threshold: -35.6 LUFS
+    LRA low:   -20.8 LUFS
+    LRA high:  -13.2 LUFS
+  True peak:
+    Peak:       -1.4 dBFS
+[out#0/null @ 000001add3a5e580] video:0KiB audio:8700KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:23.20 bitrate=N/A speed=57.8x elapsed=0:00:00.40
+

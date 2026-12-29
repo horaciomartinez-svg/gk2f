@@ -47,9 +47,12 @@ func _state() -> GameState:
 	return get_node("/root/State") as GameState
 
 
-func start_new_game(faction_id: String = "francia", seed_value: int = 1337, difficulty_value: String = "principiante") -> void:
+## R5: `ai_only_value = true` inicia una simulación sin jugador en la que las
+## 14 facciones (incluida `faction_id`) se comportan como IA (ver
+## `GameState.ai_only`). El harness R5 la usa para la simulación de 100 años.
+func start_new_game(faction_id: String = "francia", seed_value: int = 1337, difficulty_value: String = "principiante", ai_only_value: bool = false) -> void:
 	var state: GameState = _state()
-	state.new_game(faction_id, seed_value, difficulty_value)
+	state.new_game(faction_id, seed_value, difficulty_value, ai_only_value)
 	_reset_rng(state.seed)
 	_game_started = true
 	begin_turn()
@@ -367,9 +370,11 @@ func end_turn() -> Dictionary:
 	# Autosave tras cada resolución de trimestre.
 	var save_node: SaveManager = get_node_or_null("/root/Save") as SaveManager
 	var autosaved: bool = false
-	if save_node != null:
+	# R5: las simulaciones sin jugador (`State.ai_only`) no autoguardan cada
+	# trimestre (no hay UI que lo consuma y acelera el harness de 100 años).
+	if save_node != null and not bool(state.get("ai_only")):
 		autosaved = save_node.save_game(AUTOSAVE_SLOT)
-	else:
+	elif save_node == null:
 		push_error("TurnEngine: autoload Save no disponible para autosave")
 	return {
 		"title": bulletin_title,

@@ -1,0 +1,10 @@
+R5 EFFECTS METRICS — 2026-12-29T23:02:09Z
+viewport=1920x1080 engine=10.0.26300
+march_plan={"army_id":"army_1","faction":"france","id":"march:0:army_1:region_inglaterra_sur","men":200,"origin":"region_normandia","other":"england","reason":"war","target":"region_inglaterra_sur","turn":0,"units":2,"war":{"a":"france","b":"england","since_quarter":1,"since_turn":0,"since_year":1337}}
+march_progress_at_capture=0.3068 marker=[330.621520996094, 232.973052978516]
+icons_total=5 icons_armies=4 drawn=5
+smoke_columns=4 smoke_puffs=44 smoke_tiles=["puente_villa", "villa", "villa", "villa_calle"]
+fps_without=392.913 fps_with=474.635 drop_pct=-20.799 frame_ms_without=2.6238 frame_ms_with=2.1118 process_ms_without=136.8115 process_ms_with=45.1222 draw_calls_without=124.00 draw_calls_with=136.00
+fps_pass=true limit_pct=10.0 method=GUI real, SubViewport 1920x1080, sin vsync (DisplayServer.VSYNC_DISABLED); max_fps del proyecto=0; orden off/on/off/on; 150 frames por ventana tras 24 de warmup
+image_diff_march_vs_final=0.00441 (571 px) image_diff_smoke_vs_no_smoke=0.02783 (3607 px)
+passed=98 failed=0 captures=["r5_mapa_iconos_ejercito.png", "r5_mapa_marcha.png", "r5_mapa_marcha_fin.png", "r5_n3_humo.png", "r5_n3_sin_humo.png"]

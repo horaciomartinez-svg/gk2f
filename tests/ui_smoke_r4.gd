@@ -74,6 +74,10 @@ func _run() -> void:
 	_viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
 	_viewport.disable_3d = true
 	add_child(_viewport)
+	# R5: el arranque real muestra la intro antes del menú; este smoke R4 valida
+	# el menú como pantalla inicial, así que desactiva la intro explícitamente
+	# (sin relajar ninguna aserción).
+	_ui.intro_enabled = false
 	var scene_resource: PackedScene = load("res://scenes/main.tscn")
 	_scene = scene_resource.instantiate() as Control
 	_viewport.add_child(_scene)

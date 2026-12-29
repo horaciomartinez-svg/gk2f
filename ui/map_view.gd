@@ -18,6 +18,12 @@ var factions: Dictionary = {}
 var selected_region_id: String = ""
 var _last_origin: Vector2 = Vector2.ZERO
 var _last_scale: float = 1.0
+# R5 — efectos del mapa N2: marcha de ejércitos e iconos en miniatura.
+var _marchers: Array = []
+var _march_seq: int = 0
+var _fx_time: float = 0.0
+var _drawn_army_icon_count: int = 0
+var _last_march_plans: Array = []
 
 
 func _ready() -> void:
@@ -27,6 +33,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_load_dataset()
 	resized.connect(queue_redraw)
+	set_process(false)
 	queue_redraw()
 
 
@@ -156,6 +163,12 @@ func _draw() -> void:
 		var baseline: Vector2 = Vector2(center.x - text_size.x * 0.5, center.y + float(size_now) * 0.35)
 		draw_string(font, baseline + Vector2(1.5, 2.0), region_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size_now, Color(0.04, 0.07, 0.1, 0.82))
 		draw_string(font, baseline, region_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size_now, Color("#fff7e8"))
+	# R5 — iconos de ejército/guarnición y marchas (encima de etiquetas y polígonos).
+	var state: GameState = get_node_or_null("/root/State") as GameState
+	var military: MilitarySystem = get_node_or_null("/root/Military") as MilitarySystem
+	_drawn_army_icon_count = R5MapEffects.draw_army_icons(self, self, state, military)
+	if state != null and not _marchers.is_empty():
+		R5MapEffects.draw_marches(self, self, state, _marchers, _fx_time)
 
 
 func region_at(local_position: Vector2) -> String:
@@ -203,3 +216,147 @@ func _gui_input(event: InputEvent) -> void:
 				queue_redraw()
 				region_clicked.emit(clicked)
 				accept_event()
+
+
+# ---------------------------------------------------------------------------
+# R5 — Marcha de ejércitos e iconos en el mapa N2
+# ---------------------------------------------------------------------------
+
+## Sincroniza con el estado real y lanza las marchas nuevas (guerra declarada o
+## ejército movido). Se llama al construir la pantalla del mapa; es idempotente
+## dentro de la misma partida (R5MarchPlanner recuerda guerras y posiciones).
+func sync_effects(state_override: GameState = null, military_override: MilitarySystem = null) -> Array:
+	var state: GameState = state_override if state_override != null else get_node_or_null("/root/State") as GameState
+	var military: MilitarySystem = military_override if military_override != null else get_node_or_null("/root/Military") as MilitarySystem
+	if state == null or military == null:
+		return []
+	var plans: Array = R5MarchPlanner.sync(state, military)
+	_last_march_plans = plans
+	for i in range(plans.size()):
+		play_march(plans[i], 0.10 + 0.22 * float(i))
+	queue_redraw()
+	return plans
+
+
+## Anima una marcha concreta con un Tween (0→1 en `duration` s), la mantiene un
+## instante en el destino y la desvanece. No bloquea la UI ni modifica el estado.
+func play_march(plan: Dictionary, delay: float = 0.0, duration: float = 3.0) -> int:
+	if plan.is_empty():
+		return -1
+	_march_seq += 1
+	var march_id: int = _march_seq
+	var marcher: Dictionary = {
+		"id": march_id,
+		"plan": plan.duplicate(true),
+		"progress": 0.0,
+		"alpha": 1.0,
+		"phase": float(march_id) * 1.7,
+		"done": false,
+	}
+	_marchers.append(marcher)
+	var tween: Tween = create_tween()
+	if delay > 0.0:
+		tween.tween_interval(delay)
+	tween.tween_method(_set_march_progress.bind(march_id), 0.0, 1.0, maxf(0.1, duration)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_interval(0.9)
+	tween.tween_method(_set_march_alpha.bind(march_id), 1.0, 0.0, 0.5)
+	tween.tween_callback(_finish_march.bind(march_id))
+	_fx_time = 0.0
+	set_process(true)
+	queue_redraw()
+	return march_id
+
+
+func _set_march_progress(value: float, march_id: int) -> void:
+	for mv in _marchers:
+		if int((mv as Dictionary).get("id", -1)) == march_id:
+			(mv as Dictionary)["progress"] = clampf(value, 0.0, 1.0)
+			queue_redraw()
+			return
+
+
+func _set_march_alpha(value: float, march_id: int) -> void:
+	for mv in _marchers:
+		if int((mv as Dictionary).get("id", -1)) == march_id:
+			(mv as Dictionary)["alpha"] = clampf(value, 0.0, 1.0)
+			queue_redraw()
+			return
+
+
+func _finish_march(march_id: int) -> void:
+	for i in range(_marchers.size() - 1, -1, -1):
+		if int((_marchers[i] as Dictionary).get("id", -1)) == march_id:
+			_marchers.remove_at(i)
+	if _marchers.is_empty():
+		set_process(false)
+	queue_redraw()
+
+
+func _process(delta: float) -> void:
+	if _marchers.is_empty():
+		set_process(false)
+		return
+	_fx_time += delta
+	queue_redraw()
+
+
+func is_marching() -> bool:
+	return not _marchers.is_empty()
+
+
+func get_active_march_count() -> int:
+	return _marchers.size()
+
+
+func get_active_march_plans() -> Array:
+	var out: Array = []
+	for mv in _marchers:
+		var m: Dictionary = mv
+		out.append({
+			"plan": (m.get("plan", {}) as Dictionary).duplicate(true),
+			"progress": float(m.get("progress", 0.0)),
+			"alpha": float(m.get("alpha", 1.0)),
+		})
+	return out
+
+
+func get_march_progress() -> float:
+	if _marchers.is_empty():
+		return 0.0
+	return float((_marchers[0] as Dictionary).get("progress", 0.0))
+
+
+## Estado visual de la primera marcha activa: progreso y posiciones (para QA).
+func get_march_visual_state() -> Dictionary:
+	if _marchers.is_empty():
+		return {}
+	var m: Dictionary = _marchers[0]
+	var plan: Dictionary = m.get("plan", {}) if typeof(m.get("plan", {})) == TYPE_DICTIONARY else {}
+	var origin: String = str(plan.get("origin", ""))
+	var target: String = str(plan.get("target", ""))
+	var geo: Dictionary = R5MapEffects.march_geometry(self, origin, target)
+	if not bool(geo.get("valid", false)):
+		return {}
+	var progress: float = float(m.get("progress", 0.0))
+	var marker: Vector2 = R5MapEffects.bezier_point(geo.get("a", Vector2.ZERO), geo.get("ctrl", Vector2.ZERO), geo.get("b", Vector2.ZERO), progress)
+	return {
+		"progress": progress,
+		"alpha": float(m.get("alpha", 1.0)),
+		"marker_pos": marker,
+		"origin_pos": geo.get("a", Vector2.ZERO),
+		"target_pos": geo.get("b", Vector2.ZERO),
+		"origin": origin,
+		"target": target,
+		"army_id": str(plan.get("army_id", "")),
+		"units": int(plan.get("units", 0)),
+		"men": int(plan.get("men", 0)),
+		"reason": str(plan.get("reason", "")),
+	}
+
+
+func get_last_march_plans() -> Array:
+	return _last_march_plans.duplicate(true)
+
+
+func get_drawn_army_icon_count() -> int:
+	return _drawn_army_icon_count

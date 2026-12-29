@@ -1,0 +1,198 @@
+{
+  "captures": [
+    "r5_mapa_iconos_ejercito.png",
+    "r5_mapa_marcha.png",
+    "r5_mapa_marcha_fin.png",
+    "r5_n3_humo.png",
+    "r5_n3_sin_humo.png"
+  ],
+  "engine": "10.0.26300",
+  "failed": 0,
+  "generated_by": "tests/r5/r5_effects_test.gd",
+  "metrics": {
+    "fps": {
+      "columns": 4,
+      "display_server": "Windows",
+      "draw_calls_with": 136.0,
+      "draw_calls_without": 124.0,
+      "drop_ms_pct": 19.5134965513824,
+      "drop_pct": -20.7990315503677,
+      "fps_with": 474.635270521762,
+      "fps_without": 392.913142125532,
+      "frame_ms_with": 2.11177,
+      "frame_ms_without": 2.62375666666667,
+      "frames_per_window": 150,
+      "limit_pct": 10.0,
+      "method": "GUI real, SubViewport 1920x1080, sin vsync (DisplayServer.VSYNC_DISABLED); max_fps del proyecto=0; orden off/on/off/on; 150 frames por ventana tras 24 de warmup",
+      "ok": true,
+      "pass": true,
+      "process_ms_with": 45.1222233333335,
+      "process_ms_without": 136.8115,
+      "puff_count": 44,
+      "renderer": "gl_compatibility",
+      "runs": [
+        {
+          "draw_calls": 124.0,
+          "fps": 324.87925321089,
+          "frame_ms": 3.07806666666667,
+          "frames": 150,
+          "process_ms": 267.775,
+          "seconds": 0.46171,
+          "smoke": false
+        },
+        {
+          "draw_calls": 136.0,
+          "fps": 497.472837983046,
+          "frame_ms": 2.01016,
+          "frames": 150,
+          "process_ms": 84.4261000000002,
+          "seconds": 0.301524,
+          "smoke": true
+        },
+        {
+          "draw_calls": 124.0,
+          "fps": 460.947031040173,
+          "frame_ms": 2.16944666666667,
+          "frames": 150,
+          "process_ms": 5.84799999999999,
+          "seconds": 0.325417,
+          "smoke": false
+        },
+        {
+          "draw_calls": 136.0,
+          "fps": 451.797703060478,
+          "frame_ms": 2.21338,
+          "frames": 150,
+          "process_ms": 5.81834666666666,
+          "seconds": 0.332007,
+          "smoke": true
+        }
+      ],
+      "vsync": "disabled during benchmark (restored after)",
+      "warmup_frames": 24
+    },
+    "icons": {
+      "armies": 4,
+      "descriptors": [
+        {
+          "army_id": "army_2",
+          "faction": "castile",
+          "kind": "army",
+          "men": 290,
+          "region_id": "region_burgos",
+          "slot": 0,
+          "units": 3
+        },
+        {
+          "army_id": "",
+          "faction": "france",
+          "kind": "garrison",
+          "men": 100,
+          "region_id": "region_ile_de_france",
+          "slot": 0,
+          "units": 1
+        },
+        {
+          "army_id": "army_4",
+          "faction": "england",
+          "kind": "army",
+          "men": 280,
+          "region_id": "region_londres",
+          "slot": 0,
+          "units": 3
+        },
+        {
+          "army_id": "army_1",
+          "faction": "france",
+          "kind": "army",
+          "men": 200,
+          "region_id": "region_normandia",
+          "slot": 0,
+          "units": 2
+        },
+        {
+          "army_id": "army_3",
+          "faction": "hre",
+          "kind": "army",
+          "men": 185,
+          "region_id": "region_renania",
+          "slot": 0,
+          "units": 2
+        }
+      ],
+      "drawn_by_map_view": 5,
+      "total": 5
+    },
+    "march": {
+      "duration_s": 3.0,
+      "frames_waited": 195,
+      "image_diff_vs_final": {
+        "changed": 571,
+        "downscale": "480x270",
+        "ratio": 0.00440586419753086,
+        "threshold": 0.1,
+        "total": 129600
+      },
+      "marker_pos": [
+        330.621520996094,
+        232.973052978516
+      ],
+      "origin_pos": [
+        319.593139648438,
+        271.666748046875
+      ],
+      "plan": {
+        "army_id": "army_1",
+        "faction": "france",
+        "id": "march:0:army_1:region_inglaterra_sur",
+        "men": 200,
+        "origin": "region_normandia",
+        "other": "england",
+        "reason": "war",
+        "target": "region_inglaterra_sur",
+        "turn": 0,
+        "units": 2,
+        "war": {
+          "a": "france",
+          "b": "england",
+          "since_quarter": 1,
+          "since_turn": 0,
+          "since_year": 1337
+        }
+      },
+      "progress_at_capture": 0.306835830211639,
+      "target_pos": [
+        279.732635498047,
+        239.502746582031
+      ]
+    },
+    "smoke": {
+      "columns": 4,
+      "image_diff_vs_no_smoke": {
+        "changed": 3607,
+        "downscale": "480x270",
+        "ratio": 0.0278317901234568,
+        "threshold": 0.1,
+        "total": 129600
+      },
+      "puff_count": 44,
+      "puffs_per_column": 11,
+      "texture_size": 96,
+      "tiles": [
+        "puente_villa",
+        "villa",
+        "villa",
+        "villa_calle"
+      ]
+    }
+  },
+  "passed": 98,
+  "phase": "R5",
+  "scope": "Efectos estilo GK2: marcha de ejército N2, iconos de ejército N2, humo N3 + benchmark FPS",
+  "timestamp_local": "2026-12-29T17:02:09",
+  "timestamp_utc": "2026-12-29T23:02:09Z",
+  "viewport": [
+    1920,
+    1080
+  ]
+}

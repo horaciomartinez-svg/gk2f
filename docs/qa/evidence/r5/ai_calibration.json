@@ -1,0 +1,1009 @@
+{
+  "config": {
+    "ai_only": true,
+    "bands": {
+      "year100": {
+        "max_share": 0.25,
+        "max_treasury": 40000,
+        "min_active": 8,
+        "min_treasury": 3000
+      },
+      "year5": {
+        "min_treasury": 3000,
+        "min_units": 1,
+        "no_eliminated": true
+      },
+      "year50": {
+        "max_share": 0.25,
+        "max_treasury": 30000,
+        "min_active": 10,
+        "min_treasury": 3000
+      }
+    },
+    "player_faction": "france",
+    "seed": 1337,
+    "turns": 400,
+    "years": 100
+  },
+  "date_utc": "2026-12-29T23:08:16Z",
+  "determinism": {
+    "equal": true,
+    "hash_run1": "c901fed80569c27e415bf453d33dd80bb1be5a24722c3f301d68d3627d823bdb",
+    "hash_run2": "c901fed80569c27e415bf453d33dd80bb1be5a24722c3f301d68d3627d823bdb",
+    "owner_changes_equal": true
+  },
+  "elapsed_ms_run1": 18932,
+  "elapsed_ms_run2": 17399,
+  "generated_by": "tests/r5/r5_backend_test.gd",
+  "harness": "R5 backend",
+  "per_faction": {
+    "aragon": {
+      "final": {
+        "active": true,
+        "eliminated": false,
+        "regions": 4,
+        "treasury": 21356,
+        "units": 36
+      },
+      "first_treaty_turn": 12,
+      "first_war_turn": 7,
+      "treaty_kinds": {
+        "alliance": 18,
+        "peace": 78,
+        "tribute": 112,
+        "vassalage": 3
+      },
+      "wars_declared": 3,
+      "wars_involved": 11,
+      "year100": {
+        "active": true,
+        "eliminated": false,
+        "regions": 4,
+        "treasury": 21356,
+        "units": 36
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 5546,
+        "units": 30
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 18331,
+        "units": 36
+      }
+    },
+    "bohemia": {
+      "final": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 15161,
+        "units": 36
+      },
+      "first_treaty_turn": 8,
+      "first_war_turn": 7,
+      "treaty_kinds": {
+        "alliance": 20,
+        "peace": 78,
+        "tribute": 9,
+        "vassalage": 1
+      },
+      "wars_declared": 4,
+      "wars_involved": 10,
+      "year100": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 15161,
+        "units": 36
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 12267,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 4,
+        "treasury": 21196,
+        "units": 36
+      }
+    },
+    "byzantium": {
+      "final": {
+        "active": false,
+        "eliminated": true,
+        "regions": 0,
+        "treasury": 12635,
+        "units": 0
+      },
+      "first_treaty_turn": 12,
+      "first_war_turn": 7,
+      "treaty_kinds": {
+        "alliance": 0,
+        "peace": 69,
+        "tribute": 1,
+        "vassalage": 1
+      },
+      "wars_declared": 7,
+      "wars_involved": 10,
+      "year100": {
+        "active": false,
+        "eliminated": true,
+        "regions": 0,
+        "treasury": 12635,
+        "units": 0
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 13585,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 12781,
+        "units": 36
+      }
+    },
+    "castile": {
+      "final": {
+        "active": true,
+        "eliminated": false,
+        "regions": 6,
+        "treasury": 24537,
+        "units": 36
+      },
+      "first_treaty_turn": 4,
+      "first_war_turn": 8,
+      "treaty_kinds": {
+        "alliance": 66,
+        "peace": 24,
+        "tribute": 71,
+        "vassalage": 6
+      },
+      "wars_declared": 7,
+      "wars_involved": 7,
+      "year100": {
+        "active": true,
+        "eliminated": false,
+        "regions": 6,
+        "treasury": 24537,
+        "units": 36
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 4,
+        "treasury": 16160,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 6,
+        "treasury": 24743,
+        "units": 36
+      }
+    },
+    "england": {
+      "final": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 20772,
+        "units": 36
+      },
+      "first_treaty_turn": 8,
+      "first_war_turn": 7,
+      "treaty_kinds": {
+        "alliance": 65,
+        "peace": 69,
+        "tribute": 60,
+        "vassalage": 2
+      },
+      "wars_declared": 5,
+      "wars_involved": 11,
+      "year100": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 20772,
+        "units": 36
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 4,
+        "treasury": 14650,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 4,
+        "treasury": 19512,
+        "units": 36
+      }
+    },
+    "france": {
+      "final": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 19275,
+        "units": 36
+      },
+      "first_treaty_turn": 4,
+      "first_war_turn": 7,
+      "treaty_kinds": {
+        "alliance": 16,
+        "peace": 97,
+        "tribute": 7,
+        "vassalage": 1
+      },
+      "wars_declared": 6,
+      "wars_involved": 11,
+      "year100": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 19275,
+        "units": 36
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 6,
+        "treasury": 20688,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 23707,
+        "units": 36
+      }
+    },
+    "golden_horde": {
+      "final": {
+        "active": true,
+        "eliminated": false,
+        "regions": 10,
+        "treasury": 31697,
+        "units": 36
+      },
+      "first_treaty_turn": 12,
+      "first_war_turn": 7,
+      "treaty_kinds": {
+        "alliance": 5,
+        "peace": 92,
+        "tribute": 15,
+        "vassalage": 1
+      },
+      "wars_declared": 7,
+      "wars_involved": 11,
+      "year100": {
+        "active": true,
+        "eliminated": false,
+        "regions": 10,
+        "treasury": 31697,
+        "units": 36
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 10319,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 7,
+        "treasury": 24900,
+        "units": 36
+      }
+    },
+    "granada": {
+      "final": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 12569,
+        "units": 30
+      },
+      "first_treaty_turn": 8,
+      "first_war_turn": 7,
+      "treaty_kinds": {
+        "alliance": 16,
+        "peace": 35,
+        "tribute": 6,
+        "vassalage": 1
+      },
+      "wars_declared": 6,
+      "wars_involved": 9,
+      "year100": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 12569,
+        "units": 30
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 11339,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 12588,
+        "units": 30
+      }
+    },
+    "hre": {
+      "final": {
+        "active": false,
+        "eliminated": true,
+        "regions": 0,
+        "treasury": 14386,
+        "units": 0
+      },
+      "first_treaty_turn": 8,
+      "first_war_turn": 7,
+      "treaty_kinds": {
+        "alliance": 5,
+        "peace": 25,
+        "tribute": 2,
+        "vassalage": 1
+      },
+      "wars_declared": 2,
+      "wars_involved": 7,
+      "year100": {
+        "active": false,
+        "eliminated": true,
+        "regions": 0,
+        "treasury": 14386,
+        "units": 0
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 22528,
+        "units": 36
+      },
+      "year50": {
+        "active": false,
+        "eliminated": true,
+        "regions": 0,
+        "treasury": 14386,
+        "units": 0
+      }
+    },
+    "hungary": {
+      "final": {
+        "active": false,
+        "eliminated": true,
+        "regions": 0,
+        "treasury": 13511,
+        "units": 0
+      },
+      "first_treaty_turn": 4,
+      "first_war_turn": 7,
+      "treaty_kinds": {
+        "alliance": 14,
+        "peace": 33,
+        "tribute": 8,
+        "vassalage": 1
+      },
+      "wars_declared": 3,
+      "wars_involved": 10,
+      "year100": {
+        "active": false,
+        "eliminated": true,
+        "regions": 0,
+        "treasury": 13511,
+        "units": 0
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 18640,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 18089,
+        "units": 36
+      }
+    },
+    "mamluks": {
+      "final": {
+        "active": true,
+        "eliminated": false,
+        "regions": 7,
+        "treasury": 22668,
+        "units": 36
+      },
+      "first_treaty_turn": 8,
+      "first_war_turn": 7,
+      "treaty_kinds": {
+        "alliance": 10,
+        "peace": 71,
+        "tribute": 5,
+        "vassalage": 1
+      },
+      "wars_declared": 4,
+      "wars_involved": 7,
+      "year100": {
+        "active": true,
+        "eliminated": false,
+        "regions": 7,
+        "treasury": 22668,
+        "units": 36
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 17533,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 16449,
+        "units": 36
+      }
+    },
+    "papacy": {
+      "final": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 14111,
+        "units": 36
+      },
+      "first_treaty_turn": 4,
+      "first_war_turn": 8,
+      "treaty_kinds": {
+        "alliance": 28,
+        "peace": 125,
+        "tribute": 17,
+        "vassalage": 1
+      },
+      "wars_declared": 6,
+      "wars_involved": 12,
+      "year100": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 14111,
+        "units": 36
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 16971,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 13991,
+        "units": 30
+      }
+    },
+    "poland": {
+      "final": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 14888,
+        "units": 30
+      },
+      "first_treaty_turn": 4,
+      "first_war_turn": 54,
+      "treaty_kinds": {
+        "alliance": 26,
+        "peace": 43,
+        "tribute": 16,
+        "vassalage": 1
+      },
+      "wars_declared": 5,
+      "wars_involved": 10,
+      "year100": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 14888,
+        "units": 30
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 10492,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 14373,
+        "units": 36
+      }
+    },
+    "scotland": {
+      "final": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 21998,
+        "units": 36
+      },
+      "first_treaty_turn": 4,
+      "first_war_turn": 7,
+      "treaty_kinds": {
+        "alliance": 13,
+        "peace": 91,
+        "tribute": 17,
+        "vassalage": 1
+      },
+      "wars_declared": 3,
+      "wars_involved": 10,
+      "year100": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 21998,
+        "units": 36
+      },
+      "year5": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 15405,
+        "units": 36
+      },
+      "year50": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 22167,
+        "units": 36
+      }
+    }
+  },
+  "totals": {
+    "active_end": [
+      "aragon",
+      "bohemia",
+      "castile",
+      "england",
+      "france",
+      "golden_horde",
+      "granada",
+      "mamluks",
+      "papacy",
+      "poland",
+      "scotland"
+    ],
+    "ai_decisions": {
+      "alms": true,
+      "army_upkeep": true,
+      "attacks": true,
+      "built": true,
+      "moves": true,
+      "objectives": true,
+      "tax_bajar": true,
+      "tax_subir": true
+    },
+    "ai_diplomacy_totals": {
+      "ai_peaces": 203,
+      "ai_tributes": 173,
+      "ai_vassals": 11,
+      "alliances": 151,
+      "bribes": 170,
+      "coalition_alliances": 151,
+      "commanders": 7,
+      "exhaustion_peaces": 26,
+      "governors": 152
+    },
+    "alliances_signed": 151,
+    "anti_leader": {
+      "coalition_alliances": 151,
+      "leader_violation": false,
+      "new_alliances_checked": 151
+    },
+    "armies_end": 44,
+    "casus_reasons_at_war": {
+      "claims": 11,
+      "weak_neighbor": 19
+    },
+    "conquest_log_size": 335,
+    "eliminated": [
+      "hre",
+      "hungary",
+      "byzantium"
+    ],
+    "eliminated_records": [
+      {
+        "by": "poland",
+        "faction": "hre",
+        "mode": "liberar",
+        "prestige_gain": 50,
+        "quarter": 1,
+        "regions": 4,
+        "turn": 124,
+        "year": 1368
+      },
+      {
+        "by": "golden_horde",
+        "faction": "hungary",
+        "mode": "liberar",
+        "prestige_gain": 50,
+        "quarter": 3,
+        "regions": 7,
+        "turn": 254,
+        "year": 1400
+      },
+      {
+        "by": "golden_horde",
+        "faction": "byzantium",
+        "mode": "liberar",
+        "prestige_gain": 50,
+        "quarter": 2,
+        "regions": 9,
+        "turn": 305,
+        "year": 1413
+      }
+    ],
+    "owner_changes": 292,
+    "peaces_signed": 465,
+    "treasury_stats": {
+      "year100_max": 31697,
+      "year100_max_share": 0.144714014390591,
+      "year100_min": 12569,
+      "year50_max": 24900,
+      "year50_max_share": 0.10254213905373,
+      "year50_min": 12588,
+      "year5_min": 5546
+    },
+    "treasury_year100": {
+      "aragon": {
+        "active": true,
+        "eliminated": false,
+        "regions": 4,
+        "treasury": 21356,
+        "units": 36
+      },
+      "bohemia": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 15161,
+        "units": 36
+      },
+      "byzantium": {
+        "active": false,
+        "eliminated": true,
+        "regions": 0,
+        "treasury": 12635,
+        "units": 0
+      },
+      "castile": {
+        "active": true,
+        "eliminated": false,
+        "regions": 6,
+        "treasury": 24537,
+        "units": 36
+      },
+      "england": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 20772,
+        "units": 36
+      },
+      "france": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 19275,
+        "units": 36
+      },
+      "golden_horde": {
+        "active": true,
+        "eliminated": false,
+        "regions": 10,
+        "treasury": 31697,
+        "units": 36
+      },
+      "granada": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 12569,
+        "units": 30
+      },
+      "hre": {
+        "active": false,
+        "eliminated": true,
+        "regions": 0,
+        "treasury": 14386,
+        "units": 0
+      },
+      "hungary": {
+        "active": false,
+        "eliminated": true,
+        "regions": 0,
+        "treasury": 13511,
+        "units": 0
+      },
+      "mamluks": {
+        "active": true,
+        "eliminated": false,
+        "regions": 7,
+        "treasury": 22668,
+        "units": 36
+      },
+      "papacy": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 14111,
+        "units": 36
+      },
+      "poland": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 14888,
+        "units": 30
+      },
+      "scotland": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 21998,
+        "units": 36
+      }
+    },
+    "treasury_year5": {
+      "aragon": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 5546,
+        "units": 30
+      },
+      "bohemia": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 12267,
+        "units": 36
+      },
+      "byzantium": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 13585,
+        "units": 36
+      },
+      "castile": {
+        "active": true,
+        "eliminated": false,
+        "regions": 4,
+        "treasury": 16160,
+        "units": 36
+      },
+      "england": {
+        "active": true,
+        "eliminated": false,
+        "regions": 4,
+        "treasury": 14650,
+        "units": 36
+      },
+      "france": {
+        "active": true,
+        "eliminated": false,
+        "regions": 6,
+        "treasury": 20688,
+        "units": 36
+      },
+      "golden_horde": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 10319,
+        "units": 36
+      },
+      "granada": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 11339,
+        "units": 36
+      },
+      "hre": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 22528,
+        "units": 36
+      },
+      "hungary": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 18640,
+        "units": 36
+      },
+      "mamluks": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 17533,
+        "units": 36
+      },
+      "papacy": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 16971,
+        "units": 36
+      },
+      "poland": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 10492,
+        "units": 36
+      },
+      "scotland": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 15405,
+        "units": 36
+      }
+    },
+    "treasury_year50": {
+      "aragon": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 18331,
+        "units": 36
+      },
+      "bohemia": {
+        "active": true,
+        "eliminated": false,
+        "regions": 4,
+        "treasury": 21196,
+        "units": 36
+      },
+      "byzantium": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 12781,
+        "units": 36
+      },
+      "castile": {
+        "active": true,
+        "eliminated": false,
+        "regions": 6,
+        "treasury": 24743,
+        "units": 36
+      },
+      "england": {
+        "active": true,
+        "eliminated": false,
+        "regions": 4,
+        "treasury": 19512,
+        "units": 36
+      },
+      "france": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 23707,
+        "units": 36
+      },
+      "golden_horde": {
+        "active": true,
+        "eliminated": false,
+        "regions": 7,
+        "treasury": 24900,
+        "units": 36
+      },
+      "granada": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 12588,
+        "units": 30
+      },
+      "hre": {
+        "active": false,
+        "eliminated": true,
+        "regions": 0,
+        "treasury": 14386,
+        "units": 0
+      },
+      "hungary": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 18089,
+        "units": 36
+      },
+      "mamluks": {
+        "active": true,
+        "eliminated": false,
+        "regions": 3,
+        "treasury": 16449,
+        "units": 36
+      },
+      "papacy": {
+        "active": true,
+        "eliminated": false,
+        "regions": 1,
+        "treasury": 13991,
+        "units": 30
+      },
+      "poland": {
+        "active": true,
+        "eliminated": false,
+        "regions": 2,
+        "treasury": 14373,
+        "units": 36
+      },
+      "scotland": {
+        "active": true,
+        "eliminated": false,
+        "regions": 5,
+        "treasury": 22167,
+        "units": 36
+      }
+    },
+    "tributes_signed": 173,
+    "vassalages_signed": 11,
+    "wars_justified": 30,
+    "wars_live_end": 1,
+    "wars_unique": 68,
+    "wars_unjustified": 38
+  },
+  "war_treaty_coverage_first_25_years": {
+    "factions_without_declared_war": [],
+    "factions_without_treaty": [],
+    "factions_without_treaty_kind": [],
+    "factions_without_war": []
+  }
+}
