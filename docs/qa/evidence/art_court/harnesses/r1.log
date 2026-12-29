@@ -1,0 +1,218 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== TEST: C1 · contrato del proyecto Godot/OMG ===
+  PASS: project.godot existe en la raíz
+  PASS: ohmygame.json existe en la raíz
+  PASS: escena principal en res://scenes/main.tscn
+  PASS: config_version=5
+  PASS: viewport 1920
+  PASS: viewport 1080
+  PASS: main scene declarada
+  PASS: autoload State declarado
+  PASS: autoload Save declarado
+  PASS: autoload Engine declarado
+  PASS: autoload UI declarado
+  PASS: .godot/ ignorado por Git
+
+=== TEST: C1/C4/C5/C6/C8 · contratos de datos ===
+  PASS: regions.json es un objeto
+  PASS: 3 facciones de muestra
+  PASS: 12 regiones de muestra
+  PASS: campos obligatorios, facción y polígonos dentro del lienzo
+  PASS: ids de región únicos
+  PASS: todas las adyacencias son simétricas
+  PASS: ninguna región es adyacente a sí misma
+  PASS: todas las adyacencias referencian regiones existentes
+  PASS: grafo de regiones conexo
+  PASS: label_pos dentro de cada polígono
+  PASS: regions.schema.json presente y es JSON Schema
+  PASS: 4 ministerios en data/council_actions.json
+  PASS: orden y nombres de ministerios
+  PASS: acciones futuras presentes y etiquetadas R2/R3/R4
+  PASS: plantillas de boletín con al menos 5 categorías
+  PASS: categorías mínimas de boletín
+
+=== TEST: C2/C3/M-01 · estaciones, HUD y tintes ===
+  PASS: año inicial 1337
+  PASS: trimestre inicial 1
+  PASS: tesoro inicial 8000
+  PASS: prestigio inicial 80
+  PASS: consejero activo por defecto en principiante
+  PASS: nombre de estación 1 = Primavera
+  PASS: HUD exacto en Primavera
+  PASS: tinte Primavera sutil (alfa=0.12)
+  PASS: autosave tras terminar Primavera
+  PASS: año sigue 1337 tras trimestre 1
+  PASS: avance a trimestre 2
+  PASS: sin cierre de año tras trimestre 1
+  PASS: nombre de estación 2 = Verano
+  PASS: HUD exacto en Verano
+  PASS: tinte Verano sutil (alfa=0.12)
+  PASS: autosave tras terminar Verano
+  PASS: año sigue 1337 tras trimestre 2
+  PASS: avance a trimestre 3
+  PASS: sin cierre de año tras trimestre 2
+  PASS: nombre de estación 3 = Otoño
+  PASS: HUD exacto en Otoño
+  PASS: tinte Otoño sutil (alfa=0.12)
+  PASS: autosave tras terminar Otoño
+  PASS: año sigue 1337 tras trimestre 3
+  PASS: avance a trimestre 4
+  PASS: sin cierre de año tras trimestre 3
+  PASS: nombre de estación 4 = Invierno
+  PASS: HUD exacto en Invierno
+  PASS: tinte Invierno sutil (alfa=0.12)
+  PASS: autosave tras terminar Invierno
+  PASS: cuarto trimestre avanza a 1338
+  PASS: cuarto trimestre reinicia a Primavera
+  PASS: cuarto trimestre cierra el año
+  PASS: año cerrado = 1337
+  PASS: los 4 tintes estacionales son distintos
+
+=== TEST: C2/M-02/M-03 · fórmula PG y presupuesto ===
+  PASS: PG(0)=30
+  PASS: PG(79)=37 (floor)
+  PASS: PG(80)=38
+  PASS: PG(123)=42
+  PASS: PG(80,+5,-2)=41
+  PASS: PG máximo inicial 38
+  PASS: bonus y penalizaciones afectan PG
+  PASS: emitir orden con coste 7
+  PASS: PG restante 31/38
+  PASS: HUD refleja PG restante
+  PASS: orden de coste 32 rechazada con 31 PG
+  PASS: begin_turn repone el presupuesto de PG
+
+=== TEST: C2/M-02 · gating booleano por trimestre ===
+  PASS: orden disponible al inicio
+  PASS: primera emisión aceptada
+  PASS: flag booleano de la orden queda marcado
+  PASS: orden no disponible en el mismo trimestre
+  PASS: repetición en el mismo trimestre rechazada
+  PASS: registro del trimestre conserva una orden
+  PASS: gating limpio tras avanzar de trimestre
+  PASS: misma orden disponible en el trimestre siguiente
+  PASS: emisión en el trimestre siguiente aceptada
+  PASS: registro del nuevo trimestre empieza limpio
+  PASS: flags booleanos vacíos tras end_turn
+  PASS: PG gastados reiniciados tras end_turn
+
+=== TEST: C7/M-17 · save→load roundtrip hash-exact ===
+  PASS: orden emitida antes de guardar
+  PASS: hash canónico no vacío
+  PASS: guardar slot_roundtrip
+  PASS: cargar slot_roundtrip
+  PASS: JSON canónico idéntico tras ida y vuelta
+  PASS: SHA-256 del estado idéntico tras ida y vuelta
+  PASS: tesoro restaurado
+  PASS: prestigio restaurado
+  PASS: año restaurado
+  PASS: flag de orden restaurado en save válido
+  PASS: registro de orden restaurado
+  PASS: get_save_slots encuentra la ranura
+  PASS: cabecera con versión
+  PASS: cabecera con semilla
+  PASS: cabecera con facción jugadora
+  PASS: cabecera con año
+
+=== TEST: C7/M-17 · multi-slot y autosave por trimestre ===
+  PASS: guardar slot_1
+  PASS: guardar slot_2
+  PASS: guardar slot_3
+  PASS: get_save_slots lista las 3 ranuras
+  PASS: cargar slot_2
+  PASS: slot_2 restaura tesoro 2222
+  PASS: cargar slot_1
+  PASS: slot_1 restaura tesoro 1111
+  PASS: cargar slot_3
+  PASS: slot_3 restaura tesoro 3333
+  PASS: autosave reportado al final del trimestre 1
+  PASS: archivo autosave existe tras trimestre 1
+  PASS: autosave con versión tras trimestre 1
+  PASS: autosave conserva semilla
+  PASS: autosave conserva facción jugadora
+  PASS: autosave con año actual tras trimestre 1
+  PASS: autosave con trimestre actual tras trimestre 1
+  PASS: autosave reportado al final del trimestre 2
+  PASS: archivo autosave existe tras trimestre 2
+  PASS: autosave con versión tras trimestre 2
+  PASS: autosave conserva semilla
+  PASS: autosave conserva facción jugadora
+  PASS: autosave con año actual tras trimestre 2
+  PASS: autosave con trimestre actual tras trimestre 2
+  PASS: autosave reportado al final del trimestre 3
+  PASS: archivo autosave existe tras trimestre 3
+  PASS: autosave con versión tras trimestre 3
+  PASS: autosave conserva semilla
+  PASS: autosave conserva facción jugadora
+  PASS: autosave con año actual tras trimestre 3
+  PASS: autosave con trimestre actual tras trimestre 3
+  PASS: autosave reportado al final del trimestre 4
+  PASS: archivo autosave existe tras trimestre 4
+  PASS: autosave con versión tras trimestre 4
+  PASS: autosave conserva semilla
+  PASS: autosave conserva facción jugadora
+  PASS: autosave con año actual tras trimestre 4
+  PASS: autosave con trimestre actual tras trimestre 4
+  PASS: 4 ranuras disponibles (3 + autosave)
+  PASS: cargar autosave
+  PASS: autosave restaura año 1338
+  PASS: autosave restaura Primavera
+
+=== TEST: C6/C7 · crónica anual persistida y defaults de saves antiguos ===
+  PASS: end_turn del cuarto trimestre cierra año
+  PASS: boletín contiene al menos 5 categorías
+  PASS: todas las categorías del boletín tienen texto
+  PASS: state.chronicle contiene una entrada anual
+  PASS: título Crónica del año 1337
+  PASS: crónica conserva 4 notas estacionales y resumen
+  PASS: estado avanza a 1338
+  PASS: guardar partida con crónica
+  PASS: nueva partida parte sin crónica
+  PASS: cargar partida con crónica
+  PASS: crónica persiste tras save→load
+  PASS: crónica restaurada conserva título
+  PASS: año restaurado en la carga
+  PASS: puede escribirse fixture de save legado
+  PASS: save legado sin chronicle carga correctamente
+  PASS: default chronicle=[] en save legado
+  PASS: default advisor_enabled=true en save legado
+  PASS: UI sincroniza Consejero en save legado
+  PASS: gating limpio en save legado
+  PASS: pg_spent=0 en save legado
+  PASS: order_log=[] en save legado
+  PASS: annual_notes=[] en save legado
+  PASS: default difficulty=principiante
+  PASS: datos presentes del save legado se conservan
+  PASS: tesoro del save legado se conserva
+  PASS: PG se recalcula con prestigio del save legado
+  PASS: puede escribirse fixture de save legado sin cabecera
+  PASS: save legado sin cabecera aparece en get_save_slots
+  PASS: cabecera sintetizada con versión 0
+  PASS: cabecera sintetizada conserva trimestre
+  PASS: cabecera sintetizada conserva año
+  PASS: save legado sin cabecera carga correctamente
+  PASS: default chronicle=[] en save sin cabecera
+  PASS: tesoro del save sin cabecera se conserva
+  PASS: trimestre del save sin cabecera se conserva
+  PASS: PG se recalcula con prestigio 100 del save sin cabecera
+
+=== TEST: C8/M-18 · ayuda contextual y Consejero conmutable ===
+  PASS: context_help.json tiene al menos 8 claves
+  PASS: 8 claves mínimas presentes: main_menu, world_map, council, family, military, economy, diplomacy, year_end
+  PASS: cada clave mínima tiene título, texto y consejo
+  PASS: Consejero activado por defecto en principiante
+  PASS: set_advisor_enabled(false)
+  PASS: toggle se refleja en State
+  PASS: toggle_advisor reactiva
+  PASS: State acompaña al toggle
+  PASS: guardar Consejero desactivado
+  PASS: nueva partida restablece Consejero activado
+  PASS: cargar partida con Consejero desactivado
+  PASS: carga sincroniza UI.advisor_enabled=false
+  PASS: carga restaura State.advisor_enabled=false
+
+=== R1 HARNESS SUMMARY ===
+PASS=194 FAIL=0
+R1_HARNESS_OK

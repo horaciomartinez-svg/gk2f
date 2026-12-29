@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "aragon",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "aragon_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Iberian 14th-century court, steel-and-leather armour with an ochre gold sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/aragon_general_veteran.png",
+      "reference": "content/tsb/art/portraits/pere_iv_d_arago.png",
+      "job_id": "c45178e9-7200-48f3-a3f8-f86af0726e8e",
+      "created_utc": "2026-12-29T20:23:22Z",
+      "sha256": "6831b85b34d0550a54963ee84608e09f4414a1f6f3727acc3130c3e136558e12"
+    },
+    {
+      "id": "aragon_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Iberian 14th-century court, light armour and an ochre gold cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/aragon_general_joven.png",
+      "reference": "content/tsb/art/portraits/pere_iv_d_arago.png",
+      "job_id": "b81ce0f3-644b-44ac-b4a9-6110b1dba6fb",
+      "created_utc": "2026-12-29T20:23:33Z",
+      "sha256": "e0eb5600f549fa0a9e0b24ae25c4c0c64bee588c03286475e2949007dfbe437f"
+    },
+    {
+      "id": "aragon_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Iberian 14th-century court, half-armour with an ochre gold tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/aragon_capitan.png",
+      "reference": "content/tsb/art/portraits/pere_iv_d_arago.png",
+      "job_id": "155319b5-1512-4b9b-837b-49eb59d63b0b",
+      "created_utc": "2026-12-29T20:23:44Z",
+      "sha256": "c8793fe9b4b59471a7600639ad5074bde7bf9d4372fe3433820c16b1f82c93d6"
+    },
+    {
+      "id": "aragon_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Iberian 14th-century court, sober robe with an ochre gold collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/aragon_consejero.png",
+      "reference": "content/tsb/art/portraits/pere_iv_d_arago.png",
+      "job_id": "2e457153-f84c-4628-a649-15ae30576d7c",
+      "created_utc": "2026-12-29T20:23:58Z",
+      "sha256": "54cc866772a1039269be46d80d1be6caf06a7dfd4d2cd0a1f5a627aeedbf731b"
+    },
+    {
+      "id": "aragon_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Iberian 14th-century court, rich 14th-century noble dress with ochre gold brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/aragon_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/pere_iv_d_arago.png",
+      "job_id": "7aef832a-5525-41a2-9195-3275811dfe3b",
+      "created_utc": "2026-12-29T20:24:11Z",
+      "sha256": "0cd7514fe7401990be0d03350156deb94fa7b3d518c38e3ecc9f63d15c14a329"
+    },
+    {
+      "id": "aragon_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Iberian 14th-century court, noble gown and headdress with ochre gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/aragon_dama.png",
+      "reference": "content/tsb/art/portraits/pere_iv_d_arago.png",
+      "job_id": "786390a4-1abe-4d86-a164-fa084c94d159",
+      "created_utc": "2026-12-29T20:24:25Z",
+      "sha256": "62cfb9055edd89e999f404c5f880c19f8830fba65042faa1b3a8106be9dd7c7b"
+    },
+    {
+      "id": "aragon_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Iberian 14th-century court, simple but noble gown with ochre gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/aragon_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/pere_iv_d_arago.png",
+      "job_id": "3c3e559f-4166-43f7-9b6f-ffa8d140edf0",
+      "created_utc": "2026-12-29T20:24:39Z",
+      "sha256": "549e359943d1864e8c14005c3da075eb68e96a0a74a7e253d73c386579538640"
+    },
+    {
+      "id": "aragon_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Iberian 14th-century court, youthful noble dress in ochre gold. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/aragon_heredero.png",
+      "reference": "content/tsb/art/portraits/pere_iv_d_arago.png",
+      "job_id": "5407fc0e-2a62-4127-9a4f-325190d02d9d",
+      "created_utc": "2026-12-29T20:24:53Z",
+      "sha256": "0b489a742afdeac7a9609882d0baf33221f4bded31b0955766a5be0e348f81d0"
+    },
+    {
+      "id": "aragon_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Iberian 14th-century court, youthful noble gown in ochre gold. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/aragon_heredera.png",
+      "reference": "content/tsb/art/portraits/pere_iv_d_arago.png",
+      "job_id": "f1f81555-cd04-4419-b007-e89cb03c13eb",
+      "created_utc": "2026-12-29T20:25:06Z",
+      "sha256": "c1b420a99848cbdc087944c961adfc7ef55f12c6c89152a62bfbf3d9bb6f8530"
+    },
+    {
+      "id": "aragon_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Iberian 14th-century court, simple fine clothes with ochre gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/aragon_nino.png",
+      "reference": "content/tsb/art/portraits/pere_iv_d_arago.png",
+      "job_id": "d374a9aa-b7be-446a-b53b-ac9cdf980dd3",
+      "created_utc": "2026-12-29T20:25:19Z",
+      "sha256": "f6975a6e4091eb458998012a99d88a5a3e8993a5eb496539a1d88e171b9e696c"
+    }
+  ]
+}

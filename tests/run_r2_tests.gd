@@ -1033,7 +1033,16 @@ func _test_art() -> void:
 		return
 	var manifest: Dictionary = manifest_raw
 	var assets: Array = manifest.get("assets", [])
-	_check_eq(assets.size(), 14, "manifiesto con 14 assets aprobados")
+	var r2_assets: Array = []
+	var extra_assets: Array = []
+	for av0 in assets:
+		if typeof(av0) == TYPE_DICTIONARY and str((av0 as Dictionary).get("kind", "")) == "court_portrait":
+			extra_assets.append(av0)
+		else:
+			r2_assets.append(av0)
+	# R2: los 14 assets originales siguen siendo 14; los court_portrait del encargo
+	# de arte posterior (encargo R4-retratos-corte) se validan aparte y no alteran R2.
+	_check_eq(r2_assets.size(), 14, "manifiesto con 14 assets aprobados de R2 (+ %d court_portrait del encargo de arte)" % extra_assets.size())
 	_check_eq((manifest.get("rejected", []) as Array).size(), 0, "sin assets rechazados en R2")
 	var kind_counts: Dictionary = {}
 	var batch_counts: Dictionary = {}
@@ -1050,11 +1059,7 @@ func _test_art() -> void:
 	for av in assets:
 		var a: Dictionary = av
 		var kind: String = str(a.get("kind", ""))
-		kind_counts[kind] = int(kind_counts.get(kind, 0)) + 1
-		var batch: String = str(a.get("batch", ""))
-		batch_counts[batch] = int(batch_counts.get(batch, 0)) + 1
-		if not bool(a.get("approved", false)):
-			all_approved = false
+		# Validación común a todos los assets OMG (R2 + court_portrait).
 		if str(a.get("author", "")) != "OMG generado":
 			all_author = false
 		if str(a.get("model", "")) != "openrouter/openai/gpt-image-2.5-flare":
@@ -1076,15 +1081,22 @@ func _test_art() -> void:
 		for forbidden in ["koei", "genghis", "gk2", "khan", "firaxis", "sid meier"]:
 			if lower_prompt.contains(forbidden):
 				no_forbidden = false
+		if kind == "court_portrait":
+			continue
+		kind_counts[kind] = int(kind_counts.get(kind, 0)) + 1
+		var batch: String = str(a.get("batch", ""))
+		batch_counts[batch] = int(batch_counts.get(batch, 0)) + 1
+		if not bool(a.get("approved", false)):
+			all_approved = false
 		if kind == "goods_icon":
 			icons_cover[str(a.get("good_id", ""))] = true
 	_check_eq(kind_counts, {"goods_icon": 12, "market_background": 1, "advisor_portrait": 1}, "reparto de assets: 12 íconos + 1 fondo + 1 retrato")
 	_check_eq(batch_counts, {"a": 12, "b": 1, "c": 1}, "lotes aprobados a=12, b=1, c=1")
-	_check(all_approved and all_author, "los 14 assets están aprobados y firmados como «OMG generado»")
-	_check(model_ok, "todos los assets usan el modelo aprobado openrouter/openai/gpt-image-2.5-flare")
-	_check(files_ok, "los 14 archivos de arte existen en content/tsb/art/")
-	_check(sha_ok, "el SHA-256 de los 14 archivos coincide con el manifiesto")
-	_check(dims_ok, "dimensiones de los 14 assets coinciden con el manifiesto")
+	_check(all_approved and all_author, "los 14 assets de R2 están aprobados y firmados como «OMG generado»")
+	_check(model_ok, "todos los assets OMG usan el modelo aprobado openrouter/openai/gpt-image-2.5-flare")
+	_check(files_ok, "los archivos de arte OMG existen en content/tsb/art/")
+	_check(sha_ok, "el SHA-256 de los archivos de arte OMG coincide con el manifiesto")
+	_check(dims_ok, "dimensiones de los archivos de arte OMG coinciden con el manifiesto")
 	_check(prompt_ok and no_forbidden, "prompts completos y sin referencias a Koei/GK2/franquicias")
 	var goods_raw: Dictionary = _read_json(DATA_DIR + "goods.json")
 	var goods_ids: Array = []

@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "england",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "england_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Western European 14th-century court, steel-and-leather armour with a dark red sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/england_general_veteran.png",
+      "reference": "content/tsb/art/portraits/edward_iii_plantagenet.png",
+      "job_id": "1e47bcb1-759a-4feb-9a33-12b8720b2994",
+      "created_utc": "2026-12-29T20:00:11Z",
+      "sha256": "96ee977552c436cb9d2054678988cd99f11e061650f47f23a8af41b028e8c25d"
+    },
+    {
+      "id": "england_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Western European 14th-century court, light armour and a dark red cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/england_general_joven.png",
+      "reference": "content/tsb/art/portraits/edward_iii_plantagenet.png",
+      "job_id": "8c9f61b8-580a-4541-a55e-347b7afad187",
+      "created_utc": "2026-12-29T20:00:25Z",
+      "sha256": "342e341427661e24673d0adf1ded1089bf3d5e2543a0be33037b928b76a9516b"
+    },
+    {
+      "id": "england_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Western European 14th-century court, half-armour with a dark red tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/england_capitan.png",
+      "reference": "content/tsb/art/portraits/edward_iii_plantagenet.png",
+      "job_id": "fdc954cc-c877-46d1-bf11-d67325e09900",
+      "created_utc": "2026-12-29T20:00:38Z",
+      "sha256": "a87feb8331fbeb367da054a80ccba9b836600d79f1bacaeab7f4f53180ace2a3"
+    },
+    {
+      "id": "england_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Western European 14th-century court, sober robe with a dark red collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/england_consejero.png",
+      "reference": "content/tsb/art/portraits/edward_iii_plantagenet.png",
+      "job_id": "6d0c1fa8-d40f-43f2-a68e-48121bef8718",
+      "created_utc": "2026-12-29T20:00:51Z",
+      "sha256": "4fc098dd28e219f4dbaf67889b1bd8201e5536d2bc5cc9908f86ea2611721379"
+    },
+    {
+      "id": "england_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Western European 14th-century court, rich 14th-century noble dress with dark red brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/england_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/edward_iii_plantagenet.png",
+      "job_id": "eb7061a8-0694-4551-b2e9-9a86ccd2e435",
+      "created_utc": "2026-12-29T20:01:04Z",
+      "sha256": "c069c30901423d2af355d6c13bff38b342d9386ede1cbd27203c609cc7f24bf5"
+    },
+    {
+      "id": "england_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Western European 14th-century court, noble gown and headdress with dark red accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/england_dama.png",
+      "reference": "content/tsb/art/portraits/edward_iii_plantagenet.png",
+      "job_id": "efd5e46e-5fe8-42ef-9af1-345d4f5825b6",
+      "created_utc": "2026-12-29T20:01:17Z",
+      "sha256": "fbb7d95f9fd1756a65c9c3d4ddd2912d87b24a0e2842def513dcbfacb016a517"
+    },
+    {
+      "id": "england_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Western European 14th-century court, simple but noble gown with dark red accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/england_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/edward_iii_plantagenet.png",
+      "job_id": "97c85160-a3f9-4ef9-8a16-73b4e07275b0",
+      "created_utc": "2026-12-29T20:01:30Z",
+      "sha256": "7f1023657a39e3c404c1d347cdfffb99950714c85f6aa65a2fec5efccf775817"
+    },
+    {
+      "id": "england_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Western European 14th-century court, youthful noble dress in dark red. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/england_heredero.png",
+      "reference": "content/tsb/art/portraits/edward_iii_plantagenet.png",
+      "job_id": "8acdb8e0-192b-4db8-ac5a-82b82ffcea7f",
+      "created_utc": "2026-12-29T20:01:42Z",
+      "sha256": "60763314f92cdb8c8c7aa0701be37329050196057a8a5ff556dbae08fbe4ff10"
+    },
+    {
+      "id": "england_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Western European 14th-century court, youthful noble gown in dark red. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/england_heredera.png",
+      "reference": "content/tsb/art/portraits/edward_iii_plantagenet.png",
+      "job_id": "a774d081-9877-42b6-932b-655388463770",
+      "created_utc": "2026-12-29T20:01:57Z",
+      "sha256": "4fc6f452eb6f1d14f8a3f36295c26c108afc6957b188b6ccb3b26420f42bf090"
+    },
+    {
+      "id": "england_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Western European 14th-century court, simple fine clothes with dark red accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/england_nino.png",
+      "reference": "content/tsb/art/portraits/edward_iii_plantagenet.png",
+      "job_id": "e227eed5-4b52-4352-95e3-1c426ff93e57",
+      "created_utc": "2026-12-29T20:02:10Z",
+      "sha256": "8db8eacfc198736a51faeef9501c062c250202d56c75da7854ac6c6e51a958ee"
+    }
+  ]
+}

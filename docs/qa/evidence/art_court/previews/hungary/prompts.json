@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "hungary",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "hungary_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Western European 14th-century court, steel-and-leather armour with a forest green sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hungary_general_veteran.png",
+      "reference": "content/tsb/art/portraits/karoly_robert_anjou.png",
+      "job_id": "cf096616-deed-497a-bdcc-34a5a61c4adb",
+      "created_utc": "2026-12-29T20:15:10Z",
+      "sha256": "8cdd01ef6151867d554e699c71fbb3bc9f746a6a6821e596c8356b65f595e252"
+    },
+    {
+      "id": "hungary_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Western European 14th-century court, light armour and a forest green cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hungary_general_joven.png",
+      "reference": "content/tsb/art/portraits/karoly_robert_anjou.png",
+      "job_id": "4d8b07d8-78a0-4544-9e61-f3a2dd904115",
+      "created_utc": "2026-12-29T20:15:24Z",
+      "sha256": "a021e3b2045b2a8441bd6fd3e1110db498a240fbb3ef2386231cabf51edc65e0"
+    },
+    {
+      "id": "hungary_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Western European 14th-century court, half-armour with a forest green tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hungary_capitan.png",
+      "reference": "content/tsb/art/portraits/karoly_robert_anjou.png",
+      "job_id": "70e99f46-d69e-4d52-8259-8072925c4d34",
+      "created_utc": "2026-12-29T20:15:36Z",
+      "sha256": "2635897d432645865caf06d4c1eca08dc4912c14646e12745f90b3450c29b887"
+    },
+    {
+      "id": "hungary_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Western European 14th-century court, sober robe with a forest green collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hungary_consejero.png",
+      "reference": "content/tsb/art/portraits/karoly_robert_anjou.png",
+      "job_id": "8f1a7df2-5513-400b-941b-84c286760822",
+      "created_utc": "2026-12-29T20:15:45Z",
+      "sha256": "d50fa16f96e3d4f43fdbbfc981b43dd07fb8cd71a26c019ad1cce6b1bcdd2876"
+    },
+    {
+      "id": "hungary_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Western European 14th-century court, rich 14th-century noble dress with forest green brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hungary_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/karoly_robert_anjou.png",
+      "job_id": "f807487a-33cc-4eba-b06a-f153417d6101",
+      "created_utc": "2026-12-29T20:15:55Z",
+      "sha256": "28261ca14e0c252c4d2ee499a7affc0517ea63184742f6b6c90cd92da99f2717"
+    },
+    {
+      "id": "hungary_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Western European 14th-century court, noble gown and headdress with forest green accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hungary_dama.png",
+      "reference": "content/tsb/art/portraits/karoly_robert_anjou.png",
+      "job_id": "9017cfa8-c035-4c7b-a4ac-47a245c417b3",
+      "created_utc": "2026-12-29T20:16:09Z",
+      "sha256": "dba3e75a4828928a31d71ae0c441b6569bd3d315e3205bd7c509bc0c448bd852"
+    },
+    {
+      "id": "hungary_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Western European 14th-century court, simple but noble gown with forest green accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hungary_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/karoly_robert_anjou.png",
+      "job_id": "b8aea044-be62-42a4-bf7f-0a73f3d14bdb",
+      "created_utc": "2026-12-29T20:16:21Z",
+      "sha256": "28b7a81bc734bf02e561d38d5d1d0d1b6369e835b6f1ba2e36bc36cc1eccd9fe"
+    },
+    {
+      "id": "hungary_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Western European 14th-century court, youthful noble dress in forest green. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hungary_heredero.png",
+      "reference": "content/tsb/art/portraits/karoly_robert_anjou.png",
+      "job_id": "8933a32f-3e9c-4bbe-9501-1fbbaaa14372",
+      "created_utc": "2026-12-29T20:16:34Z",
+      "sha256": "1bc3febefeb5c20bff9ad584bb474b7cf92d4c04ecf871d147205405ff6c5882"
+    },
+    {
+      "id": "hungary_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Western European 14th-century court, youthful noble gown in forest green. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hungary_heredera.png",
+      "reference": "content/tsb/art/portraits/karoly_robert_anjou.png",
+      "job_id": "ba955250-7100-4760-8829-ca4db7e7ccbd",
+      "created_utc": "2026-12-29T20:16:48Z",
+      "sha256": "3f63619c835fc9932638d19f94ffc3a4ba26f9227c76aa1b550b80e0cb3f6c8c"
+    },
+    {
+      "id": "hungary_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Western European 14th-century court, simple fine clothes with forest green accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hungary_nino.png",
+      "reference": "content/tsb/art/portraits/karoly_robert_anjou.png",
+      "job_id": "229aef9b-fc08-4376-bc92-4b9a714de0a5",
+      "created_utc": "2026-12-29T20:17:00Z",
+      "sha256": "67e543f6d6584429210552cbfa7246ecb7938c009cbe95ef147fbc5a4f5abf79"
+    }
+  ]
+}

@@ -1598,7 +1598,11 @@ func _test_art() -> void:
 	var transferred: Array = manifest.get("transferred", [])
 	var assets: Array = manifest.get("assets", [])
 	_check_eq(transferred.size(), 264, "manifest.transferred conserva 264 assets de TSB (sin altas en R4)")
-	_check_eq(assets.size(), 14, "manifest.assets conserva los 14 assets OMG de R2")
+	var r4_r2_assets: int = 0
+	for av4 in assets:
+		if typeof(av4) == TYPE_DICTIONARY and str((av4 as Dictionary).get("kind", "")) != "court_portrait":
+			r4_r2_assets += 1
+	_check_eq(r4_r2_assets, 14, "manifest.assets conserva los 14 assets OMG de R2 (más los court_portrait del encargo de arte)")
 	var bad_tr: int = 0
 	for tv in transferred:
 		var t: Dictionary = tv

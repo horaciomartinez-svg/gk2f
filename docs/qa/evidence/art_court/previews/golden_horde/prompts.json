@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "golden_horde",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "golden_horde_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Steppe 14th-century court, steel-and-leather armour with a steel blue sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/golden_horde_general_veteran.png",
+      "reference": "content/tsb/art/portraits/oz_beg.png",
+      "job_id": "24f05db7-2414-4f87-8cdc-1715c7bbf56c",
+      "created_utc": "2026-12-29T20:49:48Z",
+      "sha256": "8d6a3b4067007baf1c34b0d3dc8b9bb9b520c0762cca704697544297381c3296"
+    },
+    {
+      "id": "golden_horde_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Steppe 14th-century court, light armour and a steel blue cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/golden_horde_general_joven.png",
+      "reference": "content/tsb/art/portraits/oz_beg.png",
+      "job_id": "be33b9a7-7dd6-4632-88cd-afc26be4f443",
+      "created_utc": "2026-12-29T20:50:00Z",
+      "sha256": "96b66724f2442ca1ac46f30e74d7120289cedb60fc7bda0f37be615d700766fe"
+    },
+    {
+      "id": "golden_horde_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Steppe 14th-century court, half-armour with a steel blue tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/golden_horde_capitan.png",
+      "reference": "content/tsb/art/portraits/oz_beg.png",
+      "job_id": "66a8fe50-8f62-4788-922d-775f4587b140",
+      "created_utc": "2026-12-29T20:50:10Z",
+      "sha256": "3cb262747e21271f0d988b4a603b1e06a2b7fab9b2fcc56cc36b85331642f967"
+    },
+    {
+      "id": "golden_horde_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Steppe 14th-century court, sober robe with a steel blue collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/golden_horde_consejero.png",
+      "reference": "content/tsb/art/portraits/oz_beg.png",
+      "job_id": "e1ee255b-896c-4467-9e00-f5914557daa8",
+      "created_utc": "2026-12-29T20:50:22Z",
+      "sha256": "b2a5d3929d1fa181b9069aecc5783cbe8dec22350e7c4ba3dd79f1b4851db131"
+    },
+    {
+      "id": "golden_horde_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Steppe 14th-century court, rich 14th-century noble dress with steel blue brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/golden_horde_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/oz_beg.png",
+      "job_id": "2d0b59b8-0cc8-4742-9881-41eb03b5bca1",
+      "created_utc": "2026-12-29T20:50:35Z",
+      "sha256": "9d2f60ca5a6774f91764c7c987ce51e79938f20a38246ac69425d9be8c77a3ba"
+    },
+    {
+      "id": "golden_horde_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Steppe 14th-century court, noble gown and headdress with steel blue accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/golden_horde_dama.png",
+      "reference": "content/tsb/art/portraits/oz_beg.png",
+      "job_id": "8bb11294-cb5a-4a2b-bec0-63091bbcf2ef",
+      "created_utc": "2026-12-29T20:50:45Z",
+      "sha256": "d1d4bf52b5385c4b0401226c56d6b428b816180d5381fe3e447044aead37c540"
+    },
+    {
+      "id": "golden_horde_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Steppe 14th-century court, simple but noble gown with steel blue accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/golden_horde_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/oz_beg.png",
+      "job_id": "0e3a96cd-d2c2-44e5-baf1-fedbfd3c42be",
+      "created_utc": "2026-12-29T20:50:59Z",
+      "sha256": "12665fa90dd09d5ee64a82ba20c791cd4fb633422693ac572ea49cd75723c0ee"
+    },
+    {
+      "id": "golden_horde_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Steppe 14th-century court, youthful noble dress in steel blue. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/golden_horde_heredero.png",
+      "reference": "content/tsb/art/portraits/oz_beg.png",
+      "job_id": "c051e9d9-de53-4215-bf3b-12198f304749",
+      "created_utc": "2026-12-29T20:51:10Z",
+      "sha256": "72241fc16fb58ffe2056b211d5629d5e997a9f159bbd7096bc0f16fba974ab94"
+    },
+    {
+      "id": "golden_horde_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Steppe 14th-century court, youthful noble gown in steel blue. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/golden_horde_heredera.png",
+      "reference": "content/tsb/art/portraits/oz_beg.png",
+      "job_id": "eea660bf-91bc-4755-8fd6-610e22202efe",
+      "created_utc": "2026-12-29T20:51:23Z",
+      "sha256": "2eb27a3e79dbfdcfa1da7ac0e5d34b9b40fc3b8ba6a010ec0b9ea6d4b49a7196"
+    },
+    {
+      "id": "golden_horde_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Steppe 14th-century court, simple fine clothes with steel blue accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/golden_horde_nino.png",
+      "reference": "content/tsb/art/portraits/oz_beg.png",
+      "job_id": "0c091cc5-6332-4d71-ba6f-682d7bddfa68",
+      "created_utc": "2026-12-29T20:51:37Z",
+      "sha256": "87e551c90170d6378cb88d8d8768cb11af04698e858c425c011040e7190ed4b4"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "generated_utc": "2026-12-29T20:58:46Z",
+  "counts": {
+    "court": 140,
+    "r2": 14,
+    "manifest_total": 154,
+    "png_in_dir": 140
+  },
+  "ids_ok": true,
+  "errors": [],
+  "batches": [
+    {
+      "batch": "pilot",
+      "count": 3,
+      "cost_usd": 0.068583,
+      "per_image_usd": 0.022861,
+      "method": "openrouter_credits_unit_cost_attribution"
+    },
+    {
+      "batch": "france",
+      "count": 6,
+      "cost_usd": 0.092703702,
+      "per_image_usd": 0.015451,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "england",
+      "count": 10,
+      "cost_usd": 0.145144594,
+      "per_image_usd": 0.014514,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "hre",
+      "count": 10,
+      "cost_usd": 0.137698588,
+      "per_image_usd": 0.01377,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "bohemia",
+      "count": 10,
+      "cost_usd": 0.119478112,
+      "per_image_usd": 0.011948,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "hungary",
+      "count": 10,
+      "cost_usd": 0.11219203,
+      "per_image_usd": 0.011219,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "castile",
+      "count": 10,
+      "cost_usd": 0.15139933,
+      "per_image_usd": 0.01514,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "aragon",
+      "count": 10,
+      "cost_usd": 0.13408416,
+      "per_image_usd": 0.013408,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "poland",
+      "count": 10,
+      "cost_usd": 0.119512792,
+      "per_image_usd": 0.011951,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "scotland",
+      "count": 10,
+      "cost_usd": 0.133916284,
+      "per_image_usd": 0.013392,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "papacy",
+      "count": 10,
+      "cost_usd": 0.130601898,
+      "per_image_usd": 0.01306,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "granada",
+      "count": 10,
+      "cost_usd": 0.11207578,
+      "per_image_usd": 0.011208,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "mamluks",
+      "count": 10,
+      "cost_usd": 0.044672882,
+      "per_image_usd": 0.004467,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "golden_horde",
+      "count": 10,
+      "cost_usd": 0.119414956,
+      "per_image_usd": 0.011941,
+      "method": "openrouter_credits_delta_settled_batch"
+    },
+    {
+      "batch": "byzantium",
+      "count": 10,
+      "cost_usd": 0.119583368,
+      "per_image_usd": 0.011958,
+      "method": "openrouter_credits_delta_settled_batch"
+    }
+  ],
+  "batch_sum_usd": 1.741061476,
+  "single_call_general_joven_usd": 0.022861,
+  "attributed_total_usd": 1.763922476,
+  "credits": {
+    "start_baseline_total_usage": 4.250301519,
+    "final_settled_total_usage": 6.369079566,
+    "total_measured_delta_usd": 2.118778047,
+    "note": "delta de total_usage de OpenRouter (/api/v1/credits) desde la primera lectura (19:13:02Z, tras el primer retrato y antes de instrumentar) hasta el cierre estabilizado; incluye los 140 retratos finales + 1 variante descartada (general_veteran v2) y cualquier cargo pendiente del primer retrato en la lectura inicial; la cuenta puede tener actividad ajena al encargo fuera de la ventana."
+  },
+  "tsb": {
+    "ps_line": "PS: files=6053 added=0 removed=0 changed=0",
+    "files": 6053,
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "root_git": false,
+    "nested_git": true
+  },
+  "cost_reconciliation": {
+    "key_usage_now_usd": 2.418106,
+    "key_usage_at_baseline_19_13_02Z_usd": 0.740653,
+    "key_spend_delta_usd": 1.677453,
+    "account_total_usage_now_usd": 6.381801846,
+    "account_total_usage_baseline_usd": 4.250301519,
+    "account_total_usage_delta_usd": 2.131500327,
+    "note": "El gasto real atribuible al encargo se mide por la clave OpenRouter que usa el plugin OMG (GET /api/v1/key, usage): +$1.677453 desde la primera lectura (19:13:02Z, tras el primer retrato del piloto) hasta el cierre. El delta de total_usage de la cuenta (+$2.131500) incluye actividad ajena a esta clave (~$0.454047). La suma de atribuciones por lote del manifiesto es $1.763922 (medida con deltas de total_usage, con ruido de contabilidad agregada ~5%). Coste real del encargo ≈ $1.68–1.70 (140 finales + 1 variante descartada). DENTRO del presupuesto esperado ($0.85–2).",
+    "budget_expected_usd": [
+      0.85,
+      2.0
+    ]
+  }
+}

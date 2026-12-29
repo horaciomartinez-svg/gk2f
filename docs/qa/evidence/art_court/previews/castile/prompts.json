@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "castile",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "castile_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Iberian 14th-century court, steel-and-leather armour with a deep crimson sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/castile_general_veteran.png",
+      "reference": "content/tsb/art/portraits/alfonso_xi_borgona.png",
+      "job_id": "38d5269e-7633-4bf9-9e0b-b1c20649a9bc",
+      "created_utc": "2026-12-29T20:19:10Z",
+      "sha256": "364df07504de7ed1af67e762e81212883266e8cd20a15190856656086a77140a"
+    },
+    {
+      "id": "castile_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Iberian 14th-century court, light armour and a deep crimson cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/castile_general_joven.png",
+      "reference": "content/tsb/art/portraits/alfonso_xi_borgona.png",
+      "job_id": "69cc62bf-20ef-4bde-8278-ab2a0003b594",
+      "created_utc": "2026-12-29T20:19:25Z",
+      "sha256": "05fc7be9806db887ba79eaeffbd06d1bf88a5975d25b0dd364eddfe64fd51bbd"
+    },
+    {
+      "id": "castile_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Iberian 14th-century court, half-armour with a deep crimson tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/castile_capitan.png",
+      "reference": "content/tsb/art/portraits/alfonso_xi_borgona.png",
+      "job_id": "e842f4b0-9438-4d3f-ad37-2f65a7ee246e",
+      "created_utc": "2026-12-29T20:19:37Z",
+      "sha256": "e44096db13993f3aa5ea499ebcd8bede30d6e50c6aa6fc03ed67259b231d2c17"
+    },
+    {
+      "id": "castile_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Iberian 14th-century court, sober robe with a deep crimson collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/castile_consejero.png",
+      "reference": "content/tsb/art/portraits/alfonso_xi_borgona.png",
+      "job_id": "7c80950c-b634-4a8c-b138-4726b79cb657",
+      "created_utc": "2026-12-29T20:19:49Z",
+      "sha256": "f39406ff40afb2a7a8a2397aa76ea2e37fcecd53b8e6e41dacc7da78eb8ef6ad"
+    },
+    {
+      "id": "castile_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Iberian 14th-century court, rich 14th-century noble dress with deep crimson brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/castile_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/alfonso_xi_borgona.png",
+      "job_id": "fa82631c-30bd-43f6-ab3b-39336741f742",
+      "created_utc": "2026-12-29T20:20:03Z",
+      "sha256": "ce7a48abeeb1354b0c2c2b04cb841812887e7534bc4795064dd12108f02f5294"
+    },
+    {
+      "id": "castile_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Iberian 14th-century court, noble gown and headdress with deep crimson accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/castile_dama.png",
+      "reference": "content/tsb/art/portraits/alfonso_xi_borgona.png",
+      "job_id": "80b8e276-19fa-487c-9c74-c464fceb4250",
+      "created_utc": "2026-12-29T20:20:19Z",
+      "sha256": "41c178deb34d571995cf0b303a12cbe786bc977a4ebc144dafb6d355d7bcf318"
+    },
+    {
+      "id": "castile_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Iberian 14th-century court, simple but noble gown with deep crimson accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/castile_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/alfonso_xi_borgona.png",
+      "job_id": "3beb3d12-2e3b-4dfd-9f95-3add9a82b679",
+      "created_utc": "2026-12-29T20:20:33Z",
+      "sha256": "6cff4a477e96cca8c52a2ffc836a4f7646a10e53faacf35d5a6a9f6eaa3594c1"
+    },
+    {
+      "id": "castile_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Iberian 14th-century court, youthful noble dress in deep crimson. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/castile_heredero.png",
+      "reference": "content/tsb/art/portraits/alfonso_xi_borgona.png",
+      "job_id": "c9cb8c03-d11d-438e-8231-f58a8dbf93b2",
+      "created_utc": "2026-12-29T20:20:45Z",
+      "sha256": "0846e6826c7f38aed6c1e6a9d6aca8b2c4a073212c10a7ebfe216717233294ae"
+    },
+    {
+      "id": "castile_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Iberian 14th-century court, youthful noble gown in deep crimson. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/castile_heredera.png",
+      "reference": "content/tsb/art/portraits/alfonso_xi_borgona.png",
+      "job_id": "a9c45c09-47a1-476f-841b-53d8f1d5c37f",
+      "created_utc": "2026-12-29T20:20:57Z",
+      "sha256": "0e4a3487981330742df1324fdf3481d360abcd38a37d26fcc4dc7259784afc15"
+    },
+    {
+      "id": "castile_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Iberian 14th-century court, simple fine clothes with deep crimson accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/castile_nino.png",
+      "reference": "content/tsb/art/portraits/alfonso_xi_borgona.png",
+      "job_id": "f272960e-7fa5-44f1-b311-110261644f01",
+      "created_utc": "2026-12-29T20:21:10Z",
+      "sha256": "075bc7132f609282d63fa1f13d7312e85bec92d35b5a58411c77bd4018e777d2"
+    }
+  ]
+}

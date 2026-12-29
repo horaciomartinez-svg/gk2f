@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "papacy",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "papacy_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Western European 14th-century court, steel-and-leather armour with a pale gold sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/papacy_general_veteran.png",
+      "reference": "content/tsb/art/portraits/benedict_xii.png",
+      "job_id": "d84bb8bf-fea7-4eb2-8336-4d9dcfda364b",
+      "created_utc": "2026-12-29T20:36:46Z",
+      "sha256": "e56b1b24c262eb85f6e660d386c289c3c43d0e9a4bc0c2294d29cca3c5077133"
+    },
+    {
+      "id": "papacy_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Western European 14th-century court, light armour and a pale gold cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/papacy_general_joven.png",
+      "reference": "content/tsb/art/portraits/benedict_xii.png",
+      "job_id": "1036d990-1c90-4522-a713-d56eb9413c19",
+      "created_utc": "2026-12-29T20:37:01Z",
+      "sha256": "04b1678d1a0f0c7d937b0d25892e08ca17304cc00ac76f20bf9f6002be2a1556"
+    },
+    {
+      "id": "papacy_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Western European 14th-century court, half-armour with a pale gold tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/papacy_capitan.png",
+      "reference": "content/tsb/art/portraits/benedict_xii.png",
+      "job_id": "dbd6312b-381b-4d56-b800-103da5bdd010",
+      "created_utc": "2026-12-29T20:37:14Z",
+      "sha256": "7d31c6c1e4bdc29bc50f4982b648ecace7a71cb77d72de55d133dd926352e955"
+    },
+    {
+      "id": "papacy_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Western European 14th-century court, sober robe with a pale gold collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/papacy_consejero.png",
+      "reference": "content/tsb/art/portraits/benedict_xii.png",
+      "job_id": "6a25160d-dd41-4071-a071-47ff2bac3fc6",
+      "created_utc": "2026-12-29T20:37:26Z",
+      "sha256": "ea31a3ce340a1dc5e5a8109fffca7edbed0a581703c1a0320bacff546e9edde6"
+    },
+    {
+      "id": "papacy_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Western European 14th-century court, rich 14th-century noble dress with pale gold brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/papacy_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/benedict_xii.png",
+      "job_id": "1f477c3c-eca6-423c-b88c-464b27a9cc81",
+      "created_utc": "2026-12-29T20:37:40Z",
+      "sha256": "e8f5469f7d5b893920175ea8a9fc70dc25cfb420e2698d6647c4f337ddfd3d3b"
+    },
+    {
+      "id": "papacy_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Western European 14th-century court, noble gown and headdress with pale gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/papacy_dama.png",
+      "reference": "content/tsb/art/portraits/benedict_xii.png",
+      "job_id": "71eb34a0-05e9-4458-8f3c-d77c16fa90a4",
+      "created_utc": "2026-12-29T20:39:00Z",
+      "sha256": "bc2707f1d9884292731a0af97c10582fa8bd985a2e872e1316d514f695d32797"
+    },
+    {
+      "id": "papacy_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Western European 14th-century court, simple but noble gown with pale gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/papacy_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/benedict_xii.png",
+      "job_id": "9d374815-bd7c-4e4d-b0b4-57198c3a4abb",
+      "created_utc": "2026-12-29T20:38:06Z",
+      "sha256": "6409c3ace408afd1693e8ad2c7019a14ee65eb19ac5cc8f93ca06bc85ae71f1a"
+    },
+    {
+      "id": "papacy_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Western European 14th-century court, youthful noble dress in pale gold. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/papacy_heredero.png",
+      "reference": "content/tsb/art/portraits/benedict_xii.png",
+      "job_id": "18d8e253-676a-4606-b856-30df74296049",
+      "created_utc": "2026-12-29T20:38:17Z",
+      "sha256": "d4ffbc79a0c5ddfcca5a9ccc97126ab94381e7a4acd12887acc54219fef7d01b"
+    },
+    {
+      "id": "papacy_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Western European 14th-century court, youthful noble gown in pale gold. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/papacy_heredera.png",
+      "reference": "content/tsb/art/portraits/benedict_xii.png",
+      "job_id": "686d058d-8766-494d-bbf4-34f9a0c2112b",
+      "created_utc": "2026-12-29T20:38:29Z",
+      "sha256": "12d1d87f329c44d05c6abd13210163cc65bb9f8878c78b5082f808ba9576cce7"
+    },
+    {
+      "id": "papacy_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Western European 14th-century court, simple fine clothes with pale gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/papacy_nino.png",
+      "reference": "content/tsb/art/portraits/benedict_xii.png",
+      "job_id": "e880e04a-6f5b-4c31-a8aa-60f93c671d27",
+      "created_utc": "2026-12-29T20:38:41Z",
+      "sha256": "51af217cba4982471351b92f68c7bc1889b174fb35df909d8ca968877d8228a9"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "poland",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "poland_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Western European 14th-century court, steel-and-leather armour with a crimson red sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/poland_general_veteran.png",
+      "reference": "content/tsb/art/portraits/kazimierz_iii_piast.png",
+      "job_id": "33a73bc8-84ad-48a6-93da-31dfd008cfaa",
+      "created_utc": "2026-12-29T20:27:30Z",
+      "sha256": "5564cfb236a5588e8a6e0e93aef1740690e36db58e6a22f5a01db7a3ca817d49"
+    },
+    {
+      "id": "poland_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Western European 14th-century court, light armour and a crimson red cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/poland_general_joven.png",
+      "reference": "content/tsb/art/portraits/kazimierz_iii_piast.png",
+      "job_id": "cf59651c-ef40-4ef7-ad71-52afe753b6a6",
+      "created_utc": "2026-12-29T20:27:42Z",
+      "sha256": "ec3eff424d71059c60efd57c13868280423815caf7c0af1585b53d26d3d460e0"
+    },
+    {
+      "id": "poland_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Western European 14th-century court, half-armour with a crimson red tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/poland_capitan.png",
+      "reference": "content/tsb/art/portraits/kazimierz_iii_piast.png",
+      "job_id": "f599873d-080a-42ad-b735-558584f0cfa9",
+      "created_utc": "2026-12-29T20:27:54Z",
+      "sha256": "b7cae88976aff59ea4fa3b55c8c2e935ae97104343bdf991b305fc162500277b"
+    },
+    {
+      "id": "poland_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Western European 14th-century court, sober robe with a crimson red collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/poland_consejero.png",
+      "reference": "content/tsb/art/portraits/kazimierz_iii_piast.png",
+      "job_id": "0f865cfc-7457-4c5f-a9d1-b43e0eae96d9",
+      "created_utc": "2026-12-29T20:28:07Z",
+      "sha256": "33645f601f4b224e3b4a5228d9f26b6409424d7a1e221a7a8ff968cd1d072119"
+    },
+    {
+      "id": "poland_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Western European 14th-century court, rich 14th-century noble dress with crimson red brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/poland_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/kazimierz_iii_piast.png",
+      "job_id": "c45f557d-93df-4133-893f-acf384e64e65",
+      "created_utc": "2026-12-29T20:28:45Z",
+      "sha256": "bb411b7838154dd44bca70243196dcc15e0791174becce4058cdad863c47f9a7"
+    },
+    {
+      "id": "poland_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Western European 14th-century court, noble gown and headdress with crimson red accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/poland_dama.png",
+      "reference": "content/tsb/art/portraits/kazimierz_iii_piast.png",
+      "job_id": "556903db-9c4a-439f-a757-28e1507cfcc3",
+      "created_utc": "2026-12-29T20:28:58Z",
+      "sha256": "8c02777c24dc0d0bf5c150dc8f920155dda5e4654d7cf4c736a99fd95ea7df2e"
+    },
+    {
+      "id": "poland_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Western European 14th-century court, simple but noble gown with crimson red accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/poland_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/kazimierz_iii_piast.png",
+      "job_id": "4846024b-6d87-4058-9274-bbafb9a8afde",
+      "created_utc": "2026-12-29T20:29:14Z",
+      "sha256": "fcf4c4d59270924dff8e08c13c0edf3dd3c1e1b4bb0fa8101feef843c2b31947"
+    },
+    {
+      "id": "poland_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Western European 14th-century court, youthful noble dress in crimson red. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/poland_heredero.png",
+      "reference": "content/tsb/art/portraits/kazimierz_iii_piast.png",
+      "job_id": "df647b02-51ea-4154-b903-e1e201eaedb9",
+      "created_utc": "2026-12-29T20:29:25Z",
+      "sha256": "8342782f1a4d1b19f10e7bd23ab051aa7ab650a3d571b422d03030ff47d925c0"
+    },
+    {
+      "id": "poland_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Western European 14th-century court, youthful noble gown in crimson red. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/poland_heredera.png",
+      "reference": "content/tsb/art/portraits/kazimierz_iii_piast.png",
+      "job_id": "14909dad-1776-48a0-94b7-b888871bc869",
+      "created_utc": "2026-12-29T20:29:42Z",
+      "sha256": "8a7e14deb22583cb015d92b18a8ae201f44ec8de97ddc860372d7559970d9535"
+    },
+    {
+      "id": "poland_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Western European 14th-century court, simple fine clothes with crimson red accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/poland_nino.png",
+      "reference": "content/tsb/art/portraits/kazimierz_iii_piast.png",
+      "job_id": "4883c211-7625-4c44-ac6d-8f8d5979c98a",
+      "created_utc": "2026-12-29T20:29:54Z",
+      "sha256": "3f6d9ac00778bb716d8a1beed0839fe2bdf40c96724443611ead244b8fcbf3b2"
+    }
+  ]
+}

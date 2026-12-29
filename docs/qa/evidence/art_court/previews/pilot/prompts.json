@@ -1,0 +1,35 @@
+{
+  "phase": "art_court",
+  "batch": "pilot",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "france_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Western European 14th-century court, steel-and-leather armour with a royal blue sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/france_general_veteran.png",
+      "reference": "content/tsb/art/portraits/philippe_vi_de_valois.png",
+      "job_id": "",
+      "created_utc": "2026-12-29T19:12:00Z",
+      "sha256": "11b0d7de64ae1f7674d19ed7825f1f295f0c1fb266cfddd956e6cfb20304b7f1"
+    },
+    {
+      "id": "france_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Western European 14th-century court, noble gown and headdress with royal blue accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/france_dama.png",
+      "reference": "content/tsb/art/portraits/philippe_vi_de_valois.png",
+      "job_id": "",
+      "created_utc": "2026-12-29T19:13:21Z",
+      "sha256": "2acfc74628873c60f1686c4108af28f50ee850053f5b83d6c64e643625e62e88"
+    },
+    {
+      "id": "france_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Western European 14th-century court, youthful noble gown in royal blue. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/france_heredera.png",
+      "reference": "content/tsb/art/portraits/philippe_vi_de_valois.png",
+      "job_id": "",
+      "created_utc": "2026-12-29T19:13:52Z",
+      "sha256": "61f6bf3cfccc1140c57b09e06c081bdc1290c34068f92ff006892c04fdeb28fe"
+    }
+  ]
+}

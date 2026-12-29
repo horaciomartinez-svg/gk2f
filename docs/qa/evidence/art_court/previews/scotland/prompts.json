@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "scotland",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "scotland_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Western European 14th-century court, steel-and-leather armour with a slate blue sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/scotland_general_veteran.png",
+      "reference": "content/tsb/art/portraits/david_ii_bruce.png",
+      "job_id": "071f98c7-f553-44a3-99dc-dc67d96bb028",
+      "created_utc": "2026-12-29T20:32:30Z",
+      "sha256": "215cc59c9528d5e268ebdc62d1f5f75be44bb1351e3bfb4edb6d2d842eb7b6d0"
+    },
+    {
+      "id": "scotland_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Western European 14th-century court, light armour and a slate blue cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/scotland_general_joven.png",
+      "reference": "content/tsb/art/portraits/david_ii_bruce.png",
+      "job_id": "7d350e34-01d1-478e-8e57-7543bc53454c",
+      "created_utc": "2026-12-29T20:32:45Z",
+      "sha256": "b49bb16b64281da4b87b9b87c1c2dc35b4456bf35ec53fa5c0b4737f518da52e"
+    },
+    {
+      "id": "scotland_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Western European 14th-century court, half-armour with a slate blue tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/scotland_capitan.png",
+      "reference": "content/tsb/art/portraits/david_ii_bruce.png",
+      "job_id": "650c4789-393b-47e9-803d-7c161f639c64",
+      "created_utc": "2026-12-29T20:32:57Z",
+      "sha256": "a6a6062311dad108e2c35cf2fdc8d9545cc14104e05289dc452d808f16f651c9"
+    },
+    {
+      "id": "scotland_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Western European 14th-century court, sober robe with a slate blue collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/scotland_consejero.png",
+      "reference": "content/tsb/art/portraits/david_ii_bruce.png",
+      "job_id": "5a9dc3fe-5746-4a1f-a736-46b0f688040e",
+      "created_utc": "2026-12-29T20:33:09Z",
+      "sha256": "b7d8e464343f2a64531674b8d386c1c05468c465c6e1297eef1d37c96c4ee60e"
+    },
+    {
+      "id": "scotland_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Western European 14th-century court, rich 14th-century noble dress with slate blue brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/scotland_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/david_ii_bruce.png",
+      "job_id": "3c401f0a-2129-4d87-9c4e-51960edb95b5",
+      "created_utc": "2026-12-29T20:33:22Z",
+      "sha256": "7ba1563f436a53ba6cae5b12ff788c0b116ea58046b2132b59ced2c4c5de6410"
+    },
+    {
+      "id": "scotland_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Western European 14th-century court, noble gown and headdress with slate blue accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/scotland_dama.png",
+      "reference": "content/tsb/art/portraits/david_ii_bruce.png",
+      "job_id": "fcc9dc3e-355b-473d-a747-8d29f25dad64",
+      "created_utc": "2026-12-29T20:33:39Z",
+      "sha256": "6e5231486714288cf01aeff89665878f54dfac0d81c2d94fd8bb49868d376b7c"
+    },
+    {
+      "id": "scotland_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Western European 14th-century court, simple but noble gown with slate blue accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/scotland_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/david_ii_bruce.png",
+      "job_id": "181bf653-da63-40e8-8b5e-4fcef5f1e13d",
+      "created_utc": "2026-12-29T20:33:52Z",
+      "sha256": "277dcb45b038386c1eb466e97c58eaa1c3008673b5c9609538802df9505838e8"
+    },
+    {
+      "id": "scotland_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Western European 14th-century court, youthful noble dress in slate blue. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/scotland_heredero.png",
+      "reference": "content/tsb/art/portraits/david_ii_bruce.png",
+      "job_id": "2c175285-e4c7-42f8-86a6-4b3ffab051c5",
+      "created_utc": "2026-12-29T20:34:04Z",
+      "sha256": "00951162f47c909477b078c93a0752fffb2719d69e4dd82c156c7e679c8b6b5e"
+    },
+    {
+      "id": "scotland_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Western European 14th-century court, youthful noble gown in slate blue. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/scotland_heredera.png",
+      "reference": "content/tsb/art/portraits/david_ii_bruce.png",
+      "job_id": "751d6a9e-8a3b-4859-92b3-d88c429c3a4a",
+      "created_utc": "2026-12-29T20:34:18Z",
+      "sha256": "1ad34ece5d56e4ec437eab6b7d5955321d936c4f3dee6f090cfa6bc88c8bf982"
+    },
+    {
+      "id": "scotland_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Western European 14th-century court, simple fine clothes with slate blue accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/scotland_nino.png",
+      "reference": "content/tsb/art/portraits/david_ii_bruce.png",
+      "job_id": "d055340d-6112-4847-983f-ebf8922a3234",
+      "created_utc": "2026-12-29T20:34:33Z",
+      "sha256": "8a8fefadcc9794b38aa55b1f17eef9b934c5c3ab2bafdaedf9b878c98386ce9e"
+    }
+  ]
+}

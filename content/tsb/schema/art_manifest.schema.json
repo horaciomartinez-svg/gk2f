@@ -25,7 +25,7 @@
     "assets": {
       "type": "array",
       "minItems": 14,
-      "maxItems": 14,
+      "maxItems": 154,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -54,7 +54,8 @@
             "enum": [
               "goods_icon",
               "market_background",
-              "advisor_portrait"
+              "advisor_portrait",
+              "court_portrait"
             ]
           },
           "good_id": {
@@ -62,7 +63,7 @@
           },
           "path": {
             "type": "string",
-            "pattern": "^(icons/[a-z_]+\\.png|market_bg\\.png|advisor_economy\\.png)$"
+            "pattern": "^(icons/[a-z_]+\\.png|market_bg\\.png|advisor_economy\\.png|portraits/court/[a-z_]+\\.png)$"
           },
           "width": {
             "type": "integer",
@@ -100,17 +101,75 @@
             "minLength": 10
           },
           "approved": {
-            "const": true
+            "type": "boolean"
           },
           "batch": {
             "enum": [
               "a",
               "b",
-              "c"
+              "c",
+              "pilot",
+              "france",
+              "england",
+              "hre",
+              "bohemia",
+              "hungary",
+              "castile",
+              "aragon",
+              "poland",
+              "scotland",
+              "papacy",
+              "granada",
+              "mamluks",
+              "golden_horde",
+              "byzantium"
             ]
           },
           "approval_note": {
             "type": "string"
+          },
+          "faction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "faction_color": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "culture": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 3
+          },
+          "usage": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cost"
+            ],
+            "properties": {
+              "cost": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "const": "USD"
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string"
+              }
+            }
           }
         }
       }

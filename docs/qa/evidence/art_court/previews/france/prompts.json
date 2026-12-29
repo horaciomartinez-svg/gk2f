@@ -1,0 +1,71 @@
+{
+  "phase": "art_court",
+  "batch": "france",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "france_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Western European 14th-century court, light armour and a royal blue cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/france_general_joven.png",
+      "reference": "content/tsb/art/portraits/philippe_vi_de_valois.png",
+      "job_id": "b09d930d-bab0-4807-ad73-7172c2118097",
+      "created_utc": "2026-12-29T19:17:56Z",
+      "sha256": "6abec01116e864976fd87cfb1c4ca5dcb09fb75aae626e7052c5f244d91cee73"
+    },
+    {
+      "id": "france_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Western European 14th-century court, half-armour with a royal blue tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/france_capitan.png",
+      "reference": "content/tsb/art/portraits/philippe_vi_de_valois.png",
+      "job_id": "a8ce55c3-0564-4537-b626-9a6edc0e18b2",
+      "created_utc": "2026-12-29T19:56:27Z",
+      "sha256": "caa97651fd2ac4b6555ebab9267e3f958d3bbbcddc97d4f035e64bdc9190c49a"
+    },
+    {
+      "id": "france_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Western European 14th-century court, sober robe with a royal blue collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/france_consejero.png",
+      "reference": "content/tsb/art/portraits/philippe_vi_de_valois.png",
+      "job_id": "589588a8-1a9f-40ae-9e48-b5f16a5006ef",
+      "created_utc": "2026-12-29T19:56:42Z",
+      "sha256": "3341210c791f2081fe470fac6794681572eeda339744d26eea5287e0d71ad2f7"
+    },
+    {
+      "id": "france_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Western European 14th-century court, rich 14th-century noble dress with royal blue brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/france_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/philippe_vi_de_valois.png",
+      "job_id": "e11baa00-ed31-4e12-bdca-005a2f655d83",
+      "created_utc": "2026-12-29T19:56:55Z",
+      "sha256": "69bd78ab02428c11b55cb4f4a6a58a1ecbcf2793709f066e8bf460377fa7eb5d"
+    },
+    {
+      "id": "france_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Western European 14th-century court, simple but noble gown with royal blue accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/france_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/philippe_vi_de_valois.png",
+      "job_id": "3a9d9a2a-3ba9-4431-92a3-db7840dc73f1",
+      "created_utc": "2026-12-29T19:57:09Z",
+      "sha256": "c58f3ce9d6d962f2169f34ff76cec9fc661d2f80f1e3cda6b2fc8f0852616a95"
+    },
+    {
+      "id": "france_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Western European 14th-century court, youthful noble dress in royal blue. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/france_heredero.png",
+      "reference": "content/tsb/art/portraits/philippe_vi_de_valois.png",
+      "job_id": "d3dd0ffd-51c7-4dca-a170-5a01079ed724",
+      "created_utc": "2026-12-29T19:57:22Z",
+      "sha256": "154377e1a38dee3f3ea5e88e2b38704c99f0301abde57f53080fbfff5b8bfad5"
+    },
+    {
+      "id": "france_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Western European 14th-century court, simple fine clothes with royal blue accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/france_nino.png",
+      "reference": "content/tsb/art/portraits/philippe_vi_de_valois.png",
+      "job_id": "b02902da-5200-4f4c-9d15-88d6f1e63487",
+      "created_utc": "2026-12-29T19:57:34Z",
+      "sha256": "0e466aee313ba12ab96fb1cce0bb82b554862e0ef46b8d74d79cbfa70b81df73"
+    }
+  ]
+}

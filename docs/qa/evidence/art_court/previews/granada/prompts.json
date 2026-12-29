@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "granada",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "granada_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Iberian 14th-century court, steel-and-leather armour with a deep green sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/granada_general_veteran.png",
+      "reference": "content/tsb/art/portraits/yusuf_i_nazari.png",
+      "job_id": "bb51a0e5-8c40-4a52-9f8e-4b65ad2d18f2",
+      "created_utc": "2026-12-29T20:41:19Z",
+      "sha256": "0a5adf807e36cc2fb0df70d9cc9437d19a5ba9eb8309ef9d7be59d6c7dd1e00e"
+    },
+    {
+      "id": "granada_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Iberian 14th-century court, light armour and a deep green cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/granada_general_joven.png",
+      "reference": "content/tsb/art/portraits/yusuf_i_nazari.png",
+      "job_id": "ade7c3dd-7621-4fca-992b-6eff7696906a",
+      "created_utc": "2026-12-29T20:41:32Z",
+      "sha256": "13afaaf8c7bcb1b12b6317a5dec6ddaf0abd3b443def7ec37650f09d29e53e8a"
+    },
+    {
+      "id": "granada_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Iberian 14th-century court, half-armour with a deep green tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/granada_capitan.png",
+      "reference": "content/tsb/art/portraits/yusuf_i_nazari.png",
+      "job_id": "88ff9024-7ded-46ee-aad0-b66af2f7f287",
+      "created_utc": "2026-12-29T20:41:45Z",
+      "sha256": "7ab46369ed5daa7034d0962055a0771fac44ab44a16b40fc32f8dc34b3956e76"
+    },
+    {
+      "id": "granada_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Iberian 14th-century court, sober robe with a deep green collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/granada_consejero.png",
+      "reference": "content/tsb/art/portraits/yusuf_i_nazari.png",
+      "job_id": "d27127c0-fa59-472f-9801-9d8940ecca30",
+      "created_utc": "2026-12-29T20:42:00Z",
+      "sha256": "943b2255cee07118d675e571e4a9b3777e45608f608c8404b61de9735edd5739"
+    },
+    {
+      "id": "granada_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Iberian 14th-century court, rich 14th-century noble dress with deep green brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/granada_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/yusuf_i_nazari.png",
+      "job_id": "c520945b-e158-44a2-b5a7-9dbfab9bd115",
+      "created_utc": "2026-12-29T20:42:13Z",
+      "sha256": "60f5034ed95e065bff4eb94729870417e180ea3b00e15623e0c0c01e4c675c47"
+    },
+    {
+      "id": "granada_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Iberian 14th-century court, noble gown and headdress with deep green accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/granada_dama.png",
+      "reference": "content/tsb/art/portraits/yusuf_i_nazari.png",
+      "job_id": "efcb9f1e-1399-4418-b260-c2bfd5e5112a",
+      "created_utc": "2026-12-29T20:42:26Z",
+      "sha256": "15a71ba8887e6cb7f6086516816e7f63fc3fb6e2dec35c58e0f9730acfd6b069"
+    },
+    {
+      "id": "granada_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Iberian 14th-century court, simple but noble gown with deep green accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/granada_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/yusuf_i_nazari.png",
+      "job_id": "98d53753-7b4a-44f5-9e90-3cd6ac6f81c8",
+      "created_utc": "2026-12-29T20:42:42Z",
+      "sha256": "4e8c380f5f61bd64abc6bbaf6662ed326e1301ad7c4ca94a308e4439f452a1bb"
+    },
+    {
+      "id": "granada_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Iberian 14th-century court, youthful noble dress in deep green. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/granada_heredero.png",
+      "reference": "content/tsb/art/portraits/yusuf_i_nazari.png",
+      "job_id": "531ec968-6bfc-41a7-bbc8-86f114636f65",
+      "created_utc": "2026-12-29T20:42:53Z",
+      "sha256": "528ea8616dbdb4320cda76a5940350722a53b6fc7fa05325191345289775ff14"
+    },
+    {
+      "id": "granada_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Iberian 14th-century court, youthful noble gown in deep green. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/granada_heredera.png",
+      "reference": "content/tsb/art/portraits/yusuf_i_nazari.png",
+      "job_id": "5aa5cc6d-6aa9-4aa6-81ae-e37b3e08e393",
+      "created_utc": "2026-12-29T20:43:04Z",
+      "sha256": "e7946c3fb9e9667487210a83da48a34a5203ac8614a058c5b5b74db92f23e500"
+    },
+    {
+      "id": "granada_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Iberian 14th-century court, simple fine clothes with deep green accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/granada_nino.png",
+      "reference": "content/tsb/art/portraits/yusuf_i_nazari.png",
+      "job_id": "33e4c9fd-1215-4cf4-a047-a4b6981a2bd7",
+      "created_utc": "2026-12-29T20:43:14Z",
+      "sha256": "25535527b4095f7dc874ea09b852153e292a3d6a9be6d7e2bf85a3b08ba01102"
+    }
+  ]
+}

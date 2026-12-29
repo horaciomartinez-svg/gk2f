@@ -1,0 +1,32 @@
+{
+ "order": [
+  "france",
+  "england",
+  "hre",
+  "bohemia",
+  "hungary",
+  "castile",
+  "aragon",
+  "poland",
+  "scotland",
+  "papacy",
+  "granada",
+  "mamluks",
+  "golden_horde",
+  "byzantium"
+ ],
+ "roles": [
+  "general_veteran",
+  "general_joven",
+  "capitan",
+  "consejero",
+  "noble_hombre",
+  "dama",
+  "cortesana_joven",
+  "heredero",
+  "heredera",
+  "nino"
+ ],
+ "cols": 10,
+ "sheet": "previews/all/_contact_sheet.png"
+}

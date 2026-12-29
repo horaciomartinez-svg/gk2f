@@ -1098,7 +1098,11 @@ func _test_art() -> void:
 	var schema: Dictionary = _read_json(SCHEMA_DIR + "art_manifest.schema.json")
 	var merr: Array = validator.validate(manifest, schema)
 	_check(merr.is_empty(), "art/manifest.json válido contra art_manifest.schema.json%s" % ("" if merr.is_empty() else " — " + str(merr[0])))
-	_check_eq((manifest.get("assets", []) as Array).size(), 14, "los 14 assets OMG de R2 se conservan intactos en manifest.assets")
+	var r3_non_court_assets: int = 0
+	for av3 in (manifest.get("assets", []) as Array):
+		if typeof(av3) == TYPE_DICTIONARY and str((av3 as Dictionary).get("kind", "")) != "court_portrait":
+			r3_non_court_assets += 1
+	_check_eq(r3_non_court_assets, 14, "los 14 assets OMG de R2 se conservan intactos en manifest.assets (los court_portrait del encargo de arte van aparte por kind)")
 	_check(manifest.has("transferred") and typeof(manifest.get("transferred")) == TYPE_ARRAY, "manifest.transferred declara los assets transferidos de TSB")
 	var transferred: Array = manifest.get("transferred", []) if typeof(manifest.get("transferred")) == TYPE_ARRAY else []
 	_check_eq(transferred.size(), 264, "264 assets transferidos de TSB (235 sprites + 3 proyectiles + 12 tiles + 14 retratos)")

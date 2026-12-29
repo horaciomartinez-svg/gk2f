@@ -1,0 +1,8 @@
+TSB INTEGRITY CHECK — ENCARGO RETRATOS DE CORTE (base gk2f-r4)
+Timestamp local: 2026-12-29 14:59:53 -0600
+Timestamp UTC: 2026-12-29T20:59:53Z
+R2 baseline: C:\Proyectos\gk2f_r2_evidence\tsb_before_files.csv (6053 files, 2571107754 bytes)
+PS: files=6053 added=0 removed=0 changed=0
+Root .git exists: False
+Preexisting nested repo sovereigns-blood/.git exists: True (untouched)
+Conclusion: TSB inventory, sizes and LastWriteTimeUtc are identical before/after (0 altas, 0 bajas, 0 cambios); content hashes were not captured in the baseline, no byte-level comparison is claimed; no .git was created at TSB root and the preexisting nested sovereigns-blood repo was not modified; no files were written in TSB during this assignment.

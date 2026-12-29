@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "mamluks",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "mamluks_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Mamluk 14th-century court, steel-and-leather armour with an olive gold sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/mamluks_general_veteran.png",
+      "reference": "content/tsb/art/portraits/an_nasir_muhammad.png",
+      "job_id": "49f65d09-eddf-4ccb-aa57-905e3a44eb19",
+      "created_utc": "2026-12-29T20:46:02Z",
+      "sha256": "399dc6026407e4d0c0ac0a949ada3287d4601f71da026fdd24d0ebeb38518dd7"
+    },
+    {
+      "id": "mamluks_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Mamluk 14th-century court, light armour and an olive gold cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/mamluks_general_joven.png",
+      "reference": "content/tsb/art/portraits/an_nasir_muhammad.png",
+      "job_id": "09b02991-fb1b-4bfd-b2ca-5e0fde51549b",
+      "created_utc": "2026-12-29T20:46:16Z",
+      "sha256": "6d013fc4d374b0fe33473868e4a48ebdfd5a49e27439915fc7296ee6f7bf2796"
+    },
+    {
+      "id": "mamluks_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Mamluk 14th-century court, half-armour with an olive gold tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/mamluks_capitan.png",
+      "reference": "content/tsb/art/portraits/an_nasir_muhammad.png",
+      "job_id": "26374dcc-0efe-42d3-8c87-c9ca881fdae6",
+      "created_utc": "2026-12-29T20:46:27Z",
+      "sha256": "dc2895d578a5258b03a9ae99dcc3107e133a5d86caa8cb93becc54dd8b94dfcc"
+    },
+    {
+      "id": "mamluks_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Mamluk 14th-century court, sober robe with an olive gold collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/mamluks_consejero.png",
+      "reference": "content/tsb/art/portraits/an_nasir_muhammad.png",
+      "job_id": "3fb55911-b432-414c-840d-65ca438289b7",
+      "created_utc": "2026-12-29T20:46:42Z",
+      "sha256": "bf5228cc3ecc5f5f9a84ce4525598b6497f02e2ac3fb3ebb992d17a433f9196a"
+    },
+    {
+      "id": "mamluks_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Mamluk 14th-century court, rich 14th-century noble dress with olive gold brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/mamluks_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/an_nasir_muhammad.png",
+      "job_id": "abd9cc21-63ac-4a4b-985a-5cf35eddc268",
+      "created_utc": "2026-12-29T20:46:52Z",
+      "sha256": "1d523d19e1ed6626cfaa634341d3ac38a274f8395de01a7c48c1986139cc2a64"
+    },
+    {
+      "id": "mamluks_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Mamluk 14th-century court, noble gown and headdress with olive gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/mamluks_dama.png",
+      "reference": "content/tsb/art/portraits/an_nasir_muhammad.png",
+      "job_id": "4e925c46-8a70-41eb-8aca-ff05613e22c7",
+      "created_utc": "2026-12-29T20:47:02Z",
+      "sha256": "7b8693a3732e74ffc15c750a8e779659b128fb250862e1f6fbc36cdb3edd257d"
+    },
+    {
+      "id": "mamluks_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Mamluk 14th-century court, simple but noble gown with olive gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/mamluks_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/an_nasir_muhammad.png",
+      "job_id": "7816fa81-800a-4b85-801b-a9b6841d074c",
+      "created_utc": "2026-12-29T20:47:13Z",
+      "sha256": "a9275b32f1425ee9434d18f0f4e2843b1852cbf1fb3f24e9a57c88c9f9c30233"
+    },
+    {
+      "id": "mamluks_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Mamluk 14th-century court, youthful noble dress in olive gold. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/mamluks_heredero.png",
+      "reference": "content/tsb/art/portraits/an_nasir_muhammad.png",
+      "job_id": "abfbe34a-a21b-4dcb-999c-4cff80916665",
+      "created_utc": "2026-12-29T20:47:26Z",
+      "sha256": "cc370e1f89c6d22cc80b10351c5a366bed89dd54bef7e659bb7f257f1b68efed"
+    },
+    {
+      "id": "mamluks_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Mamluk 14th-century court, youthful noble gown in olive gold. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/mamluks_heredera.png",
+      "reference": "content/tsb/art/portraits/an_nasir_muhammad.png",
+      "job_id": "b71fd9d9-9d74-4414-af95-79cc9ab3a7fe",
+      "created_utc": "2026-12-29T20:47:36Z",
+      "sha256": "a059de5b590af9845f999be0bc939ad25ea4e713bacefeb9c5af4d541282b6c4"
+    },
+    {
+      "id": "mamluks_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Mamluk 14th-century court, simple fine clothes with olive gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/mamluks_nino.png",
+      "reference": "content/tsb/art/portraits/an_nasir_muhammad.png",
+      "job_id": "2c93a191-fad1-4e6e-8d8a-70ca2a06f2e4",
+      "created_utc": "2026-12-29T20:47:49Z",
+      "sha256": "0d715c35e9500adc40d207102bd06d2e46340b2536dd337ae81cc27e3924bd5a"
+    }
+  ]
+}

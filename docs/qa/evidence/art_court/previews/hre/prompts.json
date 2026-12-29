@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "hre",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "hre_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Western European 14th-century court, steel-and-leather armour with an imperial gold sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hre_general_veteran.png",
+      "reference": "content/tsb/art/portraits/ludwig_iv_wittelsbach.png",
+      "job_id": "df73b8ed-c5a7-4764-b0a1-d8b4723d3a19",
+      "created_utc": "2026-12-29T20:05:42Z",
+      "sha256": "858461572aafc3b06b9d4492aab8a9100f28285fcde5928494f175a4f4c15e12"
+    },
+    {
+      "id": "hre_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Western European 14th-century court, light armour and an imperial gold cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hre_general_joven.png",
+      "reference": "content/tsb/art/portraits/ludwig_iv_wittelsbach.png",
+      "job_id": "318c3a59-f9f4-4b98-863a-cd33df7020a0",
+      "created_utc": "2026-12-29T20:05:59Z",
+      "sha256": "9809d4e0a6814dc37876c873d5b7b10440758143d198742a980860c887834f34"
+    },
+    {
+      "id": "hre_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Western European 14th-century court, half-armour with an imperial gold tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hre_capitan.png",
+      "reference": "content/tsb/art/portraits/ludwig_iv_wittelsbach.png",
+      "job_id": "547362f5-4ad1-47d6-be94-1ce0207dd5df",
+      "created_utc": "2026-12-29T20:06:15Z",
+      "sha256": "6122f8af3774f45fa3b962a0faa77f093b9aee3b05dd77c1e2f2c94d256e71f9"
+    },
+    {
+      "id": "hre_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Western European 14th-century court, sober robe with an imperial gold collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hre_consejero.png",
+      "reference": "content/tsb/art/portraits/ludwig_iv_wittelsbach.png",
+      "job_id": "93856850-7198-49de-8ed8-af4231cb631d",
+      "created_utc": "2026-12-29T20:06:29Z",
+      "sha256": "ed2fcdaea171d8e2eb811405caaada4a7c2e9dc81c9d4d530db108fdc50f89d7"
+    },
+    {
+      "id": "hre_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Western European 14th-century court, rich 14th-century noble dress with imperial gold brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hre_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/ludwig_iv_wittelsbach.png",
+      "job_id": "f4d5c7d0-8743-468a-b3cc-3b495ea65cca",
+      "created_utc": "2026-12-29T20:06:41Z",
+      "sha256": "336dbd84ee1d26b7c51082b995389d2c97513318b914b717a9512984a2a811de"
+    },
+    {
+      "id": "hre_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Western European 14th-century court, noble gown and headdress with imperial gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hre_dama.png",
+      "reference": "content/tsb/art/portraits/ludwig_iv_wittelsbach.png",
+      "job_id": "9c997994-a271-4daa-a96f-eb45025e97c0",
+      "created_utc": "2026-12-29T20:06:52Z",
+      "sha256": "c6ae8a44d4960ea2b73589b90d7b51e7ff0f6e562605be84fb58493b39de8e04"
+    },
+    {
+      "id": "hre_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Western European 14th-century court, simple but noble gown with imperial gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hre_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/ludwig_iv_wittelsbach.png",
+      "job_id": "4c19e91a-456d-47d4-9e7b-69246928e74a",
+      "created_utc": "2026-12-29T20:07:07Z",
+      "sha256": "5e3ad55e562cce9c3caf33a14f267536510d4d2281085e87158af4c79b51688b"
+    },
+    {
+      "id": "hre_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Western European 14th-century court, youthful noble dress in imperial gold. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hre_heredero.png",
+      "reference": "content/tsb/art/portraits/ludwig_iv_wittelsbach.png",
+      "job_id": "0334ba17-2ca0-4a91-8918-a262363719fc",
+      "created_utc": "2026-12-29T20:07:19Z",
+      "sha256": "f6e753687d7f39e3e054f507d505c7f180871b7a93d8a858281b0944fab7db1d"
+    },
+    {
+      "id": "hre_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Western European 14th-century court, youthful noble gown in imperial gold. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hre_heredera.png",
+      "reference": "content/tsb/art/portraits/ludwig_iv_wittelsbach.png",
+      "job_id": "112914ae-f309-4fed-b9f4-7fbeedc945e4",
+      "created_utc": "2026-12-29T20:07:34Z",
+      "sha256": "f3cd2cd611dc776334d87a06df98acd6e408f02dcf5ab2fc448de842bb160e19"
+    },
+    {
+      "id": "hre_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Western European 14th-century court, simple fine clothes with imperial gold accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/hre_nino.png",
+      "reference": "content/tsb/art/portraits/ludwig_iv_wittelsbach.png",
+      "job_id": "754a2ade-c589-477c-8109-d6d23f5ddaf6",
+      "created_utc": "2026-12-29T20:07:49Z",
+      "sha256": "4bc8640f58dedb6e1b72ed9e2a1928e5e5021f82b311d4e10dbc61f588f17124"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "byzantium",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "byzantium_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Byzantine 14th-century court, steel-and-leather armour with a wine crimson sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/byzantium_general_veteran.png",
+      "reference": "content/tsb/art/portraits/andronikos_iii_palaiologos.png",
+      "job_id": "9e3c8f27-56fc-4a71-8fc6-45bf86f20f0c",
+      "created_utc": "2026-12-29T20:54:12Z",
+      "sha256": "c852280fc0e10555e20993a24640695b90377a8da74a228e9556678dfd5507c1"
+    },
+    {
+      "id": "byzantium_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Byzantine 14th-century court, light armour and a wine crimson cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/byzantium_general_joven.png",
+      "reference": "content/tsb/art/portraits/andronikos_iii_palaiologos.png",
+      "job_id": "49673a05-83fb-4621-be7a-35016b0f3797",
+      "created_utc": "2026-12-29T20:54:23Z",
+      "sha256": "50a725aa0b50311a60ffd430e1f2f542a61b743d15232cf74393a99dd38736fb"
+    },
+    {
+      "id": "byzantium_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Byzantine 14th-century court, half-armour with a wine crimson tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/byzantium_capitan.png",
+      "reference": "content/tsb/art/portraits/andronikos_iii_palaiologos.png",
+      "job_id": "b3acd1eb-1e61-4499-8bb4-6cf5408c425e",
+      "created_utc": "2026-12-29T20:54:34Z",
+      "sha256": "907db875622b2eb43ba883e685c918aa6bb8cfeb2f3f0c98dc50b932fdbbee62"
+    },
+    {
+      "id": "byzantium_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Byzantine 14th-century court, sober robe with a wine crimson collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/byzantium_consejero.png",
+      "reference": "content/tsb/art/portraits/andronikos_iii_palaiologos.png",
+      "job_id": "393f805e-c8d7-4170-bda0-6ef5fa40fac5",
+      "created_utc": "2026-12-29T20:54:44Z",
+      "sha256": "e149647550e2b8b164b90aaf084696fbc642584ed66d1f7ee55f29621652f600"
+    },
+    {
+      "id": "byzantium_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Byzantine 14th-century court, rich 14th-century noble dress with wine crimson brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/byzantium_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/andronikos_iii_palaiologos.png",
+      "job_id": "2d18f7ff-553c-48f0-a4b8-87dfa6102308",
+      "created_utc": "2026-12-29T20:54:58Z",
+      "sha256": "55addb5e7b239ad8ccb37feea85eee794b4808506f730c0cee53c3642927b37b"
+    },
+    {
+      "id": "byzantium_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Byzantine 14th-century court, noble gown and headdress with wine crimson accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/byzantium_dama.png",
+      "reference": "content/tsb/art/portraits/andronikos_iii_palaiologos.png",
+      "job_id": "ef48ff76-a938-4edd-8840-fbccbe8f97b4",
+      "created_utc": "2026-12-29T20:55:13Z",
+      "sha256": "9fdf6946ebd14d94e5243b24ecc991a9a16c7a6ff092fadca1a57b35219ad72c"
+    },
+    {
+      "id": "byzantium_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Byzantine 14th-century court, simple but noble gown with wine crimson accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/byzantium_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/andronikos_iii_palaiologos.png",
+      "job_id": "50dad6b3-dce2-4d9a-a551-2890da4cd656",
+      "created_utc": "2026-12-29T20:55:26Z",
+      "sha256": "bfec71e9e60b1cfb9d0e80d414b05f871d143400a195a82168c28ff0620a6154"
+    },
+    {
+      "id": "byzantium_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Byzantine 14th-century court, youthful noble dress in wine crimson. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/byzantium_heredero.png",
+      "reference": "content/tsb/art/portraits/andronikos_iii_palaiologos.png",
+      "job_id": "3582e8de-5535-4c5e-b33e-b7860c9da997",
+      "created_utc": "2026-12-29T20:55:37Z",
+      "sha256": "9140c445174490e4e8bd294f992b703b09e626e823f78490bc09b6ac479e6624"
+    },
+    {
+      "id": "byzantium_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Byzantine 14th-century court, youthful noble gown in wine crimson. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/byzantium_heredera.png",
+      "reference": "content/tsb/art/portraits/andronikos_iii_palaiologos.png",
+      "job_id": "ffe4e2d4-200c-4fd2-ad7f-9fcbb92b184d",
+      "created_utc": "2026-12-29T20:55:50Z",
+      "sha256": "b85383144ca63f7347235210673571b9c6a90d8f3a25c5908a35ac71917a396d"
+    },
+    {
+      "id": "byzantium_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Byzantine 14th-century court, simple fine clothes with wine crimson accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/byzantium_nino.png",
+      "reference": "content/tsb/art/portraits/andronikos_iii_palaiologos.png",
+      "job_id": "4f82b278-f1c3-45cc-89a5-9c028b537ff6",
+      "created_utc": "2026-12-29T20:56:03Z",
+      "sha256": "797d9339442985109d6aa08f9d995e14c81aae10b63a4c32785f5a1ffd3e3390"
+    }
+  ]
+}

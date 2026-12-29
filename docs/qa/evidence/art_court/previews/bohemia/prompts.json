@@ -1,0 +1,98 @@
+{
+  "phase": "art_court",
+  "batch": "bohemia",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "style_chain": "Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square.",
+  "items": [
+    {
+      "id": "bohemia_general_veteran",
+      "prompt": "Original bust portrait, veteran general, 55 years old, Western European 14th-century court, steel-and-leather armour with a deep purple sash, grey beard and old scar. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/bohemia_general_veteran.png",
+      "reference": "content/tsb/art/portraits/jan_lucembursky.png",
+      "job_id": "4e196262-4604-45b5-8f9c-aa86f5b0fbf4",
+      "created_utc": "2026-12-29T20:11:02Z",
+      "sha256": "92432ba6314ef61ec6f1f9b60346add47a4492501bcbb1c624445ac040b0ac5b"
+    },
+    {
+      "id": "bohemia_general_joven",
+      "prompt": "Original bust portrait, young officer, 30 years old, Western European 14th-century court, light armour and a deep purple cloak, clean-shaven. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/bohemia_general_joven.png",
+      "reference": "content/tsb/art/portraits/jan_lucembursky.png",
+      "job_id": "cbde1d51-cff6-4201-a5d7-0e8b56bf192d",
+      "created_utc": "2026-12-29T20:11:17Z",
+      "sha256": "76d0946eef5fc6ac86f9c41f66eb81d7f692d3aba8e6a634d13535d7a7ee439d"
+    },
+    {
+      "id": "bohemia_capitan",
+      "prompt": "Original bust portrait, stern captain, 40 years old, Western European 14th-century court, half-armour with a deep purple tabard. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/bohemia_capitan.png",
+      "reference": "content/tsb/art/portraits/jan_lucembursky.png",
+      "job_id": "eba295b6-6ce6-4110-a4c2-f8da727f099f",
+      "created_utc": "2026-12-29T20:11:29Z",
+      "sha256": "7b96f7f344a5e99106e9afa8526d015988708a16c0591a4dc990d45c5b8ac4c3"
+    },
+    {
+      "id": "bohemia_consejero",
+      "prompt": "Original bust portrait, elderly councillor, 65 years old, Western European 14th-century court, sober robe with a deep purple collar and a dark cap. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/bohemia_consejero.png",
+      "reference": "content/tsb/art/portraits/jan_lucembursky.png",
+      "job_id": "6bef021e-2e15-4a4c-80ee-bb4052f4aac6",
+      "created_utc": "2026-12-29T20:11:44Z",
+      "sha256": "a89a31db335c89ff45803700ab29f0184f3b601296c53b6e28f6c060d572d9dc"
+    },
+    {
+      "id": "bohemia_noble_hombre",
+      "prompt": "Original bust portrait, noble courtier, 38 years old, Western European 14th-century court, rich 14th-century noble dress with deep purple brocade accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/bohemia_noble_hombre.png",
+      "reference": "content/tsb/art/portraits/jan_lucembursky.png",
+      "job_id": "3313d303-49dc-4352-961a-fa7e0d494ded",
+      "created_utc": "2026-12-29T20:11:56Z",
+      "sha256": "5edbffa9f33a9009700add6d5d2e9ba3ef44e6d09be62309e583aeb34ec0d952"
+    },
+    {
+      "id": "bohemia_dama",
+      "prompt": "Original bust portrait, court lady, 36 years old, Western European 14th-century court, noble gown and headdress with deep purple accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/bohemia_dama.png",
+      "reference": "content/tsb/art/portraits/jan_lucembursky.png",
+      "job_id": "3a601f65-79f6-4a4a-84ec-90d612413818",
+      "created_utc": "2026-12-29T20:12:08Z",
+      "sha256": "9e50f01edccd1d3172179bd1a10bf42d621283d701dad2f759c0efd4413bb76b"
+    },
+    {
+      "id": "bohemia_cortesana_joven",
+      "prompt": "Original bust portrait, young court lady, 21 years old, Western European 14th-century court, simple but noble gown with deep purple accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/bohemia_cortesana_joven.png",
+      "reference": "content/tsb/art/portraits/jan_lucembursky.png",
+      "job_id": "d303cde5-d452-45dc-bb93-574d3e3b4094",
+      "created_utc": "2026-12-29T20:12:23Z",
+      "sha256": "221dfdf1b1e7201f4e14ffd60ad1149b90ed33483904452f0961685384970496"
+    },
+    {
+      "id": "bohemia_heredero",
+      "prompt": "Original bust portrait, teenage heir, 18 years old, Western European 14th-century court, youthful noble dress in deep purple. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/bohemia_heredero.png",
+      "reference": "content/tsb/art/portraits/jan_lucembursky.png",
+      "job_id": "90ea831f-6b6f-4818-bb34-8141b100ca78",
+      "created_utc": "2026-12-29T20:12:35Z",
+      "sha256": "198062274f93ee919b5e882cc56f959b9a032874bed7a6ce52519200d9a47748"
+    },
+    {
+      "id": "bohemia_heredera",
+      "prompt": "Original bust portrait, teenage heiress, 18 years old, Western European 14th-century court, youthful noble gown in deep purple. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/bohemia_heredera.png",
+      "reference": "content/tsb/art/portraits/jan_lucembursky.png",
+      "job_id": "62f3931d-c676-4e3a-a7ba-dad417999207",
+      "created_utc": "2026-12-29T20:12:51Z",
+      "sha256": "a797d77014806819e7b0bb200fd2534a1809b56a3554f0cd3e3e7ab9669ec02d"
+    },
+    {
+      "id": "bohemia_nino",
+      "prompt": "Original bust portrait, noble child, 10 years old, Western European 14th-century court, simple fine clothes with deep purple accents. Same style as attached royal portrait: sober medieval oil portrait, muted colors, dark plain background, head and shoulders, square. Fictional character.",
+      "path": "portraits/court/bohemia_nino.png",
+      "reference": "content/tsb/art/portraits/jan_lucembursky.png",
+      "job_id": "d022997b-ba30-4b6b-81b9-3627b759950f",
+      "created_utc": "2026-12-29T20:13:03Z",
+      "sha256": "49d00d70bb098cb24528bae14d06916b75eac58eb7c0720d4a17f976246e0b90"
+    }
+  ]
+}
