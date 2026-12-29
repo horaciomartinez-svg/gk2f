@@ -170,6 +170,10 @@ func _load_data() -> void:
 			ministry["summary"] = eco_text("council.economy.summary")
 		elif ministry_id == "military":
 			ministry["summary"] = mil_text("council.military.summary")
+		elif ministry_id == "family":
+			ministry["summary"] = fam_text("council.family.summary")
+		elif ministry_id == "diplomacy":
+			ministry["summary"] = dip_text("council.diplomacy.summary")
 		_ministries[ministry_id] = ministry
 		_ministry_order.append(ministry_id)
 
@@ -261,6 +265,88 @@ func _refresh_content() -> void:
 			mil_row.add_child(mil_button)
 			mil_row.add_child(UIStyle.make_label(str(mil_data.get("description", "")), 18, UIStyle.COLOR_MUTED, true))
 		return
+	if _current_id == "family" and fam() != null:
+		var campaign_fam: bool = _is_campaign()
+		_actions_heading.text = eco_text("council.actions_enabled_label") if campaign_fam else eco_text("council.actions_label")
+		if not campaign_fam:
+			var fam_note: Label = UIStyle.make_label(fam_text("council.family.unavailable"), 18, UIStyle.COLOR_MUTED, true)
+			fam_note.name = "FamilyUnavailableNote"
+			_actions_box.add_child(fam_note)
+		for action in (fam().call("get_council_actions") as Array):
+			if typeof(action) != TYPE_DICTIONARY:
+				continue
+			var fam_data: Dictionary = action
+			var fam_id: String = str(fam_data.get("id", "family_action"))
+			var fam_row: VBoxContainer = VBoxContainer.new()
+			fam_row.name = "Action_" + fam_id
+			fam_row.add_theme_constant_override("separation", 2)
+			_actions_box.add_child(fam_row)
+			var fam_button: Button = Button.new()
+			fam_button.name = "Action_%s_Button" % fam_id
+			fam_button.focus_mode = Control.FOCUS_NONE
+			fam_button.tooltip_text = str(fam_data.get("description", ""))
+			if campaign_fam:
+				fam_button.text = str(fam_data.get("label", fam_id))
+				UIStyle.apply_button(fam_button, "primary", false)
+				fam_button.pressed.connect(_on_family_action_pressed.bind(str(fam_data.get("action", ""))))
+			else:
+				fam_button.text = eco_text("council.disabled_campaign", {"label": str(fam_data.get("label", fam_id))})
+				fam_button.disabled = true
+				UIStyle.apply_button(fam_button, "secondary", false)
+			fam_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			fam_row.add_child(fam_button)
+			fam_row.add_child(UIStyle.make_label(str(fam_data.get("description", "")), 18, UIStyle.COLOR_MUTED, true))
+		return
+	if _current_id == "diplomacy" and dip() != null:
+		var campaign_dip: bool = _is_campaign()
+		_actions_heading.text = eco_text("council.actions_enabled_label") if campaign_dip else eco_text("council.actions_label")
+		if not campaign_dip:
+			var dip_note: Label = UIStyle.make_label(dip_text("council.diplomacy.unavailable"), 18, UIStyle.COLOR_MUTED, true)
+			dip_note.name = "DiplomacyUnavailableNote"
+			_actions_box.add_child(dip_note)
+		for action in (dip().call("get_council_actions") as Array):
+			if typeof(action) != TYPE_DICTIONARY:
+				continue
+			var dip_data: Dictionary = action
+			var dip_id: String = str(dip_data.get("id", "diplomacy_action"))
+			var dip_row: VBoxContainer = VBoxContainer.new()
+			dip_row.name = "Action_" + dip_id
+			dip_row.add_theme_constant_override("separation", 2)
+			_actions_box.add_child(dip_row)
+			var dip_button: Button = Button.new()
+			dip_button.name = "Action_%s_Button" % dip_id
+			dip_button.focus_mode = Control.FOCUS_NONE
+			dip_button.tooltip_text = str(dip_data.get("description", ""))
+			if campaign_dip:
+				dip_button.text = str(dip_data.get("label", dip_id))
+				UIStyle.apply_button(dip_button, "primary", false)
+				dip_button.pressed.connect(_on_diplomacy_action_pressed.bind(str(dip_data.get("action", ""))))
+			else:
+				dip_button.text = eco_text("council.disabled_campaign", {"label": str(dip_data.get("label", dip_id))})
+				dip_button.disabled = true
+				UIStyle.apply_button(dip_button, "secondary", false)
+			dip_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			dip_row.add_child(dip_button)
+			dip_row.add_child(UIStyle.make_label(str(dip_data.get("description", "")), 18, UIStyle.COLOR_MUTED, true))
+		var government_row: VBoxContainer = VBoxContainer.new()
+		government_row.name = "GovernmentAction"
+		government_row.add_theme_constant_override("separation", 2)
+		_actions_box.add_child(government_row)
+		var government_button: Button = Button.new()
+		government_button.name = "GovernmentButton"
+		government_button.focus_mode = Control.FOCUS_NONE
+		government_button.text = dip_text("council.diplomacy.government_label")
+		government_button.tooltip_text = dip_text("council.diplomacy.government_description")
+		government_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		government_button.pressed.connect(_on_government_pressed)
+		if campaign_dip:
+			UIStyle.apply_button(government_button, "primary", false)
+		else:
+			government_button.disabled = true
+			UIStyle.apply_button(government_button, "secondary", false)
+		government_row.add_child(government_button)
+		government_row.add_child(UIStyle.make_label(dip_text("council.diplomacy.government_description"), 18, UIStyle.COLOR_MUTED, true))
+		return
 	_actions_heading.text = eco_text("council.actions_label")
 	var actions_value: Variant = ministry.get("actions", [])
 	if typeof(actions_value) == TYPE_ARRAY:
@@ -336,6 +422,35 @@ func _on_military_action_pressed(action: String) -> void:
 			ui.go_to("attack")
 		_:
 			_show_feedback("invalid_argument")
+
+
+func _on_family_action_pressed(action: String) -> void:
+	if not _is_campaign():
+		_show_feedback("campaign_only")
+		return
+	match action:
+		"marriage", "educate", "tree":
+			ui.go_to("family", {"tab": action})
+		_:
+			ui.go_to("family", {"tab": "tree"})
+
+
+func _on_diplomacy_action_pressed(action: String) -> void:
+	if not _is_campaign():
+		_show_feedback("campaign_only")
+		return
+	match action:
+		"alliance", "tribute", "vassal", "bribe", "peace":
+			ui.go_to("diplomacy", {"tab": action})
+		_:
+			ui.go_to("diplomacy", {"tab": "treaties"})
+
+
+func _on_government_pressed() -> void:
+	if not _is_campaign():
+		_show_feedback("campaign_only")
+		return
+	ui.go_to("governors")
 
 
 func _is_campaign() -> bool:

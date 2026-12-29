@@ -1,0 +1,29 @@
+# MCP ohmygame.godot_run — R4: loop_smoke_r4.tscn (600 frames; 2 años de campaña) — corrida final tras las correcciones AG-4
+Fecha local: 2026-12-29 10:04:28 -0600
+Servidor MCP: ohmygame (Folder: C:\Proyectos\gk2f; Engine 0.0.0-beta.6.4)
+Herramienta: mcp__ohmygame__godot_run {scene: "res://tests/loop_smoke_r4.tscn", frames: 600}
+
+Salida real:
+Ran 600 frames with no errors (exit 0).
+Output:
+LOOP_R4 initial_hud=Primavera 1337 — Tesoro: 8000 oro — PG: 38/38 regions=47 units=17 ruler=Felipe VI de Valois support=50 relation_fe=-60 relation_fs=45
+LOOP_R4 player marry=true(rel=70) educate=true tribute=true bribe=true(+20) recruit=true form=true governor=true commander=true(power=7.78) attack=true type=N1 war=true support_now=51
+LOOP_R4 turn_1 Primavera 1337 resolved=Primavera 1337 next=Verano 1337 year_ended=false chronicle=0 autosaved=true treasury=7624 support=60 delta=0 wars=1 peaces=0 alliances=0 tributes=1 marriages=1 offers=0 ai_armies=13 ai_governors=0 ai_peaces=0 reports=1
+LOOP_R4 turn_2 Verano 1337 resolved=Verano 1337 next=Otoño 1337 year_ended=false chronicle=0 autosaved=true treasury=7470 support=61 delta=0 wars=1 peaces=0 alliances=0 tributes=1 marriages=1 offers=0 ai_armies=26 ai_governors=0 ai_peaces=0 reports=0
+LOOP_R4 turn_3 Otoño 1337 resolved=Otoño 1337 next=Invierno 1337 year_ended=false chronicle=0 autosaved=true treasury=7316 support=62 delta=0 wars=1 peaces=0 alliances=0 tributes=1 marriages=1 offers=0 ai_armies=39 ai_governors=0 ai_peaces=0 reports=0
+LOOP_R4 accept_offer kind=alliance from=scotland year=1338 quarter=1
+LOOP_R4 turn_4 Invierno 1337 resolved=Invierno 1337 next=Primavera 1338 year_ended=true chronicle=1 autosaved=true treasury=6962 support=64 delta=3 wars=1 peaces=0 alliances=1 tributes=1 marriages=1 offers=0 ai_armies=39 ai_governors=26 ai_peaces=0 reports=0
+LOOP_R4 turn_5 Primavera 1338 resolved=Primavera 1338 next=Verano 1338 year_ended=false chronicle=1 autosaved=true treasury=6808 support=65 delta=0 wars=1 peaces=0 alliances=1 tributes=1 marriages=1 offers=0 ai_armies=39 ai_governors=26 ai_peaces=0 reports=0
+LOOP_R4 turn_6 Verano 1338 resolved=Verano 1338 next=Otoño 1338 year_ended=false chronicle=1 autosaved=true treasury=6654 support=66 delta=0 wars=1 peaces=0 alliances=1 tributes=1 marriages=1 offers=0 ai_armies=39 ai_governors=26 ai_peaces=0 reports=0
+LOOP_R4 new_war aragon(agresiva) -> france(equilibrada) year=1338 quarter=4
+LOOP_R4 new_war bohemia(equilibrada) -> hre(defensiva) year=1338 quarter=4
+LOOP_R4 turn_7 Otoño 1338 resolved=Otoño 1338 next=Invierno 1338 year_ended=false chronicle=1 autosaved=true treasury=6540 support=45 delta=0 wars=3 peaces=0 alliances=1 tributes=1 marriages=1 offers=0 ai_armies=39 ai_governors=26 ai_peaces=0 reports=2
+LOOP_R4 fixture_qa herencia HRE: gobernante envejecido a 85 antes de Q4 1338
+LOOP_R4 new_war hungary(equilibrada) -> hre(defensiva) year=1339 quarter=1
+LOOP_R4 ai_inheritance faction=hre old=Luis IV de Baviera new=Luis command=56
+LOOP_R4 accept_offer kind=peace from=england year=1339 quarter=1
+LOOP_R4 turn_8 Invierno 1338 resolved=Invierno 1338 next=Primavera 1339 year_ended=true chronicle=2 autosaved=true treasury=6222 support=30 delta=5 wars=3 peaces=1 alliances=1 tributes=1 marriages=1 offers=0 ai_armies=39 ai_governors=27 ai_peaces=0 reports=2
+LOOP_R4 accepted_offers=["alliance:scotland", "peace:england"] new_wars=["aragon(agresiva)>france", "bohemia(equilibrada)>hre", "hungary(equilibrada)>hre"] aggressive_new_wars=1 defensive_new_wars=0 ai_inheritances=["hre"] support_history=[60, 61, 62, 64, 65, 66, 45, 30] ai_last={ "peace_offers": 1, "alliance_offers": 0, "tribute_offers": 0, "ai_peaces": 0, "alliances": 0, "governors": 2 }
+GK2F_R4_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 treasury=6222 support=30 delta=5 wars=3 peaces=1 alliances=1 tributes=1 marriages=1 ai_armies=39 ai_governors=27 ai_inheritances=1 accepted_offers=2 new_wars=3 rng_position=236 hud=Primavera 1339 — Tesoro: 6222 oro — PG: 35/35 state_sha256=0ba92494b4d72fbd6b41fa8a7a52aaed68713352737185a823c31d642b6e18a7
+
+RESUMEN: loop_smoke_r4.tscn 600 frames, exit 0, sin errores; GK2F_R4_LOOP_SMOKE_OK year=1339 quarter=1; state_sha256=0ba92494b4d72fbd6b41fa8a7a52aaed68713352737185a823c31d642b6e18a7 (idéntico a loop_r4.log).

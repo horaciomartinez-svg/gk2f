@@ -1,0 +1,47 @@
+a3dfa60e-8e17-4744-9c33-0c4e226185b6  running    jobs_list
+7b5f210a-8053-4ee1-bb9c-990f6046adfd  succeeded  models
+25f210ff-b947-443b-84c9-dd206b9bf8e9  succeeded  mcp_clients
+47666ae1-15bc-41b9-bdd8-ecc3ecb9599e  succeeded  jobs_list
+d746a77f-4157-4317-bc72-67195840c47c  succeeded  status
+c8cea12a-52b0-4b0f-9971-dbdb74ae2df8  succeeded  doctor
+c58511da-6964-4992-9062-d09997e939ea  succeeded  mcp_clients
+cdb60752-10f2-41ad-8fbe-5d7d06bc47ac  succeeded  status
+99cd5ead-e80b-4b22-b4d3-7f4024131655  succeeded  jobs_list
+ea5c10b4-71a9-4bc2-b89e-02177216db82  succeeded  models
+213bcd93-4f25-4f41-b0f6-d82d66369dae  succeeded  godot_run  GK2F_R4_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 treasury=6222 support=30 delta=5 wars=3 peaces=1 alliances=1 tributes=1 marriages=1 ai_armies=39 ai_governors=27 ai_inheritances=1 accepted_offers=2 new_wars=3 rng_position=236 hud=Primavera 1339 — Tesoro: 6222 oro — PG: 35/35 state_sha256=0ba924
+2089b3ca-d3bb-4cd8-bd4e-111af2498a93  succeeded  doctor
+6c48cdca-29d6-4162-92a1-82e633c35ba1  succeeded  mcp_clients
+7556816b-2898-44e2-a913-fc48088ef58c  succeeded  status
+95ef5616-768a-47d5-add9-860c6be590f2  succeeded  jobs_list
+c5954e9f-ffa4-43e2-8354-b942e180c413  succeeded  models
+bd851d15-113a-42cb-a147-2195ae7b748e  succeeded  mcp_clients
+37259b0c-8d7b-47cc-831a-c35a00b84be1  succeeded  jobs_list
+ba5eeb21-0f00-4789-a69e-e5bdc94543d3  succeeded  doctor
+af3aadb5-a3da-4a6a-8e77-90452c75ec4e  succeeded  mcp_clients
+3d945e00-7cb5-4c91-bfa7-cf9378396e3c  succeeded  status
+612ddbcc-95ea-4ddc-af57-e1963ac7f61b  succeeded  jobs_list
+b024779b-c852-4e38-ba4c-cdb70f5de4c5  succeeded  models
+11965a3e-a1dc-4c17-afe0-3543a347848b  succeeded  godot_run  GK2F_R4_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 treasury=6222 support=31 delta=5 wars=3 peaces=1 alliances=1 tributes=1 marriages=1 ai_armies=39 ai_governors=26 ai_inheritances=1 accepted_offers=2 new_wars=3 rng_position=236 hud=Primavera 1339 — Tesoro: 6222 oro — PG: 35/35 state_sha256=4eddd6
+206c1c36-f742-450e-90a3-088e49fa5a19  succeeded  godot_run  Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2283e8e5-566e-4144-804d-664e822d0281  succeeded  status
+aa8c6beb-b748-41e8-8e53-7be82bf463b1  succeeded  release_notes
+74856097-fa79-47bd-8964-a35f5167ffb5  succeeded  status
+4a49da08-1c5a-4336-a8b7-ab12083e67c5  succeeded  status
+326ac92b-439d-4102-9acf-fc1f6b30f8c5  succeeded  status
+06d267ce-54c7-465c-9ded-9b9cebf085bb  succeeded  release_notes
+3f6b2a7a-3d86-4334-8f92-c6b26a682e8b  succeeded  project_templates
+cad7b5ce-f6f7-41fa-9c96-ff26ab3f65e0  succeeded  project_list
+85ed1aad-92cc-4cf0-bd9c-78c1f6074869  succeeded  plugin_list
+4d529470-37c7-4c10-a387-95e9340234e4  succeeded  plugin_market
+cb7fc038-1223-49ee-93a1-c880373558bc  succeeded  skill_market
+dce9dba3-1234-41b7-a0ec-e8ccf4aa89c0  succeeded  project_examples
+b89131ac-8b13-4594-aa53-cfe9b70f28bf  succeeded  doctor
+d6c59b61-d16f-48c2-9aa0-ca476e368a59  succeeded  status
+b9c21c8e-583a-4af9-9b5c-d17333d3095c  succeeded  plugin_list
+2e39a1c8-8cdb-4723-87d2-f29c868dedb8  succeeded  gateway_status
+b491ce84-1a5b-4299-a7af-099f4e383106  succeeded  account_subscription
+afd576ab-c919-40fd-96f9-c32781373880  succeeded  account_whoami
+a57da436-5461-4621-9cb3-26171de78cbf  succeeded  status
+0d5ab6f8-9f66-4d2e-a333-ffacf71c94e0  succeeded  status
+3cf6d553-ee98-4421-aeb4-f09149aa7649  succeeded  project_list
+a019f496-736b-4706-b607-33fd1a9b24e7  succeeded  web_open

@@ -110,6 +110,13 @@ func begin_turn() -> void:
 	var military: MilitarySystem = get_node_or_null("/root/Military") as MilitarySystem
 	if military != null and state.is_campaign:
 		military.on_turn_begin()
+	# R4: gating limpio y eventos del trimestre para Familia y Diplomacia.
+	var family_node: Node = get_node_or_null("/root/Family")
+	if family_node != null and state.is_campaign and family_node.has_method("on_turn_begin"):
+		family_node.call("on_turn_begin")
+	var diplomacy_node: Node = get_node_or_null("/root/Diplomacy")
+	if diplomacy_node != null and state.is_campaign and diplomacy_node.has_method("on_turn_begin"):
+		diplomacy_node.call("on_turn_begin")
 
 
 func get_season_name(season_number: int = -1) -> String:
@@ -151,7 +158,13 @@ static func calculate_pg(prestige_value: int, bonus: int = 0, penalties: int = 0
 
 func get_pg_max() -> int:
 	var state: GameState = _state()
-	return calculate_pg(state.prestige, state.pg_bonus, state.pg_penalties)
+	var total: int = calculate_pg(state.prestige, state.pg_bonus, state.pg_penalties)
+	# R4: apoyo popular bajo (< 25) penaliza los PG máximos (tabla en diplomacy.json).
+	if state.is_campaign:
+		var dip: Node = get_node_or_null("/root/Diplomacy")
+		if dip != null and dip.has_method("get_support_pg_penalty"):
+			total = maxi(1, total - int(dip.call("get_support_pg_penalty", state.player_faction)))
+	return total
 
 
 func get_pg_remaining() -> int:
@@ -235,12 +248,25 @@ func end_turn() -> Dictionary:
 	if military != null and state.is_campaign:
 		mil_result = military.resolve_quarter()
 		econ_result["military"] = mil_result
-		if economy != null:
-			var ledger_value: Variant = state.economy.get("quarter_ledger", {}) if typeof(state.economy) == TYPE_DICTIONARY else {}
-			if typeof(ledger_value) == TYPE_DICTIONARY:
-				econ_result["ledger"] = (ledger_value as Dictionary).duplicate(true)
-			econ_result["treasury_after"] = state.treasury
-			econ_result["prestige"] = state.prestige
+	# R4: Familia (eventos anuales en Q4 con el RNG persistido) y Diplomacia
+	# (apoyo, tratados, tributos, IA diplomática y de gobierno). Determinista
+	# salvo los eventos familiares, que usan Engine.rng.
+	var family: Node = get_node_or_null("/root/Family")
+	var diplomacy: Node = get_node_or_null("/root/Diplomacy")
+	var fam_result: Dictionary = {}
+	var dip_result: Dictionary = {}
+	if family != null and state.is_campaign and family.has_method("resolve_quarter"):
+		fam_result = family.call("resolve_quarter")
+		econ_result["family"] = fam_result
+	if diplomacy != null and state.is_campaign and diplomacy.has_method("resolve_quarter"):
+		dip_result = diplomacy.call("resolve_quarter", econ_result)
+		econ_result["diplomacy"] = dip_result
+	if economy != null and state.is_campaign:
+		var ledger_value: Variant = state.economy.get("quarter_ledger", {}) if typeof(state.economy) == TYPE_DICTIONARY else {}
+		if typeof(ledger_value) == TYPE_DICTIONARY:
+			econ_result["ledger"] = (ledger_value as Dictionary).duplicate(true)
+		econ_result["treasury_after"] = state.treasury
+		econ_result["prestige"] = state.prestige
 	var vars: Dictionary = {
 		"season_label": resolved_label,
 		"year": resolved_year,
@@ -280,10 +306,36 @@ func end_turn() -> Dictionary:
 		_merge_category_lines(categories, "actions", mil_lines.get("actions", []))
 		_merge_category_lines(categories, "events", mil_lines.get("events", []))
 		mil_annual = mil_lines.get("annual", [])
+	# R4: líneas de Familia y Diplomacia (solo eventos del jugador) + línea
+	# propia de apoyo popular en la categoría «Apoyo».
+	var fam_annual: Array = []
+	var dip_annual: Array = []
+	if family != null and state.is_campaign and family.has_method("build_bulletin_lines"):
+		var fam_lines: Dictionary = family.call("build_bulletin_lines")
+		_merge_category_lines(categories, "actions", fam_lines.get("actions", []))
+		_merge_category_lines(categories, "events", fam_lines.get("events", []))
+		fam_annual = fam_lines.get("annual", [])
+	if diplomacy != null and state.is_campaign and diplomacy.has_method("build_bulletin_lines"):
+		var dip_lines: Dictionary = diplomacy.call("build_bulletin_lines")
+		_merge_category_lines(categories, "actions", dip_lines.get("actions", []))
+		_merge_category_lines(categories, "events", dip_lines.get("events", []))
+		dip_annual = dip_lines.get("annual", [])
+		var support_line: String = str(dip_lines.get("support_line", ""))
+		if support_line != "":
+			for cv in categories:
+				if typeof(cv) == TYPE_DICTIONARY and str((cv as Dictionary).get("id", "")) == "support":
+					var s_lines_v: Variant = (cv as Dictionary).get("lines", [])
+					var s_lines: Array = s_lines_v if typeof(s_lines_v) == TYPE_ARRAY else []
+					s_lines.append(support_line)
+					(cv as Dictionary)["lines"] = s_lines
 	var bulletin_title: String = _format_text(str(_bulletin_texts.get("bulletin_title", "Boletín de {season_label}")), vars)
 	# Nota anual: se conserva durante el año y se vuelca en la crónica al cerrarlo.
 	state.annual_notes.append(_format_text(str(_bulletin_texts.get("annual_line", "{season_label}: Tesoro {treasury} oro.")), vars))
 	for note in mil_annual:
+		state.annual_notes.append(str(note))
+	for note in fam_annual:
+		state.annual_notes.append(str(note))
+	for note in dip_annual:
 		state.annual_notes.append(str(note))
 	var year_ended: bool = resolved_quarter >= 4
 	var chronicle_entry: Dictionary = {}

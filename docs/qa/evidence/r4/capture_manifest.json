@@ -1,0 +1,258 @@
+{
+  "campaign": "dos_coronas_1337 / france / seed 1337",
+  "captured_by": "tests/ui_smoke_r4.gd (SubViewport 1920x1080 del árbol real de escena y autoloads)",
+  "count": 31,
+  "phase": "R4",
+  "screenshots": [
+    {
+      "bytes": 189473,
+      "description": "Ayuda contextual de Diplomacia → Paz (diplomacy_peace): PASO 1 objetivo en guerra, PASO 2 proponer paz (1 PG), paz forzosa 5 años y penalizaciones por romperla (−20 prestigio, −30 relación, −10 apoyo)",
+      "file": "r4_ayuda_diplomacia.png",
+      "height": 1080,
+      "sha256": "e7d108724c30e994474a7e984d64f108245fa1ea201c0dd44dedeaa5b2935158",
+      "width": 1920
+    },
+    {
+      "bytes": 191497,
+      "description": "Ayuda contextual de Familia → Matrimonio (family_marriage): PASO 1 hijo casadero, PASO 2 Casa objetivo, PASO 3 contraer matrimonio (1 PG), +25 relación / +4 apoyo y rechazo sin gasto",
+      "file": "r4_ayuda_familia.png",
+      "height": 1080,
+      "sha256": "9cd88c5dd234dfbd03def1e444a76394bf5c8a4697d324a8ecae4f450081ad8d",
+      "width": 1920
+    },
+    {
+      "bytes": 264249,
+      "description": "Boletín trimestral (Primavera 1337): 5 categorías, «Apoyo» con «Apoyo popular: 58/100 (+8 este trimestre)» y eventos R4 de ocupación/guerra/enlace/gobernador/vasallaje; Continuar visible",
+      "file": "r4_boletin_apoyo.png",
+      "height": 1080,
+      "sha256": "473a31841c4d2d87a902d9ed79952c9710a684e04a3b86dbba920a57ebf2ebec",
+      "width": 1920
+    },
+    {
+      "bytes": 200965,
+      "description": "Gobernadores y comandantes → Comandantes: Godofredo de Charny (Mando 84) asignado a army_1, feedback de éxito, poder 8.20→8.50 y 1 PG gastado",
+      "file": "r4_comandantes.png",
+      "height": 1080,
+      "sha256": "ac9f6a280878ecb3fe9cccf778dcc11e177f4dfe8127c37c9a1ee04b408d469b",
+      "width": 1920
+    },
+    {
+      "bytes": 209315,
+      "description": "Comandantes (antes de asignar): army_1 con poder 8.20 (gobernante, Mando 74) y candidato Godofredo de Charny (Mando 84); previsión «Poder actual: 8.20 · con el candidato: 8.50»",
+      "file": "r4_comandantes_antes.png",
+      "height": 1080,
+      "sha256": "e6a2e0db201cff60273ff5fd8b0280aeca1dde736766ff41766928a3e16ed76b",
+      "width": 1920
+    },
+    {
+      "bytes": 239683,
+      "description": "Consejo, ministerio Diplomacia: las 5 acciones R4 habilitadas (alianza, tributo, vasallaje, soborno, paz) + botón Gobernadores y comandantes, resumen y Consejero",
+      "file": "r4_consejo_diplomacia.png",
+      "height": 1080,
+      "sha256": "45aaaeda3b9d4d3068adb2afacad2d4a298cb17d65cc32c796ceda05fd0b889a",
+      "width": 1920
+    },
+    {
+      "bytes": 204588,
+      "description": "Consejo, ministerio Familia: las 3 acciones R4 habilitadas (Revisar árbol dinástico, Contraer matrimonio, Educar hijo), resumen y Consejero",
+      "file": "r4_consejo_familia.png",
+      "height": 1080,
+      "sha256": "782359af1682c36529113d3fd9f1a671016893551131a828e5b60de9b15a4802",
+      "width": 1920
+    },
+    {
+      "bytes": 220950,
+      "description": "Muestra R1 (no campaña): Consejo → Familia con las 3 acciones deshabilitadas («Solo campaña Dos Coronas») y el aviso council.family.unavailable",
+      "file": "r4_consejo_muestra_r1.png",
+      "height": 1080,
+      "sha256": "854b2712980413f5135420ba86589be706ff726ddbce7c0ea22ff32ace21925f",
+      "width": 1920
+    },
+    {
+      "bytes": 260135,
+      "description": "Muestra R1 (no campaña): Consejo → Diplomacia con las 5 acciones y GovernmentButton deshabilitados y el aviso council.diplomacy.unavailable",
+      "file": "r4_consejo_muestra_r1_diplomacia.png",
+      "height": 1080,
+      "sha256": "bab424feece43c5f8a25c4aa806d75f88ca0daf717fe842387a392cbc15df26d",
+      "width": 1920
+    },
+    {
+      "bytes": 209600,
+      "description": "Diplomacia → Alianza: alianza Francia–Escocia firmada, feedback de éxito, 1 PG gastado, relación 70→75 y apoyo 54→57",
+      "file": "r4_diplomacia_alianza.png",
+      "height": 1080,
+      "sha256": "45b356de90b509f232a13ac5b216db52d3e4fb6f9c54b027309ce73827d1b33f",
+      "width": 1920
+    },
+    {
+      "bytes": 214777,
+      "description": "Diplomacia → Resumen en Q1 1339: oferta recibida «Reino de Inglaterra propone la paz» con botones Aceptar/Rechazar, tratados con cuenta regresiva y relaciones",
+      "file": "r4_diplomacia_oferta.png",
+      "height": 1080,
+      "sha256": "eed1c3e627052c3f728456d00196ab3609bf7bb5eaa07850cd8ada265134156e",
+      "width": 1920
+    },
+    {
+      "bytes": 225830,
+      "description": "Diplomacia → Resumen tras aceptar la oferta: «Paz firmada con Reino de Inglaterra: paz forzosa durante 5 años», tratado «Paz forzosa con Reino de Inglaterra · 5 años» y resto de tratados con cuenta regresiva",
+      "file": "r4_diplomacia_paz.png",
+      "height": 1080,
+      "sha256": "2f4a4727c3fd64f228aed8a3fc2faeca4cb6118287b157fee69ce1a8fb1bf82d",
+      "width": 1920
+    },
+    {
+      "bytes": 190790,
+      "description": "Diplomacia → Resumen: 13 relaciones (Escocia 70 Muy cordial, Inglaterra −60 Hostil), tratado de enlace con Escocia · 3 años, sin ofertas pendientes, apoyo 54/100 estable y prestigio 80",
+      "file": "r4_diplomacia_resumen.png",
+      "height": 1080,
+      "sha256": "eb6c24be6750f66a5abe9dcb6f4424c8fc9488b3fa1ec626ab5ab6d693c0be05",
+      "width": 1920
+    },
+    {
+      "bytes": 240604,
+      "description": "Diplomacia → Soborno: 200 oro a Inglaterra, primer soborno del año +20 de relación (−60→−40), tesoro 7800 y 1 PG gastado",
+      "file": "r4_diplomacia_soborno.png",
+      "height": 1080,
+      "sha256": "da3bd82e7706208427d2d72f0d312ea1ad283df7b0841b32eab4bde45ffb628c",
+      "width": 1920
+    },
+    {
+      "bytes": 210666,
+      "description": "Diplomacia → Resumen tras romper la paz: Inglaterra «En guerra» con la relación penalizada (−30), sin tratado de paz y con casus belli de Inglaterra contra Francia",
+      "file": "r4_diplomacia_tras_ruptura.png",
+      "height": 1080,
+      "sha256": "66dae7c5460b169ae12dd125db5901c441de49101b73480458ec14fbcb05c711",
+      "width": 1920
+    },
+    {
+      "bytes": 212686,
+      "description": "Diplomacia → Tributo: tributo anual de 200 oro al Papado de Aviñón durante 3 años aceptado, 1 PG gastado, relación 10→15",
+      "file": "r4_diplomacia_tributo.png",
+      "height": 1080,
+      "sha256": "e6ed11df3e4355918bb6acfbb439423b4139e37564fe5fe3a18563890494ee71",
+      "width": 1920
+    },
+    {
+      "bytes": 211231,
+      "description": "Diplomacia → Tributo: Papado de Aviñón seleccionado, 200 oro/año y 3 años con previsión de aceptación 63/55",
+      "file": "r4_diplomacia_tributo_previo.png",
+      "height": 1080,
+      "sha256": "95403c04528ddb546671d5466a5ce28037ff599707d57078d1f8a9d585792cfd",
+      "width": 1920
+    },
+    {
+      "bytes": 227615,
+      "description": "Diplomacia → Vasallaje: Francia se ofrece vasalla de Castilla (potencia 55 vs 8; ratio 6.9), aceptada 85/55, tratado «Vasallo de Reino de Castilla (tributo 150 oro/año)», apoyo 58→53 y 2 PG gastados",
+      "file": "r4_diplomacia_vasallaje.png",
+      "height": 1080,
+      "sha256": "32d5abcdda9e6086bccc71eb5046fb624484207033786392b971fbb7ae70e260",
+      "width": 1920
+    },
+    {
+      "bytes": 327171,
+      "description": "Familia → Árbol dinástico: retrato TSB de Felipe VI, cónyuge Juana de Borgoña, heredera Juana (Mando esperado 54), orden de sucesión Juana → Juan, hijos, pariente Carlos, cortesanos Godofredo (84) y Mateo (60)",
+      "file": "r4_familia_arbol.png",
+      "height": 1080,
+      "sha256": "77b1ff208120636c8e919197f9a179c6a0fe7adcf94a3070c8cbd7a55722c815",
+      "width": 1920
+    },
+    {
+      "bytes": 149293,
+      "description": "Familia → Educación: Juan (12) educado en formación Marcial con feedback de éxito, 1 PG gastado y la ficha actualizada",
+      "file": "r4_familia_educar.png",
+      "height": 1080,
+      "sha256": "2ec520e4d15b47ee833f7a79185238af16610be417b93ffdec3e859111fcefbc",
+      "width": 1920
+    },
+    {
+      "bytes": 174529,
+      "description": "Pestaña Matrimonio: Juana (18, Cortesana) seleccionada, Escocia elegida con previsión de aceptación 66/50 y las 13 Casas con relación/estado",
+      "file": "r4_familia_matrimonio.png",
+      "height": 1080,
+      "sha256": "376e9d613288e9748b72effedba0b9123210f882d63ed776091bf671f4afbf26",
+      "width": 1920
+    },
+    {
+      "bytes": 236797,
+      "description": "Gobernadores y comandantes → Gobernadores: Godofredo de Charny asignado a Normandía (+10 %), producción de grano 14→16 y lana 6→7 visible, apoyo 57→58 y 1 PG gastado",
+      "file": "r4_gobernadores.png",
+      "height": 1080,
+      "sha256": "ff4f0b6c75fa610c0c77d6483f3e8d0168a537ece398df8f12ad60d7dccececc",
+      "width": 1920
+    },
+    {
+      "bytes": 220767,
+      "description": "Boletín del cierre de 1339: «Muere el gobernante Felipe VI de Valois de Reino de Francia a los 86 años» y «Juana sucede en el trono de Reino de Francia con Mando 57»; 5 categorías y Continuar",
+      "file": "r4_herencia_boletin.png",
+      "height": 1080,
+      "sha256": "654cb10153428fec536495f4388c5c416d6a640b15a19f0e267212cd532730d9",
+      "width": 1920
+    },
+    {
+      "bytes": 305085,
+      "description": "Mapa tras la herencia (1340 Q1): nueva gobernante Juana (sin retrato TSB; iniciales dinámicas «J»), RulerMetaLabel «Monarca de Reino de Francia · Mando 57»; Felipe VI falleció a los 86 años",
+      "file": "r4_herencia_mapa.png",
+      "height": 1080,
+      "sha256": "937958820d455b1b0e239c9b23a9a5424f84f1fd2b568d61b4643952b379a728",
+      "width": 1920
+    },
+    {
+      "bytes": 325727,
+      "description": "Mapa de la campaña Dos Coronas 1337: retrato TSB de Felipe VI de Valois, Mando 74, apoyo popular 50/100, tesoro 8000 y prestigio 80",
+      "file": "r4_mapa_campana_1337.png",
+      "height": 1080,
+      "sha256": "e5971d3788b323c49d72b7eb9974c049debe637f8eb663204f2b7a6bd6926654",
+      "width": 1920
+    },
+    {
+      "bytes": 184372,
+      "description": "Matrimonio Francia–Escocia aceptado: feedback de éxito, relación 45→70 (+25), apoyo 50→54 (+4), 1 PG gastado y enlace de 3 años",
+      "file": "r4_matrimonio_aceptado.png",
+      "height": 1080,
+      "sha256": "ca1f6aaae5d0a3bd6515b73886d0f2024dbc4a5ccda0ee2e91ab4f9d0d5f11a5",
+      "width": 1920
+    },
+    {
+      "bytes": 184162,
+      "description": "Matrimonio rechazado: Juana + Inglaterra → «La propuesta no es aceptada: la relación y la potencia no alcanzan el umbral»; PG 38/38 intactos, sin gasto",
+      "file": "r4_matrimonio_rechazado.png",
+      "height": 1080,
+      "sha256": "b68a3aed0c8e960d19325117edad30e79258873854f8204c50a8113fefdd715a",
+      "width": 1920
+    },
+    {
+      "bytes": 204905,
+      "description": "Romper la paz (PASO 4, confirmar): aviso AttackPeaceWarning con −20 prestigio, −30 relación y −10 apoyo; ataque a region_londres desde region_inglaterra_sur con army_1 durante la paz forzosa",
+      "file": "r4_paz_rota.png",
+      "height": 1080,
+      "sha256": "3ce1bb440b62ffa3cecd4c7123e4431b93ad0c7fe20f65a640eb323f2a6df719",
+      "width": 1920
+    },
+    {
+      "bytes": 166322,
+      "description": "Romper la paz (PASO 2): aviso AttackPeaceWarning «Romper la paz forzosa: −20 de prestigio, −30 de relación y −10 de apoyo» antes de declarar la guerra a Inglaterra",
+      "file": "r4_paz_rota_aviso.png",
+      "height": 1080,
+      "sha256": "0455b8bab3054d53e047a696d4886124810cff9a686565e1a86139c6abf0dbb3",
+      "width": 1920
+    },
+    {
+      "bytes": 246021,
+      "description": "Boletín tras romper la paz: evento «Reino de Francia rompe la paz con Reino de Inglaterra: −20 de prestigio, −30 de relación y −10 de apoyo», con las 5 categorías y Continuar",
+      "file": "r4_paz_rota_boletin.png",
+      "height": 1080,
+      "sha256": "d3fa120b59080b1765871ee1955db43af1ceb205a404ff368739f56862d31534",
+      "width": 1920
+    },
+    {
+      "bytes": 351635,
+      "description": "Mapa con Edimburgo (Escocia) seleccionada: RegionTreatiesLabel con los tratados de Escocia y su cuenta regresiva —«Alianza con Reino de Francia · 3 años» y «Enlace dinástico con Reino de Francia · 3 años»— y apoyo popular 57/100 en el panel del gobernante",
+      "file": "r4_tratados_mapa.png",
+      "height": 1080,
+      "sha256": "c01af3be2910d47d72fe73845650eecb03c035d0281dc8255334c72ff3bc3abb",
+      "width": 1920
+    }
+  ],
+  "timestamp_local": "2026-12-29T10:30:52",
+  "timestamp_utc": "2026-12-29T16:30:52Z"
+}

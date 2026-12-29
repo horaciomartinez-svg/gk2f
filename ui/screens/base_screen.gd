@@ -59,6 +59,56 @@ func mil_error(reason: String) -> String:
 	return m.error_text(reason) if m != null else reason
 
 
+func fam() -> Node:
+	return get_node_or_null("/root/Family")
+
+
+func fam_text(key: String, vars: Dictionary = {}) -> String:
+	var f: Node = fam()
+	if f == null or not f.has_method("text"):
+		return key
+	return str(f.call("text", key, vars))
+
+
+func fam_error(reason: String) -> String:
+	var f: Node = fam()
+	if f == null or not f.has_method("error_text"):
+		return reason
+	return str(f.call("error_text", reason))
+
+
+func dip() -> Node:
+	return get_node_or_null("/root/Diplomacy")
+
+
+func dip_text(key: String, vars: Dictionary = {}) -> String:
+	var d: Node = dip()
+	if d == null or not d.has_method("text"):
+		return key
+	return str(d.call("text", key, vars))
+
+
+func dip_error(reason: String) -> String:
+	var d: Node = dip()
+	if d == null or not d.has_method("error_text"):
+		return reason
+	return str(d.call("error_text", reason))
+
+
+## Iniciales de un nombre: 1–2 letras de las dos primeras palabras ("Felipe VI
+## de Valois" -> "FV", "Juana" -> "J"). Se usa como fallback cuando no hay
+## retrato TSB (herederos, personajes sin arte).
+func initials_of(full_name: String) -> String:
+	var words: PackedStringArray = full_name.strip_edges().split(" ", false)
+	var out: String = ""
+	for i in range(mini(2, words.size())):
+		var word: String = words[i]
+		if word.is_empty():
+			continue
+		out += word.substr(0, 1).to_upper()
+	return out
+
+
 func make_root_margin(top: int = 104, left: int = 36, right: int = 36, bottom: int = 28) -> MarginContainer:
 	var margin: MarginContainer = MarginContainer.new()
 	add_child(margin)

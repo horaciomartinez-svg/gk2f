@@ -16,6 +16,8 @@ const CAMPAIGN_REGIONS_PATH := "res://content/tsb/data/regions.json"
 const CAMPAIGN_FACTIONS_PATH := "res://content/tsb/data/factions.json"
 const GOODS_PATH := "res://content/tsb/data/goods.json"
 const ECONOMY_DATA_PATH := "res://content/tsb/data/economy.json"
+const FAMILY_DATA_PATH := "res://content/tsb/data/family.json"
+const DIPLOMACY_DATA_PATH := "res://content/tsb/data/diplomacy.json"
 const CAMPAIGN_ID := "dos_coronas_1337"
 const SAMPLE_CAMPAIGN_ID := "muestra_r1"
 const ENABLED_CAMPAIGNS: Array[String] = ["dos_coronas_1337"]
@@ -54,6 +56,11 @@ var rng_position: int = 0
 var economy: Dictionary = {}
 ## R3 — estado militar: ejércitos, guarniciones, guerras, ocupaciones, batalla.
 var military: Dictionary = {}
+# R4: dinastía (personajes, edades, vigor, educaciones, sucesión) y diplomacia
+# (relaciones, tratados con cuenta regresiva, vasallajes, apoyo, gobernadores,
+# comandantes). Ver docs/plans/r4_ag0_plan.md §4.1 y §4.2.
+var dynasty: Dictionary = {}
+var diplomacy: Dictionary = {}
 
 ## Estado efímero de sesión (no se serializa en el estado del mundo).
 var has_game: bool = false
@@ -96,8 +103,12 @@ func new_game(faction_id: String = START_FACTION, seed_value: int = START_SEED, 
 	rng_position = 0
 	economy = {}
 	military = {}
+	dynasty = {}
+	diplomacy = {}
 	_ensure_economy_state()
 	_ensure_military_state()
+	_ensure_dynasty_state(0)
+	_ensure_diplomacy_state(0)
 	has_game = true
 
 
@@ -130,8 +141,12 @@ func new_campaign_game(faction_id: String = "france", seed_value: int = START_SE
 	rng_position = 0
 	economy = {}
 	military = {}
+	dynasty = {}
+	diplomacy = {}
 	_ensure_economy_state()
 	_ensure_military_state()
+	_ensure_dynasty_state(1)
+	_ensure_diplomacy_state(1)
 	has_game = true
 
 
@@ -303,6 +318,7 @@ func _new_ledger() -> Dictionary:
 		"upkeep_gold": 0,
 		"event_gold": 0,
 		"military_gold": 0,
+		"diplomacy_gold": 0,
 	}
 
 
@@ -525,6 +541,345 @@ func _ensure_military_state() -> void:
 			bv["log"] = _string_array(bv.get("log", []))
 
 
+# ---------------------------------------------------------------------------
+# R4 — Dinastía y diplomacia (estado normalizado y persistido en save v4)
+# ---------------------------------------------------------------------------
+
+func _relation_key(a: String, b: String) -> String:
+	return (a + "|" + b) if a < b else (b + "|" + a)
+
+
+func _empty_diplomacy_state() -> Dictionary:
+	return {
+		"version": 1,
+		"relations": {},
+		"alliances": [],
+		"tributes": [],
+		"vassalages": [],
+		"peaces": [],
+		"marriages": [],
+		"governors": {},
+		"commanders": {},
+		"support": {},
+		"support_last_delta": {},
+		"casus_belli": [],
+		"offers": [],
+		"bribes": {},
+		"quarter_events": [],
+		"offer_counter": 0,
+		"ai_last": {},
+	}
+
+
+func _normalize_person(src: Dictionary, role: String) -> Dictionary:
+	var out: Dictionary = src.duplicate(true)
+	out["id"] = str(out.get("id", ""))
+	out["name"] = str(out.get("name", ""))
+	out["age"] = int(out.get("age", 0))
+	out["gender"] = str(out.get("gender", "male"))
+	if out.has("vigor"):
+		out["vigor"] = int(out["vigor"])
+	if out.has("vigor_max"):
+		out["vigor_max"] = int(out["vigor_max"])
+	if role in ["ruler", "relative", "courtier", "spouse"]:
+		out["command"] = int(out.get("command", 50))
+	if role == "ruler":
+		out["portrait"] = str(out.get("portrait", ""))
+		out["education"] = str(out.get("education", ""))
+		out["married"] = bool(out.get("married", false))
+	if role == "child":
+		out["education"] = str(out.get("education", ""))
+		out["educated"] = bool(out.get("educated", false))
+		out["married"] = bool(out.get("married", false))
+		out["command"] = int(out.get("command", 0))
+		out["alive"] = bool(out.get("alive", true))
+	if role == "spouse":
+		out["portrait"] = str(out.get("portrait", ""))
+	if role == "relative":
+		out["relation"] = str(out.get("relation", "pariente"))
+		out["alive"] = bool(out.get("alive", true))
+	if role == "courtier":
+		out["portrait"] = str(out.get("portrait", ""))
+		out["alive"] = bool(out.get("alive", true))
+	return out
+
+
+
+## R4: normaliza los eventos del trimestre (kind/faction/player/vars). Al cargar
+## de JSON los números llegan como float (3.0) y los textos mostrarían "3.0";
+## _normalize_value los convierte a int cuando son enteros, igual que el hash.
+func _normalize_event_list(value: Variant) -> Array:
+	var out: Array = []
+	if typeof(value) != TYPE_ARRAY:
+		return out
+	for ev_v in (value as Array):
+		if typeof(ev_v) != TYPE_DICTIONARY:
+			continue
+		var e: Dictionary = (ev_v as Dictionary).duplicate(true)
+		e["kind"] = str(e.get("kind", ""))
+		e["faction"] = str(e.get("faction", ""))
+		e["player"] = bool(e.get("player", false))
+		var vars_v: Variant = e.get("vars", {})
+		if typeof(vars_v) == TYPE_DICTIONARY:
+			e["vars"] = _normalize_value(vars_v)
+		out.append(e)
+	return out
+
+
+func _ensure_dynasty_state(initial_mode: int = 0) -> void:
+	if typeof(dynasty) != TYPE_DICTIONARY:
+		dynasty = {}
+	var empty_factions: bool = typeof(dynasty.get("factions")) != TYPE_DICTIONARY or (dynasty.get("factions", {}) as Dictionary).is_empty()
+	if not is_campaign:
+		if empty_factions:
+			dynasty = {"version": 1, "factions": {}, "counter": 0, "quarter_events": [], "ai_last": {}}
+		return
+	if empty_factions:
+		var mode: int = initial_mode
+		if mode == 0:
+			# Migración v3→v4 (o save sin dinastía): dinastía mínima.
+			mode = 2
+		var data: Variant = _read_json(FAMILY_DATA_PATH)
+		var src_factions: Dictionary = {}
+		if typeof(data) == TYPE_DICTIONARY and typeof((data as Dictionary).get("factions")) == TYPE_DICTIONARY:
+			src_factions = (data as Dictionary)["factions"]
+		var built: Dictionary = {}
+		var fids: Array = src_factions.keys()
+		fids.sort()
+		for fid_var in fids:
+			var fid: String = str(fid_var)
+			var src: Dictionary = src_factions[fid_var] if typeof(src_factions[fid_var]) == TYPE_DICTIONARY else {}
+			var r: Dictionary = src.get("ruler", {}) if typeof(src.get("ruler", {})) == TYPE_DICTIONARY else {}
+			var has_spouse: bool = typeof(src.get("spouse")) == TYPE_DICTIONARY
+			var ruler_out: Dictionary = {
+				"id": str(r.get("id", fid + "_ruler")),
+				"name": str(r.get("name", "")),
+				"age": int(r.get("age", 30)),
+				"gender": str(r.get("gender", "male")),
+				"command": int(r.get("command", 50)),
+				"vigor": int(r.get("vigor", 70)),
+				"vigor_max": int(r.get("vigor_max", 70)),
+				"portrait": str(r.get("portrait", "")),
+				"education": str(r.get("education", "")),
+				"married": bool(r.get("married", has_spouse)),
+			}
+			var spouse_out: Dictionary = {}
+			if mode == 1 and has_spouse:
+				spouse_out = _normalize_person(src["spouse"], "spouse")
+			var children_out: Array = []
+			if mode == 1 and typeof(src.get("children")) == TYPE_ARRAY:
+				for cv in (src["children"] as Array):
+					if typeof(cv) == TYPE_DICTIONARY:
+						children_out.append(_normalize_person(cv, "child"))
+			var relatives_out: Array = []
+			if typeof(src.get("relatives")) == TYPE_ARRAY:
+				for rv in (src["relatives"] as Array):
+					if typeof(rv) == TYPE_DICTIONARY:
+						relatives_out.append(_normalize_person(rv, "relative"))
+			var courtiers_out: Array = []
+			if typeof(src.get("courtiers")) == TYPE_ARRAY:
+				for kv in (src["courtiers"] as Array):
+					if typeof(kv) == TYPE_DICTIONARY:
+						courtiers_out.append(_normalize_person(kv, "courtier"))
+			built[fid] = {
+				"ruler": _normalize_person(ruler_out, "ruler"),
+				"spouse": spouse_out,
+				"children": children_out,
+				"relatives": relatives_out,
+				"courtiers": courtiers_out,
+				"fertility": float(src.get("fertility", 0.16)),
+				"regency": bool(src.get("regency", false)),
+				"ruler_id": str(ruler_out["id"]),
+			}
+		dynasty = {"version": 1, "factions": built, "counter": 0, "quarter_events": [], "ai_last": {}}
+		return
+	# Normalizar un estado existente (v4) para que el roundtrip sea determinista.
+	if not dynasty.has("version"):
+		dynasty["version"] = 1
+	dynasty["version"] = int(dynasty["version"])
+	dynasty["counter"] = int(dynasty.get("counter", 0))
+	dynasty["quarter_events"] = _normalize_event_list(dynasty.get("quarter_events", []))
+	if typeof(dynasty.get("ai_last")) != TYPE_DICTIONARY:
+		dynasty["ai_last"] = {}
+	var facs: Dictionary = dynasty["factions"]
+	for fid_var in facs.keys():
+		var f: Dictionary = facs[fid_var]
+		if typeof(f.get("ruler")) == TYPE_DICTIONARY:
+			f["ruler"] = _normalize_person(f["ruler"], "ruler")
+		if typeof(f.get("spouse")) == TYPE_DICTIONARY and not (f["spouse"] as Dictionary).is_empty():
+			f["spouse"] = _normalize_person(f["spouse"], "spouse")
+		else:
+			f["spouse"] = {}
+		for key in ["children", "relatives", "courtiers"]:
+			var role: String = str(key).trim_suffix("s")
+			var out: Array = []
+			if typeof(f.get(key)) == TYPE_ARRAY:
+				for pv in (f[key] as Array):
+					if typeof(pv) == TYPE_DICTIONARY:
+						out.append(_normalize_person(pv, role))
+			f[key] = out
+		f["fertility"] = float(f.get("fertility", 0.16))
+		f["regency"] = bool(f.get("regency", false))
+		var ruler_d: Dictionary = f.get("ruler", {}) if typeof(f.get("ruler")) == TYPE_DICTIONARY else {}
+		f["ruler_id"] = str(f.get("ruler_id", str(ruler_d.get("id", ""))))
+
+
+func _ensure_diplomacy_state(initial_mode: int = 0) -> void:
+	if typeof(diplomacy) != TYPE_DICTIONARY:
+		diplomacy = {}
+	var has_state: bool = typeof(diplomacy.get("support")) == TYPE_DICTIONARY and not (diplomacy.get("support", {}) as Dictionary).is_empty()
+	if not is_campaign:
+		if not has_state:
+			diplomacy = _empty_diplomacy_state()
+		return
+	if not has_state:
+		var mode: int = initial_mode
+		if mode == 0:
+			mode = 2
+		diplomacy = _empty_diplomacy_state()
+		var support_out: Dictionary = {}
+		var relations_out: Dictionary = {}
+		var fids: Array = factions.keys()
+		fids.sort()
+		for fid_var in fids:
+			support_out[str(fid_var)] = 50
+		var data: Variant = _read_json(DIPLOMACY_DATA_PATH)
+		if typeof(data) == TYPE_DICTIONARY:
+			var s: Dictionary = (data as Dictionary).get("support", {}) if typeof((data as Dictionary).get("support")) == TYPE_DICTIONARY else {}
+			var initial_support: int = clampi(int(s.get("initial", 50)), 0, 100)
+			for k in support_out.keys():
+				support_out[k] = initial_support
+			if mode == 1:
+				var rel: Dictionary = (data as Dictionary).get("relations", {}) if typeof((data as Dictionary).get("relations")) == TYPE_DICTIONARY else {}
+				if typeof(rel.get("pairs")) == TYPE_ARRAY:
+					for pv in (rel["pairs"] as Array):
+						if typeof(pv) == TYPE_ARRAY and (pv as Array).size() >= 3:
+							var a: String = str(pv[0])
+							var b: String = str(pv[1])
+							if a != "" and b != "" and a != b and factions.has(a) and factions.has(b):
+								relations_out[_relation_key(a, b)] = clampi(int(pv[2]), -100, 100)
+		diplomacy["support"] = support_out
+		diplomacy["relations"] = relations_out
+		for k in support_out.keys():
+			(diplomacy["support_last_delta"] as Dictionary)[k] = 0
+		return
+	# Normalizar un estado existente (v4).
+	if not diplomacy.has("version"):
+		diplomacy["version"] = 1
+	diplomacy["version"] = int(diplomacy["version"])
+	var rel_out: Dictionary = {}
+	if typeof(diplomacy.get("relations")) == TYPE_DICTIONARY:
+		for k in (diplomacy["relations"] as Dictionary).keys():
+			rel_out[str(k)] = clampi(int((diplomacy["relations"] as Dictionary)[k]), -100, 100)
+	diplomacy["relations"] = rel_out
+	for key in ["alliances", "peaces", "marriages"]:
+		var out: Array = []
+		if typeof(diplomacy.get(key)) == TYPE_ARRAY:
+			for item in (diplomacy[key] as Array):
+				if typeof(item) != TYPE_DICTIONARY:
+					continue
+				var d: Dictionary = (item as Dictionary).duplicate(true)
+				d["a"] = str(d.get("a", ""))
+				d["b"] = str(d.get("b", ""))
+				for ik in ["since_year", "until_year", "years", "war_quarters"]:
+					if d.has(ik):
+						d[ik] = int(d[ik])
+				if key == "marriages":
+					d["child_id"] = str(d.get("child_id", ""))
+				if key == "peaces":
+					d["forced"] = bool(d.get("forced", true))
+				out.append(d)
+		diplomacy[key] = out
+	var tr_out: Array = []
+	if typeof(diplomacy.get("tributes")) == TYPE_ARRAY:
+		for item in (diplomacy["tributes"] as Array):
+			if typeof(item) != TYPE_DICTIONARY:
+				continue
+			var d: Dictionary = (item as Dictionary).duplicate(true)
+			d["from"] = str(d.get("from", ""))
+			d["to"] = str(d.get("to", ""))
+			for ik in ["gold_per_year", "since_year", "until_year", "years"]:
+				if d.has(ik):
+					d[ik] = int(d[ik])
+			tr_out.append(d)
+	diplomacy["tributes"] = tr_out
+	var va_out: Array = []
+	if typeof(diplomacy.get("vassalages")) == TYPE_ARRAY:
+		for item in (diplomacy["vassalages"] as Array):
+			if typeof(item) != TYPE_DICTIONARY:
+				continue
+			var d: Dictionary = (item as Dictionary).duplicate(true)
+			d["vassal"] = str(d.get("vassal", ""))
+			d["lord"] = str(d.get("lord", ""))
+			for ik in ["since_year", "tribute_per_year"]:
+				if d.has(ik):
+					d[ik] = int(d[ik])
+			va_out.append(d)
+	diplomacy["vassalages"] = va_out
+	var gov_out: Dictionary = {}
+	if typeof(diplomacy.get("governors")) == TYPE_DICTIONARY:
+		for rid in (diplomacy["governors"] as Dictionary).keys():
+			var gv: Variant = (diplomacy["governors"] as Dictionary)[rid]
+			if typeof(gv) == TYPE_DICTIONARY:
+				gov_out[str(rid)] = {"faction": str((gv as Dictionary).get("faction", "")), "character": str((gv as Dictionary).get("character", ""))}
+	diplomacy["governors"] = gov_out
+	var cmd_out: Dictionary = {}
+	if typeof(diplomacy.get("commanders")) == TYPE_DICTIONARY:
+		for aid in (diplomacy["commanders"] as Dictionary).keys():
+			cmd_out[str(aid)] = str((diplomacy["commanders"] as Dictionary)[aid])
+	diplomacy["commanders"] = cmd_out
+	var sup_out: Dictionary = {}
+	if typeof(diplomacy.get("support")) == TYPE_DICTIONARY:
+		for fid in (diplomacy["support"] as Dictionary).keys():
+			sup_out[str(fid)] = clampi(int((diplomacy["support"] as Dictionary)[fid]), 0, 100)
+	for fid in factions.keys():
+		if not sup_out.has(str(fid)):
+			sup_out[str(fid)] = 50
+	diplomacy["support"] = sup_out
+	var delta_out: Dictionary = {}
+	var raw_delta: Dictionary = diplomacy.get("support_last_delta", {}) if typeof(diplomacy.get("support_last_delta")) == TYPE_DICTIONARY else {}
+	for fid in sup_out.keys():
+		delta_out[fid] = int(raw_delta.get(fid, 0))
+	diplomacy["support_last_delta"] = delta_out
+	var cb_out: Array = []
+	if typeof(diplomacy.get("casus_belli")) == TYPE_ARRAY:
+		for item in (diplomacy["casus_belli"] as Array):
+			if typeof(item) == TYPE_DICTIONARY:
+				cb_out.append({
+					"by": str((item as Dictionary).get("by", "")),
+					"against": str((item as Dictionary).get("against", "")),
+					"reason": str((item as Dictionary).get("reason", "")),
+					"since_year": int((item as Dictionary).get("since_year", START_YEAR)),
+				})
+	diplomacy["casus_belli"] = cb_out
+	var of_out: Array = []
+	if typeof(diplomacy.get("offers")) == TYPE_ARRAY:
+		for item in (diplomacy["offers"] as Array):
+			if typeof(item) != TYPE_DICTIONARY:
+				continue
+			var d: Dictionary = (item as Dictionary).duplicate(true)
+			d["id"] = str(d.get("id", ""))
+			d["from"] = str(d.get("from", ""))
+			d["to"] = str(d.get("to", ""))
+			d["kind"] = str(d.get("kind", ""))
+			for ik in ["years", "gold_per_year", "created_year", "created_quarter"]:
+				if d.has(ik):
+					d[ik] = int(d[ik])
+			of_out.append(d)
+	diplomacy["offers"] = of_out
+	var br_out: Dictionary = {}
+	if typeof(diplomacy.get("bribes")) == TYPE_DICTIONARY:
+		for pk in (diplomacy["bribes"] as Dictionary).keys():
+			var bv: Variant = (diplomacy["bribes"] as Dictionary)[pk]
+			if typeof(bv) == TYPE_DICTIONARY:
+				br_out[str(pk)] = {"year": int((bv as Dictionary).get("year", 0)), "count": int((bv as Dictionary).get("count", 0))}
+	diplomacy["bribes"] = br_out
+	diplomacy["quarter_events"] = _normalize_event_list(diplomacy.get("quarter_events", []))
+	diplomacy["offer_counter"] = int(diplomacy.get("offer_counter", 0))
+	if typeof(diplomacy.get("ai_last")) != TYPE_DICTIONARY:
+		diplomacy["ai_last"] = {}
+
+
 func to_dict() -> Dictionary:
 	return {
 		"year": year,
@@ -550,6 +905,8 @@ func to_dict() -> Dictionary:
 		"rng_position": rng_position,
 		"economy": economy.duplicate(true),
 		"military": military.duplicate(true),
+		"dynasty": dynasty.duplicate(true),
+		"diplomacy": diplomacy.duplicate(true),
 	}
 
 
@@ -658,6 +1015,16 @@ func from_dict(data: Dictionary) -> void:
 	var raw_military: Variant = data.get("military", {})
 	military = (raw_military as Dictionary).duplicate(true) if typeof(raw_military) == TYPE_DICTIONARY else {}
 	_ensure_military_state()
+	# R4: dinastía y diplomacia. Los saves v3/v2/v1/v0 no traen estos campos:
+	# la campaña recibe los defaults de migración (gobernante de datos, relaciones
+	# 0, sin tratados); la muestra R1 los recibe vacíos (Familia/Diplomacia
+	# deshabilitadas con campaign_only).
+	var raw_dynasty: Variant = data.get("dynasty", null)
+	dynasty = (raw_dynasty as Dictionary).duplicate(true) if typeof(raw_dynasty) == TYPE_DICTIONARY else {}
+	_ensure_dynasty_state(0)
+	var raw_diplomacy: Variant = data.get("diplomacy", null)
+	diplomacy = (raw_diplomacy as Dictionary).duplicate(true) if typeof(raw_diplomacy) == TYPE_DICTIONARY else {}
+	_ensure_diplomacy_state(0)
 	has_game = true
 
 

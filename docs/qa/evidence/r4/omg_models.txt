@@ -1,0 +1,13 @@
+image:
+  openrouter/openai/gpt-image-2.5-flare  GPT Image 2.5 Flare  (default)  [ratios: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9; res: 1K, 2K, 4K; images: <=16]
+  openrouter/google/gemini-3.1-flash-image  Gemini 3.1 Flash Image  [ratios: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9; res: 1K, 2K, 4K; images: <=16]
+  openrouter/bytedance-seed/seedream-5-0-lite  Seedream 5.0 Lite  [ratios: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9; res: 1K, 2K, 4K; images: <=16]
+video:
+  openrouter/bytedance/seedance-2.0-mini  Seedance 2.0 Mini  (default)  [seconds: 1-30; images: <=9; videos: <=10; audios: <=10]
+  openrouter/bytedance/seedance-2.5  Seedance 2.5  [seconds: 1-30; images: <=9; videos: <=10; audios: <=10]
+  openrouter/google/veo-3.1  Veo 3.1  [seconds: 1-30; images: <=9; videos: <=10; audios: <=10]
+3d:
+  ohmygame/cloud-voxa3d/mesh  Voxa3D Mesh  (default)  [images: <=1]
+  ohmygame/cloud-voxa3d/textured  Voxa3D Textured (4K)  [images: <=1]
+audio:
+  none

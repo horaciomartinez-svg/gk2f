@@ -10,6 +10,7 @@ var _region_faction_label: Label
 var _region_terrain_label: Label
 var _region_treasure_label: Label
 var _region_adjacent_label: Label
+var _region_treaties_label: Label
 var _region_hint_label: Label
 
 
@@ -94,6 +95,11 @@ func build() -> void:
 	var ruler_box: HBoxContainer = HBoxContainer.new()
 	ruler_box.add_theme_constant_override("separation", 18)
 	ruler_panel.add_child(ruler_box)
+	# Nombre visible del gobernante (dinastía vía Military; tras una herencia ya
+	# es el nombre nuevo). Se calcula antes del retrato para las iniciales.
+	var commander_name: String = military.get_commander_name(state.player_faction) if military != null else ""
+	if commander_name == "":
+		commander_name = eco_text("screens.map.ruler_name")
 	# Retrato real del soberano (arte TSB transferido); si no existe, iniciales.
 	var portrait_path: String = military.get_commander_portrait_path(state.player_faction) if military != null else ""
 	var portrait_texture: Texture2D = null
@@ -119,7 +125,12 @@ func build() -> void:
 		fallback_box.alignment = BoxContainer.ALIGNMENT_CENTER
 		fallback_box.add_theme_constant_override("separation", 2)
 		portrait.add_child(fallback_box)
-		var initials: Label = UIStyle.make_label(eco_text("screens.map.ruler_initials"), 38, UIStyle.COLOR_GOLD)
+		# Iniciales dinámicas del gobernante actual (p. ej. "FV" para Felipe VI de
+		# Valois); tras una herencia sin retrato TSB muestran las del nuevo nombre.
+		var initials_text: String = initials_of(commander_name)
+		if initials_text == "":
+			initials_text = eco_text("screens.map.ruler_initials")
+		var initials: Label = UIStyle.make_label(initials_text, 38, UIStyle.COLOR_GOLD)
 		initials.name = "PortraitInitialsLabel"
 		initials.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		initials.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -133,9 +144,6 @@ func build() -> void:
 	ruler_text.add_theme_constant_override("separation", 2)
 	ruler_box.add_child(ruler_text)
 	ruler_text.add_child(UIStyle.make_label(eco_text("screens.map.ruler_eyebrow", {"faction": state.get_faction_name(state.player_faction).to_upper()}), 13, UIStyle.COLOR_GOLD))
-	var commander_name: String = military.get_commander_name(state.player_faction) if military != null else ""
-	if commander_name == "":
-		commander_name = eco_text("screens.map.ruler_name")
 	var commander_command: int = military.get_commander_command(state.player_faction) if military != null else 0
 	var ruler_name: Label = UIStyle.make_label(commander_name, 24, UIStyle.COLOR_TEXT, true)
 	ruler_name.name = "RulerNameLabel"
@@ -162,6 +170,11 @@ func build() -> void:
 	}), 17, UIStyle.COLOR_GOLD, true)
 	ruler_stats.name = "RulerStatsLabel"
 	ruler_text.add_child(ruler_stats)
+	# R4: apoyo popular del reino (solo campaña; en la muestra R1 no aplica).
+	if state.is_campaign and dip() != null:
+		var support_line: Label = UIStyle.make_label(dip_text("screens.map.support_line", {"value": int(dip().call("get_support", state.player_faction))}), 16, UIStyle.COLOR_GOLD, true)
+		support_line.name = "SupportLabel"
+		ruler_text.add_child(support_line)
 
 	var region_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_GOLD_DARK, 1, 14, 16))
 	region_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -187,6 +200,11 @@ func build() -> void:
 	_region_adjacent_label = UIStyle.make_label("", 16, UIStyle.COLOR_MUTED, true)
 	_region_adjacent_label.name = "RegionAdjacentLabel"
 	region_box.add_child(_region_adjacent_label)
+	# R4: tratados activos de la facción dueña de la región (cuenta regresiva).
+	_region_treaties_label = UIStyle.make_label("", 17, UIStyle.COLOR_GOLD, true)
+	_region_treaties_label.name = "RegionTreatiesLabel"
+	_region_treaties_label.visible = false
+	region_box.add_child(_region_treaties_label)
 	_region_hint_label = UIStyle.make_label("", 15, UIStyle.COLOR_MUTED, true)
 	_region_hint_label.name = "RegionHintLabel"
 	region_box.add_child(_region_hint_label)
@@ -219,6 +237,7 @@ func _on_region_clicked(region_id: String) -> void:
 	for adjacent in region.get("adjacent", []):
 		adjacent_names.append(state.get_region_name(str(adjacent)))
 	_region_adjacent_label.text = eco_text("screens.map.adjacent", {"names": ", ".join(adjacent_names)})
+	_refresh_region_treaties(str(region.get("faction", "")))
 	var own_region: bool = str(region.get("faction", "")) == state.player_faction
 	_region_treasure_label.visible = own_region
 	if own_region:
@@ -238,6 +257,32 @@ func _on_region_clicked(region_id: String) -> void:
 	var region_panel_node: PanelContainer = _region_name_label.get_parent().get_parent() as PanelContainer
 	if region_panel_node != null:
 		region_panel_node.add_theme_stylebox_override("panel", faction_box)
+
+
+func _refresh_region_treaties(owner: String) -> void:
+	if not is_instance_valid(_region_treaties_label):
+		return
+	var parts: Array[String] = []
+	var d: Node = dip()
+	if d != null and owner != "":
+		for tv in (d.call("get_treaties", owner) as Array):
+			if typeof(tv) != TYPE_DICTIONARY:
+				continue
+			var treaty: Dictionary = tv
+			var line: String = str(treaty.get("label", ""))
+			var indefinite: bool = bool(treaty.get("indefinite", false))
+			var years_left: int = int(treaty.get("years_remaining", 0))
+			if not indefinite and years_left > 0:
+				line += " \u00b7 " + (dip_text("diplomacy.treaties.years_one") if years_left == 1 else dip_text("diplomacy.treaties.years", {"years": years_left}))
+			if line != "":
+				parts.append(line)
+	_region_treaties_label.visible = true
+	if parts.is_empty():
+		_region_treaties_label.text = eco_text("screens.map.treaties_none")
+		_region_treaties_label.add_theme_color_override("font_color", UIStyle.COLOR_MUTED)
+	else:
+		_region_treaties_label.text = eco_text("screens.map.treaties_title") + ": " + " | ".join(parts)
+		_region_treaties_label.add_theme_color_override("font_color", UIStyle.COLOR_GOLD)
 
 
 func _on_battle_banner_pressed() -> void:

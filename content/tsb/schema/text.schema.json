@@ -37,7 +37,9 @@
         "campaigns",
         "military",
         "units",
-        "battles"
+        "battles",
+        "family",
+        "diplomacy"
       ],
       "properties": {
         "common": {
@@ -83,6 +85,12 @@
           "type": "object"
         },
         "battles": {
+          "type": "object"
+        },
+        "family": {
+          "type": "object"
+        },
+        "diplomacy": {
           "type": "object"
         }
       }

@@ -34,11 +34,11 @@
     },
     "council": {
       "title": "Consejo de la Corona",
-      "subtitle": "Cuatro ministerios · R3: Economía y Militar habilitados; Familia y Diplomacia siguen deshabilitados",
+      "subtitle": "Cuatro ministerios · R4: Familia, Militar, Economía y Diplomacia habilitados en campaña",
       "help_button": "? Guía del Consejo",
       "actions_label": "ACCIONES PREVISTAS",
       "actions_enabled_label": "ACCIONES DISPONIBLES",
-      "footer_note": "Economía y Militar ejecutan órdenes reales en R3; Familia y Diplomacia siguen deshabilitadas hasta R4.",
+      "footer_note": "Familia, Militar, Economía y Diplomacia ejecutan órdenes reales en R4; en la muestra R1 siguen deshabilitadas.",
       "disabled_action": "{label} · Deshabilitada en R1 · {phase}",
       "disabled_campaign": "{label} · Solo campaña Dos Coronas",
       "economy_unavailable": "La economía solo está disponible en la campaña «Dos Coronas» (1337). Esta partida de muestra de R1 conserva sus acciones deshabilitadas.",
@@ -48,9 +48,9 @@
         "economy_text": "Mercado, oficios, expediciones comerciales y construcción.",
         "military_title": "R3 · Militar (habilitado)",
         "military_text": "Reclutamiento, ejércitos, movimiento, ataque, asedio y batalla táctica.",
-        "family_title": "R4 · Familia y Diplomacia",
-        "family_text": "Dinastía, matrimonios, herencia, alianzas, tributo y vasallaje.",
-        "note": "Economía y Militar ya consumen PG y aplican gating; Familia y Diplomacia seguirán deshabilitadas hasta R4."
+        "family_title": "R4 · Familia y Diplomacia (habilitadas)",
+        "family_text": "Dinastía, matrimonios, educación, herencia, alianzas, tributo, vasallaje, soborno y paz.",
+        "note": "Los cuatro ministerios consumen PG y aplican gating; Gobernadores y comandantes se asignan desde Diplomacia."
       },
       "economy": {
         "summary": "Mercado, oficios, expediciones comerciales y construcción.",
@@ -94,6 +94,52 @@
             "description": "Flujo guiado: destino, declaración de guerra si hace falta, ejércitos y batalla (2 PG)."
           }
         }
+      },
+      "family": {
+        "summary": "Dinastía, matrimonios, educación de los hijos y herencia.",
+        "unavailable": "La Familia solo está disponible en la campaña «Dos Coronas» (1337). En la muestra R1 sus acciones permanecen deshabilitadas.",
+        "actions": {
+          "marriage": {
+            "label": "Contraer matrimonio",
+            "description": "Proponer un enlace dinástico a otra casa (1 PG)."
+          },
+          "educate": {
+            "label": "Educar hijo",
+            "description": "Elegir la formación de un hijo menor (1 PG)."
+          },
+          "tree": {
+            "label": "Revisar árbol dinástico",
+            "description": "Consultar sucesión, edades y vigor (0 PG)."
+          }
+        }
+      },
+      "diplomacy": {
+        "summary": "Alianzas, tributo, vasallaje, sobornos y paz.",
+        "unavailable": "La Diplomacia solo está disponible en la campaña «Dos Coronas» (1337). En la muestra R1 sus acciones permanecen deshabilitadas.",
+        "government_label": "Gobernadores y comandantes",
+        "government_description": "Asignar gobernadores a regiones y comandantes a ejércitos (1 PG cada uno).",
+        "actions": {
+          "alliance": {
+            "label": "Proponer alianza",
+            "description": "Acordar una alianza de 1 a 5 años (1 PG)."
+          },
+          "tribute": {
+            "label": "Ofrecer tributo",
+            "description": "Pagar oro cada año a cambio de relación (1 PG)."
+          },
+          "vassal": {
+            "label": "Proponer vasallaje",
+            "description": "Ofrecerse como vasallo de una facción más poderosa (2 PG)."
+          },
+          "bribe": {
+            "label": "Sobornar corte",
+            "description": "Ganar relación con 200 oro; el rendimiento decrece (1 PG)."
+          },
+          "peace": {
+            "label": "Proponer paz",
+            "description": "Firmar paz forzosa con una facción en guerra (1 PG)."
+          }
+        }
       }
     },
     "screens": {
@@ -120,7 +166,11 @@
         "craft_line": "Oficio: {craft} · Edificios: {buildings} · Cola: {queue}",
         "ruler_meta": "Monarca de {faction} · Mando {command}",
         "ruler_no_portrait": "Sin retrato disponible",
-        "army_badge": "Ejércitos: {count} · Guarniciones: {garrison}"
+        "army_badge": "Ejércitos: {count} · Guarniciones: {garrison}",
+        "treaties_none": "Sin tratados activos.",
+        "treaties_title": "TRATADOS",
+        "treaty_item": "{label} · {years} años",
+        "support_line": "Apoyo popular: {value}/100"
       },
       "market": {
         "title": "Mercado del reino",
@@ -362,6 +412,168 @@
         "advisor": "En N1 y N2 la batalla se resuelve por rondas y ves el informe. En N3 mandas tus unidades en una malla de 12 tiles: avanza, mantén la posición, retírate o ataca a un enemigo adyacente; el enemigo responde al terminar el turno.",
         "help_button": "?",
         "no_battle": "No hay ninguna batalla en curso."
+      },
+      "family": {
+        "title": "Familia",
+        "subtitle": "Dinastía, matrimonio, educación y sucesión",
+        "back": "Volver al Consejo",
+        "tab_tree": "Árbol dinástico",
+        "tab_marriage": "Matrimonio",
+        "tab_educate": "Educación",
+        "ruler_meta": "{age} años · Mando {command} · Vigor {vigor}/{vigor_max}",
+        "ruler_education": "Formación: {education}",
+        "spouse_meta": "{age} años · Vigor {vigor}/{vigor_max}",
+        "child_meta": "{age} años · {status} · Vigor {vigor}/{vigor_max}",
+        "child_education": "Formación: {education}",
+        "relative_meta": "{relation} · {age} años · Mando {command} · Vigor {vigor}/{vigor_max}",
+        "courtier_meta": "{age} años · Mando {command} · Vigor {vigor}/{vigor_max}",
+        "heir_meta": "Heredero: {name} · Mando esperado {command}",
+        "heir_meta_regency": "Heredero menor: {name} · Regencia · Mando esperado {command}",
+        "no_spouse": "Sin cónyuge",
+        "no_children": "Sin hijos",
+        "no_relatives": "Sin parientes",
+        "no_courtiers": "Sin cortesanos",
+        "no_heir": "Sin heredero",
+        "succession_order": "Orden de sucesión: {order}",
+        "succession_regency": "Regencia activa hasta los {age} años",
+        "regency_note": "El heredero es menor de edad: gobierna una regencia con Mando reducido hasta la mayoría de edad ({age} años).",
+        "portrait_alt": "Retrato de {name}",
+        "initials": "{initials}",
+        "marriage_title": "Contraer matrimonio",
+        "marriage_hint": "Elige un hijo casadero y una Casa objetivo; la propuesta cuesta 1 PG.",
+        "child_line": "{name} · {age} años · {education}",
+        "target_line": "{faction} · relación {relation} ({status})",
+        "acceptance_preview": "Aceptación prevista: {score}/{threshold}",
+        "acceptance_no": "Aceptación prevista: {score}/{threshold} · no alcanza el umbral",
+        "marry_button": "Contraer matrimonio (1 PG)",
+        "marriage_ok": "{child} casa con la Casa de {target}: relación +{bonus} durante {years} años.",
+        "marriage_ok_widow": "El gobernante contrae matrimonio con la Casa de {target}: relación +{bonus} durante {years} años.",
+        "educate_title": "Educación de los hijos",
+        "educate_hint": "Elige un hijo menor y una formación; cuesta 1 PG por hijo.",
+        "educate_current": "Formación actual: {education}",
+        "educate_button": "Aplicar formación (1 PG)",
+        "educate_ok": "{name} recibirá formación {education}.",
+        "no_minor_children": "No hay hijos menores que educar.",
+        "support_line": "Apoyo popular: {value}/100",
+        "treaties_line": "Tratados activos: {count}",
+        "heir_line": "Heredero: {name} (Mando {command})",
+        "selected_none": "Ninguna selección"
+      },
+      "diplomacy": {
+        "title": "Diplomacia",
+        "subtitle": "Relaciones, tratados, ofertas y paz",
+        "back": "Volver al Consejo",
+        "prestige": "Prestigio {prestige}",
+        "tab_treaties": "Resumen",
+        "tab_alliance": "Alianza",
+        "tab_tribute": "Tributo",
+        "tab_vassal": "Vasallaje",
+        "tab_bribe": "Soborno",
+        "tab_peace": "Paz",
+        "relations_title": "RELACIONES CON LAS CASAS",
+        "treaties_title": "TRATADOS ACTIVOS",
+        "offers_title": "OFERTAS RECIBIDAS",
+        "support_title": "APOYO POPULAR",
+        "no_offer": "No hay ofertas pendientes.",
+        "offer_line": "{from_name} · {kind} · {years} años",
+        "offer_peace": "{from_name} propone la paz",
+        "offer_alliance": "{from_name} propone una alianza de {years} años",
+        "offer_tribute": "{from_name} ofrece un tributo anual de {gold} oro durante {years} años",
+        "accept": "Aceptar",
+        "reject": "Rechazar",
+        "target_line": "{faction} · relación {relation} ({status})",
+        "ally_tag": "Aliada",
+        "war_tag": "En guerra",
+        "peace_tag": "Paz forzosa",
+        "years_value": "{years} años",
+        "preview_ok": "Aceptación prevista: {score}/{threshold}",
+        "preview_no": "Aceptación prevista: {score}/{threshold} · no alcanza el umbral",
+        "propose_alliance": "Proponer alianza (1 PG)",
+        "propose_tribute": "Ofrecer tributo (1 PG)",
+        "propose_vassal": "Proponer vasallaje (2 PG)",
+        "propose_bribe": "Sobornar (1 PG + 200 oro)",
+        "propose_peace": "Proponer paz (1 PG)",
+        "alliance_title": "Proponer alianza",
+        "alliance_hint": "Elige una Casa y la duración; cuesta 1 PG.",
+        "alliance_ok": "Alianza firmada con {faction} durante {years} años.",
+        "tribute_title": "Ofrecer tributo",
+        "tribute_hint": "Elige Casa, oro anual y años; cuesta 1 PG.",
+        "tribute_ok": "Tributo de {gold} oro al año a {faction} durante {years} años.",
+        "tribute_gold": "Oro al año",
+        "tribute_years": "Años",
+        "vassal_title": "Proponer vasallaje",
+        "vassal_hint": "Tu Casa se ofrece como vasalla de una Casa al menos el doble de poderosa; cuesta 2 PG.",
+        "vassal_ok": "Vasallaje firmado: {faction} es tu señor (tributo {gold} oro/año).",
+        "vassal_is_vassal": "Tu Casa es vasalla de {faction}.",
+        "bribe_title": "Sobornar corte",
+        "bribe_hint": "Cada soborno cuesta 1 PG y 200 oro; el rendimiento decrece dentro del mismo año.",
+        "bribe_ok": "Soborno a {faction}: +{gain} de relación por {cost} oro.",
+        "bribe_cost": "Coste: {cost} oro",
+        "bribe_gain": "Ganancia estimada: +{gain}",
+        "peace_title": "Proponer paz",
+        "peace_hint": "Solo puedes proponer paz a una Casa con la que estés en guerra; cuesta 1 PG.",
+        "peace_ok": "Paz firmada con {faction}: paz forzosa durante {years} años.",
+        "peace_none": "No estás en guerra con ninguna Casa.",
+        "war_length": "Guerra de {quarters} trimestres",
+        "peace_warning": "Romper la paz forzosa: −{prestige} de prestigio, −{relation} de relación y −{support} de apoyo.",
+        "support_line": "Apoyo popular: {value}/100",
+        "support_card": "Apoyo popular: {value}/100 ({sign}{delta} este trimestre)",
+        "support_neutral": "Sin efecto por ahora.",
+        "support_low": "Apoyo bajo: −{penalty} PG máximos.",
+        "support_high": "Apoyo alto: +{prestige} de prestigio al cierre del año.",
+        "casus_belli_line": "Casus belli contra {faction}: {reason}",
+        "selected_none": "Ninguna selección",
+        "target_none": "Sin objetivo seleccionado",
+        "treaties_empty": "Sin tratados activos.",
+        "government_button": "Gobernadores y comandantes",
+        "power_line": "potencia {power}",
+        "casus_reason_peace_broken": "rompió la paz",
+        "casus_reason_tribute_default": "impago de tributo"
+      },
+      "governors": {
+        "title": "Gobernadores y comandantes",
+        "subtitle": "Cargos de la Casa: +10 % de producción por región y Mando por ejército",
+        "back": "Volver a Diplomacia",
+        "tab_governors": "Gobernadores",
+        "tab_commanders": "Comandantes",
+        "governor_title": "Gobernador de región",
+        "governor_hint": "Elige una región y un personaje adulto libre; asignar o quitar cuesta 1 PG.",
+        "commander_title": "Comandante de ejército",
+        "commander_hint": "Elige un ejército y un personaje adulto libre; asignar o quitar cuesta 1 PG.",
+        "regions_title": "REGIONES GOBERNABLES",
+        "candidates_title": "PERSONAJES DISPONIBLES",
+        "armies_title": "TUS EJÉRCITOS",
+        "region_line": "{region} · {owner} · {governor}",
+        "region_line_governor": "{region} · {owner} · gobernador: {governor}",
+        "region_line_none": "{region} · {owner} · sin gobernador",
+        "bonus_line": "+10 % de producción",
+        "bonus_pct": "+{pct} % de producción",
+        "production_line": "Producción base: {base} · con gobernador: {bonus}",
+        "candidate_line": "{name} · {role} · Mando {command} · vigor {vigor}/{vigor_max}",
+        "role_spouse": "Cónyuge",
+        "role_child": "Hijo/a",
+        "role_relative": "Pariente",
+        "role_courtier": "Cortesano/a",
+        "army_line": "{army} · {region} · {units} unidades · poder {power} · comandante: {commander}",
+        "army_line_ruler": "{army} · {region} · {units} unidades · poder {power} · comandante: el gobernante (Mando {command})",
+        "ruler_default": "el gobernante",
+        "selected_none": "Ninguna selección",
+        "assign_governor": "Asignar gobernador (1 PG)",
+        "remove_governor": "Quitar gobernador (1 PG)",
+        "assign_commander": "Asignar comandante (1 PG)",
+        "remove_commander": "Quitar comandante (1 PG)",
+        "governor_ok": "{character} es gobernador de {region}: +10 % de producción.",
+        "governor_removed_ok": "Se retira el gobernador de {region}.",
+        "commander_ok": "{character} asume el mando de {army} (Mando {command}).",
+        "commander_removed_ok": "{army} vuelve al mando del gobernante.",
+        "commander_power": "Poder actual: {current} · con el candidato: {next}",
+        "commander_power_same": "Poder actual: {current}",
+        "no_regions": "No hay regiones gobernables.",
+        "no_armies": "No tienes ejércitos: forma uno en Militar → Ejércitos.",
+        "no_candidates": "No hay personajes adultos libres.",
+        "governors_summary": "Gobernadores activos: {count}",
+        "commanders_summary": "Comandantes asignados: {count}",
+        "vassal_region_tag": "vasallo"
       }
     },
     "goods": {
@@ -477,7 +689,8 @@
         "military_occupation": "Ocupación: {region} pasa a {faction}.",
         "military_defense": "Defensa victoriosa de {region}.",
         "military_annual": "Militar: batallas {battles}; guerras {wars}; ocupaciones: {occupations}.",
-        "military_gold": "Botín y resultados militares: {sign}{amount} oro."
+        "military_gold": "Botín y resultados militares: {sign}{amount} oro.",
+        "diplomacy_gold": "Diplomacia: {sign}{amount} oro"
       },
       "production_icons": "Producción del trimestre"
     },
@@ -546,13 +759,25 @@
       "no_battle": "No hay ninguna batalla en curso.",
       "same_faction": "La región ya pertenece a tu facción.",
       "own_region": "No puedes atacar una región propia.",
-      "not_enough_units": "No hay suficientes unidades para esa orden."
+      "not_enough_units": "No hay suficientes unidades para esa orden.",
+      "no_suitor": "No hay un hijo o hija casadero en la Casa (mayoría de edad a los 16 años) ni un gobernante viudo.",
+      "no_children": "No hay hijos menores que educar.",
+      "relation_too_low": "La propuesta no es aceptada: la relación y la potencia no alcanzan el umbral.",
+      "already_allied": "Ya existe una alianza activa con esa facción (o estáis aliados: no podéis atacaros).",
+      "treaty_active": "Ya hay un tratado de ese tipo activo con esa facción.",
+      "peace_forced": "Hay una paz forzosa activa con esa facción.",
+      "vassal_too_weak": "El señor propuesto no es lo bastante poderoso para aceptar tu vasallaje.",
+      "at_war": "No se puede firmar ese tratado mientras estáis en guerra.",
+      "invalid_character": "El personaje no existe, no pertenece a tu Casa o no es adulto.",
+      "character_busy": "Ese personaje ya ocupa un cargo (gobernador o comandante).",
+      "no_governor": "Esa región no tiene gobernador asignado.",
+      "no_commander": "Ese ejército no tiene comandante asignado."
     },
     "help": {
       "council": {
         "title": "Consejo de la Corona",
-        "text": "R2 y R3 habilitan las órdenes de Economía y Militar: Economía (mercado, oficios, expediciones, construcción) y Militar (Reclutar, Ejércitos, Mover y Atacar). Todas consumen PG y pasan por el gating del motor. Familia (R4) y Diplomacia (R4) siguen deshabilitadas y etiquetadas con su fase.",
-        "advisor": "Usa las pestañas Economía y Militar para actuar este trimestre. Cada orden consume PG y solo puede usarse una vez por trimestre; Familia y Diplomacia seguirán deshabilitadas hasta R4."
+        "text": "R4 completa los cuatro ministerios: Familia (matrimonio, educación, árbol y herencia), Militar (Reclutar, Ejércitos, Mover y Atacar), Economía (mercado, oficios, expediciones y construcción) y Diplomacia (alianza, tributo, vasallaje, soborno y paz). Todas las órdenes consumen PG y pasan por el gating del motor; Gobernadores y comandantes se asignan desde una pantalla propia abierta desde Diplomacia.",
+        "advisor": "Elige un ministerio y actúa. Cada orden consume PG y solo puede usarse una vez por trimestre. La consulta del árbol dinástico es gratuita; Diplomacia abre Gobernadores y comandantes para nombrar cargos."
       },
       "world_map": {
         "title": "Mapa de la campaña",
@@ -613,6 +838,71 @@
         "title": "Batalla (N1 / N2 / N3)",
         "text": "N1 campo abierto: resolución rápida por rondas con la fórmula de poder y bajas proporcionales a la salud; se usa cuando la región destino no es de terreno ciudad y el defensor no tiene ejército en ella. N2 asedio: región de terreno ciudad; rondas con defensa de murallas (×1,35) y ciudad (×1,20), con desgaste del atacante; si el defensor resiste todas las rondas conserva la plaza. N3 batalla táctica: región no ciudad con un ejército defensor; malla de 12 tiles (4×3), turnos por unidad con comandos Avanzar, Mantener, Retirarse o Atacar a un objetivo adyacente; el enemigo actúa al terminar el turno.",
         "advisor": "En N3, avanza por las casillas pasables y ataca cuando tengas un enemigo adyacente; mantener la posición da bonus defensivo y retirarse aleja la unidad. En N2 el defensor parte con ventaja por las murallas: lleva suficientes ejércitos y salud."
+      },
+      "family": {
+        "title": "Familia y dinastía",
+        "text": "El Consejo → Familia cuida de la Casa: árbol dinástico (consulta gratuita de sucesión, edades y vigor), matrimonio (1 PG) y educación de los hijos menores (1 PG). Cada año, al cerrar Invierno, se resuelven nacimientos, mayoría de edad, peste, muertes y herencias con el RNG persistido de la partida. El heredero sustituye al gobernante y su Mando pasa a la fórmula de poder militar; si es menor de 16 años gobierna una regencia con Mando reducido. El cónyuge nunca hereda.",
+        "advisor": "Revisa primero el árbol: verás quién es el heredero y su Mando esperado. Casar a un hijo con una casa amiga sube la relación y abre alianzas; educar en lo marcial da más Mando, y en lo eclesiástico más prestigio al heredar."
+      },
+      "family_marriage": {
+        "title": "Matrimonio",
+        "text": "PASO 1: elige un hijo o hija casadero (16 años o más, soltero) o al gobernante si es viudo. PASO 2: elige la Casa objetivo; la pantalla muestra la relación actual y la previsión de aceptación (relación, potencia y postura). PASO 3: pulsa «Contraer matrimonio» (1 PG). Si la propuesta es aceptada: relación +25 durante 3 años (cuenta regresiva en Diplomacia), apoyo popular +4 y entrada en el boletín y la crónica. Si es rechazada no se gasta PG ni oro.",
+        "advisor": "Las casas amigas (Escocia, Castilla, el Papado) aceptan con facilidad; una casa hostil como Inglaterra rechazará el enlace mientras la relación sea muy baja. El enlace crea una bonificación temporal: cuando expire, la relación bajará."
+      },
+      "family_educate": {
+        "title": "Educar a los hijos",
+        "text": "Elige un hijo menor de 16 años y una formación: marcial (Mando +6, vigor +2, prestigio +1 al llegar a la mayoría), cortesana (Mando +2, vigor +1, prestigio +2 y +5 al heredar) o eclesiástica (Mando +0, vigor +3, prestigio +3 y +8 al heredar). Cuesta 1 PG por hijo y trimestre. La formación se aplica al cumplir 16 años y al heredar.",
+        "advisor": "Un heredero marcial gobierna con más Mando y refuerza la fórmula de poder; uno eclesiástico o cortesano da más prestigio a la Casa. Elige según necesites guerra o influencia."
+      },
+      "family_tree": {
+        "title": "Árbol dinástico",
+        "text": "Consulta gratuita (0 PG): gobernante y su retrato, cónyuge, hijos con edad y formación en curso, parientes y cortesanos, heredero y orden de sucesión, y la regencia si el heredero es menor. La regla de sucesión es: hijos adultos de mayor edad, luego hijos menores (regencia), luego parientes adultos y, en último caso, cortesanos; el cónyuge nunca hereda.",
+        "advisor": "El heredero se indica con su Mando esperado. Si el heredero es un menor, gobernará una regencia con Mando reducido hasta los 16 años."
+      },
+      "diplomacy": {
+        "title": "Diplomacia",
+        "text": "El Consejo → Diplomacia muestra las relaciones con las 13 casas, los tratados activos con su cuenta regresiva en años y las ofertas recibidas de la IA. Acciones: alianza (1–5 años; bloquea ataques mutuos), tributo anual, vasallaje (señor más poderoso), soborno (200 oro, rendimiento decreciente) y paz (solo en guerra; paz forzosa de 5 años). Desde aquí también se abre Gobernadores y comandantes.",
+        "advisor": "Empieza por sobornar o casar para mejorar relaciones, luego propón alianza o tributo. La paz solo se puede proponer si estás en guerra; romper una paz forzosa atacando cuesta prestigio, relación y apoyo."
+      },
+      "diplomacy_alliance": {
+        "title": "Proponer alianza",
+        "text": "PASO 1: elige la Casa objetivo. PASO 2: elige la duración (1 a 5 años; por defecto 3). La aceptación depende de la relación, de la potencia relativa y de la postura del objetivo (más favorable en casas defensivas). PASO 3: propón (1 PG). Si se firma, la alianza bloquea los ataques mutuos y muestra su cuenta regresiva; cuesta 1 PG y da +5 de relación y +3 de apoyo. Al expirar, se retira de la lista.",
+        "advisor": "Las casas defensivas y con buena relación aceptan alianzas; las agresivas y hostiles las rechazan. Una alianza te protege de atacar a un aliado por error y prepara el camino al tributo o al vasallaje."
+      },
+      "diplomacy_tribute": {
+        "title": "Ofrecer tributo",
+        "text": "PASO 1: elige la Casa objetivo. PASO 2: fija el oro anual (100–400, en pasos de 50; por defecto 200) y los años (1–5). PASO 3: propón (1 PG). Si se acepta, al cierre de cada año pagarás esa anualidad; si no puedes pagar, la relación cae y el acreedor gana un casus belli. El tributo da +5 de relación al firmarse y +1 de apoyo al receptor por cada pago.",
+        "advisor": "Un tributo generoso (200 oro/año) abre la puerta a casas con relación neutral o fría; es más barato que un soborno repetido y dura varios años. Cuida tu tesoro: el impago tiene consecuencias."
+      },
+      "diplomacy_vassal": {
+        "title": "Proponer vasallaje",
+        "text": "PASO 1: elige la Casa señora. Solo se acepta si su potencia es al menos el doble que la tuya. PASO 2: propón (2 PG). Como vasallo pagarás un tributo anual de 150 oro al señor, acompañarás al señor en sus guerras y el señor podrá nombrar gobernador en tus regiones; a cambio obtienes su protección y relación. El vasallaje es indefinido en R4.",
+        "advisor": "Ofrecer vasallaje es una salida cuando tu ejército es mucho más débil que el de un vecino; elige un señor con buena relación (Castilla, Escocia o el Papado) y evita a las casas agresivas."
+      },
+      "diplomacy_bribe": {
+        "title": "Sobornar corte",
+        "text": "PASO 1: elige la Casa objetivo. PASO 2: pulsa «Sobornar» (1 PG y 200 oro). El primer soborno del año da +20 de relación; el segundo +10; el tercero +5; y así sucesivamente (rendimiento decreciente, mínimo +1). La relación no pasa de +100 y el contador se reinicia cada año.",
+        "advisor": "Los sobornos son la vía más directa para subir una relación hostil antes de proponer una alianza o una paz. Repetir el mismo año rinde menos: alterna sobornos con matrimonios y alianzas."
+      },
+      "diplomacy_peace": {
+        "title": "Proponer paz",
+        "text": "Solo disponible si estás en guerra con la Casa elegida. PASO 1: elige el objetivo entre tus enemigos. La pantalla muestra la relación, la duración de la guerra y la previsión de aceptación (relación, desgaste por trimestres de guerra, potencia relativa y postura). PASO 2: propón paz (1 PG). Si se firma: cese de hostilidades, paz forzosa de 5 años (cuenta regresiva) y las regiones ocupadas quedan en manos del ocupante. Atacar a esa Casa durante la paz forzosa rompe la paz: −20 de prestigio, −30 de relación y −10 de apoyo.",
+        "advisor": "La paz se acepta cuando la guerra ya ha desgastado al rival o cuando tu poder es muy superior. Si la IA te envía una oferta de paz, puedes aceptarla o rechazarla sin coste desde la pestaña de resumen."
+      },
+      "governors": {
+        "title": "Gobernadores y comandantes",
+        "text": "Dos cargos con 1 PG por asignación o cese: gobernador de región (bonus de +10 % de producción en esa región, +1 de apoyo al nombrar y +1 por región gobernada cada trimestre hasta +3) y comandante de ejército (sustituye al gobernante en el factor de Mando de ese ejército). Personajes asignables: cónyuge, hijos adultos, parientes y cortesanos; el gobernante es el comandante por defecto y no puede ser gobernador. Un personaje solo puede ocupar un cargo.",
+        "advisor": "Asigna gobernadores a tus regiones más rentables (la pantalla muestra la producción actual y con el bonus) y comandantes con Mando alto a tus mejores ejércitos: el poder del ejército cambiará de inmediato."
+      },
+      "governors_governor": {
+        "title": "Gobernador de región",
+        "text": "Elige una región gobernable (propias y, si eres señor, las de tu vasallo) y un personaje adulto libre. La ficha muestra la producción base y con el bonus del +10 %; al asignar (1 PG) el gobernador aporta +1 de apoyo y +1 de apoyo por trimestre por región gobernada (máximo +3). Para cesarlo, selecciona la región y pulsa «Quitar gobernador» (1 PG). Si la región es de un vasallo, el gobernador asignado por el señor aparece como tal.",
+        "advisor": "Normandía, Isla de Francia y Flandes son buenas plazas por su riqueza. No pongas al mismo cortesano de gobernador y comandante: solo puede tener un cargo."
+      },
+      "governors_commander": {
+        "title": "Comandante de ejército",
+        "text": "Elige un ejército propio y un personaje adulto libre. El ejército sin comandante usa el Mando del gobernante; al asignar (1 PG) el factor de mando del ejército pasa a ser el del personaje, con la misma fórmula y constantes de R3 (clamp 1 + (Mando−50)×0,004, 0,90–1,15). La pantalla muestra el poder actual y el que tendría con el candidato. «Quitar comandante» (1 PG) devuelve el mando al gobernante.",
+        "advisor": "Un cortesano con Mando 84 frente a los 74 del rey sube el poder de dos milicias en llanura de 8,20 a 8,50 (la fórmula de mando de R3 se aplica una sola vez). Elige al mejor comandante para el ejército que vaya a combatir este trimestre."
       }
     },
     "units": {
@@ -743,6 +1033,192 @@
         "defensiva": "Defensiva",
         "equilibrada": "Equilibrada",
         "agresiva": "Agresiva"
+      }
+    },
+    "family": {
+      "title": "Familia",
+      "subtitle": "Dinastía, matrimonio, educación y sucesión",
+      "unavailable": "La Familia solo está disponible en la campaña «Dos Coronas» (1337).",
+      "no_spouse": "Sin cónyuge",
+      "no_children": "Sin hijos",
+      "no_relatives": "Sin parientes",
+      "no_courtiers": "Sin cortesanos",
+      "no_heir": "Sin heredero",
+      "no_minor_children": "No hay hijos menores que educar.",
+      "majority_age": "Mayoría de edad: {age} años",
+      "educations": {
+        "marcial": {
+          "name": "Marcial",
+          "description": "Mando +6, vigor +2 y prestigio +1 al llegar a la mayoría; +0 al heredar."
+        },
+        "cortesana": {
+          "name": "Cortesana",
+          "description": "Mando +2, vigor +1 y prestigio +2 al llegar a la mayoría; +5 al heredar."
+        },
+        "eclesiastica": {
+          "name": "Eclesiástica",
+          "description": "Mando +0, vigor +3 y prestigio +3 al llegar a la mayoría; +8 al heredar."
+        }
+      },
+      "tree": {
+        "eyebrow": "CASA GOBERNANTE",
+        "ruler_title": "Gobernante",
+        "spouse_title": "Cónyuge",
+        "children_title": "Hijos",
+        "relatives_title": "Parientes",
+        "courtiers_title": "Cortesanos",
+        "heir_title": "Heredero",
+        "age": "{age} años",
+        "command": "Mando {command}",
+        "vigor": "Vigor {vigor}/{vigor_max}",
+        "education": "Formación: {education}",
+        "married": "Casado/a con la Casa de {faction}",
+        "unmarried": "Soltero/a",
+        "minor": "Menor de edad",
+        "adult": "Mayor de edad",
+        "regency": "Regencia",
+        "regency_note": "El heredero es menor de edad: gobierna una regencia con Mando reducido hasta los {age} años.",
+        "succession": "Orden de sucesión: {order}",
+        "portrait_alt": "Retrato de {name}",
+        "initials": "{initials}"
+      },
+      "lines": {
+        "marriage": "Enlace dinástico: {child} casa con la Casa de {target_name}. La relación mejora +{bonus} durante {years} años.",
+        "education": "Se elige la formación {education_name} para {child}.",
+        "plague": "La peste azota {faction_name}: la mortalidad se dispara este año.",
+        "death": "Fallece {name} ({faction_name}) a los {age} años.",
+        "majority": "{child} alcanza la mayoría de edad en {faction_name}: formación {education_name}, Mando {command}.",
+        "regency_end": "{name} alcanza la mayoría de edad y asume el gobierno de {faction_name} (Mando {command}).",
+        "no_heir": "No hay heredero para {faction_name}: la sucesión queda pendiente.",
+        "ruler_death": "Muere el gobernante {name} de {faction_name} a los {age} años.",
+        "succession": "{new_name} sucede en el trono de {faction_name} con Mando {command}{regency_note}.",
+        "birth": "Nace {child} en la Casa de {faction_name}."
+      },
+      "annual": {
+        "marriage": "Enlace dinástico con {target_name}.",
+        "education": "Formación {education_name} para {child}.",
+        "plague": "Peste en {faction_name}.",
+        "death": "Fallece {name}.",
+        "majority": "{child} alcanza la mayoría de edad (Mando {command}).",
+        "regency_end": "Fin de la regencia de {faction_name}: {name} asume el gobierno.",
+        "no_heir": "Sucesión pendiente en {faction_name}.",
+        "ruler_death": "Muere el gobernante {name} de {faction_name}.",
+        "succession": "{new_name} sucede en {faction_name} (Mando {command}).",
+        "birth": "Nace {child} en {faction_name}."
+      },
+      "regency_note": " (regencia hasta los {age} años)",
+      "default_spouse_name": "Consorte",
+      "default_child_name": {
+        "male": "Hijo",
+        "female": "Hija"
+      }
+    },
+    "diplomacy": {
+      "title": "Diplomacia",
+      "subtitle": "Relaciones, tratados, ofertas y paz",
+      "unavailable": "La Diplomacia solo está disponible en la campaña «Dos Coronas» (1337).",
+      "relations": {
+        "title": "Relaciones",
+        "hostile": "Hostil",
+        "cool": "Fría",
+        "neutral": "Neutral",
+        "friendly": "Cordial",
+        "close": "Muy cordial"
+      },
+      "treaties": {
+        "title": "Tratados activos",
+        "none": "Sin tratados activos.",
+        "alliance": "Alianza con {faction}",
+        "tribute": "Tributo anual a {faction}: {gold} oro",
+        "tribute_received": "Tributo anual de {faction}: {gold} oro",
+        "vassalage_vassal": "Vasallo de {faction} (tributo {gold} oro/año)",
+        "vassalage_lord": "Señor de {faction} (tributo {gold} oro/año)",
+        "peace": "Paz forzosa con {faction}",
+        "marriage": "Enlace dinástico con {faction}",
+        "years": "{years} años",
+        "years_one": "1 año",
+        "expires": "Expira en {year}",
+        "casus_belli": "Casus belli contra {faction}: {reason}"
+      },
+      "offers": {
+        "title": "Ofertas recibidas",
+        "none": "No hay ofertas pendientes.",
+        "from": "Oferta de {faction}",
+        "peace": "{faction} propone la paz",
+        "alliance": "{faction} propone una alianza de {years} años",
+        "tribute": "{faction} ofrece un tributo anual de {gold} oro durante {years} años",
+        "accept": "Aceptar",
+        "reject": "Rechazar"
+      },
+      "support": {
+        "title": "Apoyo popular",
+        "line": "Apoyo popular: {value}/100 ({sign}{delta} este trimestre).",
+        "annual": "Apoyo popular: {value}/100.",
+        "low": "Apoyo popular bajo ({value}/100): −{penalty} PG máximos.",
+        "high": "Apoyo popular alto ({value}/100): +{prestige} prestigio al cierre del año.",
+        "neutral": "Apoyo popular estable ({value}/100)."
+      },
+      "council_actions": {
+        "alliance": {
+          "label": "Proponer alianza",
+          "description": "Acordar una alianza de 1 a 5 años (1 PG)."
+        },
+        "tribute": {
+          "label": "Ofrecer tributo",
+          "description": "Pagar oro cada año a cambio de relación (1 PG)."
+        },
+        "vassal": {
+          "label": "Proponer vasallaje",
+          "description": "Ofrecerse como vasallo de una facción más poderosa (2 PG)."
+        },
+        "bribe": {
+          "label": "Sobornar corte",
+          "description": "Ganar relación con 200 oro; el rendimiento decrece (1 PG)."
+        },
+        "peace": {
+          "label": "Proponer paz",
+          "description": "Firmar paz forzosa con una facción en guerra (1 PG)."
+        }
+      },
+      "lines": {
+        "alliance": "Alianza con {target_name} durante {years} años.",
+        "tribute": "Tributo anual de {gold} oro a {target_name} durante {years} años.",
+        "vassal": "Vasallaje: {lord_name} es tu señor; tributo anual de {gold} oro.",
+        "bribe": "Soborno a {target_name}: +{gain} de relación por {cost} oro.",
+        "peace": "Paz firmada con {target_name}: paz forzosa durante {years} años.",
+        "peace_broken": "{attacker_name} rompe la paz con {victim_name}: −20 de prestigio, −30 de relación y −10 de apoyo.",
+        "peace_offer": "{from_name} te propone la paz.",
+        "alliance_offer": "{from_name} te propone una alianza de {years} años.",
+        "tribute_offer": "{from_name} te ofrece un tributo anual de {gold} oro durante {years} años.",
+        "governor": "{character} es gobernador de {region}.",
+        "governor_removed": "{character} deja de gobernar {region}.",
+        "commander": "{character} asume el mando del ejército {army}.",
+        "commander_removed": "El ejército {army} vuelve al mando del gobernante.",
+        "treaty_expired": "Expira el tratado con {other_name} después de {years} años.",
+        "tribute_paid": "Tributo anual pagado a {to_name}: {gold} oro.",
+        "tribute_received": "Tributo anual recibido de {from_name}: {gold} oro.",
+        "tribute_default": "{from_name} no paga el tributo a {to_name}: {paid} de {gold} oro. La relación cae y nace un casus belli.",
+        "vassal_tribute": "{from_name} paga {gold} oro de tributo a {to_name}."
+      },
+      "annual": {
+        "alliance": "Alianza con {target_name} ({years} años).",
+        "tribute": "Tributo anual a {target_name}: {gold} oro ({years} años).",
+        "vassal": "Vasallaje: señor {lord_name}, tributo {gold} oro/año.",
+        "bribe": "Soborno a {target_name}: +{gain} de relación.",
+        "peace": "Paz con {target_name} (paz forzosa {years} años).",
+        "peace_broken": "Paz rota con {victim_name}.",
+        "peace_offer": "{from_name} propone la paz.",
+        "alliance_offer": "{from_name} propone alianza ({years} años).",
+        "tribute_offer": "{from_name} ofrece tributo ({gold} oro/año, {years} años).",
+        "governor": "Gobernador: {character} en {region}.",
+        "governor_removed": "Cesa {character} como gobernador de {region}.",
+        "commander": "Comandante: {character} al mando de {army}.",
+        "commander_removed": "{army} vuelve al mando del gobernante.",
+        "treaty_expired": "Expira el tratado con {other_name}.",
+        "tribute_paid": "Tributo a {to_name}: {gold} oro.",
+        "tribute_received": "Tributo de {from_name}: {gold} oro.",
+        "tribute_default": "Impago de tributo de {from_name} a {to_name}.",
+        "vassal_tribute": "Tributo de vasallaje de {from_name} a {to_name}: {gold} oro."
       }
     }
   }

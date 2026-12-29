@@ -361,6 +361,11 @@ func get_region_production(region_id: String) -> Dictionary:
 	var region: Dictionary = state.get_region(region_id)
 	if region.is_empty():
 		return {"goods": {}, "gold": 0, "craft": ""}
+	# R4: bonus de producción del gobernador (+10 % por defecto) antes de redondear.
+	var prod_bonus_mult: float = 1.0
+	var dip_node: Node = get_node_or_null("/root/Diplomacy")
+	if dip_node != null and dip_node.has_method("get_governor_bonus"):
+		prod_bonus_mult += float(dip_node.call("get_governor_bonus", region_id))
 	var craft_id: String = str(region.get("craft", ""))
 	if craft_id == "":
 		craft_id = str((_economy.get("default_craft_by_terrain", {}) as Dictionary).get(str(region.get("terrain", "")), "agriculture"))
@@ -382,6 +387,7 @@ func get_region_production(region_id: String) -> Dictionary:
 		var base: float = float(o.get("base", 0.0))
 		var value: float = base * _factor(o.get("terrain", {}), terrain) * _factor(o.get("culture", {}), culture) * _factor(o.get("koeppen", {}), koeppen)
 		value *= _production_bonus(craft_id, gid, buildings)
+		value *= prod_bonus_mult
 		var qty: int = int(roundf(value))
 		if qty > 0:
 			goods_out[gid] = int(goods_out.get(gid, 0)) + qty
@@ -391,6 +397,7 @@ func get_region_production(region_id: String) -> Dictionary:
 		var g: Dictionary = gold_value
 		var gold_float: float = float(g.get("base", 0.0)) * _factor(g.get("terrain", {}), terrain) * _factor(g.get("culture", {}), culture) * _factor(g.get("koeppen", {}), koeppen)
 		gold_float *= _production_bonus(craft_id, "_gold", buildings)
+		gold_float *= prod_bonus_mult
 		gold = maxi(0, int(roundf(gold_float)))
 	return {"goods": goods_out, "gold": gold, "craft": craft_id}
 
@@ -1074,6 +1081,7 @@ func reset_quarter_ledger() -> void:
 		"production_gold": 0, "market_buy_gold": 0, "market_sell_gold": 0,
 		"expedition_capital": 0, "expedition_income": 0,
 		"construction_gold": 0, "upkeep_gold": 0, "event_gold": 0, "military_gold": 0,
+		"diplomacy_gold": 0,
 	}
 	state.economy["last_events"] = []
 	state.economy["last_production"] = {}
@@ -1135,7 +1143,10 @@ func build_bulletin_categories(vars: Dictionary, summary: Dictionary) -> Array:
 	var military_gold: int = int(ledger.get("military_gold", 0))
 	if military_gold != 0:
 		income_lines.append(text("bulletin.lines.military_gold", {"sign": "+" if military_gold >= 0 else "-", "amount": absi(military_gold)}))
-	var net: int = int(ledger.get("production_gold", 0)) + int(ledger.get("market_sell_gold", 0)) - int(ledger.get("market_buy_gold", 0)) + int(ledger.get("expedition_income", 0)) - int(ledger.get("expedition_capital", 0)) - int(ledger.get("construction_gold", 0)) - int(ledger.get("upkeep_gold", 0)) + int(ledger.get("event_gold", 0)) + military_gold
+	var diplomacy_gold: int = int(ledger.get("diplomacy_gold", 0))
+	if diplomacy_gold != 0:
+		income_lines.append(text("bulletin.lines.diplomacy_gold", {"sign": "+" if diplomacy_gold >= 0 else "-", "amount": absi(diplomacy_gold)}))
+	var net: int = int(ledger.get("production_gold", 0)) + int(ledger.get("market_sell_gold", 0)) - int(ledger.get("market_buy_gold", 0)) + int(ledger.get("expedition_income", 0)) - int(ledger.get("expedition_capital", 0)) - int(ledger.get("construction_gold", 0)) - int(ledger.get("upkeep_gold", 0)) + int(ledger.get("event_gold", 0)) + military_gold + diplomacy_gold
 	income_lines.append(text("bulletin.lines.result", {"sign": "+" if net >= 0 else "-", "net": absi(net), "treasury": int(vars.get("treasury", 0))}))
 	var events_out: Array = []
 	for ev in summary.get("events", []):

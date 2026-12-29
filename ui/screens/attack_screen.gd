@@ -102,6 +102,17 @@ func build() -> void:
 		target_summary.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		step_row.add_child(target_summary)
 
+	# R4: aviso de ruptura de paz forzosa (C3). Se muestra antes de confirmar el
+	# ataque a una facción con la que hay una paz forzosa activa.
+	if not _target.is_empty():
+		var peace_warning: String = _peace_warning_for(str(_target.get("owner", "")))
+		if peace_warning != "":
+			var warn: Label = UIStyle.make_label(peace_warning, 21, UIStyle.COLOR_DANGER, true)
+			warn.name = "AttackPeaceWarning"
+			warn.add_theme_color_override("font_outline_color", Color(0.04, 0.07, 0.1, 0.9))
+			warn.add_theme_constant_override("outline_size", 4)
+			page.add_child(warn)
+
 	if _message != "":
 		var feedback: Label = UIStyle.make_label(_message, 21, UIStyle.COLOR_GOOD if _message_ok else UIStyle.COLOR_DANGER, true)
 		feedback.name = "AttackFeedback"
@@ -246,6 +257,11 @@ func _build_step_one(parent: VBoxContainer) -> void:
 		for from_rid in (target.get("adjacent_from_regions", []) if typeof(target.get("adjacent_from_regions", [])) == TYPE_ARRAY else []):
 			from_regions.append(_state.get_region_name(str(from_rid)))
 		text_box.add_child(UIStyle.make_label(mil_text("screens.attack.adjacent_from", {"regions": ", ".join(from_regions)}), 17, UIStyle.COLOR_MUTED, true))
+		var row_peace_warning: String = _peace_warning_for(str(target.get("owner", "")))
+		if row_peace_warning != "":
+			var row_warn: Label = UIStyle.make_label(row_peace_warning, 16, UIStyle.COLOR_DANGER, true)
+			row_warn.name = "AttackTargetPeace_" + rid
+			text_box.add_child(row_warn)
 		var choose: Button = Button.new()
 		choose.name = "AttackTarget_%s_Button" % rid
 		choose.text = eco_text("screens.expedition.choose")
@@ -614,6 +630,21 @@ func _on_back_pressed() -> void:
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
+## R4: aviso de paz forzosa ("romper la paz") si el dueño del objetivo tiene una
+## paz forzosa activa con el jugador; "" en caso contrario.
+func _peace_warning_for(owner: String) -> String:
+	var d: Node = dip()
+	if d == null or owner == "" or _state == null or owner == _state.player_faction:
+		return ""
+	if not bool(d.call("are_peace_forced", _state.player_faction, owner)):
+		return ""
+	return dip_text("screens.diplomacy.peace_warning", {
+		"prestige": int(d.call("_cfg_int", "peace.break_prestige_penalty", 20)),
+		"relation": int(d.call("_cfg_int", "peace.break_relation_penalty", 30)),
+		"support": int(d.call("_cfg_int", "peace.break_support_penalty", 10)),
+	})
+
 
 func _target_line(target: Dictionary) -> String:
 	var battle_type: String = str(target.get("battle_type", "N1"))

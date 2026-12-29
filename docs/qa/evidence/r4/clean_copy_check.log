@@ -1,0 +1,17 @@
+GK2F R4 — Verificacion en copia limpia (sin .git, .godot ni .ohmygame)
+Fecha local: 2026-12-29 10:31:02 -0600
+Antes de importar: .godot=False, .git=False, .ohmygame=False
+Archivos versionables antes de importar: 916
+IMPORT exit=0; .godot=True; archivos nuevos fuera de .godot=0; eliminados=0
+R1_HARNESS exit=0; error_lines=0 | PASS=194 FAIL=0 | OK
+R2_HARNESS exit=0; error_lines=0 | PASS=308 FAIL=0 | OK
+R3_HARNESS exit=0; error_lines=0 | PASS=412 FAIL=0 | OK
+R4_HARNESS exit=0; error_lines=0 | PASS=553 FAIL=0 | OK
+LOOP_R2 exit=0; error_lines=0 | GK2F_R2_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 events=8 rng_position=237 treasury=7419 hud=Primavera 1339 — Tesoro: 7419 oro — PG: 32/32 state_sha256=813ab5cb46c5d090f50a41df0bff3c728830848e369eed0f1ef572b7c261c333
+LOOP_R3 exit=0; error_lines=0 | GK2F_R3_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 events=8 rng_position=237 treasury=6822 ai_armies=39 wars=4 occupations=9 player_regions=3 hud=Primavera 1339 — Tesoro: 6822 oro — PG: 33/33 state_sha256=4b98fca71396649170991aa97e1de57c48ea09c9513cefadf6dcaabb15790877
+LOOP_R4 exit=0; error_lines=0 | GK2F_R4_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 treasury=6222 support=30 delta=5 wars=3 peaces=1 alliances=1 tributes=1 marriages=1 ai_armies=39 ai_governors=27 ai_inheritances=1 accepted_offers=2 new_wars=3 rng_position=236 hud=Primavera 1339 — Tesoro: 6222 oro — PG: 35/35 state_sha256=0ba92494b4d72fbd6b41fa8a7a52aaed68713352737185a823c31d642b6e18a7
+UI_SMOKE_R4 exit=0; error_lines=0 | PASS=508 FAIL=0 | GK2F_R4_UI_SMOKE_OK captures=31
+Evidencia con .import generados por el import: False
+Capturas R4 en la copia: 31
+RESULTADO: PASS
+Copia temporal eliminada.

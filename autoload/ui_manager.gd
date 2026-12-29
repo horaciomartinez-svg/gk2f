@@ -22,6 +22,9 @@ const SCREEN_PATHS := {
 	"bulletin": "res://ui/screens/bulletin_screen.gd",
 	"chronicle": "res://ui/screens/chronicle_screen.gd",
 	"save_load": "res://ui/screens/save_load_screen.gd",
+	"family": "res://ui/screens/family_screen.gd",
+	"diplomacy": "res://ui/screens/diplomacy_screen.gd",
+	"governors": "res://ui/screens/governors_screen.gd",
 }
 const CONTENT_TEXT_PATH := "res://content/tsb/text/es.json"
 const ECONOMY_HELP_CONTEXTS := ["economy", "market", "crafts", "expedition", "build"]

@@ -253,85 +253,113 @@
       "name": "Pedro IV el Ceremonioso",
       "command": 82,
       "portrait": "portraits/pere_iv_d_arago.png",
-      "portrait_source": "res://assets/art/portraits/pere_iv_d_arago.png"
+      "portrait_source": "res://assets/art/portraits/pere_iv_d_arago.png",
+      "vigor": 80,
+      "vigor_max": 83
     },
     "bohemia": {
       "name": "Juan I de Luxemburgo, rey de Bohemia",
       "command": 78,
       "portrait": "portraits/jan_lucembursky.png",
-      "portrait_source": "res://assets/art/portraits/jan_lucembursky.png"
+      "portrait_source": "res://assets/art/portraits/jan_lucembursky.png",
+      "vigor": 76,
+      "vigor_max": 80
     },
     "byzantium": {
       "name": "Andrónico III Paleólogo",
       "command": 76,
       "portrait": "portraits/andronikos_iii_palaiologos.png",
-      "portrait_source": "res://assets/art/portraits/andronikos_iii_palaiologos.png"
+      "portrait_source": "res://assets/art/portraits/andronikos_iii_palaiologos.png",
+      "vigor": 72,
+      "vigor_max": 78
     },
     "castile": {
       "name": "Alfonso XI el Justiciero",
       "command": 84,
       "portrait": "portraits/alfonso_xi_borgona.png",
-      "portrait_source": "res://assets/art/portraits/alfonso_xi_borgona.png"
+      "portrait_source": "res://assets/art/portraits/alfonso_xi_borgona.png",
+      "vigor": 82,
+      "vigor_max": 85
     },
     "england": {
       "name": "Eduardo III",
       "command": 88,
       "portrait": "portraits/edward_iii_plantagenet.png",
-      "portrait_source": "res://assets/art/portraits/edward_iii_plantagenet.png"
+      "portrait_source": "res://assets/art/portraits/edward_iii_plantagenet.png",
+      "vigor": 84,
+      "vigor_max": 86
     },
     "france": {
       "name": "Felipe VI de Valois",
       "command": 74,
       "portrait": "portraits/philippe_vi_de_valois.png",
-      "portrait_source": "res://assets/art/portraits/philippe_vi_de_valois.png"
+      "portrait_source": "res://assets/art/portraits/philippe_vi_de_valois.png",
+      "vigor": 78,
+      "vigor_max": 80
     },
     "golden_horde": {
       "name": "Öz Beg Kan",
       "command": 84,
       "portrait": "portraits/oz_beg.png",
-      "portrait_source": "res://assets/art/portraits/oz_beg.png"
+      "portrait_source": "res://assets/art/portraits/oz_beg.png",
+      "vigor": 80,
+      "vigor_max": 84
     },
     "granada": {
       "name": "Yusuf I de Granada",
       "command": 78,
       "portrait": "portraits/yusuf_i_nazari.png",
-      "portrait_source": "res://assets/art/portraits/yusuf_i_nazari.png"
+      "portrait_source": "res://assets/art/portraits/yusuf_i_nazari.png",
+      "vigor": 76,
+      "vigor_max": 80
     },
     "hre": {
       "name": "Luis IV de Baviera",
       "command": 80,
       "portrait": "portraits/ludwig_iv_wittelsbach.png",
-      "portrait_source": "res://assets/art/portraits/ludwig_iv_wittelsbach.png"
+      "portrait_source": "res://assets/art/portraits/ludwig_iv_wittelsbach.png",
+      "vigor": 74,
+      "vigor_max": 80
     },
     "hungary": {
       "name": "Carlos Roberto de Anjou",
       "command": 80,
       "portrait": "portraits/karoly_robert_anjou.png",
-      "portrait_source": "res://assets/art/portraits/karoly_robert_anjou.png"
+      "portrait_source": "res://assets/art/portraits/karoly_robert_anjou.png",
+      "vigor": 76,
+      "vigor_max": 80
     },
     "mamluks": {
       "name": "An-Nasir Muhammad",
       "command": 82,
       "portrait": "portraits/an_nasir_muhammad.png",
-      "portrait_source": "res://assets/art/portraits/an_nasir_muhammad.png"
+      "portrait_source": "res://assets/art/portraits/an_nasir_muhammad.png",
+      "vigor": 78,
+      "vigor_max": 82
     },
     "papacy": {
       "name": "Benedicto XII (Jacques Fournier)",
       "command": 72,
       "portrait": "portraits/benedict_xii.png",
-      "portrait_source": "res://assets/art/portraits/benedict_xii.png"
+      "portrait_source": "res://assets/art/portraits/benedict_xii.png",
+      "vigor": 70,
+      "vigor_max": 74
     },
     "poland": {
       "name": "Casimiro III el Grande",
       "command": 82,
       "portrait": "portraits/kazimierz_iii_piast.png",
-      "portrait_source": "res://assets/art/portraits/kazimierz_iii_piast.png"
+      "portrait_source": "res://assets/art/portraits/kazimierz_iii_piast.png",
+      "vigor": 82,
+      "vigor_max": 84
     },
     "scotland": {
       "name": "David II de Escocia",
       "command": 70,
       "portrait": "portraits/david_ii_bruce.png",
-      "portrait_source": "res://assets/art/portraits/david_ii_bruce.png"
+      "portrait_source": "res://assets/art/portraits/david_ii_bruce.png",
+      "vigor": 74,
+      "vigor_max": 78
     }
   },
   "tactical_grid_note": "malla 4x3 = 12 tiles; todas las celdas son pasables para que cualquier fila pueda avanzar; rio y montana forman parte del set de 12 tiles transferidos (tactical_tiles) con passable=false"

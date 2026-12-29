@@ -874,7 +874,7 @@ func _test_rng_save_v2() -> void:
 	_reset_campaign(2027)
 	# R3: el prompt exige SAVE_VERSION = 3; la comprobación de versión se adapta
 	# al contrato vigente (el resto del harness R2 permanece intacto).
-	_check_eq(SaveManager.SAVE_VERSION, 3, "SAVE_VERSION = 3 (R3)")
+	_check_eq(SaveManager.SAVE_VERSION, 4, "SAVE_VERSION = 4 (R4)")
 	_check(state.rng_state != "", "nueva partida inicializa rng_state")
 	var events_no_load: Array = []
 	for i in range(3):
@@ -887,7 +887,7 @@ func _test_rng_save_v2() -> void:
 	_check(saved_rng_pos > 0, "rng_position avanza con eventos/expediciones (pos=%d)" % saved_rng_pos)
 	_check(bool(save.save_game("r2_rng")), "guardar partida con RNG y economía")
 	var header_info: Dictionary = save._read_header("r2_rng")
-	_check_eq(int(header_info.get("version", -1)), 3, "cabecera del save nuevo: versión 3 (R3)")
+	_check_eq(int(header_info.get("version", -1)), 4, "cabecera del save nuevo: versión 4 (R4)")
 	for i in range(4):
 		var r: Dictionary = engine.end_turn()
 		var evs: Array = (r.get("economy_result", {}) as Dictionary).get("events", [])

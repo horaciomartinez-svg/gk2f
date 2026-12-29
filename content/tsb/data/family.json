@@ -1,0 +1,1302 @@
+{
+  "version": 1,
+  "campaign_id": "dos_coronas_1337",
+  "rules": {
+    "majority_age": 16,
+    "marriage_min_age": 16,
+    "max_children": 6,
+    "birth_base_chance": 0.16,
+    "birth_spouse_min_age": 18,
+    "birth_spouse_max_age": 45,
+    "mortality": [
+      {
+        "min_age": 0,
+        "max_age": 4,
+        "rate": 0.03
+      },
+      {
+        "min_age": 5,
+        "max_age": 14,
+        "rate": 0.01
+      },
+      {
+        "min_age": 15,
+        "max_age": 29,
+        "rate": 0.015
+      },
+      {
+        "min_age": 30,
+        "max_age": 44,
+        "rate": 0.02
+      },
+      {
+        "min_age": 45,
+        "max_age": 54,
+        "rate": 0.03
+      },
+      {
+        "min_age": 55,
+        "max_age": 64,
+        "rate": 0.06
+      },
+      {
+        "min_age": 65,
+        "max_age": 74,
+        "rate": 0.12
+      },
+      {
+        "min_age": 75,
+        "max_age": 84,
+        "rate": 0.25
+      },
+      {
+        "min_age": 85,
+        "max_age": 120,
+        "rate": 1.0
+      }
+    ],
+    "plague": {
+      "annual_chance": 0.05,
+      "mortality_add": 0.08
+    },
+    "vigor": {
+      "annual_loss_from_age": 55,
+      "annual_loss": 2,
+      "old_age_from_age": 70,
+      "old_age_loss": 4
+    },
+    "education": {
+      "marcial": {
+        "command_bonus": 6,
+        "vigor_bonus": 2,
+        "prestige_on_majority": 1,
+        "prestige_on_inherit": 0
+      },
+      "cortesana": {
+        "command_bonus": 2,
+        "vigor_bonus": 1,
+        "prestige_on_majority": 2,
+        "prestige_on_inherit": 5
+      },
+      "eclesiastica": {
+        "command_bonus": 0,
+        "vigor_bonus": 3,
+        "prestige_on_majority": 3,
+        "prestige_on_inherit": 8
+      }
+    },
+    "education_default": "cortesana",
+    "adult_base_command": 50,
+    "command_experience_cap": 12,
+    "regency": {
+      "command_penalty": 12,
+      "prestige_penalty": 5
+    },
+    "succession": {
+      "order": [
+        "adult_children",
+        "minor_children",
+        "relatives",
+        "courtiers"
+      ],
+      "spouse_excluded": true,
+      "note": "Regla D-068f: el cónyuge nunca hereda; sin hijos hereda el pariente adulto de la casa de mayor edad y, sin parientes, el cortesano adulto de mayor edad. Hembras y varones heredan por igual (primogenitura sin distinción de sexo); empate de edad: id alfabético."
+    },
+    "marriage": {
+      "relation_bonus": 25,
+      "duration_years": 3
+    }
+  },
+  "factions": {
+    "aragon": {
+      "fertility": 0.17,
+      "names": {
+        "male": [
+          "Alfonso",
+          "Juan",
+          "Martín",
+          "Fernando"
+        ],
+        "female": [
+          "María",
+          "Leonor",
+          "Isabel",
+          "Violante"
+        ]
+      },
+      "ruler": {
+        "id": "aragon_ruler",
+        "name": "Pedro IV el Ceremonioso",
+        "command": 82,
+        "age": 20,
+        "gender": "male",
+        "vigor": 80,
+        "vigor_max": 83,
+        "portrait": "portraits/pere_iv_d_arago.png",
+        "education": "",
+        "married": false
+      },
+      "spouse": null,
+      "children": [],
+      "relatives": [
+        {
+          "id": "aragon_rel_1",
+          "name": "Jaime de Aragón",
+          "age": 24,
+          "gender": "male",
+          "relation": "hermano",
+          "command": 70,
+          "vigor": 74,
+          "vigor_max": 78
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "aragon_courtier_1",
+          "name": "Bernardo de Cabrera",
+          "age": 42,
+          "gender": "male",
+          "command": 80,
+          "vigor": 72,
+          "vigor_max": 78
+        },
+        {
+          "id": "aragon_courtier_2",
+          "name": "Lope de Luna",
+          "age": 38,
+          "gender": "male",
+          "command": 68,
+          "vigor": 68,
+          "vigor_max": 74
+        }
+      ]
+    },
+    "bohemia": {
+      "fertility": 0.16,
+      "names": {
+        "male": [
+          "Carlos",
+          "Wenceslao",
+          "Sigismundo",
+          "Jobst"
+        ],
+        "female": [
+          "Ana",
+          "Margarita",
+          "Isabel",
+          "Bona"
+        ]
+      },
+      "ruler": {
+        "id": "bohemia_ruler",
+        "name": "Juan I de Luxemburgo, rey de Bohemia",
+        "command": 78,
+        "age": 41,
+        "gender": "male",
+        "vigor": 76,
+        "vigor_max": 80,
+        "portrait": "portraits/jan_lucembursky.png",
+        "education": "",
+        "married": true
+      },
+      "spouse": {
+        "id": "bohemia_spouse",
+        "name": "Beatriz de Borbón",
+        "age": 37,
+        "gender": "female",
+        "vigor": 64,
+        "vigor_max": 70
+      },
+      "children": [
+        {
+          "id": "bohemia_child_1",
+          "name": "Wenceslao",
+          "age": 21,
+          "gender": "male",
+          "education": "cortesana",
+          "vigor": 72,
+          "vigor_max": 76,
+          "married": false
+        },
+        {
+          "id": "bohemia_child_2",
+          "name": "Juan Enrique",
+          "age": 11,
+          "gender": "male",
+          "education": "cortesana",
+          "vigor": 68,
+          "vigor_max": 74,
+          "married": false
+        }
+      ],
+      "relatives": [
+        {
+          "id": "bohemia_rel_1",
+          "name": "Eduardo de Luxemburgo",
+          "age": 34,
+          "gender": "male",
+          "relation": "hermano",
+          "command": 64,
+          "vigor": 66,
+          "vigor_max": 72
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "bohemia_courtier_1",
+          "name": "Enrique de Lipá",
+          "age": 40,
+          "gender": "male",
+          "command": 74,
+          "vigor": 70,
+          "vigor_max": 76
+        },
+        {
+          "id": "bohemia_courtier_2",
+          "name": "Nicolás de Ústí",
+          "age": 33,
+          "gender": "male",
+          "command": 58,
+          "vigor": 62,
+          "vigor_max": 68
+        }
+      ]
+    },
+    "byzantium": {
+      "fertility": 0.15,
+      "names": {
+        "male": [
+          "Juan",
+          "Manuel",
+          "Andrónico",
+          "Demetrio"
+        ],
+        "female": [
+          "Ana",
+          "María",
+          "Teodora",
+          "Irene"
+        ]
+      },
+      "ruler": {
+        "id": "byzantium_ruler",
+        "name": "Andrónico III Paleólogo",
+        "command": 76,
+        "age": 40,
+        "gender": "male",
+        "vigor": 72,
+        "vigor_max": 78,
+        "portrait": "portraits/andronikos_iii_palaiologos.png",
+        "education": "",
+        "married": true
+      },
+      "spouse": {
+        "id": "byzantium_spouse",
+        "name": "Ana de Saboya",
+        "age": 33,
+        "gender": "female",
+        "vigor": 66,
+        "vigor_max": 70
+      },
+      "children": [
+        {
+          "id": "byzantium_child_1",
+          "name": "Juan",
+          "age": 14,
+          "gender": "male",
+          "education": "eclesiastica",
+          "vigor": 68,
+          "vigor_max": 74,
+          "married": false
+        },
+        {
+          "id": "byzantium_child_2",
+          "name": "María",
+          "age": 6,
+          "gender": "female",
+          "education": "eclesiastica",
+          "vigor": 64,
+          "vigor_max": 70,
+          "married": false
+        }
+      ],
+      "relatives": [
+        {
+          "id": "byzantium_rel_1",
+          "name": "Demetrio Paleólogo",
+          "age": 36,
+          "gender": "male",
+          "relation": "primo",
+          "command": 62,
+          "vigor": 64,
+          "vigor_max": 70
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "byzantium_courtier_1",
+          "name": "Juan Cantacuceno",
+          "age": 44,
+          "gender": "male",
+          "command": 82,
+          "vigor": 74,
+          "vigor_max": 80
+        },
+        {
+          "id": "byzantium_courtier_2",
+          "name": "Alejo Apocauco",
+          "age": 38,
+          "gender": "male",
+          "command": 60,
+          "vigor": 60,
+          "vigor_max": 68
+        }
+      ]
+    },
+    "castile": {
+      "fertility": 0.18,
+      "names": {
+        "male": [
+          "Pedro",
+          "Enrique",
+          "Sancho",
+          "Alfonso"
+        ],
+        "female": [
+          "María",
+          "Isabel",
+          "Leonor",
+          "Juana"
+        ]
+      },
+      "ruler": {
+        "id": "castile_ruler",
+        "name": "Alfonso XI el Justiciero",
+        "command": 84,
+        "age": 28,
+        "gender": "male",
+        "vigor": 82,
+        "vigor_max": 85,
+        "portrait": "portraits/alfonso_xi_borgona.png",
+        "education": "",
+        "married": true
+      },
+      "spouse": {
+        "id": "castile_spouse",
+        "name": "María de Portugal",
+        "age": 26,
+        "gender": "female",
+        "vigor": 68,
+        "vigor_max": 72
+      },
+      "children": [
+        {
+          "id": "castile_child_1",
+          "name": "Pedro",
+          "age": 7,
+          "gender": "male",
+          "education": "marcial",
+          "vigor": 70,
+          "vigor_max": 74,
+          "married": false
+        },
+        {
+          "id": "castile_child_2",
+          "name": "Enrique",
+          "age": 4,
+          "gender": "male",
+          "education": "marcial",
+          "vigor": 66,
+          "vigor_max": 72,
+          "married": false
+        }
+      ],
+      "relatives": [
+        {
+          "id": "castile_rel_1",
+          "name": "Enrique de Borgoña",
+          "age": 32,
+          "gender": "male",
+          "relation": "hermano",
+          "command": 68,
+          "vigor": 70,
+          "vigor_max": 76
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "castile_courtier_1",
+          "name": "Diego de Haro",
+          "age": 44,
+          "gender": "male",
+          "command": 78,
+          "vigor": 72,
+          "vigor_max": 78
+        },
+        {
+          "id": "castile_courtier_2",
+          "name": "Martín Fernández de Toledo",
+          "age": 36,
+          "gender": "male",
+          "command": 60,
+          "vigor": 62,
+          "vigor_max": 68
+        }
+      ]
+    },
+    "england": {
+      "fertility": 0.18,
+      "names": {
+        "male": [
+          "Eduardo",
+          "Juan",
+          "Lionel",
+          "Tomás"
+        ],
+        "female": [
+          "Isabel",
+          "Juana",
+          "Margarita",
+          "María"
+        ]
+      },
+      "ruler": {
+        "id": "england_ruler",
+        "name": "Eduardo III",
+        "command": 88,
+        "age": 28,
+        "gender": "male",
+        "vigor": 84,
+        "vigor_max": 86,
+        "portrait": "portraits/edward_iii_plantagenet.png",
+        "education": "",
+        "married": true
+      },
+      "spouse": {
+        "id": "england_spouse",
+        "name": "Felipa de Henao",
+        "age": 27,
+        "gender": "female",
+        "vigor": 70,
+        "vigor_max": 74
+      },
+      "children": [
+        {
+          "id": "england_child_1",
+          "name": "Eduardo",
+          "age": 9,
+          "gender": "male",
+          "education": "marcial",
+          "vigor": 68,
+          "vigor_max": 72,
+          "married": false
+        },
+        {
+          "id": "england_child_2",
+          "name": "Isabel",
+          "age": 5,
+          "gender": "female",
+          "education": "marcial",
+          "vigor": 66,
+          "vigor_max": 70,
+          "married": false
+        }
+      ],
+      "relatives": [
+        {
+          "id": "england_rel_1",
+          "name": "Juan de Eltham",
+          "age": 21,
+          "gender": "male",
+          "relation": "hermano",
+          "command": 62,
+          "vigor": 66,
+          "vigor_max": 72
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "england_courtier_1",
+          "name": "Guillermo de Bohun",
+          "age": 45,
+          "gender": "male",
+          "command": 76,
+          "vigor": 70,
+          "vigor_max": 76
+        },
+        {
+          "id": "england_courtier_2",
+          "name": "Hugo de Audley",
+          "age": 38,
+          "gender": "male",
+          "command": 58,
+          "vigor": 64,
+          "vigor_max": 70
+        }
+      ]
+    },
+    "france": {
+      "fertility": 0.18,
+      "names": {
+        "male": [
+          "Juan",
+          "Carlos",
+          "Felipe",
+          "Luis"
+        ],
+        "female": [
+          "Juana",
+          "María",
+          "Isabel",
+          "Blanca"
+        ]
+      },
+      "ruler": {
+        "id": "france_ruler",
+        "name": "Felipe VI de Valois",
+        "command": 74,
+        "age": 44,
+        "gender": "male",
+        "vigor": 78,
+        "vigor_max": 80,
+        "portrait": "portraits/philippe_vi_de_valois.png",
+        "education": "",
+        "married": true
+      },
+      "spouse": {
+        "id": "france_spouse",
+        "name": "Juana de Borgoña",
+        "age": 40,
+        "gender": "female",
+        "vigor": 66,
+        "vigor_max": 70
+      },
+      "children": [
+        {
+          "id": "france_child_1",
+          "name": "Juana",
+          "age": 18,
+          "gender": "female",
+          "education": "cortesana",
+          "vigor": 72,
+          "vigor_max": 76,
+          "married": false
+        },
+        {
+          "id": "france_child_2",
+          "name": "Juan",
+          "age": 12,
+          "gender": "male",
+          "education": "cortesana",
+          "vigor": 70,
+          "vigor_max": 76,
+          "married": false
+        }
+      ],
+      "relatives": [
+        {
+          "id": "france_rel_1",
+          "name": "Carlos de Valois",
+          "age": 38,
+          "gender": "male",
+          "relation": "hermano",
+          "command": 66,
+          "vigor": 68,
+          "vigor_max": 72
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "france_courtier_1",
+          "name": "Godofredo de Charny",
+          "age": 42,
+          "gender": "male",
+          "command": 84,
+          "vigor": 74,
+          "vigor_max": 78
+        },
+        {
+          "id": "france_courtier_2",
+          "name": "Mateo de Montmorency",
+          "age": 35,
+          "gender": "male",
+          "command": 60,
+          "vigor": 60,
+          "vigor_max": 66
+        }
+      ]
+    },
+    "golden_horde": {
+      "fertility": 0.20,
+      "names": {
+        "male": [
+          "Tinibek",
+          "Jani Beg",
+          "Berdibek",
+          "Kildibek"
+        ],
+        "female": [
+          "Taidula",
+          "Janyka",
+          "Khadija",
+          "Aigul"
+        ]
+      },
+      "ruler": {
+        "id": "golden_horde_ruler",
+        "name": "Öz Beg Kan",
+        "command": 84,
+        "age": 55,
+        "gender": "male",
+        "vigor": 80,
+        "vigor_max": 84,
+        "portrait": "portraits/oz_beg.png",
+        "education": "",
+        "married": true
+      },
+      "spouse": {
+        "id": "golden_horde_spouse",
+        "name": "Taidula",
+        "age": 44,
+        "gender": "female",
+        "vigor": 60,
+        "vigor_max": 66
+      },
+      "children": [
+        {
+          "id": "golden_horde_child_1",
+          "name": "Tinibek",
+          "age": 18,
+          "gender": "male",
+          "education": "marcial",
+          "vigor": 74,
+          "vigor_max": 78,
+          "married": false
+        },
+        {
+          "id": "golden_horde_child_2",
+          "name": "Jani Beg",
+          "age": 10,
+          "gender": "male",
+          "education": "marcial",
+          "vigor": 70,
+          "vigor_max": 74,
+          "married": false
+        }
+      ],
+      "relatives": [
+        {
+          "id": "golden_horde_rel_1",
+          "name": "Husayin",
+          "age": 48,
+          "gender": "male",
+          "relation": "hermano",
+          "command": 70,
+          "vigor": 66,
+          "vigor_max": 74
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "golden_horde_courtier_1",
+          "name": "Mamay",
+          "age": 46,
+          "gender": "male",
+          "command": 80,
+          "vigor": 72,
+          "vigor_max": 78
+        },
+        {
+          "id": "golden_horde_courtier_2",
+          "name": "Tulunbek",
+          "age": 36,
+          "gender": "male",
+          "command": 62,
+          "vigor": 64,
+          "vigor_max": 70
+        }
+      ]
+    },
+    "granada": {
+      "fertility": 0.15,
+      "names": {
+        "male": [
+          "Muhammad",
+          "Ismail",
+          "Yusuf",
+          "Ali"
+        ],
+        "female": [
+          "Fátima",
+          "Zaynab",
+          "Nur",
+          "Aisha"
+        ]
+      },
+      "ruler": {
+        "id": "granada_ruler",
+        "name": "Yusuf I de Granada",
+        "command": 78,
+        "age": 39,
+        "gender": "male",
+        "vigor": 76,
+        "vigor_max": 80,
+        "portrait": "portraits/yusuf_i_nazari.png",
+        "education": "",
+        "married": false
+      },
+      "spouse": null,
+      "children": [],
+      "relatives": [
+        {
+          "id": "granada_rel_1",
+          "name": "Muhammad de Granada",
+          "age": 35,
+          "gender": "male",
+          "relation": "hermano",
+          "command": 68,
+          "vigor": 68,
+          "vigor_max": 74
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "granada_courtier_1",
+          "name": "Ridwan",
+          "age": 42,
+          "gender": "male",
+          "command": 72,
+          "vigor": 70,
+          "vigor_max": 76
+        },
+        {
+          "id": "granada_courtier_2",
+          "name": "Ali de Málaga",
+          "age": 35,
+          "gender": "male",
+          "command": 58,
+          "vigor": 62,
+          "vigor_max": 68
+        }
+      ]
+    },
+    "hre": {
+      "fertility": 0.15,
+      "names": {
+        "male": [
+          "Luis",
+          "Esteban",
+          "Enrique",
+          "Otón"
+        ],
+        "female": [
+          "Ana",
+          "Margarita",
+          "Beatriz",
+          "Inés"
+        ]
+      },
+      "ruler": {
+        "id": "hre_ruler",
+        "name": "Luis IV de Baviera",
+        "command": 80,
+        "age": 53,
+        "gender": "male",
+        "vigor": 74,
+        "vigor_max": 80,
+        "portrait": "portraits/ludwig_iv_wittelsbach.png",
+        "education": "",
+        "married": true
+      },
+      "spouse": {
+        "id": "hre_spouse",
+        "name": "Margarita de Holanda",
+        "age": 46,
+        "gender": "female",
+        "vigor": 60,
+        "vigor_max": 68
+      },
+      "children": [
+        {
+          "id": "hre_child_1",
+          "name": "Luis",
+          "age": 20,
+          "gender": "male",
+          "education": "eclesiastica",
+          "vigor": 72,
+          "vigor_max": 76,
+          "married": false
+        },
+        {
+          "id": "hre_child_2",
+          "name": "Esteban",
+          "age": 14,
+          "gender": "male",
+          "education": "eclesiastica",
+          "vigor": 68,
+          "vigor_max": 74,
+          "married": false
+        },
+        {
+          "id": "hre_child_3",
+          "name": "Ana",
+          "age": 8,
+          "gender": "female",
+          "education": "eclesiastica",
+          "vigor": 64,
+          "vigor_max": 70,
+          "married": false
+        }
+      ],
+      "relatives": [
+        {
+          "id": "hre_rel_1",
+          "name": "Enrique de Baviera",
+          "age": 45,
+          "gender": "male",
+          "relation": "hermano",
+          "command": 68,
+          "vigor": 66,
+          "vigor_max": 74
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "hre_courtier_1",
+          "name": "Walram de Jülich",
+          "age": 42,
+          "gender": "male",
+          "command": 76,
+          "vigor": 70,
+          "vigor_max": 76
+        },
+        {
+          "id": "hre_courtier_2",
+          "name": "Conrado de Hohenlohe",
+          "age": 36,
+          "gender": "male",
+          "command": 60,
+          "vigor": 62,
+          "vigor_max": 68
+        }
+      ]
+    },
+    "hungary": {
+      "fertility": 0.17,
+      "names": {
+        "male": [
+          "Luis",
+          "Andrés",
+          "Esteban",
+          "Colomano"
+        ],
+        "female": [
+          "Isabel",
+          "María",
+          "Catalina",
+          "Juana"
+        ]
+      },
+      "ruler": {
+        "id": "hungary_ruler",
+        "name": "Carlos Roberto de Anjou",
+        "command": 80,
+        "age": 49,
+        "gender": "male",
+        "vigor": 76,
+        "vigor_max": 80,
+        "portrait": "portraits/karoly_robert_anjou.png",
+        "education": "",
+        "married": true
+      },
+      "spouse": {
+        "id": "hungary_spouse",
+        "name": "Isabel de Polonia",
+        "age": 32,
+        "gender": "female",
+        "vigor": 68,
+        "vigor_max": 72
+      },
+      "children": [
+        {
+          "id": "hungary_child_1",
+          "name": "Luis",
+          "age": 14,
+          "gender": "male",
+          "education": "cortesana",
+          "vigor": 70,
+          "vigor_max": 76,
+          "married": false
+        },
+        {
+          "id": "hungary_child_2",
+          "name": "Andrés",
+          "age": 10,
+          "gender": "male",
+          "education": "cortesana",
+          "vigor": 68,
+          "vigor_max": 74,
+          "married": false
+        }
+      ],
+      "relatives": [
+        {
+          "id": "hungary_rel_1",
+          "name": "Andrés de Anjou",
+          "age": 40,
+          "gender": "male",
+          "relation": "hermano",
+          "command": 66,
+          "vigor": 66,
+          "vigor_max": 72
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "hungary_courtier_1",
+          "name": "Juan de Garai",
+          "age": 44,
+          "gender": "male",
+          "command": 78,
+          "vigor": 72,
+          "vigor_max": 78
+        },
+        {
+          "id": "hungary_courtier_2",
+          "name": "Esteban de Lackfi",
+          "age": 38,
+          "gender": "male",
+          "command": 60,
+          "vigor": 64,
+          "vigor_max": 70
+        }
+      ]
+    },
+    "mamluks": {
+      "fertility": 0.16,
+      "names": {
+        "male": [
+          "Salih",
+          "Kujuk",
+          "Hasan",
+          "Barquq"
+        ],
+        "female": [
+          "Aisha",
+          "Khadija",
+          "Fátima",
+          "Zaynab"
+        ]
+      },
+      "ruler": {
+        "id": "mamluks_ruler",
+        "name": "An-Nasir Muhammad",
+        "command": 82,
+        "age": 52,
+        "gender": "male",
+        "vigor": 78,
+        "vigor_max": 82,
+        "portrait": "portraits/an_nasir_muhammad.png",
+        "education": "",
+        "married": true
+      },
+      "spouse": {
+        "id": "mamluks_spouse",
+        "name": "Aisha",
+        "age": 35,
+        "gender": "female",
+        "vigor": 64,
+        "vigor_max": 70
+      },
+      "children": [
+        {
+          "id": "mamluks_child_1",
+          "name": "Salih",
+          "age": 16,
+          "gender": "male",
+          "education": "cortesana",
+          "vigor": 74,
+          "vigor_max": 78,
+          "married": false
+        },
+        {
+          "id": "mamluks_child_2",
+          "name": "Kujuk",
+          "age": 8,
+          "gender": "male",
+          "education": "cortesana",
+          "vigor": 68,
+          "vigor_max": 74,
+          "married": false
+        }
+      ],
+      "relatives": [
+        {
+          "id": "mamluks_rel_1",
+          "name": "Muzaffar",
+          "age": 38,
+          "gender": "male",
+          "relation": "hermano",
+          "command": 68,
+          "vigor": 68,
+          "vigor_max": 74
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "mamluks_courtier_1",
+          "name": "Qawsun",
+          "age": 40,
+          "gender": "male",
+          "command": 80,
+          "vigor": 74,
+          "vigor_max": 78
+        },
+        {
+          "id": "mamluks_courtier_2",
+          "name": "Baktamur",
+          "age": 36,
+          "gender": "male",
+          "command": 62,
+          "vigor": 64,
+          "vigor_max": 70
+        }
+      ]
+    },
+    "papacy": {
+      "fertility": 0.14,
+      "names": {
+        "male": [
+          "Pedro",
+          "Juan",
+          "Arnaldo",
+          "Guillermo"
+        ],
+        "female": [
+          "María",
+          "Catalina",
+          "Ana",
+          "Lucía"
+        ]
+      },
+      "ruler": {
+        "id": "papacy_ruler",
+        "name": "Benedicto XII (Jacques Fournier)",
+        "command": 72,
+        "age": 55,
+        "gender": "male",
+        "vigor": 70,
+        "vigor_max": 74,
+        "portrait": "portraits/benedict_xii.png",
+        "education": "",
+        "married": false
+      },
+      "spouse": null,
+      "children": [],
+      "relatives": [
+        {
+          "id": "papacy_rel_1",
+          "name": "Pedro Fournier",
+          "age": 50,
+          "gender": "male",
+          "relation": "hermano",
+          "command": 58,
+          "vigor": 62,
+          "vigor_max": 68
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "papacy_courtier_1",
+          "name": "Gasbert de Valle",
+          "age": 46,
+          "gender": "male",
+          "command": 66,
+          "vigor": 64,
+          "vigor_max": 70
+        },
+        {
+          "id": "papacy_courtier_2",
+          "name": "Arnaldo de Via",
+          "age": 42,
+          "gender": "male",
+          "command": 56,
+          "vigor": 60,
+          "vigor_max": 66
+        }
+      ]
+    },
+    "poland": {
+      "fertility": 0.17,
+      "names": {
+        "male": [
+          "Casimiro",
+          "Boleslao",
+          "Ladislao",
+          "Enrique"
+        ],
+        "female": [
+          "Isabel",
+          "Elena",
+          "Jadwiga",
+          "Ana"
+        ]
+      },
+      "ruler": {
+        "id": "poland_ruler",
+        "name": "Casimiro III el Grande",
+        "command": 82,
+        "age": 27,
+        "gender": "male",
+        "vigor": 82,
+        "vigor_max": 84,
+        "portrait": "portraits/kazimierz_iii_piast.png",
+        "education": "",
+        "married": true
+      },
+      "spouse": {
+        "id": "poland_spouse",
+        "name": "Ana de Lituania",
+        "age": 26,
+        "gender": "female",
+        "vigor": 68,
+        "vigor_max": 72
+      },
+      "children": [
+        {
+          "id": "poland_child_1",
+          "name": "Isabel",
+          "age": 6,
+          "gender": "female",
+          "education": "eclesiastica",
+          "vigor": 66,
+          "vigor_max": 72,
+          "married": false
+        },
+        {
+          "id": "poland_child_2",
+          "name": "Elena",
+          "age": 2,
+          "gender": "female",
+          "education": "eclesiastica",
+          "vigor": 62,
+          "vigor_max": 68,
+          "married": false
+        }
+      ],
+      "relatives": [
+        {
+          "id": "poland_rel_1",
+          "name": "Boleslao de Piast",
+          "age": 34,
+          "gender": "male",
+          "relation": "primo",
+          "command": 64,
+          "vigor": 66,
+          "vigor_max": 72
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "poland_courtier_1",
+          "name": "Pedro de Szafraniec",
+          "age": 44,
+          "gender": "male",
+          "command": 74,
+          "vigor": 70,
+          "vigor_max": 76
+        },
+        {
+          "id": "poland_courtier_2",
+          "name": "Juan de Tęczyn",
+          "age": 36,
+          "gender": "male",
+          "command": 58,
+          "vigor": 62,
+          "vigor_max": 68
+        }
+      ]
+    },
+    "scotland": {
+      "fertility": 0.16,
+      "names": {
+        "male": [
+          "Roberto",
+          "David",
+          "Alejandro",
+          "Juan"
+        ],
+        "female": [
+          "Margarita",
+          "María",
+          "Isabel",
+          "Juana"
+        ]
+      },
+      "ruler": {
+        "id": "scotland_ruler",
+        "name": "David II de Escocia",
+        "command": 70,
+        "age": 22,
+        "gender": "male",
+        "vigor": 74,
+        "vigor_max": 78,
+        "portrait": "portraits/david_ii_bruce.png",
+        "education": "",
+        "married": true
+      },
+      "spouse": {
+        "id": "scotland_spouse",
+        "name": "Margarita de Strathearn",
+        "age": 21,
+        "gender": "female",
+        "vigor": 64,
+        "vigor_max": 68
+      },
+      "children": [
+        {
+          "id": "scotland_child_1",
+          "name": "Roberto",
+          "age": 3,
+          "gender": "male",
+          "education": "eclesiastica",
+          "vigor": 60,
+          "vigor_max": 68,
+          "married": false
+        }
+      ],
+      "relatives": [
+        {
+          "id": "scotland_rel_1",
+          "name": "Alejandro de Bruce",
+          "age": 30,
+          "gender": "male",
+          "relation": "primo",
+          "command": 60,
+          "vigor": 64,
+          "vigor_max": 70
+        }
+      ],
+      "courtiers": [
+        {
+          "id": "scotland_courtier_1",
+          "name": "Guillermo Douglas",
+          "age": 40,
+          "gender": "male",
+          "command": 76,
+          "vigor": 70,
+          "vigor_max": 76
+        },
+        {
+          "id": "scotland_courtier_2",
+          "name": "Roberto Stewart",
+          "age": 36,
+          "gender": "male",
+          "command": 58,
+          "vigor": 62,
+          "vigor_max": 68
+        }
+      ]
+    }
+  }
+}

@@ -935,7 +935,7 @@ func _test_ai_military() -> void:
 
 func _test_save_v3() -> void:
 	_begin("C5 · SAVE_VERSION = 3, roundtrip militar y migraciones v2/v1/v0 con defaults")
-	_check_eq(SaveManager.SAVE_VERSION, 3, "SAVE_VERSION = 3")
+	_check_eq(SaveManager.SAVE_VERSION, 4, "SAVE_VERSION = 4 (adaptado por R4 a v4)")
 	save.clear_all_saves()
 	_reset_campaign(1337)
 	mil.recruit("france", "region_normandia", "militia_spearman", 2)
@@ -946,12 +946,12 @@ func _test_save_v3() -> void:
 	var hash_before: String = state.canonical_hash()
 	_check(bool(save.save_game("r3_v3")), "guardar partida con estado militar")
 	var header: Dictionary = save._read_header("r3_v3")
-	_check_eq(int(header.get("version", -1)), 3, "cabecera del save nuevo: versión 3")
+	_check_eq(int(header.get("version", -1)), 4, "cabecera del save nuevo: versión 4")
 	var listed: Array = save.get_save_slots()
 	var listed_v3: bool = false
 	for sv in listed:
 		if str((sv as Dictionary).get("slot", "")) == "r3_v3":
-			listed_v3 = int((sv as Dictionary).get("version", -1)) == 3
+			listed_v3 = int((sv as Dictionary).get("version", -1)) == 4
 	_check(listed_v3, "el save v3 se lista con versión 3")
 	_reset_campaign(999)
 	_check(bool(save.load_game("r3_v3")), "cargar el save v3")

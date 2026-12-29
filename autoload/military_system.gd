@@ -145,10 +145,25 @@ func get_unit_category_name(category: String) -> String:
 
 func get_commander(faction_id: String) -> Dictionary:
 	_ensure_loaded()
-	var value: Variant = _cfg("commanders." + faction_id, {})
-	if typeof(value) != TYPE_DICTIONARY:
-		return {}
-	var out: Dictionary = (value as Dictionary).duplicate(true)
+	var out: Dictionary = {}
+	# R4: el comandante de facción es el gobernante actual de la dinastía
+	# (cambia al heredar). Fallback a military.json si aún no hay dinastía.
+	var state: GameState = _state()
+	if state != null:
+		var dyn_v: Variant = state.get("dynasty")
+		if typeof(dyn_v) == TYPE_DICTIONARY:
+			var facs_v: Variant = (dyn_v as Dictionary).get("factions", {})
+			if typeof(facs_v) == TYPE_DICTIONARY and (facs_v as Dictionary).has(faction_id):
+				var f_v: Variant = (facs_v as Dictionary)[faction_id]
+				if typeof(f_v) == TYPE_DICTIONARY:
+					var r_v: Variant = (f_v as Dictionary).get("ruler", {})
+					if typeof(r_v) == TYPE_DICTIONARY and not (r_v as Dictionary).is_empty() and str((r_v as Dictionary).get("name", "")) != "":
+						out = (r_v as Dictionary).duplicate(true)
+	if out.is_empty():
+		var value: Variant = _cfg("commanders." + faction_id, {})
+		if typeof(value) != TYPE_DICTIONARY:
+			return {}
+		out = (value as Dictionary).duplicate(true)
 	var portrait: String = str(out.get("portrait", ""))
 	out["portrait_path"] = ("res://content/tsb/art/" + portrait) if portrait != "" else ""
 	return out
@@ -247,6 +262,15 @@ func _remove_army(army_id: String) -> void:
 	var idx: int = _army_index(army_id)
 	if idx >= 0:
 		(_mil().get("armies", []) as Array).remove_at(idx)
+	# R4 (AG-4 M-1): al desaparecer un ejército (disuelto o aniquilado en
+	# batalla) su comandante queda libre; no debe seguir ocupando el cargo.
+	var state: GameState = _state()
+	if state != null:
+		var dip_v: Variant = state.get("diplomacy")
+		if typeof(dip_v) == TYPE_DICTIONARY:
+			var cms_v: Variant = (dip_v as Dictionary).get("commanders", {})
+			if typeof(cms_v) == TYPE_DICTIONARY and (cms_v as Dictionary).has(army_id):
+				(cms_v as Dictionary).erase(army_id)
 
 
 func get_armies(faction_id: String = "") -> Array:
@@ -357,11 +381,71 @@ func _unit_power(unit_inst: Dictionary, region_id: String) -> float:
 	return float(unit.get("attack", 1)) * (hp / hp_max) * morale_factor * fav
 
 
-func _commander_factor(faction_id: String) -> float:
-	var command_value: float = float(get_commander_command(faction_id))
+func _commander_factor_from_value(command_value: float) -> float:
 	var base: float = float(_cfg_int("power.command_base", 50))
 	var per: float = _cfg_float("power.command_factor_per_point", 0.004)
 	return clampf(1.0 + (command_value - base) * per, _cfg_float("power.command_factor_min", 0.90), _cfg_float("power.command_factor_max", 1.15))
+
+
+func _commander_factor(faction_id: String) -> float:
+	return _commander_factor_from_value(float(get_commander_command(faction_id)))
+
+
+## R4: personaje (hijo adulto, pariente, cortesano o cónyuge) por id dentro de
+## la dinastía de la facción. Se lee del estado (no requiere el autoload Family).
+func _state_dynasty_character(faction_id: String, character_id: String) -> Dictionary:
+	if character_id == "":
+		return {}
+	var state: GameState = _state()
+	if state == null:
+		return {}
+	var dyn_v: Variant = state.get("dynasty")
+	if typeof(dyn_v) != TYPE_DICTIONARY:
+		return {}
+	var facs_v: Variant = (dyn_v as Dictionary).get("factions", {})
+	if typeof(facs_v) != TYPE_DICTIONARY:
+		return {}
+	var f_v: Variant = (facs_v as Dictionary).get(faction_id, {})
+	if typeof(f_v) != TYPE_DICTIONARY:
+		return {}
+	var f: Dictionary = f_v
+	for key in ["children", "relatives", "courtiers"]:
+		var list_v: Variant = f.get(key, [])
+		if typeof(list_v) == TYPE_ARRAY:
+			for pv in (list_v as Array):
+				if typeof(pv) == TYPE_DICTIONARY and str((pv as Dictionary).get("id", "")) == character_id:
+					if bool((pv as Dictionary).get("alive", true)):
+						return pv
+	var spouse_v: Variant = f.get("spouse", {})
+	if typeof(spouse_v) == TYPE_DICTIONARY and not (spouse_v as Dictionary).is_empty() and str((spouse_v as Dictionary).get("id", "")) == character_id:
+		return spouse_v
+	return {}
+
+
+func _army_commander_command(faction_id: String, army_id: String) -> int:
+	if army_id == "" or army_id == "garrison":
+		return 0
+	var state: GameState = _state()
+	if state == null:
+		return 0
+	var dip_v: Variant = state.get("diplomacy")
+	if typeof(dip_v) != TYPE_DICTIONARY:
+		return 0
+	var cms_v: Variant = (dip_v as Dictionary).get("commanders", {})
+	if typeof(cms_v) != TYPE_DICTIONARY or not (cms_v as Dictionary).has(army_id):
+		return 0
+	var cid: String = str((cms_v as Dictionary)[army_id])
+	var ch: Dictionary = _state_dynasty_character(faction_id, cid)
+	if ch.is_empty():
+		return 0
+	return int(ch.get("command", 0))
+
+
+func _commander_factor_for_group(faction_id: String, army_id: String) -> float:
+	var cmd: int = _army_commander_command(faction_id, army_id)
+	if cmd > 0:
+		return _commander_factor_from_value(float(cmd))
+	return _commander_factor(faction_id)
 
 
 func _terrain_defense(terrain: String) -> float:
@@ -372,11 +456,18 @@ func _terrain_defense(terrain: String) -> float:
 
 
 func _units_power(faction_id: String, units: Array, region_id: String, is_defender: bool, battle_type: String) -> float:
-	var total: float = 0.0
+	# R4: el factor de mando se aplica por grupo de ejército (`army_id`). Sin
+	# comandante asignado (o guarnición) usa el gobernante de la facción; con
+	# comandante asignado usa su Mando. La fórmula y sus constantes no cambian.
+	var groups: Dictionary = {}
 	for uv in units:
 		if typeof(uv) == TYPE_DICTIONARY:
-			total += _unit_power(uv, region_id)
-	total *= _commander_factor(faction_id)
+			var u: Dictionary = uv
+			var aid: String = str(u.get("army_id", ""))
+			groups[aid] = float(groups.get(aid, 0.0)) + _unit_power(u, region_id)
+	var total: float = 0.0
+	for aid_key in groups.keys():
+		total += float(groups[aid_key]) * _commander_factor_for_group(faction_id, str(aid_key))
 	if is_defender:
 		var state: GameState = _state()
 		var terrain: String = str(state.get_region(region_id).get("terrain", "")) if state != null else ""
@@ -387,8 +478,17 @@ func _units_power(faction_id: String, units: Array, region_id: String, is_defend
 
 
 func get_army_power(army: Dictionary, region_id: String, is_defender: bool = false, battle_type: String = "N1") -> float:
-	var units: Variant = army.get("units", [])
-	return _round2(_units_power(str(army.get("faction", "")), units if typeof(units) == TYPE_ARRAY else [], region_id, is_defender, battle_type))
+	var units_v: Variant = army.get("units", [])
+	var units: Array = units_v if typeof(units_v) == TYPE_ARRAY else []
+	var aid: String = str(army.get("id", ""))
+	var tagged: Array = []
+	for uv in units:
+		if typeof(uv) == TYPE_DICTIONARY:
+			var c: Dictionary = (uv as Dictionary).duplicate(true)
+			if not c.has("army_id"):
+				c["army_id"] = aid
+			tagged.append(c)
+	return _round2(_units_power(str(army.get("faction", "")), tagged, region_id, is_defender, battle_type))
 
 
 func _defender_units_for_region(region_id: String, defender: String) -> Dictionary:
@@ -487,6 +587,10 @@ func _declare_war(a: String, b: String) -> Dictionary:
 	if typeof(m.get("quarter_wars")) != TYPE_ARRAY:
 		m["quarter_wars"] = []
 	(m["quarter_wars"] as Array).append(war.duplicate(true))
+	# R4: ganchos diplomáticos (vasallos que acompañan al señor, apoyo por guerra).
+	var dip_hook: Node = get_node_or_null("/root/Diplomacy")
+	if dip_hook != null and dip_hook.has_method("on_war_declared"):
+		dip_hook.call("on_war_declared", a, b)
 	var cost_gold: int = _cfg_int("war.declare_gold_cost", 0)
 	if cost_gold > 0 and a == _state().player_faction:
 		_change_treasury(a, -cost_gold)
@@ -640,7 +744,7 @@ func get_attack_estimate(faction_id: String, target_region_id: String, army_ids:
 			return {"ok": false, "reason": "not_adjacent"}
 		for uv in (a.get("units", []) as Array):
 			if typeof(uv) == TYPE_DICTIONARY:
-				atk_units.append(uv)
+				atk_units.append(_unit_copy(uv, str(aid)))
 	var info: Dictionary = _defender_units_for_region(target_region_id, owner)
 	var def_units: Array = info.get("units", [])
 	var atk_power: float = _units_power(faction_id, atk_units, target_region_id, false, battle_type)
@@ -983,6 +1087,16 @@ func attack_region(faction_id: String, target_region_id: String, army_ids: Array
 		return {"ok": false, "reason": "own_region"}
 	if owner == "":
 		return {"ok": false, "reason": "invalid_target"}
+	# R4: una alianza bloquea ataques mutuos (rechazo sin gasto).
+	var dip_ally: Node = get_node_or_null("/root/Diplomacy")
+	if dip_ally != null and dip_ally.has_method("are_allied") and bool(dip_ally.call("are_allied", faction_id, owner)):
+		return {"ok": false, "reason": "already_allied"}
+	# R4 (AG-4 m-5): un vasallo no ataca a su señor ni un señor a su vasallo.
+	if dip_ally != null:
+		if dip_ally.has_method("get_liege") and str(dip_ally.call("get_liege", faction_id)) == owner:
+			return {"ok": false, "reason": "invalid_target"}
+		if dip_ally.has_method("is_vassal_of") and bool(dip_ally.call("is_vassal_of", owner, faction_id)):
+			return {"ok": false, "reason": "invalid_target"}
 	if army_ids.is_empty():
 		return {"ok": false, "reason": "no_army"}
 	var selected: Array = []
@@ -1010,6 +1124,11 @@ func attack_region(faction_id: String, target_region_id: String, army_ids: Array
 		return {"ok": false, "reason": "insufficient_pg"}
 	var war_declared: bool = false
 	if not are_at_war(faction_id, owner):
+		# R4: atacar dentro de una paz forzosa está permitido, pero rompe la paz
+		# con penalización (prestigio/relación/apoyo) antes de declarar guerra.
+		var dip_break: Node = get_node_or_null("/root/Diplomacy")
+		if dip_break != null and dip_break.has_method("are_peace_forced") and bool(dip_break.call("are_peace_forced", faction_id, owner)):
+			dip_break.call("break_peace", faction_id, owner)
 		var war_result: Dictionary = _declare_war(faction_id, owner)
 		war_declared = bool(war_result.get("ok", false))
 	var label: String = "%s · %s" % [text("council.military.actions.attack.label"), str(target.get("name", target_region_id))]
@@ -2198,6 +2317,20 @@ func _ai_faction_turn(fid: String, turn: int) -> Dictionary:
 				var owner: String = str(r3.get("faction", ""))
 				if owner == "" or owner == fid:
 					continue
+				# R4 (AG-4 m-5): la IA no ataca a su señor ni a sus propios vasallos.
+				var dip_rel: Node = get_node_or_null("/root/Diplomacy")
+				if dip_rel != null:
+					if dip_rel.has_method("get_liege") and str(dip_rel.call("get_liege", fid)) == owner:
+						continue
+					if dip_rel.has_method("is_vassal_of") and bool(dip_rel.call("is_vassal_of", owner, fid)):
+						continue
+				# R4: la IA no ataca a sus aliados ni rompe paz forzosa.
+				var dip_ai: Node = get_node_or_null("/root/Diplomacy")
+				if dip_ai != null:
+					if dip_ai.has_method("are_allied") and bool(dip_ai.call("are_allied", fid, owner)):
+						continue
+					if dip_ai.has_method("are_peace_forced") and bool(dip_ai.call("are_peace_forced", fid, owner)):
+						continue
 				var at_war: bool = are_at_war(fid, owner)
 				if not at_war and posture == "defensiva":
 					continue
@@ -2267,6 +2400,12 @@ func _ai_attack(fid: String, target_rid: String, army_ids: Array, declare_war: b
 	var owner: String = str(target.get("faction", ""))
 	if owner == "" or owner == fid:
 		return false
+	var dip_ai2: Node = get_node_or_null("/root/Diplomacy")
+	if dip_ai2 != null:
+		if dip_ai2.has_method("are_allied") and bool(dip_ai2.call("are_allied", fid, owner)):
+			return false
+		if dip_ai2.has_method("are_peace_forced") and bool(dip_ai2.call("are_peace_forced", fid, owner)):
+			return false
 	var war_declared: bool = false
 	if not are_at_war(fid, owner):
 		if not declare_war:

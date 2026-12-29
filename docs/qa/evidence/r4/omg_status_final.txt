@@ -1,0 +1,4 @@
+Engine 0.0.0-beta.6.4 · pid 2496 · up 2h 22m
+Jobs running: 0
+Home: C:\Users\horac\.ohmygame
+Folder: C:\Proyectos\gk2f

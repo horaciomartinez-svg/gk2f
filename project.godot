@@ -16,6 +16,8 @@ Save="*res://autoload/save_manager.gd"
 Engine="*res://autoload/turn_engine.gd"
 Economy="*res://autoload/economy_system.gd"
 Military="*res://autoload/military_system.gd"
+Family="*res://autoload/family_system.gd"
+Diplomacy="*res://autoload/diplomacy_system.gd"
 UI="*res://autoload/ui_manager.gd"
 
 [display]

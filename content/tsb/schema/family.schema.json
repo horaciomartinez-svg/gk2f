@@ -1,0 +1,719 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/horaciomartinez-svg/gk2f/blob/main/content/tsb/schema/family.schema.json",
+  "title": "TSB-2 R4 family and dynasty data (14 houses: rulers, spouses, children, relatives, courtiers, education, mortality, plague, succession)",
+  "description": "Contrato de datos de content/tsb/data/family.json. Los 14 gobernantes iniciales son los comandantes de military.json (mismo nombre, Mando y retrato); vigor/vigor_max (M-08) se añaden a military.json con los valores de este archivo. El subconjunto de tests/r2/schema_validator.gd no admite anyOf ni type como array: 'spouse' usa type ['object','null'] (válido en JSON Schema 2020-12; el validador subconjunto lo acepta de forma permisiva y el harness/sistema validan el objeto cuando no es null).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "campaign_id",
+    "rules",
+    "factions"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "campaign_id": {
+      "const": "dos_coronas_1337"
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "majority_age",
+        "marriage_min_age",
+        "max_children",
+        "birth_base_chance",
+        "birth_spouse_min_age",
+        "birth_spouse_max_age",
+        "mortality",
+        "plague",
+        "vigor",
+        "education",
+        "education_default",
+        "adult_base_command",
+        "command_experience_cap",
+        "regency",
+        "succession",
+        "marriage"
+      ],
+      "properties": {
+        "majority_age": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 25
+        },
+        "marriage_min_age": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 30
+        },
+        "max_children": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "birth_base_chance": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.5
+        },
+        "birth_spouse_min_age": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 30
+        },
+        "birth_spouse_max_age": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 60
+        },
+        "mortality": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "min_age",
+              "max_age",
+              "rate"
+            ],
+            "properties": {
+              "min_age": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "max_age": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 130
+              },
+              "rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "plague": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "annual_chance",
+            "mortality_add"
+          ],
+          "properties": {
+            "annual_chance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "mortality_add": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "vigor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "annual_loss_from_age",
+            "annual_loss",
+            "old_age_from_age",
+            "old_age_loss"
+          ],
+          "properties": {
+            "annual_loss_from_age": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 100
+            },
+            "annual_loss": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "old_age_from_age": {
+              "type": "integer",
+              "minimum": 40,
+              "maximum": 110
+            },
+            "old_age_loss": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            }
+          }
+        },
+        "education": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "marcial",
+            "cortesana",
+            "eclesiastica"
+          ],
+          "properties": {
+            "marcial": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "command_bonus",
+                "vigor_bonus",
+                "prestige_on_majority",
+                "prestige_on_inherit"
+              ],
+              "properties": {
+                "command_bonus": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "vigor_bonus": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "prestige_on_majority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "prestige_on_inherit": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                }
+              }
+            },
+            "cortesana": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "command_bonus",
+                "vigor_bonus",
+                "prestige_on_majority",
+                "prestige_on_inherit"
+              ],
+              "properties": {
+                "command_bonus": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "vigor_bonus": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "prestige_on_majority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "prestige_on_inherit": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                }
+              }
+            },
+            "eclesiastica": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "command_bonus",
+                "vigor_bonus",
+                "prestige_on_majority",
+                "prestige_on_inherit"
+              ],
+              "properties": {
+                "command_bonus": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "vigor_bonus": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "prestige_on_majority": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "prestige_on_inherit": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                }
+              }
+            }
+          }
+        },
+        "education_default": {
+          "enum": [
+            "marcial",
+            "cortesana",
+            "eclesiastica"
+          ]
+        },
+        "adult_base_command": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "command_experience_cap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "regency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "command_penalty",
+            "prestige_penalty"
+          ],
+          "properties": {
+            "command_penalty": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 40
+            },
+            "prestige_penalty": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 40
+            }
+          }
+        },
+        "succession": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "order",
+            "spouse_excluded",
+            "note"
+          ],
+          "properties": {
+            "order": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "enum": [
+                  "adult_children",
+                  "minor_children",
+                  "relatives",
+                  "courtiers"
+                ]
+              }
+            },
+            "spouse_excluded": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        },
+        "marriage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "relation_bonus",
+            "duration_years"
+          ],
+          "properties": {
+            "relation_bonus": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "duration_years": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        }
+      }
+    },
+    "factions": {
+      "type": "object",
+      "required": [
+        "aragon",
+        "bohemia",
+        "byzantium",
+        "castile",
+        "england",
+        "france",
+        "golden_horde",
+        "granada",
+        "hre",
+        "hungary",
+        "mamluks",
+        "papacy",
+        "poland",
+        "scotland"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fertility",
+          "names",
+          "ruler",
+          "spouse",
+          "children",
+          "relatives",
+          "courtiers"
+        ],
+        "properties": {
+          "fertility": {
+            "type": "number",
+            "minimum": 0.14,
+            "maximum": 0.20
+          },
+          "names": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "male",
+              "female"
+            ],
+            "properties": {
+              "male": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 12,
+                "items": {
+                  "type": "string",
+                  "minLength": 2
+                }
+              },
+              "female": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 12,
+                "items": {
+                  "type": "string",
+                  "minLength": 2
+                }
+              }
+            }
+          },
+          "ruler": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "command",
+              "age",
+              "gender",
+              "vigor",
+              "vigor_max",
+              "portrait",
+              "education",
+              "married"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 3,
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2
+              },
+              "command": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 18,
+                "maximum": 62
+              },
+              "gender": {
+                "enum": [
+                  "male",
+                  "female"
+                ]
+              },
+              "vigor": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 88
+              },
+              "vigor_max": {
+                "type": "integer",
+                "minimum": 70,
+                "maximum": 88
+              },
+              "portrait": {
+                "type": "string",
+                "minLength": 3,
+                "pattern": "^portraits/[a-z0-9_]+\\.png$"
+              },
+              "education": {
+                "enum": [
+                  "",
+                  "marcial",
+                  "cortesana",
+                  "eclesiastica"
+                ]
+              },
+              "married": {
+                "type": "boolean"
+              }
+            }
+          },
+          "spouse": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "age",
+              "gender",
+              "vigor",
+              "vigor_max"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 3,
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 16,
+                "maximum": 70
+              },
+              "gender": {
+                "enum": [
+                  "male",
+                  "female"
+                ]
+              },
+              "vigor": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "vigor_max": {
+                "type": "integer",
+                "minimum": 60,
+                "maximum": 100
+              }
+            }
+          },
+          "children": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "age",
+                "gender",
+                "education",
+                "vigor",
+                "vigor_max",
+                "married"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 3,
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 2
+                },
+                "age": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 40
+                },
+                "gender": {
+                  "enum": [
+                    "male",
+                    "female"
+                  ]
+                },
+                "education": {
+                  "enum": [
+                    "marcial",
+                    "cortesana",
+                    "eclesiastica"
+                  ]
+                },
+                "vigor": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "vigor_max": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 100
+                },
+                "married": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "relatives": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "age",
+                "gender",
+                "relation",
+                "command",
+                "vigor",
+                "vigor_max"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 3,
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 2
+                },
+                "age": {
+                  "type": "integer",
+                  "minimum": 18,
+                  "maximum": 75
+                },
+                "gender": {
+                  "enum": [
+                    "male",
+                    "female"
+                  ]
+                },
+                "relation": {
+                  "enum": [
+                    "hermano",
+                    "hermana",
+                    "tío",
+                    "tía",
+                    "primo",
+                    "prima"
+                  ]
+                },
+                "command": {
+                  "type": "integer",
+                  "minimum": 55,
+                  "maximum": 72
+                },
+                "vigor": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "vigor_max": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 100
+                }
+              }
+            }
+          },
+          "courtiers": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "age",
+                "gender",
+                "command",
+                "vigor",
+                "vigor_max"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 3,
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 2
+                },
+                "age": {
+                  "type": "integer",
+                  "minimum": 18,
+                  "maximum": 75
+                },
+                "gender": {
+                  "enum": [
+                    "male",
+                    "female"
+                  ]
+                },
+                "command": {
+                  "type": "integer",
+                  "minimum": 55,
+                  "maximum": 84
+                },
+                "vigor": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "vigor_max": {
+                  "type": "integer",
+                  "minimum": 50,
+                  "maximum": 100
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
