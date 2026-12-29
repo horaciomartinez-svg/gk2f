@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "ministries": [
+    {
+      "id": "family",
+      "name": "Familia",
+      "phase": "R4",
+      "summary": "Dinastía, matrimonios, educación de los hijos y herencia.",
+      "actions": [
+        { "id": "family_marriage", "label": "Contraer matrimonio", "phase": "R4", "description": "Proponer una alianza dinástica a otra casa." },
+        { "id": "family_educate", "label": "Educar heredero", "phase": "R4", "description": "Elegir la formación de los hijos de la casa." },
+        { "id": "family_tree", "label": "Revisar árbol dinástico", "phase": "R4", "description": "Consultar la sucesión y los vínculos familiares." }
+      ]
+    },
+    {
+      "id": "military",
+      "name": "Militar",
+      "phase": "R3",
+      "summary": "Reclutamiento, ejércitos, campañas y comandantes.",
+      "actions": [
+        { "id": "military_recruit", "label": "Reclutar tropas", "phase": "R3", "description": "Levantar una unidad con su coste factor × M × 15." },
+        { "id": "military_train", "label": "Entrenar unidad", "phase": "R3", "description": "Mejorar la preparación de un ejército." },
+        { "id": "military_move", "label": "Mover ejército", "phase": "R3", "description": "Desplazar fuerzas entre regiones adyacentes." },
+        { "id": "military_attack", "label": "Atacar región", "phase": "R3", "description": "Iniciar una campaña sobre una región vecina." },
+        { "id": "military_command", "label": "Asignar comandante", "phase": "R3", "description": "Poner al frente de una fuerza a un comandante." }
+      ]
+    },
+    {
+      "id": "economy",
+      "name": "Economía",
+      "phase": "R2",
+      "summary": "Mercado, oficios, expediciones comerciales y construcción.",
+      "actions": [
+        { "id": "economy_market", "label": "Abrir mercado", "phase": "R2", "description": "Comerciar los bienes de la región con los mercaderes disponibles." },
+        { "id": "economy_jobs", "label": "Asignar oficios", "phase": "R2", "description": "Repartir la población entre los oficios del reino." },
+        { "id": "economy_expedition", "label": "Enviar expedición", "phase": "R2", "description": "Financiar una ruta comercial de retorno diferido." },
+        { "id": "economy_build", "label": "Construir", "phase": "R2", "description": "Levantar una mejora en una región propia." }
+      ]
+    },
+    {
+      "id": "diplomacy",
+      "name": "Diplomacia",
+      "phase": "R4",
+      "summary": "Alianzas, tributo, vasallaje y sobornos.",
+      "actions": [
+        { "id": "diplomacy_alliance", "label": "Proponer alianza", "phase": "R4", "description": "Acordar una alianza con duración en años." },
+        { "id": "diplomacy_tribute", "label": "Ofrecer tributo", "phase": "R4", "description": "Entregar oro a cambio de buena voluntad." },
+        { "id": "diplomacy_vassal", "label": "Proponer vasallaje", "phase": "R4", "description": "Ofrecer el señorío a una facción más poderosa." },
+        { "id": "diplomacy_bribe", "label": "Sobornar corte", "phase": "R4", "description": "Inclinar la opinión de un gobernante con oro." }
+      ]
+    }
+  ]
+}

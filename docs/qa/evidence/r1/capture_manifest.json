@@ -1,0 +1,153 @@
+{
+  "phase": "R1",
+  "captured_by": "tests/ui_smoke.gd (SubViewport 1920x1080 del arbol real de escena y autoloads)",
+  "timestamp_utc": "2026-12-29T04:20:34Z",
+  "count": 18,
+  "screenshots": [
+    {
+      "file": "r1_ayuda_mapa.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 164942,
+      "sha256": "544ad85eec146c48a8c9288135436250c420f0aceb61d9dea5bdc9cd8a51f4e7",
+      "description": "Ayuda contextual «?» — clave world_map"
+    },
+    {
+      "file": "r1_boletin_anual.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 138399,
+      "sha256": "7e18b8949d9a5a23b8c9a1dea0a4fee9bc9c1ec5782fc53544baaddfb86c46ec",
+      "description": "Boletín del cuarto trimestre — cierre del año 1337 y acceso a la crónica"
+    },
+    {
+      "file": "r1_boletin_trimestral.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 129973,
+      "sha256": "9abff77b823612b477fbedd9562d804c12f0219be0f75bf59459e59cd9d7e8c7",
+      "description": "Boletín trimestral de Primavera 1337 — cinco categorías y autosave actualizado"
+    },
+    {
+      "file": "r1_cargar_partida.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 130847,
+      "sha256": "d861808a46946f0341b6f91958909cdc593a32ddf491b0b15933dc340ef61dbe",
+      "description": "Cargar partida — 3 ranuras manuales y autosave habilitados"
+    },
+    {
+      "file": "r1_confirmar_ordenes.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 106272,
+      "sha256": "4535afa912cb2fb064813ff1d49ec60f35a571e884bab165f38fa38785668ac2",
+      "description": "«¿Confirmas tus órdenes?» — registro del trimestre y botones Corregir/Confirmar"
+    },
+    {
+      "file": "r1_consejero_desactivado.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 199944,
+      "sha256": "705bdf453bc3f2435a30fc0eb95766df12101f3be68c0cb50914addfa0d9dd72",
+      "description": "Mapa — Consejero desactivado desde el HUD: panel oculto y Consejero: OFF"
+    },
+    {
+      "file": "r1_consejo_diplomacia.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 195283,
+      "sha256": "c58e52be3149e5379477a51e410ea2bf6db1d166ec836c7509298c03fb3a1800",
+      "description": "Consejo — ministerio Diplomacia: acciones futuras R4 deshabilitadas"
+    },
+    {
+      "file": "r1_consejo_economia.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 194360,
+      "sha256": "a89aad240f8648d95b8511b70f3e5b7f1faf11c1bc7a5789286f258c8c940489",
+      "description": "Consejo — ministerio Economía: acciones futuras R2 deshabilitadas"
+    },
+    {
+      "file": "r1_consejo_familia.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 181049,
+      "sha256": "a6b716b05cf007f498751b0660b64e659f3a1bf5046f1ea67a3e32760a43fb7d",
+      "description": "Consejo — ministerio Familia: acciones futuras R4 deshabilitadas y ayuda del ministerio"
+    },
+    {
+      "file": "r1_consejo_militar.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 203900,
+      "sha256": "59f2d7c223a37412552c591f8b76763692e0bc2a26f72f02c93ad15bf4cc2c45",
+      "description": "Consejo — ministerio Militar: acciones futuras R3 deshabilitadas"
+    },
+    {
+      "file": "r1_cronica_1337.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 143711,
+      "sha256": "2ffe0391eb3a9535db4a09f5af8d8e79c7add40982a7fc7fe9b5231d5863b9ac",
+      "description": "Crónica del año 1337 — histórico persistido de las cuatro estaciones y resumen"
+    },
+    {
+      "file": "r1_guardar_partida.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 136100,
+      "sha256": "00eefc684488c276c203867af298db01034c99a4fc90983fdba6f5d314744441",
+      "description": "Guardar partida — ranuras 1–3 con metadatos y autosave automático"
+    },
+    {
+      "file": "r1_mapa_ano_2_primavera_1338.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 222541,
+      "sha256": "40cef50e229044645118fccc483fe2f171bd52d57069f1127b332bb81e6bea4f",
+      "description": "Mapa — año 2, Primavera 1338, tras cerrar la crónica"
+    },
+    {
+      "file": "r1_mapa_region_seleccionada.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 242584,
+      "sha256": "db8c8c53490e93e2c8fed1e0fe0f73b4f163acc921d0721a8cbbdf34f7856707",
+      "description": "Mapa — clic en Berry (Francia): ficha lateral con facción, terreno, adyacentes y tesoro propio"
+    },
+    {
+      "file": "r1_season_1_primavera_1337.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 222828,
+      "sha256": "ca67a7f4c5e3a0e8ad1d527cf0081d4ae6ce24ad25121eedb32f6c4ec0ddd7a8",
+      "description": "Mapa del reino — Primavera 1337 — HUD exacto y tinte de primavera"
+    },
+    {
+      "file": "r1_season_2_verano_1337.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 222015,
+      "sha256": "ffcd96acbee42a429e5a6259e1a323504dec8976064ab7172fd206cd3e97ddee",
+      "description": "Mapa del reino — Verano 1337 — HUD exacto y tinte de verano"
+    },
+    {
+      "file": "r1_season_3_otono_1337.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 222535,
+      "sha256": "f68a16cbd68621e5ac903e2c7257a6c72f04721b5481189c7b88bf0c35520e66",
+      "description": "Mapa del reino — Otoño 1337 — HUD exacto y tinte de otoño"
+    },
+    {
+      "file": "r1_season_4_invierno_1337.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 221581,
+      "sha256": "526bb567e78e682f249d0278f61660a63e1d84ca49c9b4f812398117bde4570c",
+      "description": "Mapa del reino — Invierno 1337 — HUD exacto y tinte de invierno"
+    }
+  ],
+  "timestamp_local": "2026-12-28T22:20:34-06:00"
+}

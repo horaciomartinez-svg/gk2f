@@ -1,0 +1,547 @@
+{
+  "version": 1,
+  "map": {
+    "width": 1000,
+    "height": 760,
+    "title": "Europa occidental · muestra 1337"
+  },
+  "factions": [
+    {
+      "id": "francia",
+      "name": "Francia",
+      "color": "#3f75a8"
+    },
+    {
+      "id": "inglaterra",
+      "name": "Inglaterra",
+      "color": "#a54444"
+    },
+    {
+      "id": "borgona",
+      "name": "Borgoña",
+      "color": "#a2773d"
+    }
+  ],
+  "regions": [
+    {
+      "id": "bretana",
+      "name": "Bretaña",
+      "faction": "inglaterra",
+      "adjacent": [
+        "aquitania",
+        "gascuna",
+        "normandia"
+      ],
+      "terrain": "costa",
+      "culture": "occidental",
+      "koeppen": "cfb",
+      "polygon": [
+        [
+          70.3,
+          457.3
+        ],
+        [
+          90.0,
+          250.0
+        ],
+        [
+          145.9,
+          152.2
+        ],
+        [
+          277.0,
+          317.5
+        ],
+        [
+          138.3,
+          451.6
+        ]
+      ],
+      "label_pos": [
+        155.5,
+        317.7
+      ]
+    },
+    {
+      "id": "normandia",
+      "name": "Normandía",
+      "faction": "francia",
+      "adjacent": [
+        "aquitania",
+        "berry",
+        "bretana",
+        "picardia"
+      ],
+      "terrain": "llanura",
+      "culture": "occidental",
+      "koeppen": "cfb",
+      "polygon": [
+        [
+          300.0,
+          35.0
+        ],
+        [
+          327.3,
+          37.0
+        ],
+        [
+          393.5,
+          257.6
+        ],
+        [
+          344.4,
+          317.5
+        ],
+        [
+          277.0,
+          317.5
+        ],
+        [
+          145.9,
+          152.2
+        ],
+        [
+          170.0,
+          110.0
+        ]
+      ],
+      "label_pos": [
+        281.1,
+        180.2
+      ]
+    },
+    {
+      "id": "picardia",
+      "name": "Picardía",
+      "faction": "francia",
+      "adjacent": [
+        "berry",
+        "flandes",
+        "normandia"
+      ],
+      "terrain": "llanura",
+      "culture": "occidental",
+      "koeppen": "cfb",
+      "polygon": [
+        [
+          327.3,
+          37.0
+        ],
+        [
+          488.4,
+          48.7
+        ],
+        [
+          534.5,
+          226.7
+        ],
+        [
+          393.5,
+          257.6
+        ]
+      ],
+      "label_pos": [
+        433.0,
+        141.8
+      ]
+    },
+    {
+      "id": "flandes",
+      "name": "Flandes",
+      "faction": "borgona",
+      "adjacent": [
+        "berry",
+        "borgona",
+        "brabante",
+        "picardia"
+      ],
+      "terrain": "marisma",
+      "culture": "occidental",
+      "koeppen": "cfb",
+      "polygon": [
+        [
+          488.4,
+          48.7
+        ],
+        [
+          575.0,
+          55.0
+        ],
+        [
+          666.4,
+          72.8
+        ],
+        [
+          625.3,
+          209.9
+        ],
+        [
+          565.5,
+          238.3
+        ],
+        [
+          534.5,
+          226.7
+        ]
+      ],
+      "label_pos": [
+        575.8,
+        132.7
+      ]
+    },
+    {
+      "id": "brabante",
+      "name": "Brabante",
+      "faction": "borgona",
+      "adjacent": [
+        "borgona",
+        "flandes",
+        "savoya"
+      ],
+      "terrain": "bosque",
+      "culture": "occidental",
+      "koeppen": "dfb",
+      "polygon": [
+        [
+          666.4,
+          72.8
+        ],
+        [
+          780.0,
+          95.0
+        ],
+        [
+          930.0,
+          200.0
+        ],
+        [
+          937.2,
+          239.1
+        ],
+        [
+          836.4,
+          273.8
+        ],
+        [
+          625.3,
+          209.9
+        ]
+      ],
+      "label_pos": [
+        771.5,
+        179.9
+      ]
+    },
+    {
+      "id": "berry",
+      "name": "Berry",
+      "faction": "francia",
+      "adjacent": [
+        "aquitania",
+        "borgona",
+        "flandes",
+        "languedoc",
+        "normandia",
+        "picardia"
+      ],
+      "terrain": "llanura",
+      "culture": "occidental",
+      "koeppen": "cfb",
+      "polygon": [
+        [
+          344.4,
+          317.5
+        ],
+        [
+          393.5,
+          257.6
+        ],
+        [
+          534.5,
+          226.7
+        ],
+        [
+          565.5,
+          238.3
+        ],
+        [
+          601.8,
+          468.1
+        ],
+        [
+          429.2,
+          474.9
+        ]
+      ],
+      "label_pos": [
+        483.3,
+        354.9
+      ]
+    },
+    {
+      "id": "borgona",
+      "name": "Borgoña",
+      "faction": "borgona",
+      "adjacent": [
+        "berry",
+        "brabante",
+        "flandes",
+        "languedoc",
+        "provenza",
+        "savoya"
+      ],
+      "terrain": "colinas",
+      "culture": "occidental",
+      "koeppen": "cfb",
+      "polygon": [
+        [
+          601.8,
+          468.1
+        ],
+        [
+          565.5,
+          238.3
+        ],
+        [
+          625.3,
+          209.9
+        ],
+        [
+          836.4,
+          273.8
+        ],
+        [
+          675.2,
+          467.2
+        ],
+        [
+          620.0,
+          479.6
+        ]
+      ],
+      "label_pos": [
+        674.4,
+        330.8
+      ]
+    },
+    {
+      "id": "savoya",
+      "name": "Savoya",
+      "faction": "borgona",
+      "adjacent": [
+        "borgona",
+        "brabante",
+        "provenza"
+      ],
+      "terrain": "montaña",
+      "culture": "italiana",
+      "koeppen": "dfb",
+      "polygon": [
+        [
+          937.2,
+          239.1
+        ],
+        [
+          965.0,
+          390.0
+        ],
+        [
+          890.0,
+          540.0
+        ],
+        [
+          873.9,
+          569.6
+        ],
+        [
+          675.2,
+          467.2
+        ],
+        [
+          836.4,
+          273.8
+        ]
+      ],
+      "label_pos": [
+        844.5,
+        407.8
+      ]
+    },
+    {
+      "id": "aquitania",
+      "name": "Aquitania",
+      "faction": "inglaterra",
+      "adjacent": [
+        "berry",
+        "bretana",
+        "gascuna",
+        "languedoc",
+        "normandia"
+      ],
+      "terrain": "valle",
+      "culture": "occidental",
+      "koeppen": "cfb",
+      "polygon": [
+        [
+          332.5,
+          607.0
+        ],
+        [
+          138.3,
+          451.6
+        ],
+        [
+          277.0,
+          317.5
+        ],
+        [
+          344.4,
+          317.5
+        ],
+        [
+          429.2,
+          474.9
+        ]
+      ],
+      "label_pos": [
+        297.3,
+        451.6
+      ]
+    },
+    {
+      "id": "gascuna",
+      "name": "Gascuña",
+      "faction": "inglaterra",
+      "adjacent": [
+        "aquitania",
+        "bretana",
+        "languedoc"
+      ],
+      "terrain": "llanura",
+      "culture": "occidental",
+      "koeppen": "cfb",
+      "polygon": [
+        [
+          332.5,
+          703.8
+        ],
+        [
+          305.0,
+          700.0
+        ],
+        [
+          125.0,
+          650.0
+        ],
+        [
+          70.0,
+          460.0
+        ],
+        [
+          70.3,
+          457.3
+        ],
+        [
+          138.3,
+          451.6
+        ],
+        [
+          332.5,
+          607.0
+        ]
+      ],
+      "label_pos": [
+        200.5,
+        584.1
+      ]
+    },
+    {
+      "id": "languedoc",
+      "name": "Languedoc",
+      "faction": "francia",
+      "adjacent": [
+        "aquitania",
+        "berry",
+        "borgona",
+        "gascuna",
+        "provenza"
+      ],
+      "terrain": "costa",
+      "culture": "occidental",
+      "koeppen": "csa",
+      "polygon": [
+        [
+          614.9,
+          728.1
+        ],
+        [
+          560.0,
+          735.0
+        ],
+        [
+          332.5,
+          703.8
+        ],
+        [
+          332.5,
+          607.0
+        ],
+        [
+          429.2,
+          474.9
+        ],
+        [
+          601.8,
+          468.1
+        ],
+        [
+          620.0,
+          479.6
+        ]
+      ],
+      "label_pos": [
+        489.8,
+        604.8
+      ]
+    },
+    {
+      "id": "provenza",
+      "name": "Provenza",
+      "faction": "francia",
+      "adjacent": [
+        "borgona",
+        "languedoc",
+        "savoya"
+      ],
+      "terrain": "colinas",
+      "culture": "italiana",
+      "koeppen": "csa",
+      "polygon": [
+        [
+          873.9,
+          569.6
+        ],
+        [
+          800.0,
+          705.0
+        ],
+        [
+          614.9,
+          728.1
+        ],
+        [
+          620.0,
+          479.6
+        ],
+        [
+          675.2,
+          467.2
+        ]
+      ],
+      "label_pos": [
+        719.4,
+        603.5
+      ]
+    }
+  ]
+}

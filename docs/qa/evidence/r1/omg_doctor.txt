@@ -1,0 +1,9 @@
+✓ Engine: 0.0.0-beta.6.4 on win32-x64 (Node 24.24.0); its data is in C:\Users\horac\.ohmygame
+✓ Agents: OhMyGame, OpenCode (not installed: Claude Code, Codex, Antigravity CLI; one is enough)
+✓ Playtests: the browser at C:\Users\horac\AppData\Local\ms-playwright\chromium_headless_shell-1260\chrome-headless-shell-win64\chrome-headless-shell.exe
+✓ Plugin godot: 0.1.5; godot at C:\Godot\Godot_v4.7.2-stable_win64_console.exe
+✓ Local network: phones on the same network reach this computer at 192.168.0.23
+✓ Account: not signed in; only sharing and publishing need it (omg account login)
+✓ Updates: no newer version found (checked every 2 hours)
+
+Everything this checks is fine.

@@ -1,0 +1,8 @@
+image:
+  none
+video:
+  none
+3d:
+  none
+audio:
+  none

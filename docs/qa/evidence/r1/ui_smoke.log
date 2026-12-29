@@ -1,0 +1,239 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[UI_SMOKE] UI_SMOKE start; viewport=(1920.0, 1080.0) screen=main_menu
+  PASS: pantalla inicial main_menu
+  PASS: HUD oculto fuera de partida
+  PASS: main_menu: cero botones habilitados sin conexión (4 habilitados)
+[UI_SMOKE] press HelpButton
+  PASS: ayuda abierta para main_menu
+  PASS: contexto de ayuda = main_menu
+  PASS: título de ayuda main_menu
+  PASS: texto de ayuda main_menu
+[UI_SMOKE] press HelpCloseButton
+  PASS: ayuda del menú se cierra
+[UI_SMOKE] press LoadGameButton
+  PASS: pantalla actual = save_load (fue save_load)
+  PASS: Cargar desde menú no activa HUD
+  PASS: slot vacío deshabilitado en Cargar
+  PASS: save_load_vacio: cero botones habilitados sin conexión (2 habilitados)
+[UI_SMOKE] press CancelButton
+  PASS: pantalla actual = main_menu (fue main_menu)
+[UI_SMOKE] press NewGameButton
+  PASS: pantalla actual = new_game (fue new_game)
+  PASS: new_game: cero botones habilitados sin conexión (3 habilitados)
+  PASS: semilla inicial 1337
+  PASS: data/context_help.json ≥8 claves mínimas
+[UI_SMOKE] press StartGameButton
+  PASS: pantalla actual = map (fue map)
+  PASS: partida iniciada activa HUD
+  PASS: nueva partida en Primavera 1337
+  PASS: tesoro inicial 8000 y prestigio 80
+  PASS: HUD exacto: Primavera 1337 — Tesoro: 8000 oro — PG: 38/38
+  PASS: HUD: cero botones habilitados sin conexión (8 habilitados)
+  PASS: map: cero botones habilitados sin conexión (1 habilitados)
+  CAPTURE: r1_season_1_primavera_1337.png (1920x1080)
+[UI_SMOKE] captured spring map
+[UI_SMOKE] press HelpButton
+  PASS: ayuda abierta para world_map
+  PASS: contexto de ayuda = world_map
+  PASS: título de ayuda world_map
+  PASS: texto de ayuda world_map
+  PASS: ayuda de mapa abierta en contexto world_map
+  CAPTURE: r1_ayuda_mapa.png (1920x1080)
+[UI_SMOKE] press HelpCloseButton
+  PASS: ayuda de mapa se cierra
+  PASS: Consejero visible por defecto en el mapa
+[UI_SMOKE] press HudAdvisorButton
+  PASS: HUD toggle desactiva Consejero en UI y State
+  PASS: panel de Consejero se oculta al desactivarlo
+  CAPTURE: r1_consejero_desactivado.png (1920x1080)
+[UI_SMOKE] press HudAdvisorButton
+  PASS: HUD toggle reactiva Consejero en UI y State
+  PASS: panel de Consejero reaparece
+  PASS: MapView presente en la pantalla de mapa
+  PASS: clic en mapa selecciona Aquitania
+  PASS: ficha muestra la facción de la región clicada
+  PASS: tesoro oculto en región no propia
+  PASS: clic en mapa selecciona Berry
+  PASS: panel lateral muestra el nombre Berry
+  PASS: panel lateral muestra Francia
+  PASS: tesoro propio 8000 oro visible en ficha
+  CAPTURE: r1_mapa_region_seleccionada.png (1920x1080)
+[UI_SMOKE] press HudCouncilButton
+  PASS: pantalla actual = council (fue council)
+  PASS: council_inicial: cero botones habilitados sin conexión (6 habilitados)
+[UI_SMOKE] press HelpButton
+  PASS: ayuda abierta para council
+  PASS: contexto de ayuda = council
+  PASS: título de ayuda council
+  PASS: texto de ayuda council
+[UI_SMOKE] press HelpCloseButton
+  PASS: pantalla actual = council (fue council)
+  PASS: pestaña Familia activa
+  PASS: título del ministerio Familia
+  PASS: Familia lista acciones futuras
+  PASS: acciones de Familia deshabilitadas, con fase R4 visible
+  PASS: council_family: cero botones habilitados sin conexión (6 habilitados)
+[UI_SMOKE] press MinistryHelpButton
+  PASS: ayuda abierta para family
+  PASS: contexto de ayuda = family
+  PASS: título de ayuda family
+  PASS: texto de ayuda family
+[UI_SMOKE] press HelpCloseButton
+  CAPTURE: r1_consejo_familia.png (1920x1080)
+[UI_SMOKE] captured council Familia (3 acciones futuras)
+[UI_SMOKE] press MinistryTab_military
+  PASS: pantalla actual = council (fue council)
+  PASS: pestaña Militar activa
+  PASS: título del ministerio Militar
+  PASS: Militar lista acciones futuras
+  PASS: acciones de Militar deshabilitadas, con fase R3 visible
+  PASS: council_military: cero botones habilitados sin conexión (6 habilitados)
+[UI_SMOKE] press MinistryHelpButton
+  PASS: ayuda abierta para military
+  PASS: contexto de ayuda = military
+  PASS: título de ayuda military
+  PASS: texto de ayuda military
+[UI_SMOKE] press HelpCloseButton
+  CAPTURE: r1_consejo_militar.png (1920x1080)
+[UI_SMOKE] captured council Militar (5 acciones futuras)
+[UI_SMOKE] press MinistryTab_economy
+  PASS: pantalla actual = council (fue council)
+  PASS: pestaña Economía activa
+  PASS: título del ministerio Economía
+  PASS: Economía lista acciones futuras
+  PASS: acciones de Economía deshabilitadas, con fase R2 visible
+  PASS: council_economy: cero botones habilitados sin conexión (6 habilitados)
+[UI_SMOKE] press MinistryHelpButton
+  PASS: ayuda abierta para economy
+  PASS: contexto de ayuda = economy
+  PASS: título de ayuda economy
+  PASS: texto de ayuda economy
+[UI_SMOKE] press HelpCloseButton
+  CAPTURE: r1_consejo_economia.png (1920x1080)
+[UI_SMOKE] captured council Economía (4 acciones futuras)
+[UI_SMOKE] press MinistryTab_diplomacy
+  PASS: pantalla actual = council (fue council)
+  PASS: pestaña Diplomacia activa
+  PASS: título del ministerio Diplomacia
+  PASS: Diplomacia lista acciones futuras
+  PASS: acciones de Diplomacia deshabilitadas, con fase R4 visible
+  PASS: council_diplomacy: cero botones habilitados sin conexión (6 habilitados)
+[UI_SMOKE] press MinistryHelpButton
+  PASS: ayuda abierta para diplomacy
+  PASS: contexto de ayuda = diplomacy
+  PASS: título de ayuda diplomacy
+  PASS: texto de ayuda diplomacy
+[UI_SMOKE] press HelpCloseButton
+  CAPTURE: r1_consejo_diplomacia.png (1920x1080)
+[UI_SMOKE] captured council Diplomacia (4 acciones futuras)
+[UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+  PASS: título exacto ¿Confirmas tus órdenes?
+  PASS: registro del trimestre muestra estado sin órdenes
+  CAPTURE: r1_confirmar_ordenes.png (1920x1080)
+[UI_SMOKE] press CorrectButton
+  PASS: pantalla actual = council (fue council)
+  PASS: Corregir no avanza el trimestre
+[UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+[UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: Confirmar avanza a Verano 1337
+  PASS: boletín muestra categoría Ingresos y gastos
+  PASS: boletín muestra categoría Apoyo
+  PASS: boletín muestra categoría Acciones
+  PASS: boletín muestra categoría Corte
+  PASS: boletín muestra categoría Eventos
+  PASS: HUD exacto: Verano 1337 — Tesoro: 8000 oro — PG: 38/38
+  CAPTURE: r1_boletin_trimestral.png (1920x1080)
+  PASS: bulletin_q1: cero botones habilitados sin conexión (2 habilitados)
+[UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: HUD exacto: Verano 1337 — Tesoro: 8000 oro — PG: 38/38
+  CAPTURE: r1_season_2_verano_1337.png (1920x1080)
+[UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+[UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+[UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: Otoño 1337 alcanzado
+  PASS: HUD exacto: Otoño 1337 — Tesoro: 8000 oro — PG: 38/38
+  CAPTURE: r1_season_3_otono_1337.png (1920x1080)
+[UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+[UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+[UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: Invierno 1337 alcanzado
+  PASS: HUD exacto: Invierno 1337 — Tesoro: 8000 oro — PG: 38/38
+  CAPTURE: r1_season_4_invierno_1337.png (1920x1080)
+[UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+[UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: Invierno cierra 1337 y abre 1338
+  PASS: crónica anual añadida al estado
+  PASS: boletín anual ofrece Ver crónica del año 1337
+  CAPTURE: r1_boletin_anual.png (1920x1080)
+  PASS: bulletin_q4: cero botones habilitados sin conexión (2 habilitados)
+[UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = chronicle (fue chronicle)
+  PASS: pantalla de cierre titulada Crónica del año 1337
+  PASS: entrada persistida Crónica del año 1337 visible
+[UI_SMOKE] press HelpButton
+  PASS: ayuda abierta para year_end
+  PASS: contexto de ayuda = year_end
+  PASS: título de ayuda year_end
+  PASS: texto de ayuda year_end
+[UI_SMOKE] press HelpCloseButton
+  PASS: chronicle_year_end: cero botones habilitados sin conexión (2 habilitados)
+  CAPTURE: r1_cronica_1337.png (1920x1080)
+[UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: año 2 · Primavera 1338 en mapa
+  PASS: HUD exacto: Primavera 1338 — Tesoro: 8000 oro — PG: 38/38
+  CAPTURE: r1_mapa_ano_2_primavera_1338.png (1920x1080)
+[UI_SMOKE] press HudSaveButton
+  PASS: pantalla actual = save_load (fue save_load)
+  PASS: pantalla de guardado abierta
+  PASS: botón Guardar disponible en slot_1
+  PASS: feedback tras guardar slot_1
+  PASS: botón Guardar disponible en slot_2
+  PASS: feedback tras guardar slot_2
+  PASS: botón Guardar disponible en slot_3
+  PASS: feedback tras guardar slot_3
+  PASS: ranura 3 muestra metadatos tras guardar
+  PASS: 3 ranuras manuales + autosave listados
+  PASS: save_load_save: cero botones habilitados sin conexión (5 habilitados)
+  CAPTURE: r1_guardar_partida.png (1920x1080)
+[UI_SMOKE] press HudLoadButton
+  PASS: pantalla actual = save_load (fue save_load)
+  PASS: las 4 ranuras tienen botón Cargar habilitado
+  PASS: save_load_load: cero botones habilitados sin conexión (6 habilitados)
+  CAPTURE: r1_cargar_partida.png (1920x1080)
+  PASS: botón Cargar de Ranura 2 habilitado
+  PASS: pantalla actual = map (fue map)
+  PASS: Cargar Ranura 2 restaura año 1338 y trimestre 1
+  PASS: Cargar Ranura 2 restaura tesoro 8000
+  PASS: HUD exacto: Primavera 1338 — Tesoro: 8000 oro — PG: 38/38
+[UI_SMOKE] press HudChronicleButton
+  PASS: pantalla actual = chronicle (fue chronicle)
+  PASS: crónica 1337 persiste tras cargar desde UI
+  PASS: chronicle_tab: cero botones habilitados sin conexión (2 habilitados)
+[UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+[UI_SMOKE] press HudLoadButton
+  PASS: pantalla actual = save_load (fue save_load)
+  PASS: botón Cargar de autosave habilitado
+  PASS: pantalla actual = map (fue map)
+  PASS: Cargar autosave restaura año 1338 y trimestre 1
+  PASS: HUD exacto: Primavera 1338 — Tesoro: 8000 oro — PG: 38/38
+
+=== UI SMOKE SUMMARY ===
+PASS=180 FAIL=0 CAPTURES=18
+GK2F_R1_UI_SMOKE_OK captures=18

@@ -1,0 +1,32 @@
+; Engine configuration file.
+; GK2F — núcleo R1. Sin arte generado: UI con nodos planos y tipografía por defecto.
+config_version=5
+
+[application]
+
+config/name="GK2F — Crónica de los Reinos"
+config/description="Motor de gran estrategia por turnos — Fase R1 (núcleo)"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+State="*res://autoload/game_state.gd"
+Save="*res://autoload/save_manager.gd"
+Engine="*res://autoload/turn_engine.gd"
+UI="*res://autoload/ui_manager.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1920
+window/size/window_height_override=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0627451, 0.0980392, 0.12549, 1)

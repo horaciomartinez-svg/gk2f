@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "bulletin_title": "Boletín de {season_label}",
+  "categories": [
+    {
+      "id": "ingresos_gastos",
+      "title": "Ingresos y gastos",
+      "templates": ["Tesoro estable: ingresos 0 oro, gastos 0 oro; saldo disponible {treasury} oro."]
+    },
+    {
+      "id": "apoyo",
+      "title": "Apoyo",
+      "templates": ["El apoyo de la corte se mantiene estable; prestigio actual: {prestige}."]
+    },
+    {
+      "id": "acciones",
+      "title": "Acciones",
+      "templates": ["Órdenes registradas en {season_label}: {order_count}. {order_summary}"]
+    },
+    {
+      "id": "corte",
+      "title": "Corte",
+      "templates": ["La corte de {faction_name} permanece en calma."]
+    },
+    {
+      "id": "eventos",
+      "title": "Eventos",
+      "templates": ["Sin eventos extraordinarios en {season_label}."]
+    }
+  ],
+  "chronicle_title": "Crónica del año {year}",
+  "chronicle_empty": "Aún no hay crónicas cerradas. La primera se escribirá al finalizar el año.",
+  "annual_line": "{season_label}: Tesoro {treasury} oro; prestigio {prestige}; PG {pg_remaining}/{pg_max}.",
+  "annual_summary": "Año {year} cerrado con tesoro {treasury} oro y prestigio {prestige}.",
+  "year_ended_notice": "El año {year} ha quedado registrado en la crónica."
+}

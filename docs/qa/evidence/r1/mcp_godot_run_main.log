@@ -1,0 +1,10 @@
+DSH MCP smoke — escena principal del producto
+Herramienta: mcp__ohmygame__godot_run (servidor MCP ohmygame, OMG 0.0.0-beta.6.4)
+Proyecto/cwd: C:\Proyectos\gk2f
+Argumentos: {"frames":30}
+Comprobado: 2026-12-28 22:20 (America/Mexico_City), re-ejecutado tras las correcciones AG-4
+
+Resultado devuelto por la herramienta:
+Ran 30 frames with no errors (exit 0).
+Output:
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org

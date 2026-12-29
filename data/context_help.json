@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "contexts": {
+    "main_menu": {
+      "title": "Menú principal",
+      "text": "Desde aquí puedes iniciar una nueva partida, cargar una partida guardada o salir. GK2F se juega por trimestres: cada estación ofrece un turno para ordenar, confirmar y resolver.",
+      "advisor": "Bienvenido a GK2F. Pulsa «Nueva partida» para comenzar en la primavera de 1337 al frente de Francia."
+    },
+    "new_game": {
+      "title": "Nueva partida",
+      "text": "La semilla fija el generador pseudoaleatorio de la partida para que puedas reproducirla. En dificultad principiante el Consejero se activa por defecto.",
+      "advisor": "Revisa la semilla y pulsa «Comenzar partida». Empezarás con 8000 oro de tesoro y 80 de prestigio."
+    },
+    "world_map": {
+      "title": "Mapa mundial",
+      "text": "Haz clic en una región para consultar su nombre, facción, terreno y adyacencias en el panel lateral. El tesoro solo se muestra cuando la región es propia. El HUD superior indica estación, año, tesoro y PG.",
+      "advisor": "Selecciona una región del mapa para inspeccionarla. Cuando quieras avanzar, pulsa «Terminar turno» para revisar y confirmar tus órdenes."
+    },
+    "council": {
+      "title": "Consejo de la Corona",
+      "text": "El Consejo se organiza en cuatro ministerios: Familia, Militar, Economía y Diplomacia. Cada ministerio muestra sus acciones futuras; las marcadas R2, R3 o R4 están deshabilitadas porque aún no se implementan en R1.",
+      "advisor": "Elige un ministerio para revisar sus asuntos. En R1 las acciones de gobierno están deshabilitadas a propósito; puedes volver al mapa o terminar el turno cuando lo desees."
+    },
+    "family": {
+      "title": "Familia",
+      "text": "Este ministerio reunirá la dinastía, el matrimonio, la educación de los menores y la herencia. Su lógica jugable pertenece a R4 y aquí solo se muestran sus acciones deshabilitadas.",
+      "advisor": "Asuntos de familia llegarán en R4. Ahora puedes leer el plan de acciones sin ejecutar ninguna orden."
+    },
+    "military": {
+      "title": "Militar",
+      "text": "El ministerio Militar abarcará reclutamiento, entrenamiento, movimiento, campañas y comandantes. R1 no permite operaciones militares; las acciones visibles se habilitarán en R3.",
+      "advisor": "La guerra y los ejércitos se implementarán en R3. Ninguna acción militar puede ejecutarse en este momento."
+    },
+    "economy": {
+      "title": "Economía",
+      "text": "Economía incluirá mercado, oficios, expediciones comerciales y construcción. Estas acciones requieren los sistemas de R2 y permanecen deshabilitadas en R1.",
+      "advisor": "El mercado y el comercio llegarán en R2. De momento el tesoro solo se informa en el HUD y no cambia en el boletín."
+    },
+    "diplomacy": {
+      "title": "Diplomacia",
+      "text": "Diplomacia tratará alianzas por años, tributos, vasallaje y sobornos. Su lógica se desarrollará en R4; por eso las acciones aparecen deshabilitadas con esa etiqueta.",
+      "advisor": "Las relaciones exteriores se activarán en R4. Puedes consultar la lista de acciones previstas, pero aún no emitir ninguna."
+    },
+    "confirm": {
+      "title": "Confirmación de órdenes",
+      "text": "Antes de resolver el trimestre se muestra el registro de órdenes emitidas. «Corregir» vuelve a la pantalla anterior sin avanzar el tiempo; «Confirmar» resuelve el turno, muestra el boletín y avanza la estación.",
+      "advisor": "Revisa el registro del trimestre. Si no has emitido órdenes, la crónica indicará que el trimestre transcurrió sin órdenes."
+    },
+    "bulletin": {
+      "title": "Boletín trimestral",
+      "text": "El boletín resume la resolución del trimestre en cinco categorías: ingresos y gastos, apoyo, acciones, corte y eventos. Sus textos provienen de plantillas de datos; al cerrar el cuarto trimestre se registra la crónica del año.",
+      "advisor": "Lee el resumen del trimestre. Pulsa «Continuar» para volver al mapa de la nueva estación o, si terminó el año, abre la crónica anual."
+    },
+    "year_end": {
+      "title": "Cierre del año",
+      "text": "Al terminar el último trimestre del año se elabora la «Crónica del año». El histórico queda persistido en la partida y puede consultarse desde la pestaña Crónica.",
+      "advisor": "El año ha quedado cerrado y registrado. Continuar te llevará al mapa de la primavera siguiente con el gating limpio."
+    },
+    "chronicle": {
+      "title": "Crónica del reino",
+      "text": "La Crónica conserva un resumen de cada año cerrado, con las notas de sus cuatro estaciones. Si cargas una partida antigua sin crónica, el archivo se muestra vacío hasta que cierres un año nuevo.",
+      "advisor": "Cada año cerrado añade una entrada permanente. Puedes volver al mapa cuando quieras."
+    },
+    "save_load": {
+      "title": "Guardar y cargar",
+      "text": "Hay tres ranuras manuales y una ranura automática. El autosave se escribe después de cada confirmación de turno; al cargar se restauran el estado, la estación, el tesoro, el prestigio, la crónica y el Consejero.",
+      "advisor": "Guarda tu avance en una ranura libre. Las partidas antiguas sin crónica o sin Consejero se cargan con los valores por defecto."
+    }
+  }
+}

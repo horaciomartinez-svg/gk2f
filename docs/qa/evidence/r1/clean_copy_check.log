@@ -1,0 +1,10 @@
+GK2F R1 — Verificacion en copia limpia (sin .git ni .godot), tras correcciones AG-4
+Fecha local: 2026-12-28 22:21:10 -06:00
+Copia: C:\Users\horac\AppData\Local\Temp\gk2f_fresh_add8807a899245259be39aed1e3266e7
+Contenido antes de importar: .godot=False, .git=False
+IMPORT exit=0; .godot=True; class_cache=True
+HARNESS exit=0; error_lines=0; PASS=194 FAIL=0 | R1_HARNESS_OK
+LOOP exit=0; error_lines=0; GK2F_R1_LOOP_SMOKE_OK year=1338 quarter=1 chronicle=1 hud=Primavera 1338 — Tesoro: 8000 oro — PG: 38/38 state_sha256=8966f26eee7cc09f157d27b7d9d3568c70e261c231c58dbaf46522616403d2cd
+Evidencia con .import generados: False
+RESULTADO: PASS
+Copia temporal eliminada.

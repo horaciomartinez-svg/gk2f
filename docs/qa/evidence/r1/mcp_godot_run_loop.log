@@ -1,0 +1,18 @@
+DSH MCP smoke — escena de test del loop (un año simulado por script, sin UI)
+Herramienta: mcp__ohmygame__godot_run (servidor MCP ohmygame, OMG 0.0.0-beta.6.4)
+Proyecto/cwd: C:\Proyectos\gk2f
+Escena: res://tests/loop_smoke.tscn
+Argumentos: {"frames":120,"scene":"res://tests/loop_smoke.tscn"}
+Comprobado: 2026-12-28 22:20 (America/Mexico_City), re-ejecutado tras las correcciones AG-4
+
+Resultado devuelto por la herramienta:
+Ran 120 frames with no errors (exit 0).
+Output:
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOOP_SMOKE initial_hud=Primavera 1337 — Tesoro: 8000 oro — PG: 38/38
+LOOP_SMOKE turn_1 resolved=Primavera 1337 next=Verano 1337 year_ended=false chronicle=0 autosaved=true
+LOOP_SMOKE turn_2 resolved=Verano 1337 next=Otoño 1337 year_ended=false chronicle=0 autosaved=true
+LOOP_SMOKE turn_3 resolved=Otoño 1337 next=Invierno 1337 year_ended=false chronicle=0 autosaved=true
+LOOP_SMOKE turn_4 resolved=Invierno 1337 next=Primavera 1338 year_ended=true chronicle=1 autosaved=true
+GK2F_R1_LOOP_SMOKE_OK year=1338 quarter=1 chronicle=1 hud=Primavera 1338 — Tesoro: 8000 oro — PG: 38/38 state_sha256=8966f26eee7cc09f157d27b7d9d3568c70e261c231c58dbaf46522616403d2cd
