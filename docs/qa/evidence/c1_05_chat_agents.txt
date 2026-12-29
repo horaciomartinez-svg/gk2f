@@ -1,0 +1,5 @@
+pi           OhMyGame  1.9.0  no language model yet: omg account login, or omg provider key <provider> <key>
+claude       Claude Code  not installed: irm https://claude.ai/install.ps1 | iex
+codex        Codex  not installed: npm install -g @openai/codex
+antigravity  Antigravity CLI  not installed: curl -fsSL https://antigravity.google/cli/install.sh | bash
+opencode     OpenCode  1.19.3  (new chats)

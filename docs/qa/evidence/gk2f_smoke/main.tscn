@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://smoke.gd" id="1_smoke"]
+
+[node name="SmokeRoot" type="Node2D"]
+script = ExtResource("1_smoke")
+
+[node name="SmokeLabel" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 616.0
+offset_bottom = 80.0
+text = "GK2F R0 smoke: Node2D + Label"

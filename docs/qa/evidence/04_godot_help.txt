@@ -1,0 +1,8 @@
+Commands under `omg godot`:
+  godot export     Export the web build the preview, omg play and omg share publish use
+  godot open       Open the project in the Godot editor
+  godot run        Run the game headless for some frames and report Godot's errors
+  godot status     Say which Godot this plugin uses and whether it can make the web build
+  godot templates  Download the web export templates for this Godot (about 18 MB)
+
+Run `omg godot <command> --help` for details.

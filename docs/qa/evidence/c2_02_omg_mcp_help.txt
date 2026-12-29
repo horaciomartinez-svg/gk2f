@@ -1,0 +1,3 @@
+Usage: omg mcp [--all]
+
+Serves the commands agents use as MCP tools over stdio (--all serves every command).

@@ -1,0 +1,12 @@
+Install godot 0.1.5 from the plugin index (ohmygame/godot, checked and signed): Make Godot 4 games: a 2D template, headless runs that report errors, and the web export the preview plays
+Keys: none
+Runs: godot (Godot 4.3 or later, from godotengine.org), in the project's folder
+Its code runs on this computer, uses the internet and can read only its own folder and the project it runs in. Install plugins you trust.
+Templates: godot/2d (omg new <folder> --template <name>)
+omg.exe : next: run the same command with --yes to do it
+En línea: 2 Carácter: 1
++ & $omg plugin add godot *> $log
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (next: run the s... --yes to do it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

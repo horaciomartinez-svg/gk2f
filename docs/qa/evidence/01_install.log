@@ -1,0 +1,53 @@
+**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261228205255
+Nombre de usuario: SDFI2\horac
+Usuario RunAs: SDFI2\horac
+Nombre de la configuración: 
+Máquina: SDFI2 (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoLogo -NoProfile -NonInteractive -Command [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [System.Text.UTF8Encoding]::new($false); $ErrorActionPreference='Stop'
+$logDir='C:\Proyectos\TSB_omg_r0_evidence'
+New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+$transcript="$logDir\01_install.log"
+Start-Transcript -Path $transcript -Force | Out-Null
+try {
+  Write-Output '=== OMG OFFICIAL INSTALL ==='
+  Write-Output ("Timestamp UTC: " + [DateTime]::UtcNow.ToString('o'))
+  Write-Output ("OS: " + [System.Environment]::OSVersion.VersionString + " | Arch: " + [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)
+  Write-Output '=== Installing ==='
+  irm https://github.com/WhiteTowerAI/ohmygame/releases/latest/download/install.ps1 | iex
+  Write-Output ("=== Install block exit success: $? ===")
+} catch {
+  Write-Output ("INSTALL ERROR: " + $_.Exception.Message)
+  Write-Output $_.ScriptStackTrace
+  $global:LASTEXITCODE = 1
+} finally {
+  Stop-Transcript | Out-Null
+}
+Get-Content $transcript -Tail 80
+if($LASTEXITCODE -ne 0){ exit $LASTEXITCODE }
+Id. de proceso: 33464
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+=== OMG OFFICIAL INSTALL ===
+Timestamp UTC: 2026-12-29T02:52:55.0733455Z
+OS: Microsoft Windows NT 10.0.26300.0 | Arch: X64
+=== Installing ===
+Downloading omg-win32-x64...
+
+Added C:\Users\horac\AppData\Local\omg\bin to your PATH; open a new terminal to use it.
+The desktop app is in the Start menu as OhMyGame.
+Installed omg 0.0.0-beta.6.4 (protocol 1) in C:\Users\horac\AppData\Local\omg.
+Next: omg open
+=== Install block exit success: True ===
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261228205340
+**********************

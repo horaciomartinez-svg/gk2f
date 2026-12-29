@@ -1,0 +1,11 @@
+{
+    "id":  "kLVyWk5QQRU",
+    "name":  "ohmygame",
+    "type":  "stdio",
+    "command":  "C:\\Users\\horac\\AppData\\Local\\omg\\bin\\omg.exe",
+    "args":  [
+                 "mcp"
+             ],
+    "cwd":  "C:\\Proyectos",
+    "timeout":  180000
+}

@@ -1,0 +1,44 @@
+DSH MCP — resultados de la prueba de humo (copiados de las respuestas de las herramientas en la sesión)
+Cliente: DeepSeek Harness 0.4.0-rc.1, servidor MCP registrado: ohmygame (stdio, omg.exe mcp)
+
+1) mcp__ohmygame__status (con cwd C:\Proyectos\gk2f_smoke durante la prueba):
+Engine 0.0.0-beta.6.4 · pid 27020 · up 7m
+Jobs running: 0
+Home: C:\Users\horac\.ohmygame
+Folder: C:\Proyectos\gk2f_smoke
+
+2) mcp__ohmygame__new
+Argumentos: {"folder":"gk2f_smoke","kind":"general","autoName":false}
+Respuesta:
+Made gk2f_smoke, a game whose engine isn't chosen yet: .gitignore, AGENTS.md, ohmygame.json.
+
+3) mcp__ohmygame__project_list
+Respuesta:
+gk2f_smoke  C:\Proyectos\gk2f_smoke  just now
+
+4) mcp__ohmygame__project_files
+Respuesta:
+.gitignore  134 B
+AGENTS.md  297 B
+main.tscn  337 B
+ohmygame.json  3 B
+project.godot  274 B
+smoke.gd  336 B
+
+5) mcp__ohmygame__godot_run
+Argumentos: {"frames":30}
+Respuesta:
+Ran 30 frames with no errors (exit 0).
+Output:
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+GK2F_R0_SMOKE_OK root=Node2D label=Label text=GK2F R0 smoke: Node2D + Label
+
+6) mcp__ohmygame__status tras restaurar el cwd global a C:\Proyectos:
+Engine 0.0.0-beta.6.4 · pid 27020 · up 10m
+Jobs running: 0
+Home: C:\Users\horac\.ohmygame
+Folder: C:\Proyectos
+
+Nota: la transcripción anterior es una copia legible de salidas ya devueltas por las herramientas MCP;
+la respuesta JSON-RPC cruda del mismo godot_run se conserva en mcp_godot_run_response.json.
