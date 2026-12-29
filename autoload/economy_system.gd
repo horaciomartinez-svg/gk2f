@@ -1073,7 +1073,7 @@ func reset_quarter_ledger() -> void:
 	state.economy["quarter_ledger"] = {
 		"production_gold": 0, "market_buy_gold": 0, "market_sell_gold": 0,
 		"expedition_capital": 0, "expedition_income": 0,
-		"construction_gold": 0, "upkeep_gold": 0, "event_gold": 0,
+		"construction_gold": 0, "upkeep_gold": 0, "event_gold": 0, "military_gold": 0,
 	}
 	state.economy["last_events"] = []
 	state.economy["last_production"] = {}
@@ -1132,7 +1132,10 @@ func build_bulletin_categories(vars: Dictionary, summary: Dictionary) -> Array:
 	var event_gold: int = int(ledger.get("event_gold", 0))
 	if event_gold != 0:
 		income_lines.append(text("bulletin.lines.events_gold", {"sign": "+" if event_gold >= 0 else "-", "amount": absi(event_gold)}))
-	var net: int = int(ledger.get("production_gold", 0)) + int(ledger.get("market_sell_gold", 0)) - int(ledger.get("market_buy_gold", 0)) + int(ledger.get("expedition_income", 0)) - int(ledger.get("expedition_capital", 0)) - int(ledger.get("construction_gold", 0)) - int(ledger.get("upkeep_gold", 0)) + int(ledger.get("event_gold", 0))
+	var military_gold: int = int(ledger.get("military_gold", 0))
+	if military_gold != 0:
+		income_lines.append(text("bulletin.lines.military_gold", {"sign": "+" if military_gold >= 0 else "-", "amount": absi(military_gold)}))
+	var net: int = int(ledger.get("production_gold", 0)) + int(ledger.get("market_sell_gold", 0)) - int(ledger.get("market_buy_gold", 0)) + int(ledger.get("expedition_income", 0)) - int(ledger.get("expedition_capital", 0)) - int(ledger.get("construction_gold", 0)) - int(ledger.get("upkeep_gold", 0)) + int(ledger.get("event_gold", 0)) + military_gold
 	income_lines.append(text("bulletin.lines.result", {"sign": "+" if net >= 0 else "-", "net": absi(net), "treasury": int(vars.get("treasury", 0))}))
 	var events_out: Array = []
 	for ev in summary.get("events", []):

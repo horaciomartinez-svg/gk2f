@@ -1,0 +1,772 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/horaciomartinez-svg/gk2f/blob/main/content/tsb/schema/military.schema.json",
+  "title": "TSB-2 R3 military rules (movement, maintenance, war, siege, N1/N2/N3, AI)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "campaign_id",
+    "maintenance_months",
+    "recruitment",
+    "army",
+    "move",
+    "attack",
+    "war",
+    "occupation",
+    "maintenance",
+    "power",
+    "morale",
+    "battle",
+    "tactical_grid",
+    "tactical_tiles",
+    "ai",
+    "commanders"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "campaign_id": {
+      "const": "dos_coronas_1337"
+    },
+    "maintenance_months": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "recruitment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pg_cost",
+        "max_per_order",
+        "max_garrison_per_region",
+        "max_units_per_army",
+        "max_armies_per_faction",
+        "order_prefix",
+        "requires_own_region"
+      ],
+      "properties": {
+        "pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "max_per_order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "max_garrison_per_region": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "max_units_per_army": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "max_armies_per_faction": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "order_prefix": {
+          "type": "string",
+          "minLength": 3
+        },
+        "requires_own_region": {
+          "type": "boolean"
+        },
+        "requires_city": {
+          "type": "boolean"
+        }
+      }
+    },
+    "army": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "form_pg_cost",
+        "disband_pg_cost",
+        "form_order_prefix",
+        "disband_order_prefix",
+        "base_morale"
+      ],
+      "properties": {
+        "form_pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "disband_pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "form_order_prefix": {
+          "type": "string",
+          "minLength": 3
+        },
+        "disband_order_prefix": {
+          "type": "string",
+          "minLength": 3
+        },
+        "base_morale": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "min_morale": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max_morale": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "move": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pg_cost",
+        "gold_per_region",
+        "order_prefix",
+        "requires_adjacent",
+        "allow_foreign_at_war"
+      ],
+      "properties": {
+        "pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "gold_per_region": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "order_prefix": {
+          "type": "string",
+          "minLength": 3
+        },
+        "requires_adjacent": {
+          "type": "boolean"
+        },
+        "allow_foreign_at_war": {
+          "type": "boolean"
+        }
+      }
+    },
+    "attack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pg_cost",
+        "order_id",
+        "auto_declare_war"
+      ],
+      "properties": {
+        "pg_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "order_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "auto_declare_war": {
+          "type": "boolean"
+        },
+        "max_armies_per_attack": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    },
+    "war": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declare_prestige_cost",
+        "declare_gold_cost",
+        "conquest_prestige_gain",
+        "defeat_prestige_loss",
+        "loot_factor"
+      ],
+      "properties": {
+        "permanent_in_r3": {
+          "type": "boolean"
+        },
+        "declare_prestige_cost": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "declare_gold_cost": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "conquest_prestige_gain": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defeat_prestige_loss": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "loot_factor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "occupation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prestige_gain",
+        "prestige_loss",
+        "loot_factor",
+        "produce_for_occupier",
+        "annexation"
+      ],
+      "properties": {
+        "prestige_gain": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "prestige_loss": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "loot_factor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "produce_for_occupier": {
+          "type": "boolean"
+        },
+        "annexation": {
+          "type": "boolean"
+        }
+      }
+    },
+    "maintenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "months",
+        "cost_formula",
+        "gold_per_army_per_quarter",
+        "gold_per_unit_per_quarter"
+      ],
+      "properties": {
+        "months": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "cost_formula": {
+          "type": "string",
+          "minLength": 5
+        },
+        "gold_per_army_per_quarter": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gold_per_unit_per_quarter": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pg_per_army_per_quarter": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "power": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command_base",
+        "command_factor_per_point",
+        "command_factor_min",
+        "command_factor_max",
+        "morale_base",
+        "morale_scale",
+        "favorable_terrain_bonus",
+        "terrain_defense",
+        "formula"
+      ],
+      "properties": {
+        "command_base": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "command_factor_per_point": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "command_factor_min": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2
+        },
+        "command_factor_max": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2
+        },
+        "morale_base": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "morale_scale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "favorable_terrain_bonus": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "terrain_defense": {
+          "type": "object"
+        },
+        "formula": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "morale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "break_threshold",
+        "loss_drop",
+        "min",
+        "max"
+      ],
+      "properties": {
+        "break_threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "loss_drop": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "battle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selector",
+        "n1",
+        "n2",
+        "n3"
+      ],
+      "properties": {
+        "selector": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "siege_terrain",
+            "tactical_with_defender_army"
+          ],
+          "properties": {
+            "siege_terrain": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tactical_with_defender_army": {
+              "type": "boolean"
+            }
+          }
+        },
+        "n1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "rounds",
+            "loss_coefficient",
+            "max_loss_fraction",
+            "roll_min",
+            "roll_max",
+            "rng"
+          ],
+          "properties": {
+            "id": {
+              "const": "N1"
+            },
+            "rounds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "loss_coefficient": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "max_loss_fraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "roll_min": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 2
+            },
+            "roll_max": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 2
+            },
+            "rng": {
+              "type": "boolean"
+            },
+            "rule": {
+              "type": "string"
+            }
+          }
+        },
+        "n2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "rounds",
+            "wall_defense",
+            "city_defense",
+            "loss_coefficient",
+            "max_loss_fraction",
+            "attrition_attacker",
+            "rng"
+          ],
+          "properties": {
+            "id": {
+              "const": "N2"
+            },
+            "rounds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "wall_defense": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 3
+            },
+            "city_defense": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 3
+            },
+            "loss_coefficient": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "max_loss_fraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "attrition_attacker": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "roll_min": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 2
+            },
+            "roll_max": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 2
+            },
+            "rng": {
+              "type": "boolean"
+            },
+            "rule": {
+              "type": "string"
+            }
+          }
+        },
+        "n3": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "cols",
+            "rows",
+            "tiles",
+            "max_rounds",
+            "damage_base",
+            "damage_hp_scale",
+            "defense_scale",
+            "terrain_defense_scale",
+            "hold_bonus",
+            "roll_min",
+            "roll_max",
+            "retreat_hp_ratio",
+            "rng"
+          ],
+          "properties": {
+            "id": {
+              "const": "N3"
+            },
+            "cols": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "tiles": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 40
+            },
+            "max_rounds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 40
+            },
+            "damage_base": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 20
+            },
+            "damage_hp_scale": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "defense_scale": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "terrain_defense_scale": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "hold_bonus": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "roll_min": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 2
+            },
+            "roll_max": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 2
+            },
+            "retreat_hp_ratio": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "rng": {
+              "type": "boolean"
+            },
+            "rule": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "tactical_grid": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "tactical_tiles": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tile",
+          "file",
+          "move_cost",
+          "defense",
+          "passable"
+        ],
+        "properties": {
+          "tile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "minLength": 3
+          },
+          "move_cost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "defense": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "passable": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reserve_gold",
+        "recruit_gold_min",
+        "recruit_max_per_quarter",
+        "max_armies",
+        "max_units_per_army",
+        "attack_min_turn",
+        "attack_ratio",
+        "defense_ratio",
+        "move_gold_reserve"
+      ],
+      "properties": {
+        "reserve_gold": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recruit_gold_min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recruit_max_per_quarter": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "max_armies": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "max_units_per_army": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "attack_min_turn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attack_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "defense_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "move_gold_reserve": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "postures": {
+      "type": "object"
+    },
+    "commanders": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "command",
+          "portrait"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "command": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "portrait": {
+            "type": "string",
+            "minLength": 3
+          },
+          "portrait_source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tactical_grid_note": {
+      "type": "string"
+    }
+  }
+}

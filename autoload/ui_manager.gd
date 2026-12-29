@@ -13,6 +13,11 @@ const SCREEN_PATHS := {
 	"crafts": "res://ui/screens/crafts_screen.gd",
 	"expedition": "res://ui/screens/expedition_screen.gd",
 	"build": "res://ui/screens/build_screen.gd",
+	"recruit": "res://ui/screens/recruit_screen.gd",
+	"armies": "res://ui/screens/army_screen.gd",
+	"army_move": "res://ui/screens/army_move_screen.gd",
+	"attack": "res://ui/screens/attack_screen.gd",
+	"battle": "res://ui/screens/battle_screen.gd",
 	"confirm": "res://ui/screens/confirm_screen.gd",
 	"bulletin": "res://ui/screens/bulletin_screen.gd",
 	"chronicle": "res://ui/screens/chronicle_screen.gd",
@@ -20,6 +25,7 @@ const SCREEN_PATHS := {
 }
 const CONTENT_TEXT_PATH := "res://content/tsb/text/es.json"
 const ECONOMY_HELP_CONTEXTS := ["economy", "market", "crafts", "expedition", "build"]
+const MILITARY_HELP_CONTEXTS := ["military", "military_recruit", "military_armies", "military_move", "attack", "battle"]
 const ADVISOR_PORTRAIT_PATH := "res://content/tsb/art/advisor_economy.png"
 
 var advisor_enabled: bool = true

@@ -45,6 +45,20 @@ func eco_error(reason: String) -> String:
 	return e.error_text(reason) if e != null else reason
 
 
+func mil() -> MilitarySystem:
+	return get_node_or_null("/root/Military") as MilitarySystem
+
+
+func mil_text(key: String, vars: Dictionary = {}) -> String:
+	var m: MilitarySystem = mil()
+	return m.text(key, vars) if m != null else key
+
+
+func mil_error(reason: String) -> String:
+	var m: MilitarySystem = mil()
+	return m.error_text(reason) if m != null else reason
+
+
 func make_root_margin(top: int = 104, left: int = 36, right: int = 36, bottom: int = 28) -> MarginContainer:
 	var margin: MarginContainer = MarginContainer.new()
 	add_child(margin)

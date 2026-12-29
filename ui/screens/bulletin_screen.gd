@@ -37,15 +37,28 @@ func build() -> void:
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(content)
 
-	var main_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_BORDER, 1, 16, 28))
+	var main_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_BORDER, 1, 16, 22))
 	main_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	main_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(main_panel)
 	var main_box: VBoxContainer = VBoxContainer.new()
-	main_box.add_theme_constant_override("separation", 6)
+	main_box.add_theme_constant_override("separation", 4)
 	main_panel.add_child(main_box)
 	main_box.add_child(UIStyle.make_label("RESOLUCIÓN DEL TRIMESTRE", 13, UIStyle.COLOR_GOLD))
 	_add_economy_icons(main_box)
+	# R3: las categorías (con las líneas militares añadidas) viven en un scroll para
+	# que las 5 categorías y el botón Continuar quepan siempre en 1920×1080.
+	var categories_scroll: ScrollContainer = ScrollContainer.new()
+	categories_scroll.name = "BulletinCategoriesScroll"
+	categories_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	categories_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	categories_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	main_box.add_child(categories_scroll)
+	var categories_box: VBoxContainer = VBoxContainer.new()
+	categories_box.name = "BulletinCategories"
+	categories_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	categories_box.add_theme_constant_override("separation", 4)
+	categories_scroll.add_child(categories_box)
 	var categories_value: Variant = _result.get("categories", [])
 	if typeof(categories_value) == TYPE_ARRAY and not (categories_value as Array).is_empty():
 		var category_index: int = 0
@@ -54,20 +67,20 @@ func build() -> void:
 				continue
 			var category: Dictionary = item
 			if category_index > 0:
-				main_box.add_child(UIStyle.make_rule())
+				categories_box.add_child(UIStyle.make_rule())
 			var heading: HBoxContainer = HBoxContainer.new()
 			heading.add_theme_constant_override("separation", 12)
-			main_box.add_child(heading)
-			var number_label: Label = UIStyle.make_label("%02d" % (category_index + 1), 17, UIStyle.COLOR_GOLD)
+			categories_box.add_child(heading)
+			var number_label: Label = UIStyle.make_label("%02d" % (category_index + 1), 16, UIStyle.COLOR_GOLD)
 			heading.add_child(number_label)
-			heading.add_child(UIStyle.make_label(str(category.get("title", "")), 21, UIStyle.COLOR_GOLD))
+			heading.add_child(UIStyle.make_label(str(category.get("title", "")), 20, UIStyle.COLOR_GOLD))
 			var lines_value: Variant = category.get("lines", [])
 			if typeof(lines_value) == TYPE_ARRAY:
 				for text in (lines_value as Array):
-					main_box.add_child(UIStyle.make_label(str(text), 19, UIStyle.COLOR_TEXT, true))
+					categories_box.add_child(UIStyle.make_label(str(text), 18, UIStyle.COLOR_TEXT, true))
 			category_index += 1
 	else:
-		main_box.add_child(UIStyle.make_label("No hay un boletín disponible para mostrar.", 24, UIStyle.COLOR_MUTED, true))
+		categories_box.add_child(UIStyle.make_label("No hay un boletín disponible para mostrar.", 24, UIStyle.COLOR_MUTED, true))
 
 	var right: VBoxContainer = VBoxContainer.new()
 	right.custom_minimum_size.x = 470

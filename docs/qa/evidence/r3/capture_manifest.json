@@ -1,0 +1,209 @@
+{
+  "captured_by": "tests/ui_smoke_r3.gd (SubViewport 1920x1080 del árbol real de escena y autoloads)",
+  "count": 25,
+  "phase": "R3",
+  "screenshots": [
+    {
+      "bytes": 122017,
+      "description": "Atacar PASO 1: destinos adyacentes a los ejércitos; Sur de Inglaterra (Reino de Inglaterra, N1 campo abierto, sin guerra: se declarará) y origen Normandía",
+      "file": "r3_atacar_paso1_destinos.png",
+      "height": 1080,
+      "sha256": "30268a5058be7950c75b4f4471870f48c712082a6966f5d43f975aefdc2d1e9f",
+      "width": 1920
+    },
+    {
+      "bytes": 151977,
+      "description": "Atacar PASO 2: confirmación de declaración de guerra a Reino de Inglaterra con explicación del Consejero y botones Cancelar / Declarar guerra y continuar",
+      "file": "r3_atacar_paso2_guerra.png",
+      "height": 1080,
+      "sha256": "183754a4d4976ccdd63ff9703e443e042a3e0551293e7acc4eecabef7df5d5f9",
+      "width": 1920
+    },
+    {
+      "bytes": 167075,
+      "description": "Atacar N2 (Aviñón): PASO 3 con army_1 de 3 milicias, estimación 11.18 vs 7.19 (proporción 1.55) y batalla N2 asedio contra el Papado de Aviñón",
+      "file": "r3_atacar_paso3_asedio.png",
+      "height": 1080,
+      "sha256": "b90ffa7368c3cde9ef7607e63ccaf08ae0fcb62938eca056739f4c473784b411",
+      "width": 1920
+    },
+    {
+      "bytes": 164791,
+      "description": "Atacar PASO 3: army_1 seleccionado; estimación poder atacante 8.20 vs defensor 4.30 (proporción 1.91), batalla N1 y 1 defensor inglés",
+      "file": "r3_atacar_paso3_ejercitos.png",
+      "height": 1080,
+      "sha256": "076e74cb2b84bebe02ba4f72d3472d580bf2d8880a767d4406000f42b2c4693d",
+      "width": 1920
+    },
+    {
+      "bytes": 195440,
+      "description": "Atacar PASO 4: resumen final (objetivo, guerra, army_1 y estimación) y ConfirmAttackButton",
+      "file": "r3_atacar_paso4_confirmar.png",
+      "height": 1080,
+      "sha256": "99dc925f7078352feee854ca30007cdcbbdcc8c01932386e5cc2da7033458525",
+      "width": 1920
+    },
+    {
+      "bytes": 209272,
+      "description": "Ayuda contextual «?» de Atacar: flujo guiado PASO 1 destino, PASO 2 guerra, PASO 3 ejércitos, PASO 4 confirmar",
+      "file": "r3_ayuda_ataque.png",
+      "height": 1080,
+      "sha256": "3f7a770d369c045a80d95a352a14a77e12c73758a3cd31c92d1b912a9ff7860c",
+      "width": 1920
+    },
+    {
+      "bytes": 217691,
+      "description": "Ayuda contextual «?» de Batalla: N1 campo abierto, N2 asedio y N3 táctica (malla 4×3, comandos y turno enemigo)",
+      "file": "r3_ayuda_batalla.png",
+      "height": 1080,
+      "sha256": "f4a2ae65eba7e84cb3d10663144c39592c5e7f70cb2dc5008af09c3d9c2221dc",
+      "width": 1920
+    },
+    {
+      "bytes": 194232,
+      "description": "Batalla N1 (Sur de Inglaterra): victoria de Reino de Francia, 3 rondas con potencias/bajas/moral, 56/100 bajas, ocupación, botín +28, prestigio +15/−10 y guerra declarada",
+      "file": "r3_batalla_n1_informe.png",
+      "height": 1080,
+      "sha256": "b410ac056f5696eea01d7db48a434cebed5626d8e0316a22fa599e3415ea28d4",
+      "width": 1920
+    },
+    {
+      "bytes": 207656,
+      "description": "Batalla N2 · Asedio de Aviñón: victoria de Reino de Francia en 3 rondas (murallas ×1.35, ciudad ×1.20, desgaste 3%), bajas 135/100, ocupación, botín +30 y prestigio",
+      "file": "r3_batalla_n2_asedio.png",
+      "height": 1080,
+      "sha256": "cf192d976a98552fc5c5a15d924c2f8508fbcb55364f3b4f0267ff58eed173fa",
+      "width": 1920
+    },
+    {
+      "bytes": 216993,
+      "description": "Resultado N3 (Sur de Inglaterra): derrota de Reino de Francia en 7 rondas, bajas 200/126, 2 milicias perdidas, sin ocupación ni botín, prestigio −10 y crónica de la batalla",
+      "file": "r3_batalla_n3_resultado.png",
+      "height": 1080,
+      "sha256": "75cc5f5a2132bd7500b25f0e40c0f2a911e394e7e8f318ec11e3520a9bbb2d23",
+      "width": 1920
+    },
+    {
+      "bytes": 2037389,
+      "description": "Batalla N3 táctica (Sur de Inglaterra): tablero 4×3 con 12 tiles TSB, 4 unidades con sprites animados (2 milicias vs milicia + ballesteros), ronda 2/12, unidad 0 seleccionada, comandos y objetivo adyacente en el panel lateral",
+      "file": "r3_batalla_n3_tablero.png",
+      "height": 1080,
+      "sha256": "985b471560053c64533c539301873df0b1fe87dd9f35d03f934956853e45e6a3",
+      "width": 1920
+    },
+    {
+      "bytes": 240543,
+      "description": "Boletín de Primavera 1337 con las 5 categorías: Acciones (batalla de Sur de Inglaterra, N1, victoria y bajas) y Eventos (ocupación y guerra declarada)",
+      "file": "r3_boletin_militar.png",
+      "height": 1080,
+      "sha256": "8e0098768c1d4b8327c5a39ab52fce612c7bd57f8b4ce87a7489a696cf9e3f09",
+      "width": 1920
+    },
+    {
+      "bytes": 350913,
+      "description": "Cargar Ranura 1: se restauran tesoro 7938, prestigio 95, PG 35/39, RNG, army_1 en Sur de Inglaterra, guerra con Inglaterra y ocupación (ficha de región)",
+      "file": "r3_cargar_militar.png",
+      "height": 1080,
+      "sha256": "2c53af051b647ae6a33cc59a887bf1b5bee68091e46c2ebc6f660575960e25fe",
+      "width": 1920
+    },
+    {
+      "bytes": 221659,
+      "description": "Consejo, ministerio Militar: las 4 acciones R3 habilitadas (Reclutar tropas, Ejércitos, Mover ejército, Atacar), Consejero y hoja de ruta con R3 habilitado",
+      "file": "r3_consejo_militar.png",
+      "height": 1080,
+      "sha256": "7f57453f6ed58f23b361fbce596acd240e7f3bacf33e6b1141e10fd4325ab4c7",
+      "width": 1920
+    },
+    {
+      "bytes": 243274,
+      "description": "Muestra R1 (no campaña): Consejo → Militar con las 4 acciones deshabilitadas y el aviso council.military.unavailable",
+      "file": "r3_consejo_militar_muestra_r1.png",
+      "height": 1080,
+      "sha256": "053847df31fdb088248e1dde77c5fde4190a2d9c4224735c14066047c6499085",
+      "width": 1920
+    },
+    {
+      "bytes": 155779,
+      "description": "Crónica del año 1337: archivo anual con la nota militar (1 batalla, 1 guerra, ocupación de Sur de Inglaterra) y las notas trimestrales",
+      "file": "r3_cronica_1337.png",
+      "height": 1080,
+      "sha256": "a70ecd87db7cd4daa7c29876527e1186962ffc5ae8f9e9c486e391a99c56ceb1",
+      "width": 1920
+    },
+    {
+      "bytes": 130297,
+      "description": "Ejércitos del reino: army_1 en Normandía con 2 milicias (100/100, moral 70), 200/200 hombres, poder 8.20, botones Mover y Disolver",
+      "file": "r3_ejercitos.png",
+      "height": 1080,
+      "sha256": "039dd324234cdea2f10bc81c73da8710de37d6d2f61f2a2eb790746dbdef1b8a",
+      "width": 1920
+    },
+    {
+      "bytes": 117378,
+      "description": "Guardar partida: Ranura 1 con estado militar (ejército en Sur de Inglaterra, guerra con Inglaterra, ocupación), SAVE_VERSION 3 y metadatos de la campaña",
+      "file": "r3_guardar_militar.png",
+      "height": 1080,
+      "sha256": "cfb48eb008b81ff696253ff7796674b945218360ef4c3f05e89ba7364348d131",
+      "width": 1920
+    },
+    {
+      "bytes": 320080,
+      "description": "Mapa con batalla N3 en curso: aviso «Batalla en curso: Sur de Inglaterra. Pulsa para continuar.» que devuelve al tablero táctico",
+      "file": "r3_mapa_batalla_en_curso.png",
+      "height": 1080,
+      "sha256": "faeacef4b5ac6f7f3ffe025f1d750ff65f8d25e0a6286a947ed27f6115bb5520",
+      "width": 1920
+    },
+    {
+      "bytes": 322377,
+      "description": "Mapa de la campaña Dos Coronas 1337 (47 regiones) con el retrato TSB del soberano Felipe VI de Valois, su Mando 74 y el HUD inicial",
+      "file": "r3_mapa_campana_1337.png",
+      "height": 1080,
+      "sha256": "3d8fa62401e0c64e25368c5ef54586c55ee5952f34bb0b6bd28dc4f98999ae26",
+      "width": 1920
+    },
+    {
+      "bytes": 350913,
+      "description": "Mapa tras N1: Sur de Inglaterra ocupada por Reino de Francia (ficha de región) y aviso de ejércitos/guarniciones actualizado",
+      "file": "r3_mapa_sur_ocupado.png",
+      "height": 1080,
+      "sha256": "2c53af051b647ae6a33cc59a887bf1b5bee68091e46c2ebc6f660575960e25fe",
+      "width": 1920
+    },
+    {
+      "bytes": 134482,
+      "description": "Mover ejército: army_1 desde Normandía; destinos adyacentes con relación y coste; Bretaña (propia, 30 oro + 1 PG) seleccionada y enemigo en paz bloqueado",
+      "file": "r3_mover_ejercito.png",
+      "height": 1080,
+      "sha256": "43774ba2978722d2abb93937082456425d7cc700a8855b5189102ebf7a7a353e",
+      "width": 1920
+    },
+    {
+      "bytes": 133174,
+      "description": "Mover ejército: army_1 movido a Bretaña (30 oro, 1 PG); feedback de éxito y destinos bloqueados por el gating trimestral",
+      "file": "r3_mover_ejercito_hecho.png",
+      "height": 1080,
+      "sha256": "88c43c95b0bbb55d23e62575ee4e49655faaad9f02c1380fb6bd4f6c01042dc4",
+      "width": 1920
+    },
+    {
+      "bytes": 247380,
+      "description": "Reclutar tropas: Normandía seleccionada, milicia lancera (factor 3 × M 1 × 15 = 45 oro), cantidad 2, coste 90 oro + 1 PG y guarnición 0/6",
+      "file": "r3_reclutar.png",
+      "height": 1080,
+      "sha256": "f814713f4f4297c42e8b7fd815605b610ec89ee9fd4dafa160689f8a2571c39f",
+      "width": 1920
+    },
+    {
+      "bytes": 257885,
+      "description": "Reclutar: orden ejecutada (2 milicias en Normandía, 90 oro, 1 PG); feedback de éxito y guarnición 2/6",
+      "file": "r3_reclutar_orden.png",
+      "height": 1080,
+      "sha256": "d7ae603a82b4341f807ebd97292196594f0091986b007a4ccce5e6b8dbbf16c8",
+      "width": 1920
+    }
+  ],
+  "timestamp_local": "2026-12-29T02:23:47",
+  "timestamp_utc": "2026-12-29T08:23:47Z"
+}

@@ -4,36 +4,216 @@
   "title": "TSB-2 OMG art manifest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "campaign_id", "generated_by", "assets", "rejected"],
+  "required": [
+    "version",
+    "campaign_id",
+    "generated_by",
+    "assets",
+    "rejected"
+  ],
   "properties": {
-    "version": { "const": 1 },
-    "campaign_id": { "const": "dos_coronas_1337" },
-    "generated_by": { "type": "string", "minLength": 1 },
+    "version": {
+      "const": 1
+    },
+    "campaign_id": {
+      "const": "dos_coronas_1337"
+    },
+    "generated_by": {
+      "type": "string",
+      "minLength": 1
+    },
     "assets": {
-      "type": "array", "minItems": 14, "maxItems": 14,
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "kind", "path", "width", "height", "sha256", "prompt", "tool", "model", "created_utc", "author", "originality", "approved", "batch"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "path",
+          "width",
+          "height",
+          "sha256",
+          "prompt",
+          "tool",
+          "model",
+          "created_utc",
+          "author",
+          "originality",
+          "approved",
+          "batch"
+        ],
         "properties": {
-          "id": { "type": "string", "minLength": 1 },
-          "kind": { "enum": ["goods_icon", "market_background", "advisor_portrait"] },
-          "good_id": { "type": "string" },
-          "path": { "type": "string", "pattern": "^(icons/[a-z_]+\\.png|market_bg\\.png|advisor_economy\\.png)$" },
-          "width": { "type": "integer", "minimum": 1 },
-          "height": { "type": "integer", "minimum": 1 },
-          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-          "prompt": { "type": "string", "minLength": 10 },
-          "tool": { "type": "string", "minLength": 1 },
-          "model": { "type": "string", "minLength": 1 },
-          "created_utc": { "type": "string", "minLength": 10 },
-          "author": { "const": "OMG generado" },
-          "originality": { "type": "string", "minLength": 10 },
-          "approved": { "const": true },
-          "batch": { "enum": ["a", "b", "c"] },
-          "approval_note": { "type": "string" }
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "goods_icon",
+              "market_background",
+              "advisor_portrait"
+            ]
+          },
+          "good_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(icons/[a-z_]+\\.png|market_bg\\.png|advisor_economy\\.png)$"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 10
+          },
+          "tool": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "created_utc": {
+            "type": "string",
+            "minLength": 10
+          },
+          "author": {
+            "const": "OMG generado"
+          },
+          "originality": {
+            "type": "string",
+            "minLength": 10
+          },
+          "approved": {
+            "const": true
+          },
+          "batch": {
+            "enum": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          "approval_note": {
+            "type": "string"
+          }
         }
       }
     },
-    "rejected": { "type": "array", "items": { "type": "object", "required": ["id", "prompt", "reason"] } }
+    "rejected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "prompt",
+          "reason"
+        ]
+      }
+    },
+    "transferred": {
+      "type": "array",
+      "minItems": 264,
+      "maxItems": 264,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "path",
+          "source_path",
+          "source_sha256",
+          "sha256",
+          "bytes",
+          "width",
+          "height",
+          "author",
+          "transfer",
+          "batch"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "unit_sprite",
+              "projectile",
+              "battle_tile",
+              "ruler_portrait"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 3
+          },
+          "source_path": {
+            "type": "string",
+            "minLength": 3
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "author": {
+            "const": "TSB original (KIMI)"
+          },
+          "transfer": {
+            "type": "string",
+            "minLength": 5
+          },
+          "batch": {
+            "const": "r3"
+          },
+          "unit_id": {
+            "type": "string"
+          },
+          "tile": {
+            "type": "string"
+          },
+          "faction": {
+            "type": "string"
+          },
+          "ruler": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transferred_summary": {
+      "type": "object"
+    }
   }
 }

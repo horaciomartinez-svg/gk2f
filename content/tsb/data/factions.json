@@ -13,7 +13,8 @@
       "treasury": 7000,
       "prestige": 75,
       "merchants": 3,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "agresiva"
     },
     {
       "id": "bohemia",
@@ -26,7 +27,8 @@
       "treasury": 7000,
       "prestige": 72,
       "merchants": 3,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "equilibrada"
     },
     {
       "id": "byzantium",
@@ -39,7 +41,8 @@
       "treasury": 6000,
       "prestige": 66,
       "merchants": 2,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "defensiva"
     },
     {
       "id": "castile",
@@ -52,7 +55,8 @@
       "treasury": 7500,
       "prestige": 78,
       "merchants": 3,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "agresiva"
     },
     {
       "id": "england",
@@ -65,7 +69,8 @@
       "treasury": 9000,
       "prestige": 85,
       "merchants": 4,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "agresiva"
     },
     {
       "id": "france",
@@ -78,7 +83,8 @@
       "treasury": 8000,
       "prestige": 80,
       "merchants": 4,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "equilibrada"
     },
     {
       "id": "golden_horde",
@@ -91,7 +97,8 @@
       "treasury": 6500,
       "prestige": 65,
       "merchants": 3,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "agresiva"
     },
     {
       "id": "granada",
@@ -104,7 +111,8 @@
       "treasury": 5000,
       "prestige": 60,
       "merchants": 2,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "defensiva"
     },
     {
       "id": "hre",
@@ -117,7 +125,8 @@
       "treasury": 8500,
       "prestige": 88,
       "merchants": 4,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "defensiva"
     },
     {
       "id": "hungary",
@@ -130,7 +139,8 @@
       "treasury": 6500,
       "prestige": 70,
       "merchants": 2,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "equilibrada"
     },
     {
       "id": "mamluks",
@@ -143,7 +153,8 @@
       "treasury": 10000,
       "prestige": 92,
       "merchants": 5,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "equilibrada"
     },
     {
       "id": "papacy",
@@ -156,7 +167,8 @@
       "treasury": 9000,
       "prestige": 90,
       "merchants": 3,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "defensiva"
     },
     {
       "id": "poland",
@@ -169,7 +181,8 @@
       "treasury": 6000,
       "prestige": 68,
       "merchants": 2,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "defensiva"
     },
     {
       "id": "scotland",
@@ -182,7 +195,8 @@
       "treasury": 4500,
       "prestige": 55,
       "merchants": 1,
-      "start_year": 1337
+      "start_year": 1337,
+      "military_posture": "defensiva"
     }
   ]
 }

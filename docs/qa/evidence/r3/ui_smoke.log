@@ -1,0 +1,724 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[R3_UI_SMOKE] R3 UI_SMOKE start; viewport=(1920.0, 1080.0) screen=main_menu
+  PASS: pantalla inicial main_menu
+  PASS: HUD oculto fuera de partida
+  PASS: las 5 pantallas nuevas de R3 existen
+[R3_UI_SMOKE] press NewGameButton
+  PASS: pantalla actual = new_game (fue new_game)
+  PASS: new_game_r3: cero botones habilitados sin conexión (3 habilitados)
+  PASS: semilla inicial 1337
+[R3_UI_SMOKE] press StartGameButton
+  PASS: pantalla actual = map (fue map)
+  PASS: partida iniciada activa HUD
+  PASS: la nueva partida inicia la campaña TSB-2
+  PASS: campaña con 47 regiones
+  PASS: Reino de Francia posee 6 regiones
+  PASS: nueva partida en Primavera 1337
+  PASS: tesoro inicial 8000 y prestigio 80
+  PASS: HUD exacto: Primavera 1337 — Tesoro: 8000 oro — PG: 38/38
+  PASS: HUD: cero botones habilitados sin conexión (8 habilitados)
+  PASS: map: cero botones habilitados sin conexión (1 habilitados)
+  PASS: MapView presente en el mapa de campaña
+  PASS: MapView carga las 47 regiones de campaña
+  PASS: MapView carga las 14 facciones de campaña
+  PASS: mapa: retrato TSB del soberano presente con textura
+  PASS: mapa: retrato del soberano 256×256
+  PASS: mapa: retrato del soberano visible
+  PASS: mapa: el placeholder de iniciales «FV» ya no está en el árbol
+  PASS: mapa: no se usa el placeholder de retrato
+  PASS: mapa: nombre del soberano Felipe VI de Valois
+  PASS: mapa: línea de gobernante con facción y Mando 74
+  PASS: mapa: insignia militar de ejércitos/guarniciones
+  PASS: Military expone el retrato transferido de Francia
+  CAPTURE: r3_mapa_campana_1337.png (1920x1080)
+  PASS: clic real en el mapa selecciona Londres (Inglaterra)
+  PASS: ficha muestra la facción ajena (Reino de Inglaterra)
+  PASS: clic real en el mapa selecciona Borgoña (Francia)
+  PASS: ficha muestra Reino de Francia como dueña
+  PASS: tesoro propio 8000 oro visible en la ficha
+  PASS: Consejero visible por defecto en el mapa
+[R3_UI_SMOKE] press HudAdvisorButton
+  PASS: HUD toggle desactiva Consejero en UI y State
+[R3_UI_SMOKE] press HudAdvisorButton
+  PASS: HUD toggle reactiva Consejero
+[R3_UI_SMOKE] press HudCouncilButton
+  PASS: pantalla actual = council (fue council)
+  PASS: el Consejo abre en Familia
+  PASS: council_familia_r3: cero botones habilitados sin conexión (6 habilitados)
+  PASS: Familia lista al menos 3 acciones
+  PASS: Familia sigue deshabilitada y etiquetada R4
+[R3_UI_SMOKE] press MinistryTab_military
+  PASS: pestaña Militar activa
+  PASS: título del ministerio Militar
+  PASS: resumen del ministerio Militar desde es.json
+  PASS: Military.get_council_actions() devuelve 4 acciones
+  PASS: acción militar habilitada: military_recruit
+  PASS: acción militar 'military_recruit' con etiqueta 'Reclutar tropas'
+  PASS: acción militar 'military_recruit' muestra descripción
+  PASS: acción militar habilitada: military_armies
+  PASS: acción militar 'military_armies' con etiqueta 'Ejércitos'
+  PASS: acción militar 'military_armies' muestra descripción
+  PASS: acción militar habilitada: military_move
+  PASS: acción militar 'military_move' con etiqueta 'Mover ejército'
+  PASS: acción militar 'military_move' muestra descripción
+  PASS: acción militar habilitada: military_attack
+  PASS: acción militar 'military_attack' con etiqueta 'Atacar'
+  PASS: acción militar 'military_attack' muestra descripción
+  PASS: las 4 acciones militares están habilitadas en campaña
+  PASS: no aparecen acciones militares obsoletas (entrenar/comandante)
+  PASS: council_militar: cero botones habilitados sin conexión (10 habilitados)
+  PASS: hoja de ruta menciona R3 · Militar (habilitado)
+  PASS: hoja de ruta mantiene R2 · Economía (habilitada)
+  PASS: Consejero muestra el texto de Military
+  PASS: retrato del Consejero de economía no aparece en Militar
+[R3_UI_SMOKE] press HelpButton
+  PASS: ayuda abierta para council
+  PASS: contexto de ayuda = council
+  PASS: título de ayuda council
+  PASS: texto de ayuda council
+  PASS: ayuda del Consejo menciona Economía y Militar (R3)
+  PASS: ayuda_council: cero botones habilitados sin conexión (19 habilitados)
+[R3_UI_SMOKE] press HelpCloseButton
+[R3_UI_SMOKE] press MinistryHelpButton
+  PASS: ayuda abierta para military
+  PASS: contexto de ayuda = military
+  PASS: título de ayuda military
+  PASS: texto de ayuda military
+  PASS: ayuda del ministerio Militar explica las órdenes y N1/N2/N3
+[R3_UI_SMOKE] press HelpCloseButton
+  CAPTURE: r3_consejo_militar.png (1920x1080)
+[R3_UI_SMOKE] press MinistryTab_diplomacy
+  PASS: pestaña Diplomacia activa
+  PASS: Diplomacia sigue deshabilitada y etiquetada R4
+  PASS: council_diplomacia_r3: cero botones habilitados sin conexión (6 habilitados)
+[R3_UI_SMOKE] press MinistryTab_economy
+  PASS: pestaña Economía activa
+  PASS: acción de Economía sigue habilitada: economy_market
+  PASS: acción de Economía sigue habilitada: economy_jobs
+  PASS: acción de Economía sigue habilitada: economy_expedition
+  PASS: acción de Economía sigue habilitada: economy_build
+  PASS: las 4 acciones de Economía siguen habilitadas
+  PASS: retrato del Consejero de economía visible en el Consejo de Economía
+  PASS: council_economia_r3: cero botones habilitados sin conexión (10 habilitados)
+[R3_UI_SMOKE] press Action_economy_market_Button
+  PASS: pantalla actual = market (fue market)
+  PASS: abrir mercado desde el Consejo consume 1 PG (38→37)
+  PASS: el mercado sigue operativo en R3
+  PASS: market_r3: cero botones habilitados sin conexión (26 habilitados)
+[R3_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+  PASS: volver del mercado lleva al Consejo de Economía
+[R3_UI_SMOKE] press HudChronicleButton
+  PASS: pantalla actual = chronicle (fue chronicle)
+  PASS: crónica vacía accesible desde el HUD
+  PASS: chronicle_empty_r3: cero botones habilitados sin conexión (2 habilitados)
+[R3_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: pantalla actual = map (fue map)
+  PASS: campaña nueva: PG 38/38
+  PASS: campaña nueva: tesoro 8000 y prestigio 80
+  PASS: HUD exacto: Primavera 1337 — Tesoro: 8000 oro — PG: 38/38
+  PASS: campaña nueva de la secuencia militar: PG 38/38
+[R3_UI_SMOKE] press HudCouncilButton
+[R3_UI_SMOKE] press MinistryTab_military
+[R3_UI_SMOKE] press Action_military_recruit_Button
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: recruit_inicial: cero botones habilitados sin conexión (26 habilitados)
+  PASS: Consejero visible en pantalla (military_recruit)
+  PASS: Consejero muestra el texto de military_recruit
+  PASS: sin retrato de economía en contexto military_recruit
+  PASS: Military.get_unit_ids() devuelve 17 unidades
+  PASS: la pantalla de reclutamiento lista las 17 unidades
+  PASS: milicia lancera: coste factor 3 × M 1 × 15 = 45 oro
+  PASS: estadísticas de la milicia (ataque/defensa/salud/moral/entrenamiento)
+[R3_UI_SMOKE] press RecruitRegion_region_normandia
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: región de reclutamiento Normandía con guarnición 0/6
+  PASS: cantidad 1..3 con valor inicial 1
+  PASS: coste total de 2 milicias: 90 oro + 1 PG y guarnición 0/6
+  PASS: botón de reclutar con cantidad ×2
+  PASS: recruit_normandia: cero botones habilitados sin conexión (26 habilitados)
+  CAPTURE: r3_reclutar.png (1920x1080)
+[R3_UI_SMOKE] press RecruitButton
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: reclutar 2 milicias consume 1 PG (38→37)
+  PASS: reclutar 2 milicias descuenta 90 oro (8000→7910)
+  PASS: guarnición de Normandía = 2 unidades
+  PASS: feedback de reclutamiento correcto y traducido
+  PASS: guarnición de la región muestra las 2 milicias con salud 100/100
+  PASS: recruit_tras_orden: cero botones habilitados sin conexión (26 habilitados)
+  CAPTURE: r3_reclutar_orden.png (1920x1080)
+[R3_UI_SMOKE] press RecruitButton
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: orden rechazada no gasta PG ni oro
+  PASS: rechazo por orden usada mostrado con mil.error_text (order_used)
+[R3_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+  PASS: volver de Reclutar lleva al Consejo de Militar
+[R3_UI_SMOKE] press Action_military_armies_Button
+  PASS: pantalla actual = armies (fue armies)
+  PASS: armies_inicial: cero botones habilitados sin conexión (3 habilitados)
+  PASS: Consejero visible en pantalla (military_armies)
+  PASS: Consejero muestra el texto de military_armies
+  PASS: sin retrato de economía en contexto military_armies
+  PASS: sin ejércitos al entrar por primera vez
+  PASS: guarnición de Normandía listada con 2 milicias
+[R3_UI_SMOKE] press FormArmy_region_normandia
+  PASS: pantalla actual = armies (fue armies)
+  PASS: formar ejército consume 1 PG (37→36)
+  PASS: se crea 1 ejército
+  PASS: la guarnición de Normandía queda vacía tras formar
+  PASS: army_1 en Normandía con 2 unidades
+  PASS: army_1 con 200/200 hombres
+  PASS: army_1 con poder > 0
+  PASS: feedback de ejército formado
+  PASS: ArmyEntry_army_1 presente
+  PASS: línea de ejército con unidades, hombres y poder 8.20
+  PASS: ejército listo para actuar
+  PASS: el ejército lista sus 2 unidades con salud 100/100 y moral 70
+  PASS: botones Mover y Disolver por ejército
+  PASS: sin guarniciones pendientes tras formar
+  PASS: armies_formado: cero botones habilitados sin conexión (4 habilitados)
+  CAPTURE: r3_ejercitos.png (1920x1080)
+[R3_UI_SMOKE] press MoveArmy_army_1
+  PASS: pantalla actual = army_move (fue army_move)
+  PASS: army_move_inicial: cero botones habilitados sin conexión (6 habilitados)
+  PASS: Consejero visible en pantalla (military_move)
+  PASS: Consejero muestra el texto de military_move
+  PASS: sin retrato de economía en contexto military_move
+  PASS: título de destinos de army_1 desde Normandía
+  PASS: destino Bretaña (propia) con coste 30 oro + 1 PG
+  PASS: destino enemigo en paz deshabilitado con at_peace_required explicado
+  PASS: destinos adyacentes propios listados (Flandes, Isla de Francia)
+  PASS: botón Mover deshabilitado hasta elegir destino
+[R3_UI_SMOKE] press MoveDest_region_bretana
+  PASS: pantalla actual = army_move (fue army_move)
+  PASS: destino seleccionado Bretaña resumido
+  PASS: botón Mover habilitado con destino válido
+  PASS: army_move_destino: cero botones habilitados sin conexión (7 habilitados)
+  CAPTURE: r3_mover_ejercito.png (1920x1080)
+[R3_UI_SMOKE] press MoveArmyButton
+  PASS: pantalla actual = army_move (fue army_move)
+  PASS: mover ejército consume 1 PG (36→35)
+  PASS: mover ejército cuesta 30 oro (7910→7880)
+  PASS: army_1 queda en Bretaña y marcado como movido
+  PASS: feedback de movimiento correcto
+  PASS: aviso de ejército ya movido este trimestre
+  PASS: tras mover, los destinos quedan deshabilitados hasta el próximo trimestre
+  PASS: botón Mover deshabilitado tras mover
+  PASS: army_move_hecho: cero botones habilitados sin conexión (3 habilitados)
+  CAPTURE: r3_mover_ejercito_hecho.png (1920x1080)
+[R3_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+  PASS: volver de Mover lleva al Consejo de Militar
+  PASS: muestra R1: partida fuera de la campaña
+  PASS: pantalla actual = council (fue council)
+  PASS: muestra R1: pestaña Militar del Consejo
+  PASS: muestra R1: aviso council.military.unavailable visible
+  PASS: muestra R1: las 4 acciones militares están deshabilitadas con aviso de campaña
+  PASS: council_militar_muestra_r1: cero botones habilitados sin conexión (6 habilitados)
+  CAPTURE: r3_consejo_militar_muestra_r1.png (1920x1080)
+  PASS: pantalla actual = map (fue map)
+  PASS: campaña nueva: PG 38/38
+  PASS: campaña nueva: tesoro 8000 y prestigio 80
+  PASS: HUD exacto: Primavera 1337 — Tesoro: 8000 oro — PG: 38/38
+  PASS: fixture N1: guarnición inglesa de 1 milicia en Sur de Inglaterra
+[R3_UI_SMOKE] press HudCouncilButton
+[R3_UI_SMOKE] press MinistryTab_military
+[R3_UI_SMOKE] press Action_military_recruit_Button
+  PASS: pantalla actual = recruit (fue recruit)
+[R3_UI_SMOKE] press RecruitRegion_region_normandia
+[R3_UI_SMOKE] press RecruitButton
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: preparación: 2 milicias en guarnición de Normandía
+[R3_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+[R3_UI_SMOKE] press Action_military_armies_Button
+  PASS: pantalla actual = armies (fue armies)
+[R3_UI_SMOKE] press FormArmy_region_normandia
+  PASS: pantalla actual = armies (fue armies)
+  PASS: preparación: army_1 formado con 2 unidades
+[R3_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+  PASS: N1: PJ preparada con 1 PG en reclutar y 1 PG en formar (PG 36)
+  PASS: N1: tesoro tras reclutar 2 milicias = 7910 oro
+[R3_UI_SMOKE] press Action_military_attack_Button
+  PASS: pantalla actual = attack (fue attack)
+  PASS: attack_paso1: cero botones habilitados sin conexión (3 habilitados)
+  PASS: Consejero visible en pantalla (attack)
+  PASS: Consejero muestra el texto de attack
+  PASS: sin retrato de economía en contexto attack
+  PASS: PASO 1: indicador Paso 1 de 4
+  PASS: PASO 1: título de destino
+  PASS: PASO 1: objetivo Sur de Inglaterra listado
+  PASS: PASO 1: línea con dueño, tipo N1 y estado de guerra
+  PASS: PASO 1: objetivo indica el ejército/región de origen (Desde: Normandía)
+[R3_UI_SMOKE] press HelpButton
+  PASS: ayuda abierta para attack
+  PASS: contexto de ayuda = attack
+  PASS: título de ayuda attack
+  PASS: texto de ayuda attack
+  PASS: ayuda «?» de ataque contiene PASO 1..4
+  PASS: ayuda_attack: cero botones habilitados sin conexión (12 habilitados)
+  CAPTURE: r3_ayuda_ataque.png (1920x1080)
+[R3_UI_SMOKE] press HelpCloseButton
+  CAPTURE: r3_atacar_paso1_destinos.png (1920x1080)
+[R3_UI_SMOKE] press AttackTarget_region_inglaterra_sur_Button
+  PASS: pantalla actual = attack (fue attack)
+  PASS: PASO 2 tras elegir objetivo sin guerra
+  PASS: PASO 2: indicador Paso 2 de 4
+  PASS: attack_paso2: cero botones habilitados sin conexión (3 habilitados)
+  PASS: PASO 2: título de declaración de guerra
+  PASS: PASO 2: explicación de la declaración automática de guerra
+  PASS: PASO 2: explicación del Consejero visible
+  PASS: PASO 2: botón DeclareWarButton con texto correcto
+  PASS: PASO 2: botón Cancelar presente
+  CAPTURE: r3_atacar_paso2_guerra.png (1920x1080)
+[R3_UI_SMOKE] press DeclareWarButton
+  PASS: pantalla actual = attack (fue attack)
+  PASS: PASO 3 tras confirmar la declaración de guerra
+  PASS: PASO 3: la guerra aún no se declara hasta lanzar el ataque (la declara el motor en attack_region)
+  PASS: PASO 3: indicador Paso 3 de 4
+  PASS: attack_paso3: cero botones habilitados sin conexión (3 habilitados)
+  PASS: PASO 3: opción de ejército army_1 con poder 8.20
+  PASS: PASO 3: sin selección pide elegir al menos un ejército
+  PASS: PASO 3: Continuar deshabilitado sin ejércitos seleccionados
+[R3_UI_SMOKE] press AttackArmy_army_1_Button
+  PASS: pantalla actual = attack (fue attack)
+  PASS: PASO 3: army_1 marcado como seleccionado
+  PASS: PASO 3: estimación de poder 8.20 vs 4.30 (proporción 1.91)
+  PASS: PASO 3: tipo de batalla N1 en la estimación
+  PASS: PASO 3: defensores estimados (1 unidad de Reino de Inglaterra)
+  PASS: PASO 3: Continuar habilitado con ejército seleccionado
+  PASS: attack_paso3_seleccion: cero botones habilitados sin conexión (4 habilitados)
+  CAPTURE: r3_atacar_paso3_ejercitos.png (1920x1080)
+[R3_UI_SMOKE] press AttackReviewButton
+  PASS: pantalla actual = attack (fue attack)
+  PASS: PASO 4 tras continuar
+  PASS: PASO 4: indicador Paso 4 de 4
+  PASS: PASO 4: resumen del objetivo Sur de Inglaterra
+  PASS: PASO 4: ConfirmAttackButton con texto Atacar Sur de Inglaterra
+  PASS: attack_paso4: cero botones habilitados sin conexión (3 habilitados)
+  CAPTURE: r3_atacar_paso4_confirmar.png (1920x1080)
+[R3_UI_SMOKE] press ConfirmAttackButton
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N1: pantalla de batalla en modo informe
+  PASS: battle_n1: cero botones habilitados sin conexión (2 habilitados)
+  PASS: Consejero visible en pantalla (battle)
+  PASS: Consejero muestra el texto de battle
+  PASS: sin retrato de economía en contexto battle
+  PASS: N1: atacar consume 2 PG (36→35 tras gastar 4 con PG máx. 39)
+  PASS: N1: el prestigio 95 eleva el máximo de PG a 39
+  PASS: N1: Guerra declarada entre Reino de Francia y Reino de Inglaterra
+  PASS: N1: Sur de Inglaterra pasa a Reino de Francia
+  PASS: N1: prestigio 80→95
+  PASS: N1: tesoro 7910 + botín 28 = 7938 oro
+  PASS: N1: informe del motor (tipo N1, gana Francia, región capturada)
+  PASS: N1: título de victoria: nodo BattleResultTitle presente
+  PASS: N1: título de victoria
+  PASS: N1: bajas totales: nodo BattleCasualties presente
+  PASS: N1: bajas totales
+  PASS: N1: línea de resultado con bajas y 3 rondas: nodo BattleResultLine presente
+  PASS: N1: línea de resultado con bajas y 3 rondas
+  PASS: N1: informe muestra la ronda 1 con potencias y bajas
+  PASS: N1: informe muestra la ronda 2 con potencias
+  PASS: N1: informe muestra la ronda 3 con potencias
+  PASS: N1: ronda a ronda visible
+  PASS: N1: moral por ronda visible
+  PASS: N1: ocupación de Sur de Inglaterra por Reino de Francia: nodo BattleOccupation presente
+  PASS: N1: ocupación de Sur de Inglaterra por Reino de Francia
+  PASS: N1: botín +28 oro: nodo BattleLoot presente
+  PASS: N1: botín +28 oro
+  PASS: N1: prestigio +15 / −10: nodo BattlePrestige presente
+  PASS: N1: prestigio +15 / −10
+  PASS: N1: sin bajas de unidades atacantes: nodo BattleAttackerUnitsLost presente
+  PASS: N1: sin bajas de unidades atacantes
+  PASS: N1: 1 milicia inglesa perdida: nodo BattleDefenderUnitsLost presente
+  PASS: N1: 1 milicia inglesa perdida
+  PASS: N1: el informe confirma la guerra declarada: nodo BattleWarDeclared presente
+  PASS: N1: el informe confirma la guerra declarada
+  PASS: N1: army_1 sobrevive y se traslada a Sur de Inglaterra
+  PASS: N1: supervivientes con salud 72/100
+[R3_UI_SMOKE] press HelpButton
+  PASS: ayuda abierta para battle
+  PASS: contexto de ayuda = battle
+  PASS: título de ayuda battle
+  PASS: texto de ayuda battle
+  PASS: ayuda «?» de batalla describe N1, N2 y N3
+  PASS: ayuda_battle: cero botones habilitados sin conexión (11 habilitados)
+  CAPTURE: r3_ayuda_batalla.png (1920x1080)
+[R3_UI_SMOKE] press HelpCloseButton
+  CAPTURE: r3_batalla_n1_informe.png (1920x1080)
+[R3_UI_SMOKE] press BattleContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: Continuar en N1 llama a acknowledge_battle y limpia el último informe
+  PASS: N1: no queda batalla activa
+  PASS: mapa tras N1: Sur de Inglaterra figura como Reino de Francia
+  PASS: map_tras_n1: cero botones habilitados sin conexión (1 habilitados)
+  CAPTURE: r3_mapa_sur_ocupado.png (1920x1080)
+  PASS: pantalla actual = battle (fue battle)
+  PASS: batalla sin batalla activa: modo no_battle
+  PASS: batalla sin batalla activa: mensaje screens.battle.no_battle
+  PASS: battle_no_battle: cero botones habilitados sin conexión (2 habilitados)
+[R3_UI_SMOKE] press BattleContinueButton
+  PASS: pantalla actual = map (fue map)
+[R3_UI_SMOKE] press HudSaveButton
+  PASS: pantalla actual = save_load (fue save_load)
+  PASS: save_load_save_r3: cero botones habilitados sin conexión (5 habilitados)
+[R3_UI_SMOKE] press SlotButton_slot_1
+  PASS: pantalla actual = save_load (fue save_load)
+  PASS: feedback de guardado en Ranura 1
+  PASS: Ranura 1 guardada con SAVE_VERSION 3
+  PASS: Ranura 1 con metadatos de la campaña (Primavera 1337, Reino de Francia, semilla 1337)
+  PASS: Ranura 1 muestra Versión 3
+  CAPTURE: r3_guardar_militar.png (1920x1080)
+  PASS: HUD antes de guardar: Primavera 1337 — Tesoro: 7938 oro — PG: 35/39
+[R3_UI_SMOKE] press CancelButton
+  PASS: pantalla actual = map (fue map)
+[R3_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+[R3_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: Q1 resuelto: Verano 1337
+  PASS: boletín muestra categoría Ingresos y gastos
+  PASS: boletín muestra categoría Apoyo
+  PASS: boletín muestra categoría Acciones
+  PASS: boletín muestra categoría Corte
+  PASS: boletín muestra categoría Eventos
+  PASS: boletín: Acciones incluye la batalla N1 con resultado y bajas
+  PASS: boletín: Eventos incluye la ocupación de Sur de Inglaterra
+  PASS: boletín: Eventos incluye la guerra declarada
+  PASS: bulletin_militar_q1: cero botones habilitados sin conexión (2 habilitados)
+  CAPTURE: r3_boletin_militar.png (1920x1080)
+[R3_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: Q2 comienza con el gating limpio (PG 39/39)
+[R3_UI_SMOKE] press HudLoadButton
+  PASS: pantalla actual = save_load (fue save_load)
+  PASS: save_load_load_r3: cero botones habilitados sin conexión (4 habilitados)
+[R3_UI_SMOKE] press SlotButton_slot_1
+  PASS: pantalla actual = map (fue map)
+  PASS: Cargar Ranura 1 mantiene la partida en curso
+  PASS: Cargar restaura año/trimestre (Primavera 1337)
+  PASS: Cargar restaura tesoro militar (7938 oro)
+  PASS: Cargar restaura prestigio (95)
+  PASS: Cargar restaura PG (35/39)
+  PASS: Cargar restaura el estado del RNG
+  PASS: HUD idéntico tras cargar: Primavera 1337 — Tesoro: 7938 oro — PG: 35/39
+  PASS: Cargar restaura army_1 en Sur de Inglaterra con 2 unidades y moved
+  PASS: Cargar restaura el ejército íntegro (unidades, salud, moral)
+  PASS: Cargar restaura la guerra con Inglaterra
+  PASS: Cargar restaura la ocupación de Sur de Inglaterra
+  PASS: Cargar restaura el registro de ocupaciones
+  PASS: Cargar restaura la guarnición inglesa eliminada
+  PASS: map_tras_load: cero botones habilitados sin conexión (1 habilitados)
+  PASS: mapa tras cargar: Sur de Inglaterra sigue siendo Reino de Francia
+  CAPTURE: r3_cargar_militar.png (1920x1080)
+[R3_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+[R3_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: Q1 tras cargar resuelto: Verano 1337
+  PASS: el boletín tras cargar conserva batalla y ocupación del estado guardado
+  PASS: el boletín tras cargar conserva la guerra declarada
+  PASS: boletín muestra categoría Ingresos y gastos
+  PASS: boletín muestra categoría Apoyo
+  PASS: boletín muestra categoría Acciones
+  PASS: boletín muestra categoría Corte
+  PASS: boletín muestra categoría Eventos
+[R3_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+[R3_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+[R3_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: Q2 resuelto: Otoño 1337
+[R3_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+[R3_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+[R3_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: Q3 resuelto: Invierno 1337
+[R3_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+[R3_UI_SMOKE] press HudEndTurnButton
+  PASS: pantalla actual = confirm (fue confirm)
+  PASS: confirm: cero botones habilitados sin conexión (3 habilitados)
+[R3_UI_SMOKE] press ConfirmButton
+  PASS: pantalla actual = bulletin (fue bulletin)
+  PASS: Q4 resuelto: se cierra 1337 y abre 1338 en Primavera
+  PASS: crónica anual añadida al estado (año 1337)
+  PASS: boletín anual ofrece Ver crónica del año 1337
+  PASS: bulletin_anual_1337: cero botones habilitados sin conexión (2 habilitados)
+[R3_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = chronicle (fue chronicle)
+  PASS: pantalla Crónica del año 1337
+  PASS: crónica con la entrada del año 1337
+  PASS: crónica anual incluye la nota militar (1 batalla, 1 guerra, ocupación de Sur de Inglaterra)
+  PASS: crónica anual conserva las notas trimestrales del año
+  PASS: chronicle_1337: cero botones habilitados sin conexión (2 habilitados)
+  CAPTURE: r3_cronica_1337.png (1920x1080)
+[R3_UI_SMOKE] press ContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: tras la crónica, Primavera 1338
+  PASS: pantalla actual = map (fue map)
+  PASS: campaña nueva: PG 38/38
+  PASS: campaña nueva: tesoro 8000 y prestigio 80
+  PASS: HUD exacto: Primavera 1337 — Tesoro: 8000 oro — PG: 38/38
+  PASS: fixture N2: guarnición papal de 1 milicia en Aviñón
+[R3_UI_SMOKE] press HudCouncilButton
+[R3_UI_SMOKE] press MinistryTab_military
+[R3_UI_SMOKE] press Action_military_recruit_Button
+  PASS: pantalla actual = recruit (fue recruit)
+[R3_UI_SMOKE] press RecruitRegion_region_borgona
+[R3_UI_SMOKE] press RecruitButton
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: preparación: 3 milicias en guarnición de Borgoña
+[R3_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+[R3_UI_SMOKE] press Action_military_armies_Button
+  PASS: pantalla actual = armies (fue armies)
+[R3_UI_SMOKE] press FormArmy_region_borgona
+  PASS: pantalla actual = armies (fue armies)
+  PASS: preparación: army_1 formado en Borgoña con 3 unidades
+[R3_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+  PASS: N2: PJ preparada (reclutar 3 milicias en Borgoña y formar ejército, PG 36)
+  PASS: N2: tesoro tras reclutar 3 milicias = 7865 oro
+[R3_UI_SMOKE] press Action_military_attack_Button
+  PASS: pantalla actual = attack (fue attack)
+  PASS: attack_n2_paso1: cero botones habilitados sin conexión (4 habilitados)
+  PASS: N2 PASO 1: objetivo Aviñón listado
+  PASS: N2 PASO 1: Aviñón con dueño Papado de Aviñón y tipo N2 asedio
+[R3_UI_SMOKE] press AttackTarget_region_avignon_Button
+  PASS: N2 PASO 2: declaración de guerra al Papado de Aviñón
+[R3_UI_SMOKE] press DeclareWarButton
+  PASS: N2 PASO 3: selección de ejércitos
+  PASS: N2 PASO 3: army_1 disponible
+[R3_UI_SMOKE] press AttackArmy_army_1_Button
+  PASS: N2 PASO 3: estimación 11.18 vs 7.19 (proporción 1.55)
+  PASS: N2 PASO 3: tipo de batalla N2 asedio
+  PASS: N2 PASO 3: defensor Papado de Aviñón
+  PASS: attack_n2_paso3: cero botones habilitados sin conexión (4 habilitados)
+  CAPTURE: r3_atacar_paso3_asedio.png (1920x1080)
+[R3_UI_SMOKE] press AttackReviewButton
+  PASS: N2 PASO 4: confirmar
+[R3_UI_SMOKE] press ConfirmAttackButton
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N2: pantalla de batalla en modo informe
+  PASS: battle_n2: cero botones habilitados sin conexión (2 habilitados)
+  PASS: N2: Aviñón pasa a Reino de Francia (asedio ganado)
+  PASS: N2: guerra con el Papado de Aviñón
+  PASS: N2: prestigio 80→95
+  PASS: N2: tesoro 7865 + botín 30 = 7895 oro
+  PASS: N2: informe del motor (tipo N2, gana Francia, Aviñón capturada)
+  PASS: N2: título de victoria: nodo BattleResultTitle presente
+  PASS: N2: título de victoria
+  PASS: N2: línea de asedio (murallas ×1.35, ciudad ×1.20, desgaste 3%): nodo BattleSiegeLine presente
+  PASS: N2: línea de asedio (murallas ×1.35, ciudad ×1.20, desgaste 3%)
+  PASS: N2: bajas totales 135/100: nodo BattleCasualties presente
+  PASS: N2: bajas totales 135/100
+  PASS: N2: resultado con 3 rondas de asedio: nodo BattleResultLine presente
+  PASS: N2: resultado con 3 rondas de asedio
+  PASS: N2: ronda 1 de asedio con potencias y bajas
+  PASS: N2: ronda 3 de asedio con potencias y bajas
+  PASS: N2: ocupación de Aviñón por Reino de Francia: nodo BattleOccupation presente
+  PASS: N2: ocupación de Aviñón por Reino de Francia
+  PASS: N2: botín +30 oro: nodo BattleLoot presente
+  PASS: N2: botín +30 oro
+  PASS: N2: prestigio +15 / −10 frente al Papado: nodo BattlePrestige presente
+  PASS: N2: prestigio +15 / −10 frente al Papado
+  PASS: N2: guarnición papal destruida: nodo BattleDefenderUnitsLost presente
+  PASS: N2: guarnición papal destruida
+  CAPTURE: r3_batalla_n2_asedio.png (1920x1080)
+[R3_UI_SMOKE] press BattleContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: N2: Continuar limpia el último informe (acknowledge_battle)
+  PASS: pantalla actual = map (fue map)
+  PASS: campaña nueva: PG 38/38
+  PASS: campaña nueva: tesoro 8000 y prestigio 80
+  PASS: HUD exacto: Primavera 1337 — Tesoro: 8000 oro — PG: 38/38
+[R3_UI_SMOKE] press HudCouncilButton
+[R3_UI_SMOKE] press MinistryTab_military
+[R3_UI_SMOKE] press Action_military_recruit_Button
+  PASS: pantalla actual = recruit (fue recruit)
+[R3_UI_SMOKE] press RecruitRegion_region_normandia
+[R3_UI_SMOKE] press RecruitButton
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: preparación: 2 milicias en guarnición de Normandía
+[R3_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+[R3_UI_SMOKE] press Action_military_armies_Button
+  PASS: pantalla actual = armies (fue armies)
+[R3_UI_SMOKE] press FormArmy_region_normandia
+  PASS: pantalla actual = armies (fue armies)
+  PASS: preparación: army_1 formado con 2 unidades
+[R3_UI_SMOKE] press BackButton
+  PASS: pantalla actual = council (fue council)
+  PASS: N3: PJ preparada (reclutar 2 milicias en Normandía y formar army_1, PG 36)
+  PASS: fixture N3: ejército inglés (milicia + ballesteros) en Sur de Inglaterra
+  PASS: fixture N3: army_2 inglés con 2 unidades
+  PASS: fixture N3: army_1 francés con 2 milicias
+[R3_UI_SMOKE] press Action_military_attack_Button
+  PASS: pantalla actual = attack (fue attack)
+  PASS: N3 PASO 1: Sur de Inglaterra previsto como N3 batalla táctica
+[R3_UI_SMOKE] press AttackTarget_region_inglaterra_sur_Button
+  PASS: N3 PASO 2: declaración de guerra
+[R3_UI_SMOKE] press DeclareWarButton
+  PASS: N3 PASO 3: selección de ejércitos
+[R3_UI_SMOKE] press AttackArmy_army_1_Button
+  PASS: N3 PASO 3: estimación 8.20 vs 12.90 (proporción 0.64)
+  PASS: N3 PASO 3: tipo de batalla N3 táctica
+  PASS: N3 PASO 3: 2 defensores ingleses
+  PASS: attack_n3_paso3: cero botones habilitados sin conexión (4 habilitados)
+[R3_UI_SMOKE] press AttackReviewButton
+[R3_UI_SMOKE] press ConfirmAttackButton
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: pantalla de batalla en modo táctico
+  PASS: N3: batalla activa en el estado militar
+  PASS: N3: la guerra se declara al iniciar el ataque
+  PASS: N3: atacar consume 2 PG (36→34; el prestigio aún es 80 hasta resolver la batalla)
+  PASS: battle_n3_tablero: cero botones habilitados sin conexión (5 habilitados)
+  PASS: Consejero visible en pantalla (battle)
+  PASS: Consejero muestra el texto de battle
+  PASS: sin retrato de economía en contexto battle
+  PASS: N3: batalla táctica en ronda 1/12
+  PASS: N3: tablero con 12 tiles (4×3)
+  PASS: N3: celdas BattleTile_<col>_<row> de 0..3 × 0..2 presentes
+  PASS: N3: los 12 tiles usan las texturas TSB de 512×512 (tile.file)
+  PASS: N3: pista de tile con nombre y defensa (colina · defensa +1)
+  PASS: N3: 4 unidades con sprites animados
+  PASS: N3: unidades atacantes seleccionables (botones 0 y 1)
+  PASS: N3: defensores no son botones de comando
+  PASS: N3: sprites de los defensores presentes
+  PASS: N3: sprite de la milicia defensora con textura
+  PASS: N3: roster defensor con salud y moral de la milicia
+  PASS: N3: roster defensor con salud y moral de los ballesteros
+  PASS: N3: indicador de ronda Ronda 1/12
+  PASS: N3: botones Terminar turno y Auto-resolver
+  PASS: N3: los sprites de unidad animan sus cuadros (~6 fps)
+[R3_UI_SMOKE] press HudMapButton
+  PASS: pantalla actual = map (fue map)
+  PASS: mapa: aviso de batalla en curso con región y botón a battle
+  PASS: map_batalla_en_curso: cero botones habilitados sin conexión (2 habilitados)
+  CAPTURE: r3_mapa_batalla_en_curso.png (1920x1080)
+[R3_UI_SMOKE] press BattleBannerButton
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: el aviso del mapa devuelve al tablero táctico en curso
+  PASS: N3: sin unidad seleccionada al entrar
+[R3_UI_SMOKE] press BattleUnit_0_Button
+  PASS: N3: clic en unidad 0 la selecciona
+  PASS: N3: panel muestra la unidad seleccionada con salud 100/100
+  PASS: N3: comandos Avanzar, Mantener, Retirarse y Atacar para la unidad 0
+  PASS: N3: textos de comandos externalizados (Avanzar/Mantener/Retirarse/Atacar)
+  PASS: N3: Atacar deshabilitado sin enemigo adyacente en la ronda 1
+  PASS: battle_n3_seleccion: cero botones habilitados sin conexión (8 habilitados)
+[R3_UI_SMOKE] press BattleCommand_advance_Button_0
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: unidad 0 avanza de columna 0 a 1
+[R3_UI_SMOKE] press BattleUnit_1_Button
+[R3_UI_SMOKE] press BattleCommand_advance_Button_1
+  PASS: N3: tablero reconstruido tras avanzar (unidad 0 sigue en el tablero)
+  PASS: N3: unidad 1 avanza de columna 0 a 1
+[R3_UI_SMOKE] press BattleEndTurnButton
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: tras terminar turno sigue el tablero táctico
+  PASS: N3: terminar turno avanza a la ronda 2
+  PASS: N3: los defensores avanzan a la columna 2 en la fase enemiga
+  PASS: N3: indicador de ronda actualizado a Ronda 2/12
+[R3_UI_SMOKE] press BattleUnit_0_Button
+  PASS: N3: Atacar habilitado con enemigos adyacentes en la ronda 2
+[R3_UI_SMOKE] press BattleCommand_attack_Button_0
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: modo ataque muestra el encabezado Atacar objetivo
+  PASS: N3: objetivo adyacente de la unidad 0: milicia defensora (Milicia de lanza · 100/100)
+  PASS: N3: los ballesteros no están al alcance de la unidad 0 (no se listan)
+  PASS: battle_n3_modo_ataque: cero botones habilitados sin conexión (10 habilitados)
+  CAPTURE: r3_batalla_n3_tablero.png (1920x1080)
+[R3_UI_SMOKE] press BattleAttackTarget_2_Button
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: el ataque de la unidad 0 reduce la salud de la milicia defensora
+  PASS: N3: la unidad 0 queda marcada como actuada tras atacar
+  PASS: N3: la crónica registra el ataque de la unidad 0 con daño
+  PASS: N3: el modo ataque se cierra tras atacar
+[R3_UI_SMOKE] press BattleUnit_1_Button
+[R3_UI_SMOKE] press BattleCommand_attack_Button_1
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: objetivo adyacente de la unidad 1: ballesteros (Ballesteros · 90/90)
+[R3_UI_SMOKE] press BattleAttackTarget_3_Button
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: el ataque de la unidad 1 reduce la salud de los ballesteros
+  PASS: N3: la crónica registra el ataque de la unidad 1 con daño
+[R3_UI_SMOKE] press BattleEndTurnButton
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: tras el turno enemigo comienza la ronda 3
+[R3_UI_SMOKE] press BattleAutoButton
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: al resolverse la batalla se muestra el resultado
+  PASS: N3: no queda batalla activa tras el resultado
+  PASS: battle_n3_resultado: cero botones habilitados sin conexión (2 habilitados)
+  PASS: N3: informe del motor (tipo N3, gana Inglaterra, Sur de Inglaterra no capturada)
+  PASS: N3: bajas totales 200 atacantes / 126 defensoras
+  PASS: N3: la batalla se resuelve en 7 rondas
+  PASS: N3: título de derrota de Reino de Francia: nodo BattleResultTitle presente
+  PASS: N3: título de derrota de Reino de Francia
+  PASS: N3: bajas totales en el resultado: nodo BattleCasualties presente
+  PASS: N3: bajas totales en el resultado
+  PASS: N3: línea de resultado con rondas 7: nodo BattleResultLine presente
+  PASS: N3: línea de resultado con rondas 7
+  PASS: N3: Sur de Inglaterra sigue en manos de Reino de Inglaterra: nodo BattleOccupation presente
+  PASS: N3: Sur de Inglaterra sigue en manos de Reino de Inglaterra
+  PASS: N3: prestigio +15 para Inglaterra / −10 para Francia: nodo BattlePrestige presente
+  PASS: N3: prestigio +15 para Inglaterra / −10 para Francia
+  PASS: N3: las 2 milicias atacantes causan baja: nodo BattleAttackerUnitsLost presente
+  PASS: N3: las 2 milicias atacantes causan baja
+  PASS: N3: Inglaterra no pierde unidades completas: nodo BattleDefenderUnitsLost presente
+  PASS: N3: Inglaterra no pierde unidades completas
+  PASS: N3: guerra declarada a Reino de Inglaterra: nodo BattleWarDeclared presente
+  PASS: N3: guerra declarada a Reino de Inglaterra
+  PASS: N3: sin botín al no capturar la región
+  PASS: N3: el resultado incluye la crónica de la batalla (despliegue, turnos enemigos y bajas)
+  PASS: N3: crónica con el desenlace
+  PASS: N3: Sur de Inglaterra permanece en manos de Inglaterra
+  PASS: N3: army_1 se disuelve al causar baja sus 2 milicias
+  PASS: N3: el ejército inglés defensor sobrevive con 2 unidades
+  PASS: N3: prestigio 80−10 = 70
+  PASS: N3: tesoro 8000−90 = 7910 oro (sin botín)
+  PASS: N3: PG 33/37 tras la derrota (máximo por prestigio 70)
+  CAPTURE: r3_batalla_n3_resultado.png (1920x1080)
+[R3_UI_SMOKE] press BattleContinueButton
+  PASS: pantalla actual = map (fue map)
+  PASS: N3: Continuar limpia el último informe (acknowledge_battle)
+  PASS: N3: sin batalla activa, el mapa no muestra aviso de batalla
+  PASS: map_tras_n3: cero botones habilitados sin conexión (1 habilitados)
+[R3_UI_SMOKE] manifest: 25 captures; UTC=2026-12-29T08:23:47Z
+  PASS: UI smoke R3 con al menos 10 capturas nuevas (25)
+  PASS: captura mínima presente: r3_mapa_campana_1337.png
+  PASS: captura mínima presente: r3_consejo_militar.png
+  PASS: captura mínima presente: r3_reclutar.png
+  PASS: captura mínima presente: r3_ejercitos.png
+  PASS: captura mínima presente: r3_mover_ejercito.png
+  PASS: captura mínima presente: r3_atacar_paso1_destinos.png
+  PASS: captura mínima presente: r3_atacar_paso2_guerra.png
+  PASS: captura mínima presente: r3_atacar_paso3_ejercitos.png
+  PASS: captura mínima presente: r3_batalla_n1_informe.png
+  PASS: captura mínima presente: r3_batalla_n2_asedio.png
+  PASS: captura mínima presente: r3_batalla_n3_tablero.png
+  PASS: captura mínima presente: r3_batalla_n3_resultado.png
+  PASS: captura mínima presente: r3_ayuda_ataque.png
+  PASS: captura mínima presente: r3_boletin_militar.png
+  PASS: captura mínima presente: r3_guardar_militar.png
+  PASS: captura mínima presente: r3_cargar_militar.png
+  PASS: capture_manifest.json de R3 escrito
+  PASS: SHA256SUMS de R3 escrito
+
+=== R3 UI SMOKE SUMMARY ===
+PASS=597 FAIL=0 CAPTURES=25
+GK2F_R3_UI_SMOKE_OK captures=25

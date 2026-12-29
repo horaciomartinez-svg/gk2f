@@ -1,0 +1,7 @@
+OhMyGame's MCP server is on.
+Connect Claude Code or Codex: omg setup claude, omg setup codex.
+Any other MCP client: C:\Users\horac\AppData\Local\omg\bin\omg.exe mcp.
+Skill (optional): copy C:\Users\horac\AppData\Local\omg\lib\omg\engine\skills\ohmygame into ~/.claude/skills or ~/.agents/skills.
+Recent connections:
+  dsh-mcp-manager  last 2026-12-29T08:22:02.452Z, 44 tool calls
+  dsh-r0-smoke  last 2026-12-29T02:59:56.306Z, 2 tool calls

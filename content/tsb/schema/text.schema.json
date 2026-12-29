@@ -4,27 +4,87 @@
   "title": "TSB-2 localization (es)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["locale", "version", "campaign_id", "sections"],
+  "required": [
+    "locale",
+    "version",
+    "campaign_id",
+    "sections"
+  ],
   "properties": {
-    "locale": { "const": "es" },
-    "version": { "const": 1 },
-    "campaign_id": { "const": "dos_coronas_1337" },
+    "locale": {
+      "const": "es"
+    },
+    "version": {
+      "const": 1
+    },
+    "campaign_id": {
+      "const": "dos_coronas_1337"
+    },
     "sections": {
       "type": "object",
-      "required": ["common", "council", "screens", "goods", "crafts", "improvements", "terrain", "bulletin", "events", "errors", "help", "campaigns"],
+      "required": [
+        "common",
+        "council",
+        "screens",
+        "goods",
+        "crafts",
+        "improvements",
+        "terrain",
+        "bulletin",
+        "events",
+        "errors",
+        "help",
+        "campaigns",
+        "military",
+        "units",
+        "battles"
+      ],
       "properties": {
-        "common": { "type": "object" },
-        "council": { "type": "object" },
-        "screens": { "type": "object" },
-        "goods": { "type": "object" },
-        "crafts": { "type": "object" },
-        "improvements": { "type": "object" },
-        "terrain": { "type": "object" },
-        "bulletin": { "type": "object" },
-        "events": { "type": "object" },
-        "errors": { "type": "object" },
-        "help": { "type": "object" },
-        "campaigns": { "type": "object" }
+        "common": {
+          "type": "object"
+        },
+        "council": {
+          "type": "object"
+        },
+        "screens": {
+          "type": "object"
+        },
+        "goods": {
+          "type": "object"
+        },
+        "crafts": {
+          "type": "object"
+        },
+        "improvements": {
+          "type": "object"
+        },
+        "terrain": {
+          "type": "object"
+        },
+        "bulletin": {
+          "type": "object"
+        },
+        "events": {
+          "type": "object"
+        },
+        "errors": {
+          "type": "object"
+        },
+        "help": {
+          "type": "object"
+        },
+        "campaigns": {
+          "type": "object"
+        },
+        "military": {
+          "type": "object"
+        },
+        "units": {
+          "type": "object"
+        },
+        "battles": {
+          "type": "object"
+        }
       }
     }
   }

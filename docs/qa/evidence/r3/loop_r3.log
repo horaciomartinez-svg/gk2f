@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOOP_R3 initial_hud=Primavera 1337 — Tesoro: 8000 oro — PG: 38/38 regions=47 units=17 armies=0
+LOOP_R3 player recruit=true form=true attack=true type=N1 war=true pending=false
+LOOP_R3 player battle type=N1 winner=france losses=0/0 captured=true
+LOOP_R3 turn_1 Primavera 1337 resolved=Primavera 1337 next=Verano 1337 year_ended=false chronicle=0 autosaved=true events=feria reports=1 ai_armies=13 wars=1 occupations=1 treasury=7824
+LOOP_R3 turn_2 Verano 1337 resolved=Verano 1337 next=Otoño 1337 year_ended=false chronicle=0 autosaved=true events=calma reports=0 ai_armies=26 wars=1 occupations=1 treasury=7670
+LOOP_R3 turn_3 Otoño 1337 resolved=Otoño 1337 next=Invierno 1337 year_ended=false chronicle=0 autosaved=true events=calma reports=0 ai_armies=39 wars=1 occupations=1 treasury=7516
+LOOP_R3 turn_4 Invierno 1337 resolved=Invierno 1337 next=Primavera 1338 year_ended=true chronicle=1 autosaved=true events=calma reports=0 ai_armies=39 wars=1 occupations=1 treasury=7362
+LOOP_R3 turn_5 Primavera 1338 resolved=Primavera 1338 next=Verano 1338 year_ended=false chronicle=1 autosaved=true events=feria reports=0 ai_armies=39 wars=1 occupations=1 treasury=7248
+LOOP_R3 turn_6 Verano 1338 resolved=Verano 1338 next=Otoño 1338 year_ended=false chronicle=1 autosaved=true events=abundancia reports=0 ai_armies=39 wars=1 occupations=1 treasury=7094
+LOOP_R3 turn_7 Otoño 1338 resolved=Otoño 1338 next=Invierno 1338 year_ended=false chronicle=1 autosaved=true events=feria reports=2 ai_armies=39 wars=3 occupations=6 treasury=6980
+LOOP_R3 turn_8 Invierno 1338 resolved=Invierno 1338 next=Primavera 1339 year_ended=true chronicle=2 autosaved=true events=calma reports=2 ai_armies=39 wars=4 occupations=9 treasury=6862
+GK2F_R3_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 events=8 rng_position=8 treasury=6862 ai_armies=39 wars=4 occupations=9 player_regions=3 hud=Primavera 1339 — Tesoro: 6862 oro — PG: 35/35 state_sha256=45e9c6fd60d35c76ca08efd2a1d17b8121a863724897f746092fed44d448272d

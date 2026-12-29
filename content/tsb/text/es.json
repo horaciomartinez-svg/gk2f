@@ -34,23 +34,23 @@
     },
     "council": {
       "title": "Consejo de la Corona",
-      "subtitle": "Cuatro ministerios · R2: Economía habilitada; Militar, Familia y Diplomacia siguen deshabilitados",
+      "subtitle": "Cuatro ministerios · R3: Economía y Militar habilitados; Familia y Diplomacia siguen deshabilitados",
       "help_button": "? Guía del Consejo",
       "actions_label": "ACCIONES PREVISTAS",
-  "actions_enabled_label": "ACCIONES DISPONIBLES",
-      "footer_note": "Economía ejecuta órdenes reales en R2; las acciones de fases posteriores siguen deshabilitadas.",
-  "disabled_action": "{label} · Deshabilitada en R1 · {phase}",
-  "disabled_campaign": "{label} · Solo campaña Dos Coronas",
-  "economy_unavailable": "La economía solo está disponible en la campaña «Dos Coronas» (1337). Esta partida de muestra de R1 conserva sus acciones deshabilitadas.",
+      "actions_enabled_label": "ACCIONES DISPONIBLES",
+      "footer_note": "Economía y Militar ejecutan órdenes reales en R3; Familia y Diplomacia siguen deshabilitadas hasta R4.",
+      "disabled_action": "{label} · Deshabilitada en R1 · {phase}",
+      "disabled_campaign": "{label} · Solo campaña Dos Coronas",
+      "economy_unavailable": "La economía solo está disponible en la campaña «Dos Coronas» (1337). Esta partida de muestra de R1 conserva sus acciones deshabilitadas.",
       "roadmap": {
         "title": "HOJA DE RUTA DE LOS MINISTERIOS",
         "economy_title": "R2 · Economía (habilitada)",
         "economy_text": "Mercado, oficios, expediciones comerciales y construcción.",
-        "military_title": "R3 · Militar",
-        "military_text": "Reclutamiento, ejércitos, movimiento, batallas y comandantes.",
+        "military_title": "R3 · Militar (habilitado)",
+        "military_text": "Reclutamiento, ejércitos, movimiento, ataque, asedio y batalla táctica.",
         "family_title": "R4 · Familia y Diplomacia",
         "family_text": "Dinastía, matrimonios, herencia, alianzas, tributo y vasallaje.",
-        "note": "La Economía ya consume PG y aplica gating; Militar, Familia y Diplomacia seguirán deshabilitados hasta sus fases."
+        "note": "Economía y Militar ya consumen PG y aplican gating; Familia y Diplomacia seguirán deshabilitadas hasta R4."
       },
       "economy": {
         "summary": "Mercado, oficios, expediciones comerciales y construcción.",
@@ -72,6 +72,28 @@
             "description": "Levantar una mejora en una región propia con coste en oro y PG."
           }
         }
+      },
+      "military": {
+        "summary": "Reclutamiento, ejércitos, movimiento, ataque, asedio y batalla táctica.",
+        "unavailable": "Lo militar solo está disponible en la campaña «Dos Coronas» (1337). Esta partida de muestra de R1 conserva sus acciones deshabilitadas.",
+        "actions": {
+          "recruit": {
+            "label": "Reclutar tropas",
+            "description": "Levantar unidades en una región propia (oro = factor × M × 15 + 1 PG)."
+          },
+          "armies": {
+            "label": "Ejércitos",
+            "description": "Formar ejércitos desde la guarnición, revisar su salud y disolverlos (1 PG)."
+          },
+          "move": {
+            "label": "Mover ejército",
+            "description": "Desplazar un ejército a una región adyacente (1 PG + 30 oro); región ajena solo en guerra."
+          },
+          "attack": {
+            "label": "Atacar",
+            "description": "Flujo guiado: destino, declaración de guerra si hace falta, ejércitos y batalla (2 PG)."
+          }
+        }
       }
     },
     "screens": {
@@ -91,11 +113,14 @@
         "ruler_eyebrow": "GOBIERNO DE {faction}",
         "ruler_name": "Felipe VI de Valois",
         "ruler_house": "Monarca de Francia · Casa de Valois",
-        "ruler_portrait": "Retrato: iniciales del soberano (arte del gobernante en fase posterior)",
+        "ruler_portrait": "Retrato del soberano · arte original TSB",
         "ruler_stats": "Prestigio {prestige} · Territorios {territories} · Mercaderes {merchants}",
         "capital": "Capital: {region}",
         "ruler_initials": "FV",
-        "craft_line": "Oficio: {craft} · Edificios: {buildings} · Cola: {queue}"
+        "craft_line": "Oficio: {craft} · Edificios: {buildings} · Cola: {queue}",
+        "ruler_meta": "Monarca de {faction} · Mando {command}",
+        "ruler_no_portrait": "Sin retrato disponible",
+        "army_badge": "Ejércitos: {count} · Guarniciones: {garrison}"
       },
       "market": {
         "title": "Mercado del reino",
@@ -212,21 +237,170 @@
         "advisor": "Construye graneros, mercados, talleres o caminos en tus regiones. Cada obra descuenta oro y PG al iniciarse, se ve en la cola de la región y su efecto solo cuenta cuando termina. Una región no puede repetir la misma mejora.",
         "back": "Volver al Consejo",
         "help_button": "?"
+      },
+      "recruit": {
+        "title": "Reclutar tropas",
+        "subtitle": "Regiones propias · 1 PG por región y trimestre · coste = factor × M × 15 oro",
+        "region_panel_title": "REGIÓN DE RECLUTAMIENTO",
+        "select_region": "Elige una región propia",
+        "region_line": "{region} · {terrain} · guarnición {garrison}/{max}",
+        "hint": "Selecciona una región propia y una unidad. Cada orden cuesta 1 PG y permite hasta 3 unidades del mismo tipo.",
+        "unit_line": "{name} · {category} · factor {factor} × M {months} × 15 = {gold} oro",
+        "unit_stats": "Ataque {attack} · Defensa {defense} · Salud {hp}/{hp_max} · Moral {morale} · Entrenamiento {training}",
+        "cost_line": "Coste: {gold} oro + 1 PG · guarnición {garrison}/{max}",
+        "button": "Reclutar ×{qty}",
+        "qty_label": "Cantidad",
+        "order_ok": "Reclutadas {qty} × {unit} en {region} por {gold} oro (1 PG).",
+        "garrison_title": "GUARNICIÓN DE LA REGIÓN",
+        "empty_garrison": "Sin unidades en guarnición.",
+        "unit_entry": "{name} · salud {hp}/{hp_max}",
+        "advisor": "Recluta en tus regiones propias. Cada unidad cuesta factor × M × 15 oro y la orden consume 1 PG por región y trimestre; las unidades quedan en la guarnición hasta que las agrupes en un ejército.",
+        "help_button": "?"
+      },
+      "armies": {
+        "title": "Ejércitos del reino",
+        "subtitle": "Forma ejércitos con la guarnición de una región · Disolver devuelve las unidades a la guarnición",
+        "list_title": "TUS EJÉRCITOS",
+        "no_armies": "No tienes ejércitos. Recluta unidades y fórmalos con la guarnición de una región.",
+        "garrison_title": "GUARNICIONES",
+        "empty_garrisons": "Sin guarniciones pendientes.",
+        "form_title": "FORMAR EJÉRCITO",
+        "form_hint": "Formar un ejército reúne la guarnición de una región propia (hasta 8 unidades) y cuesta 1 PG.",
+        "form_button": "Formar ejército ({region})",
+        "disband_button": "Disolver",
+        "move_button": "Mover…",
+        "form_ok": "Ejército {army} formado en {region} ({units} unidades).",
+        "disband_ok": "Ejército {army} disuelto; sus unidades vuelven a la guarnición de {region}.",
+        "army_entry": "{id} · {region} · {units} unidades · {cur}/{max} hombres · poder {power}",
+        "unit_entry": "{name} · {cur}/{max} · moral {morale}",
+        "advisor": "Un ejército reúne unidades de la guarnición de una región propia. Muévelo por regiones adyacentes o ataca con él a un vecino; cada ejército puede actuar una vez por trimestre.",
+        "garrison_line": "{region}: {count} en guarnición ({units})",
+        "no_garrison": "Sin guarnición",
+        "help_button": "?"
+      },
+      "army_move": {
+        "title": "Mover ejército",
+        "subtitle": "Solo regiones adyacentes · 1 PG + 30 oro por movimiento · región ajena solo en guerra",
+        "select_army": "Elige un ejército",
+        "army_line": "{id} · {region} · {units} unidades",
+        "select_dest": "Destino de {army} (desde {region})",
+        "dest_line": "{name} · {owner} · {relation} · coste {gold} oro + 1 PG",
+        "relation_own": "propia",
+        "relation_enemy": "enemiga (guerra)",
+        "relation_peace": "ajena en paz: no se puede entrar",
+        "moved": "Ya se movió este trimestre",
+        "move_button": "Mover aquí",
+        "order_ok": "Ejército {army} movido a {region} ({gold} oro, 1 PG).",
+        "no_targets": "Sin destinos adyacentes válidos.",
+        "no_armies": "No tienes ejércitos que mover.",
+        "advisor": "Mover un ejército cuesta 1 PG y 30 oro, solo a una región adyacente y una vez por trimestre; a una región de otra facción solo puedes entrar si estás en guerra con ella.",
+        "help_button": "?"
+      },
+      "attack": {
+        "title": "Atacar región",
+        "subtitle": "Flujo guiado: destino → guerra → ejércitos → confirmar",
+        "step1": "PASO 1 · Elige la región destino",
+        "step2": "PASO 2 · Declaración de guerra",
+        "step3": "PASO 3 · Selecciona tus ejércitos",
+        "step4": "PASO 4 · Confirma el ataque",
+        "step_indicator": "Paso {step} de 4",
+        "no_targets": "No hay regiones enemigas adyacentes a tus ejércitos. Recluta, forma un ejército y muévelo a la frontera.",
+        "no_armies": "Necesitas al menos un ejército disponible (no movido este trimestre).",
+        "target_line": "{region} · {owner} · {battle_type} · {war_state}",
+        "war_already": "En guerra",
+        "war_none": "Sin guerra: se declarará",
+        "adjacent_from": "Desde: {regions}",
+        "step1_hint": "Elige una región de otra facción adyacente a la posición de alguno de tus ejércitos.",
+        "declaration_title": "Declarar la guerra a {owner}",
+        "declaration_text": "Atacar {region} ({owner}) sin estar en guerra declara automáticamente la guerra a {owner}. La guerra es permanente en R3; conquistar la región da prestigio y botín, pero perderla lo resta.",
+        "declare_button": "Declarar guerra y continuar",
+        "declaration_ok": "Guerra declarada a {owner}.",
+        "step3_hint": "Selecciona uno o varios ejércitos en regiones adyacentes a {region}. La estimación usa la fórmula de poder y el tipo de batalla ({battle_type}).",
+        "army_option": "{id} · {region} · {units} unidades · poder {power}",
+        "estimate_title": "Estimación",
+        "estimate_line": "Poder atacante {attacker} · poder defensor {defender} · proporción {ratio}",
+        "estimate_battle": "Batalla: {battle_type} ({battle_name})",
+        "estimate_defenders": "Defensores: {units} unidades ({owner})",
+        "estimate_note": "La estimación es orientativa; la batalla consume el RNG de la partida (misma semilla, misma batalla).",
+        "confirm_button": "Atacar {region}",
+        "attack_ok": "Ataque resuelto: {result}.",
+        "no_armies_selected": "Selecciona al menos un ejército.",
+        "battle_pending": "Batalla táctica iniciada.",
+        "advisor": "Elige primero la región destino. Si no estás en guerra con su dueño, el Consejero te pedirá confirmar la declaración. Después selecciona los ejércitos que atacarán y confirma: el tipo de batalla lo determina la región y el defensor.",
+        "help_button": "?"
+      },
+      "battle": {
+        "title": "Batalla",
+        "subtitle": "{region} · {attacker} vs {defender} · {battle_name}",
+        "round_line": "Ronda {round}/{max_rounds}",
+        "attackers_title": "ATACANTES · {faction}",
+        "defenders_title": "DEFENSORES · {faction}",
+        "unit_line": "{name} · {hp}/{hp_max} · moral {morale}",
+        "unit_dead": "{name} · baja",
+        "log_title": "CRÓNICA DE LA BATALLA",
+        "result_title": "Resultado",
+        "result_line": "Bajas atacantes {attacker_losses} · bajas defensoras {defender_losses} · rondas {rounds}",
+        "result_occupation": "{region} queda ocupada por {faction}.",
+        "result_no_occupation": "{region} sigue en manos de {owner}.",
+        "result_prestige": "Prestigio: {winner} +{gain} · {loser} −{loss}",
+        "result_loot": "Botín: +{gold} oro para {faction}.",
+        "continue_button": "Continuar",
+        "tactical_hint": "Selecciona una unidad tuya y ordena Avanzar, Mantener, Retirarse o Atacar a un enemigo adyacente. Termina el turno para que actúe el enemigo.",
+        "command_advance": "Avanzar",
+        "command_hold": "Mantener",
+        "command_retreat": "Retirarse",
+        "command_attack": "Atacar",
+        "command_attack_target": "Atacar objetivo",
+        "end_turn_button": "Terminar turno",
+        "auto_resolve_button": "Auto-resolver",
+        "unit_selected": "Unidad seleccionada: {unit} ({hp}/{hp_max})",
+        "no_selection": "Selecciona una unidad en el tablero.",
+        "tile_hint": "{tile} · defensa +{defense}",
+        "turn_attacker": "Tu turno",
+        "turn_defender": "Turno enemigo",
+        "battle_active_banner": "Batalla en curso: {region}. Pulsa para continuar.",
+        "advisor": "En N1 y N2 la batalla se resuelve por rondas y ves el informe. En N3 mandas tus unidades en una malla de 12 tiles: avanza, mantén la posición, retírate o ataca a un enemigo adyacente; el enemigo responde al terminar el turno.",
+        "help_button": "?",
+        "no_battle": "No hay ninguna batalla en curso."
       }
     },
     "goods": {
-      "grano": { "name": "Grano" },
-      "pescado": { "name": "Pescado" },
-      "sal": { "name": "Sal" },
-      "madera": { "name": "Madera" },
-      "lana": { "name": "Lana" },
-      "vino": { "name": "Vino" },
-      "hierro": { "name": "Hierro" },
-      "pieles": { "name": "Pieles" },
-      "armas": { "name": "Armas" },
-      "caballos": { "name": "Caballos" },
-      "seda": { "name": "Seda" },
-      "especias": { "name": "Especias" }
+      "grano": {
+        "name": "Grano"
+      },
+      "pescado": {
+        "name": "Pescado"
+      },
+      "sal": {
+        "name": "Sal"
+      },
+      "madera": {
+        "name": "Madera"
+      },
+      "lana": {
+        "name": "Lana"
+      },
+      "vino": {
+        "name": "Vino"
+      },
+      "hierro": {
+        "name": "Hierro"
+      },
+      "pieles": {
+        "name": "Pieles"
+      },
+      "armas": {
+        "name": "Armas"
+      },
+      "caballos": {
+        "name": "Caballos"
+      },
+      "seda": {
+        "name": "Seda"
+      },
+      "especias": {
+        "name": "Especias"
+      }
     },
     "categories": {
       "alimentacion": "Alimentación",
@@ -235,15 +409,33 @@
       "militar": "Militar"
     },
     "crafts": {
-      "agriculture": { "name": "Agricultura" },
-      "crafts": { "name": "Artesanía" },
-      "commerce": { "name": "Comercio" }
+      "agriculture": {
+        "name": "Agricultura"
+      },
+      "crafts": {
+        "name": "Artesanía"
+      },
+      "commerce": {
+        "name": "Comercio"
+      }
     },
     "improvements": {
-      "granary": { "name": "Granero", "effect": "+25 % de producción de grano en la región." },
-      "market": { "name": "Mercado", "effect": "+25 % de oro de comercio en la región." },
-      "workshops": { "name": "Talleres", "effect": "+25 % de producción de artesanía en la región." },
-      "roads": { "name": "Caminos", "effect": "−20 % de riesgo en expediciones que salgan o lleguen a la región." }
+      "granary": {
+        "name": "Granero",
+        "effect": "+25 % de producción de grano en la región."
+      },
+      "market": {
+        "name": "Mercado",
+        "effect": "+25 % de oro de comercio en la región."
+      },
+      "workshops": {
+        "name": "Talleres",
+        "effect": "+25 % de producción de artesanía en la región."
+      },
+      "roads": {
+        "name": "Caminos",
+        "effect": "−20 % de riesgo en expediciones que salgan o lleguen a la región."
+      }
     },
     "terrain": {
       "plains": "Llanura",
@@ -279,15 +471,33 @@
         "court": "La corte de {faction_name} observa el pulso económico del reino.",
         "no_events": "Sin eventos económicos este trimestre.",
         "completed_builds": "Obras terminadas: {list}.",
-        "actions": "Órdenes del trimestre: {summary}"
+        "actions": "Órdenes del trimestre: {summary}",
+        "military_battle": "Batalla de {region} ({battle_type}): {result}. Bajas propias {own_losses} · enemigas {enemy_losses}.",
+        "military_war": "Guerra declarada entre {a} y {b}.",
+        "military_occupation": "Ocupación: {region} pasa a {faction}.",
+        "military_defense": "Defensa victoriosa de {region}.",
+        "military_annual": "Militar: batallas {battles}; guerras {wars}; ocupaciones: {occupations}.",
+        "military_gold": "Botín y resultados militares: {sign}{amount} oro."
       },
       "production_icons": "Producción del trimestre"
     },
     "events": {
-      "abundancia": { "name": "Abundancia", "text": "Abundancia: la cosecha rinde y entran +6 grano en el stock del reino." },
-      "escasez": { "name": "Escasez", "text": "Escasez: la mala cosecha reduce el stock de grano en 5 unidades." },
-      "feria": { "name": "Feria", "text": "Feria comercial: los mercaderes del reino aportan +40 oro al tesoro." },
-      "calma": { "name": "Calma", "text": "Trimestre tranquilo: sin sucesos económicos." }
+      "abundancia": {
+        "name": "Abundancia",
+        "text": "Abundancia: la cosecha rinde y entran +6 grano en el stock del reino."
+      },
+      "escasez": {
+        "name": "Escasez",
+        "text": "Escasez: la mala cosecha reduce el stock de grano en 5 unidades."
+      },
+      "feria": {
+        "name": "Feria",
+        "text": "Feria comercial: los mercaderes del reino aportan +40 oro al tesoro."
+      },
+      "calma": {
+        "name": "Calma",
+        "text": "Trimestre tranquilo: sin sucesos económicos."
+      }
     },
     "errors": {
       "no_game": "No hay una partida iniciada.",
@@ -313,20 +523,41 @@
       "insufficient_capital": "El capital no alcanza para financiar al menos una unidad con los mercaderes elegidos.",
       "not_built": "La mejora no está construida en esa región.",
       "pending_build": "Hay limpieza de obra pendiente en la región.",
-  "disabled": "La acción está deshabilitada en esta fase.",
-  "campaign_only": "La economía solo está disponible en la campaña «Dos Coronas» (1337).",
-  "invalid_argument": "Los argumentos de la orden no son válidos."
+      "disabled": "La acción está deshabilitada en esta fase.",
+      "campaign_only": "La economía solo está disponible en la campaña «Dos Coronas» (1337).",
+      "invalid_argument": "Los argumentos de la orden no son válidos.",
+      "invalid_unit": "La unidad indicada no existe.",
+      "not_adjacent": "La región destino no es adyacente al ejército.",
+      "at_peace_required": "Solo puedes entrar en una región ajena si estás en guerra con su dueño.",
+      "already_at_war": "Ya estás en guerra con esa facción.",
+      "not_at_war": "No estás en guerra con esa facción.",
+      "no_army": "Necesitas al menos un ejército disponible para esta orden.",
+      "no_units": "No hay unidades en la guarnición de esa región.",
+      "army_already_moved": "Ese ejército ya actuó en este trimestre.",
+      "army_limit": "Has alcanzado el máximo de ejércitos de tu facción.",
+      "garrison_full": "La guarnición de la región está completa.",
+      "battle_active": "Hay una batalla en curso; termínala antes de dar otra orden.",
+      "invalid_army": "El ejército indicado no existe.",
+      "invalid_target": "El objetivo indicado no es válido.",
+      "invalid_command": "El comando táctico no es válido.",
+      "not_in_range": "El objetivo no está al alcance de la unidad.",
+      "unit_cannot_act": "Esa unidad ya actuó o no está en el bando atacante.",
+      "blocked": "La unidad no puede avanzar en esa dirección.",
+      "no_battle": "No hay ninguna batalla en curso.",
+      "same_faction": "La región ya pertenece a tu facción.",
+      "own_region": "No puedes atacar una región propia.",
+      "not_enough_units": "No hay suficientes unidades para esa orden."
     },
     "help": {
       "council": {
         "title": "Consejo de la Corona",
-        "text": "R2 habilita las cuatro órdenes del ministerio de Economía: Abrir mercado (1 PG, requiere mercaderes), Asignar oficios (1 PG por región propia), Enviar expedición (2 PG, flujo guiado en tres pasos) y Construir (oro + PG, con cola de obra y efecto al terminar). Militar (R3), Familia (R4) y Diplomacia (R4) siguen deshabilitadas y etiquetadas con su fase.",
-        "advisor": "Usa la pestaña Economía para actuar este trimestre. Cada orden consume PG y solo puede usarse una vez por trimestre; las acciones de otros ministerios seguirán deshabilitadas hasta sus fases."
+        "text": "R2 y R3 habilitan las órdenes de Economía y Militar: Economía (mercado, oficios, expediciones, construcción) y Militar (Reclutar, Ejércitos, Mover y Atacar). Todas consumen PG y pasan por el gating del motor. Familia (R4) y Diplomacia (R4) siguen deshabilitadas y etiquetadas con su fase.",
+        "advisor": "Usa las pestañas Economía y Militar para actuar este trimestre. Cada orden consume PG y solo puede usarse una vez por trimestre; Familia y Diplomacia seguirán deshabilitadas hasta R4."
       },
       "world_map": {
         "title": "Mapa de la campaña",
-        "text": "Mapa de «Dos Coronas» 1337 con las 47 regiones del content pack TSB-2, coloreadas por facción. Haz clic en una región para ver su dueño, terreno, cultura, clima Köppen y adyacentes. En las regiones propias se muestra además tu tesoro, el oficio actual y las mejoras en curso; las regiones ajenas no muestran tu tesoro.",
-        "advisor": "Haz clic en tus regiones para planificar oficios y obras; las regiones ajenas son destinos posibles de expediciones. Usa el Consejo → Economía para abrir el mercado, asignar oficios, enviar expediciones o construir."
+        "text": "Mapa de «Dos Coronas» 1337 con las 47 regiones del content pack TSB-2, coloreadas por facción. Haz clic en una región para ver su dueño, terreno, cultura, clima Köppen y adyacentes. En las regiones propias se muestra además tu tesoro, el oficio actual y las mejoras en curso; las regiones ajenas no muestran tu tesoro. El panel del gobernante muestra el retrato y el Mando del soberano.",
+        "advisor": "Haz clic en tus regiones para planificar oficios y obras; las regiones ajenas son destinos posibles de expediciones. Usa el Consejo → Economía o Militar para dar órdenes; cuando haya una batalla en curso, un aviso te llevará a ella."
       },
       "economy": {
         "title": "Economía del reino",
@@ -352,6 +583,166 @@
         "title": "Enviar expedición · paso a paso",
         "text": "PASO 1 · DESTINO: elige una región extranjera. La lista muestra el mejor bien y el beneficio esperado que calcula la función de mejor comercio; el desempate es determinista por el orden de los bienes.\nPASO 2 · MERCADERES Y CAPITAL: elige cuántos mercaderes disponibles enviar (1 o más) y cuánto capital comprometer. El capital usado es el coste de las unidades del mejor bien; el volumen máximo es mercaderes × 4. La estimación muestra precio de origen, precio de destino, unidades, ingreso, margen bruto, riesgo y beneficio esperado.\nPASO 3 · CONFIRMAR: revisa el resumen y confirma. Se consumen 2 PG, se descuenta el capital y los mercaderes quedan reservados hasta el retorno. La expedición vuelve al final del trimestre N+2: puede retornar en oro (capital + beneficio esperado), en mercancías (unidades del bien) o sufrir una pérdida parcial, según el RNG persistido y el riesgo de la ruta. El riesgo combina base, diferencia de zona cultural, terreno de destino, clima Köppen y los caminos de origen/destino.",
         "advisor": "Sigue los tres pasos: destino, mercaderes y capital, y confirmación. El riesgo alto reduce el beneficio esperado pero no lo elimina; los caminos de origen y destino rebajan el riesgo un 20 % por región."
+      },
+      "military": {
+        "title": "Militar del reino",
+        "text": "R3 habilita cuatro órdenes militares con gating y PG: Reclutar tropas (1 PG por región y trimestre; coste factor × M × 15 oro), Ejércitos (formar un ejército desde la guarnición o disolverlo, 1 PG), Mover ejército (1 PG + 30 oro, una región adyacente, una vez por trimestre; región ajena solo en guerra) y Atacar (2 PG, flujo guiado con declaración automática de guerra si hace falta). Las batallas pueden ser N1 campo abierto, N2 asedio o N3 táctica según la región y el defensor.",
+        "advisor": "Sigue el orden natural: recluta en una región propia, forma un ejército y muévelo a la frontera; ataca solo cuando la estimación de poder te favorezca. Atacar sin guerra declara la guerra automáticamente; conquistar una región da prestigio y botín."
+      },
+      "military_recruit": {
+        "title": "Reclutar tropas",
+        "text": "Selecciona una región propia y una unidad. El coste de cada unidad es factor × M × 15 oro (M = 1 mes), con el factor de la tabla del GDD TSB-2 §6 (3–15). Cada orden cuesta 1 PG y permite hasta 3 unidades del mismo tipo; las unidades quedan en la guarnición de la región hasta que las agrupes en un ejército. El máximo de guarnición por región es 6 unidades.",
+        "advisor": "Empieza por infantería y ballesteros baratos para guarnecer la frontera; los caballeros y la artillería cuestan mucho oro pero aportan más poder y salud. La salud se muestra como hombres actuales/máximos."
+      },
+      "military_armies": {
+        "title": "Ejércitos del reino",
+        "text": "Un ejército reúne la guarnición de una región propia (hasta 8 unidades) y cuesta 1 PG. Cada ejército muestra sus unidades con salud actual/máxima y moral; su poder combina ataque, salud, moral y el Mando del soberano. Disolver un ejército (1 PG) devuelve sus unidades a la guarnición de la región donde esté. Cada ejército puede moverse o atacar una vez por trimestre.",
+        "advisor": "Forma ejércitos cerca de la frontera y no los dejes sin apoyo: una guarnición local también defiende la región. Un ejército derrotado se retira a una región propia adyacente o se disuelve si no la hay."
+      },
+      "military_move": {
+        "title": "Mover ejército",
+        "text": "Mover un ejército cuesta 1 PG y 30 oro y solo es posible a una región adyacente, una vez por trimestre. Puedes entrar en regiones propias siempre; en regiones de otra facción solo si estás en guerra con ella (si no, el motor rechaza con at_peace_required). El movimiento no ataca: para atacar usa la orden Atacar.",
+        "advisor": "Acerca el ejército a la frontera antes de atacar; mover y atacar en el mismo trimestre no está permitido por el gating de la orden."
+      },
+      "attack": {
+        "title": "Atacar una región (paso a paso)",
+        "text": "PASO 1 · Destino: elige una región de otra facción adyacente a la posición de uno de tus ejércitos; la pantalla indica el dueño, si ya hay guerra y el tipo de batalla previsto (N2 asedio si es terreno ciudad; N3 táctica si el defensor tiene ejército allí; N1 campo abierto en el resto).\nPASO 2 · Guerra: si no estás en guerra con el dueño de la región, se declara la guerra automáticamente; el Consejero explica las consecuencias y pide confirmación antes de continuar.\nPASO 3 · Ejércitos: selecciona uno o varios ejércitos propios en regiones adyacentes a la región destino; la estimación muestra poder atacante, poder defensor, proporción y tipo de batalla.\nPASO 4 · Confirmar: se consume la orden Atacar (2 PG) y se libra la batalla. El resultado muestra las bajas de las unidades (salud actual/máxima; una unidad causa baja al llegar a 0), la ocupación de la región si ganas, el botín y el prestigio, y se anota en el boletín («Acciones» y «Eventos») y en la crónica anual.",
+        "advisor": "Atacar sin guerra declara la guerra automáticamente; la guerra es permanente en R3. La batalla consume el RNG de la partida: misma semilla, misma batalla. Si dudas, compara la estimación de poder con la fuerza defensora antes de confirmar."
+      },
+      "battle": {
+        "title": "Batalla (N1 / N2 / N3)",
+        "text": "N1 campo abierto: resolución rápida por rondas con la fórmula de poder y bajas proporcionales a la salud; se usa cuando la región destino no es de terreno ciudad y el defensor no tiene ejército en ella. N2 asedio: región de terreno ciudad; rondas con defensa de murallas (×1,35) y ciudad (×1,20), con desgaste del atacante; si el defensor resiste todas las rondas conserva la plaza. N3 batalla táctica: región no ciudad con un ejército defensor; malla de 12 tiles (4×3), turnos por unidad con comandos Avanzar, Mantener, Retirarse o Atacar a un objetivo adyacente; el enemigo actúa al terminar el turno.",
+        "advisor": "En N3, avanza por las casillas pasables y ataca cuando tengas un enemigo adyacente; mantener la posición da bonus defensivo y retirarse aleja la unidad. En N2 el defensor parte con ventaja por las murallas: lleva suficientes ejércitos y salud."
+      }
+    },
+    "units": {
+      "categories": {
+        "infantry": "Infantería",
+        "cavalry": "Caballería",
+        "light_cavalry": "Caballería ligera",
+        "ranged": "A distancia",
+        "artillery": "Artillería",
+        "special": "Especial"
+      },
+      "roles": {
+        "melee": "Melé",
+        "ranged": "A distancia / artillería"
+      },
+      "attrs": {
+        "attack": "Ataque",
+        "defense": "Defensa",
+        "health": "Salud",
+        "morale": "Moral",
+        "training": "Entrenamiento",
+        "support": "Apoyo",
+        "move": "Movimiento",
+        "factor": "Factor",
+        "cost": "Coste"
+      },
+      "panel": {
+        "title": "PANEL DE UNIDAD"
+      },
+      "panel_line": "{name} · {category} · Hombres {hp}/{hp_max} · Armas {attack} · Apoyo {support} · Moral {morale} · Entrenamiento {training}",
+      "cost_line": "Coste: factor {factor} × M {months} × 15 = {gold} oro + 1 PG",
+      "terrain_favorable": "Terrenos favorables: {terrains}",
+      "no_units": "—",
+      "unit_entry": "{name} · {cur}/{max}"
+    },
+    "battles": {
+      "types": {
+        "n1": "N1 · Campo abierto",
+        "n2": "N2 · Asedio",
+        "n3": "N3 · Batalla táctica",
+        "n1_short": "N1 campo abierto",
+        "n2_short": "N2 asedio",
+        "n3_short": "N3 táctica"
+      },
+      "descriptions": {
+        "n1": "Resolución rápida en campo abierto con la fórmula de poder.",
+        "n2": "Asedio por rondas: defensa de murallas y ciudad y desgaste del atacante.",
+        "n3": "Batalla táctica por turnos en una malla de 12 tiles."
+      },
+      "commands": {
+        "advance": "Avanzar",
+        "hold": "Mantener",
+        "retreat": "Retirarse",
+        "attack": "Atacar"
+      },
+      "round_heading": "Ronda {round}",
+      "round_line": "Ronda {round}: poder atacante {attacker_power} vs defensor {defender_power} · bajas atacante {attacker_losses} / defensor {defender_losses}",
+      "siege_line": "Murallas ×{wall_defense} · ciudad ×{city_defense} · desgaste del atacante {attrition}",
+      "victory": "Victoria de {faction}",
+      "defeat": "Derrota de {faction}",
+      "casualties": "Bajas: atacante {attacker_losses} · defensor {defender_losses}",
+      "occupation": "Ocupación: {region} pasa a {faction}.",
+      "units_lost": "Bajas de unidades: {list}",
+      "none": "—",
+      "attacker": "Atacante",
+      "defender": "Defensor",
+      "power": "Poder",
+      "n3_log_turn": "Ronda {round}: {unit} {command}{target}",
+      "n3_move": "avanza a ({col},{row})",
+      "n3_hold": "mantiene la posición",
+      "n3_retreat": "se retira",
+      "n3_attack": "ataca a {target} por {damage} de daño",
+      "n3_enemy_phase": "Turno enemigo",
+      "n3_finished_rounds": "Se agotan las rondas: gana quien conserva más salud.",
+      "n3_command_invalid": "Esa orden no es válida para la unidad seleccionada.",
+      "log_attack": "Ronda {round}: {unit} ataca a {target} por {damage} de daño.",
+      "log_advance": "Ronda {round}: {unit} avanza a ({col},{row}).",
+      "log_hold": "Ronda {round}: {unit} mantiene la posición.",
+      "log_retreat": "Ronda {round}: {unit} se retira{out}.",
+      "log_retreat_out": " y sale del campo",
+      "log_death": "{unit} causa baja.",
+      "log_round": "— Ronda {round} —",
+      "log_enemy_turn": "Turno enemigo:",
+      "log_deploy": "Despliegue: {attacker} ataca {region} defendida por {defender} en batalla táctica.",
+      "log_exhausted": "Se agotan las rondas: gana quien conserva más salud.",
+      "log_winner": "Victoria de {faction}."
+    },
+    "military": {
+      "title": "Militar",
+      "treasury_line": "Tesoro: {gold} oro · PG: {pg}/{pg_max}",
+      "army_line": "{id} · {region} · {units} unidades · salud {cur}/{max} · poder {power}",
+      "army_no_units": "Sin ejércitos",
+      "army_moved": "Movido",
+      "army_ready": "Listo",
+      "commander_line": "Comandante: {name} · Mando {command}",
+      "categories": {
+        "infantry": "Infantería",
+        "cavalry": "Caballería",
+        "light_cavalry": "Caballería ligera",
+        "ranged": "A distancia",
+        "artillery": "Artillería",
+        "special": "Especial"
+      },
+      "roles": {
+        "melee": "Melé",
+        "ranged": "A distancia / artillería"
+      },
+      "attrs": {
+        "attack": "Ataque",
+        "defense": "Defensa",
+        "health": "Salud",
+        "morale": "Moral",
+        "training": "Entrenamiento",
+        "support": "Apoyo",
+        "move": "Movimiento",
+        "factor": "Factor",
+        "cost": "Coste"
+      },
+      "pg_cost": "1 PG",
+      "none": "—",
+      "yes": "Sí",
+      "no": "No",
+      "war": "Guerra",
+      "peace": "Paz",
+      "occupied_by": "Ocupada por {faction}",
+      "posture": "Postura: {posture}",
+      "postures": {
+        "defensiva": "Defensiva",
+        "equilibrada": "Equilibrada",
+        "agresiva": "Agresiva"
       }
     }
   }

@@ -1,0 +1,15 @@
+GK2F R3 — Verificacion en copia limpia (sin .git, .godot ni .ohmygame)
+Fecha local: 2026-12-29 02:23:50 -0600
+Antes de importar: .godot=False, .git=False, .ohmygame=False
+Archivos versionables antes de importar: 845
+IMPORT exit=0; .godot=True; archivos nuevos fuera de .godot=0; eliminados=0
+R1_HARNESS exit=0; error_lines=0 | PASS=194 FAIL=0 | OK
+R2_HARNESS exit=0; error_lines=0 | PASS=308 FAIL=0 | OK
+R3_HARNESS exit=0; error_lines=0 | PASS=412 FAIL=0 | OK
+LOOP_R2 exit=0; error_lines=0 | GK2F_R2_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 events=8 rng_position=9 treasury=7379 hud=Primavera 1339 — Tesoro: 7379 oro — PG: 34/34 state_sha256=d36043b1738bd2e73caa730b7f7a1868fbe57a498f128a93b153ad30e9d0da74
+LOOP_R3 exit=0; error_lines=0 | GK2F_R3_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 events=8 rng_position=8 treasury=6862 ai_armies=39 wars=4 occupations=9 player_regions=3 hud=Primavera 1339 — Tesoro: 6862 oro — PG: 35/35 state_sha256=45e9c6fd60d35c76ca08efd2a1d17b8121a863724897f746092fed44d448272d
+UI_SMOKE_R3 exit=0; error_lines=0 | PASS=597 FAIL=0 | GK2F_R3_UI_SMOKE_OK captures=25
+Evidencia con .import generados por el import: False
+Capturas R3 en la copia: 25
+RESULTADO: PASS
+Copia temporal eliminada.

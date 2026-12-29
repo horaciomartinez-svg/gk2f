@@ -4,27 +4,110 @@
   "title": "TSB-2 campaign factions",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "campaign_id", "factions"],
+  "required": [
+    "version",
+    "campaign_id",
+    "factions"
+  ],
   "properties": {
-    "version": { "const": 1 },
-    "campaign_id": { "const": "dos_coronas_1337" },
+    "version": {
+      "const": 1
+    },
+    "campaign_id": {
+      "const": "dos_coronas_1337"
+    },
     "factions": {
-      "type": "array", "minItems": 14, "maxItems": 14,
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "name", "short_name", "color", "capital", "culture", "playable", "treasury", "prestige", "merchants", "start_year"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "short_name",
+          "color",
+          "capital",
+          "culture",
+          "playable",
+          "treasury",
+          "prestige",
+          "merchants",
+          "start_year",
+          "military_posture"
+        ],
         "properties": {
-          "id": { "enum": ["england", "france", "hre", "bohemia", "hungary", "castile", "aragon", "poland", "scotland", "papacy", "granada", "mamluks", "golden_horde", "byzantium"] },
-          "name": { "type": "string", "minLength": 1 },
-          "short_name": { "type": "string", "minLength": 1 },
-          "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
-          "capital": { "type": "string", "pattern": "^region_[a-z0-9_]+$" },
-          "culture": { "enum": ["occidental", "iberica", "italiana", "balcanica", "esteparia", "mameluca"] },
-          "playable": { "type": "boolean" },
-          "treasury": { "type": "integer", "minimum": 0 },
-          "prestige": { "type": "integer", "minimum": 0 },
-          "merchants": { "type": "integer", "minimum": 0 },
-          "start_year": { "type": "integer", "minimum": 1337 }
+          "id": {
+            "enum": [
+              "england",
+              "france",
+              "hre",
+              "bohemia",
+              "hungary",
+              "castile",
+              "aragon",
+              "poland",
+              "scotland",
+              "papacy",
+              "granada",
+              "mamluks",
+              "golden_horde",
+              "byzantium"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "short_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "capital": {
+            "type": "string",
+            "pattern": "^region_[a-z0-9_]+$"
+          },
+          "culture": {
+            "enum": [
+              "occidental",
+              "iberica",
+              "italiana",
+              "balcanica",
+              "esteparia",
+              "mameluca"
+            ]
+          },
+          "playable": {
+            "type": "boolean"
+          },
+          "treasury": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "prestige": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "merchants": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "start_year": {
+            "type": "integer",
+            "minimum": 1337
+          },
+          "military_posture": {
+            "enum": [
+              "defensiva",
+              "equilibrada",
+              "agresiva"
+            ]
+          }
         }
       }
     }

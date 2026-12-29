@@ -1,0 +1,1346 @@
+{
+  "version": 1,
+  "campaign_id": "dos_coronas_1337",
+  "maintenance_months": 1,
+  "cost_formula": "factor * maintenance_months * 15",
+  "source": "17 unidades de TSB sovereigns-blood/data/units.json (commit b9edaf6, tag fase-5b); factores de coste y nombres GDD de la tabla TSB-2 §6; atributos de combate propios de R3",
+  "units": [
+    {
+      "id": "militia_spearman",
+      "name": "Milicia de lanza",
+      "gdd_name": "milicia lancera",
+      "type": "infantry",
+      "role": "melee",
+      "factor": 3,
+      "cost_gold": 45,
+      "attack": 4,
+      "defense": 3,
+      "health": {
+        "cur": 100,
+        "max": 100
+      },
+      "morale": 70,
+      "training": 50,
+      "support": 30,
+      "move": 2,
+      "favorable_terrain": [
+        "plains",
+        "forest"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_march_1.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_march_2.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_march_3.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_idle_1.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_idle_2.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_attack_1.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_attack_2.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_attack_3.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_attack_4.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_impact_1.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_impact_2.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_death_1.png",
+          "res://content/tsb/art/units/militia_spearman/militia_spearman_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "impact": [
+            9,
+            10
+          ],
+          "death": [
+            11,
+            12
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          64
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "scottish_schiltron",
+      "name": "Piquero escocés (schiltron)",
+      "gdd_name": "piquero",
+      "type": "infantry",
+      "role": "melee",
+      "factor": 4,
+      "cost_gold": 60,
+      "attack": 7,
+      "defense": 5,
+      "health": {
+        "cur": 100,
+        "max": 100
+      },
+      "morale": 70,
+      "training": 59,
+      "support": 36,
+      "move": 1,
+      "favorable_terrain": [
+        "forest",
+        "mountain"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_march_1.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_march_2.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_march_3.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_idle_1.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_idle_2.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_attack_1.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_attack_2.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_attack_3.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_attack_4.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_impact_1.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_impact_2.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_death_1.png",
+          "res://content/tsb/art/units/scottish_schiltron/scottish_schiltron_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "impact": [
+            9,
+            10
+          ],
+          "death": [
+            11,
+            12
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          64
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "crossbowmen",
+      "name": "Ballesteros",
+      "gdd_name": "ballesteros",
+      "type": "ranged",
+      "role": "ranged",
+      "factor": 6,
+      "cost_gold": 90,
+      "attack": 8,
+      "defense": 6,
+      "health": {
+        "cur": 90,
+        "max": 90
+      },
+      "morale": 70,
+      "training": 62,
+      "support": 38,
+      "move": 2,
+      "favorable_terrain": [
+        "plains",
+        "city"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_march_1.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_march_2.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_march_3.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_idle_1.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_idle_2.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_attack_1.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_attack_2.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_attack_3.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_attack_4.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_attack_5.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_attack_6.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_impact_1.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_impact_2.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_death_1.png",
+          "res://content/tsb/art/units/crossbowmen/crossbowmen_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "impact": [
+            11,
+            12
+          ],
+          "death": [
+            13,
+            14
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          64
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "longbowman",
+      "name": "Arquero largo",
+      "gdd_name": "arqueros largos",
+      "type": "ranged",
+      "role": "ranged",
+      "factor": 6,
+      "cost_gold": 90,
+      "attack": 9,
+      "defense": 7,
+      "health": {
+        "cur": 90,
+        "max": 90
+      },
+      "morale": 70,
+      "training": 65,
+      "support": 40,
+      "move": 2,
+      "favorable_terrain": [
+        "plains",
+        "forest"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/longbowman/longbowman_march_1.png",
+          "res://content/tsb/art/units/longbowman/longbowman_march_2.png",
+          "res://content/tsb/art/units/longbowman/longbowman_march_3.png",
+          "res://content/tsb/art/units/longbowman/longbowman_idle_1.png",
+          "res://content/tsb/art/units/longbowman/longbowman_idle_2.png",
+          "res://content/tsb/art/units/longbowman/longbowman_attack_1.png",
+          "res://content/tsb/art/units/longbowman/longbowman_attack_2.png",
+          "res://content/tsb/art/units/longbowman/longbowman_attack_3.png",
+          "res://content/tsb/art/units/longbowman/longbowman_attack_4.png",
+          "res://content/tsb/art/units/longbowman/longbowman_attack_5.png",
+          "res://content/tsb/art/units/longbowman/longbowman_attack_6.png",
+          "res://content/tsb/art/units/longbowman/longbowman_impact_1.png",
+          "res://content/tsb/art/units/longbowman/longbowman_impact_2.png",
+          "res://content/tsb/art/units/longbowman/longbowman_death_1.png",
+          "res://content/tsb/art/units/longbowman/longbowman_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "impact": [
+            11,
+            12
+          ],
+          "death": [
+            13,
+            14
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          64
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "mounted_sergeants",
+      "name": "Sargentos a caballo",
+      "gdd_name": "sargento a caballo",
+      "type": "cavalry",
+      "role": "melee",
+      "factor": 5,
+      "cost_gold": 75,
+      "attack": 9,
+      "defense": 7,
+      "health": {
+        "cur": 85,
+        "max": 85
+      },
+      "morale": 70,
+      "training": 65,
+      "support": 40,
+      "move": 4,
+      "favorable_terrain": [
+        "plains",
+        "coast"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_march_1.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_march_2.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_march_3.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_idle_1.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_idle_2.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_attack_1.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_attack_2.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_attack_3.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_attack_4.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_impact_1.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_impact_2.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_death_1.png",
+          "res://content/tsb/art/units/mounted_sergeants/mounted_sergeants_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "impact": [
+            9,
+            10
+          ],
+          "death": [
+            11,
+            12
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          80
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "men_at_arms",
+      "name": "Hombres de armas",
+      "gdd_name": "17.ª unidad TSB: caballería pesada de melé (10)",
+      "type": "cavalry",
+      "role": "melee",
+      "factor": 10,
+      "cost_gold": 150,
+      "attack": 12,
+      "defense": 9,
+      "health": {
+        "cur": 85,
+        "max": 85
+      },
+      "morale": 70,
+      "training": 74,
+      "support": 46,
+      "move": 3,
+      "favorable_terrain": [
+        "plains",
+        "city"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_march_1.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_march_2.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_march_3.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_idle_1.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_idle_2.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_attack_1.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_attack_2.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_attack_3.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_attack_4.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_impact_1.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_impact_2.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_death_1.png",
+          "res://content/tsb/art/units/men_at_arms/men_at_arms_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "impact": [
+            9,
+            10
+          ],
+          "death": [
+            11,
+            12
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          80
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "light_horseman",
+      "name": "Jinete (caballería ligera)",
+      "gdd_name": "caballería ligera",
+      "type": "light_cavalry",
+      "role": "melee",
+      "factor": 6,
+      "cost_gold": 90,
+      "attack": 7,
+      "defense": 5,
+      "health": {
+        "cur": 90,
+        "max": 90
+      },
+      "morale": 70,
+      "training": 59,
+      "support": 36,
+      "move": 5,
+      "favorable_terrain": [
+        "plains",
+        "coast"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/light_horseman/light_horseman_march_1.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_march_2.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_march_3.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_idle_1.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_idle_2.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_attack_1.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_attack_2.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_attack_3.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_attack_4.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_impact_1.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_impact_2.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_death_1.png",
+          "res://content/tsb/art/units/light_horseman/light_horseman_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "impact": [
+            9,
+            10
+          ],
+          "death": [
+            11,
+            12
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          80
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "steppe_cavalry",
+      "name": "Caballería de estepa",
+      "gdd_name": "caballería de estepa",
+      "type": "light_cavalry",
+      "role": "melee",
+      "factor": 8,
+      "cost_gold": 120,
+      "attack": 8,
+      "defense": 6,
+      "health": {
+        "cur": 90,
+        "max": 90
+      },
+      "morale": 70,
+      "training": 62,
+      "support": 38,
+      "move": 6,
+      "favorable_terrain": [
+        "plains",
+        "coast"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_march_1.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_march_2.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_march_3.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_idle_1.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_idle_2.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_attack_1.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_attack_2.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_attack_3.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_attack_4.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_attack_5.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_attack_6.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_impact_1.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_impact_2.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_death_1.png",
+          "res://content/tsb/art/units/steppe_cavalry/steppe_cavalry_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "impact": [
+            11,
+            12
+          ],
+          "death": [
+            13,
+            14
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          80
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "almogavar",
+      "name": "Almogávar",
+      "gdd_name": "espadachines",
+      "type": "infantry",
+      "role": "melee",
+      "factor": 4,
+      "cost_gold": 60,
+      "attack": 8,
+      "defense": 6,
+      "health": {
+        "cur": 100,
+        "max": 100
+      },
+      "morale": 70,
+      "training": 62,
+      "support": 38,
+      "move": 3,
+      "favorable_terrain": [
+        "mountain",
+        "forest"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/almogavar/almogavar_march_1.png",
+          "res://content/tsb/art/units/almogavar/almogavar_march_2.png",
+          "res://content/tsb/art/units/almogavar/almogavar_march_3.png",
+          "res://content/tsb/art/units/almogavar/almogavar_idle_1.png",
+          "res://content/tsb/art/units/almogavar/almogavar_idle_2.png",
+          "res://content/tsb/art/units/almogavar/almogavar_attack_1.png",
+          "res://content/tsb/art/units/almogavar/almogavar_attack_2.png",
+          "res://content/tsb/art/units/almogavar/almogavar_attack_3.png",
+          "res://content/tsb/art/units/almogavar/almogavar_attack_4.png",
+          "res://content/tsb/art/units/almogavar/almogavar_impact_1.png",
+          "res://content/tsb/art/units/almogavar/almogavar_impact_2.png",
+          "res://content/tsb/art/units/almogavar/almogavar_death_1.png",
+          "res://content/tsb/art/units/almogavar/almogavar_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "impact": [
+            9,
+            10
+          ],
+          "death": [
+            11,
+            12
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          64
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "mamluk",
+      "name": "Mameluco",
+      "gdd_name": "mamelucos",
+      "type": "cavalry",
+      "role": "melee",
+      "factor": 9,
+      "cost_gold": 135,
+      "attack": 12,
+      "defense": 9,
+      "health": {
+        "cur": 85,
+        "max": 85
+      },
+      "morale": 70,
+      "training": 74,
+      "support": 46,
+      "move": 4,
+      "favorable_terrain": [
+        "plains",
+        "coast"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/mamluk/mamluk_march_1.png",
+          "res://content/tsb/art/units/mamluk/mamluk_march_2.png",
+          "res://content/tsb/art/units/mamluk/mamluk_march_3.png",
+          "res://content/tsb/art/units/mamluk/mamluk_idle_1.png",
+          "res://content/tsb/art/units/mamluk/mamluk_idle_2.png",
+          "res://content/tsb/art/units/mamluk/mamluk_attack_1.png",
+          "res://content/tsb/art/units/mamluk/mamluk_attack_2.png",
+          "res://content/tsb/art/units/mamluk/mamluk_attack_3.png",
+          "res://content/tsb/art/units/mamluk/mamluk_attack_4.png",
+          "res://content/tsb/art/units/mamluk/mamluk_impact_1.png",
+          "res://content/tsb/art/units/mamluk/mamluk_impact_2.png",
+          "res://content/tsb/art/units/mamluk/mamluk_death_1.png",
+          "res://content/tsb/art/units/mamluk/mamluk_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "impact": [
+            9,
+            10
+          ],
+          "death": [
+            11,
+            12
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          80
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "swiss_pikeman",
+      "name": "Piquero suizo/alemán",
+      "gdd_name": "alabarderos",
+      "type": "infantry",
+      "role": "melee",
+      "factor": 5,
+      "cost_gold": 75,
+      "attack": 11,
+      "defense": 8,
+      "health": {
+        "cur": 100,
+        "max": 100
+      },
+      "morale": 70,
+      "training": 71,
+      "support": 44,
+      "move": 2,
+      "favorable_terrain": [
+        "plains",
+        "mountain"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_march_1.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_march_2.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_march_3.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_idle_1.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_idle_2.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_attack_1.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_attack_2.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_attack_3.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_attack_4.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_impact_1.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_impact_2.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_death_1.png",
+          "res://content/tsb/art/units/swiss_pikeman/swiss_pikeman_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "impact": [
+            9,
+            10
+          ],
+          "death": [
+            11,
+            12
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          64
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "dismounted_men_at_arms",
+      "name": "Hombre de armas a pie",
+      "gdd_name": "hombres de armas a pie",
+      "type": "infantry",
+      "role": "melee",
+      "factor": 8,
+      "cost_gold": 120,
+      "attack": 11,
+      "defense": 8,
+      "health": {
+        "cur": 100,
+        "max": 100
+      },
+      "morale": 70,
+      "training": 71,
+      "support": 44,
+      "move": 2,
+      "favorable_terrain": [
+        "plains",
+        "city"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_march_1.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_march_2.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_march_3.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_idle_1.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_idle_2.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_attack_1.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_attack_2.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_attack_3.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_attack_4.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_impact_1.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_impact_2.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_death_1.png",
+          "res://content/tsb/art/units/dismounted_men_at_arms/dismounted_men_at_arms_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "impact": [
+            9,
+            10
+          ],
+          "death": [
+            11,
+            12
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          64
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "bombarda",
+      "name": "Bombarda",
+      "gdd_name": "bombardas",
+      "type": "artillery",
+      "role": "ranged",
+      "factor": 13,
+      "cost_gold": 195,
+      "attack": 16,
+      "defense": 12,
+      "health": {
+        "cur": 55,
+        "max": 55
+      },
+      "morale": 70,
+      "training": 86,
+      "support": 54,
+      "move": 1,
+      "favorable_terrain": [
+        "city",
+        "plains"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/bombarda/bombarda_march_1.png",
+          "res://content/tsb/art/units/bombarda/bombarda_march_2.png",
+          "res://content/tsb/art/units/bombarda/bombarda_march_3.png",
+          "res://content/tsb/art/units/bombarda/bombarda_idle_1.png",
+          "res://content/tsb/art/units/bombarda/bombarda_idle_2.png",
+          "res://content/tsb/art/units/bombarda/bombarda_attack_1.png",
+          "res://content/tsb/art/units/bombarda/bombarda_attack_2.png",
+          "res://content/tsb/art/units/bombarda/bombarda_attack_3.png",
+          "res://content/tsb/art/units/bombarda/bombarda_attack_4.png",
+          "res://content/tsb/art/units/bombarda/bombarda_attack_5.png",
+          "res://content/tsb/art/units/bombarda/bombarda_attack_6.png",
+          "res://content/tsb/art/units/bombarda/bombarda_impact_1.png",
+          "res://content/tsb/art/units/bombarda/bombarda_impact_2.png",
+          "res://content/tsb/art/units/bombarda/bombarda_death_1.png",
+          "res://content/tsb/art/units/bombarda/bombarda_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "impact": [
+            11,
+            12
+          ],
+          "death": [
+            13,
+            14
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          43
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "arquebusier",
+      "name": "Arcabucero",
+      "gdd_name": "arcabuceros",
+      "type": "ranged",
+      "role": "ranged",
+      "factor": 11,
+      "cost_gold": 165,
+      "attack": 12,
+      "defense": 9,
+      "health": {
+        "cur": 90,
+        "max": 90
+      },
+      "morale": 70,
+      "training": 74,
+      "support": 46,
+      "move": 2,
+      "favorable_terrain": [
+        "plains",
+        "city"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/arquebusier/arquebusier_march_1.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_march_2.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_march_3.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_idle_1.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_idle_2.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_attack_1.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_attack_2.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_attack_3.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_attack_4.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_attack_5.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_attack_6.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_impact_1.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_impact_2.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_death_1.png",
+          "res://content/tsb/art/units/arquebusier/arquebusier_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "impact": [
+            11,
+            12
+          ],
+          "death": [
+            13,
+            14
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          64
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "hussite_war_wagon",
+      "name": "Carro bélico húsita",
+      "gdd_name": "carros husitas",
+      "type": "special",
+      "role": "ranged",
+      "factor": 14,
+      "cost_gold": 210,
+      "attack": 9,
+      "defense": 7,
+      "health": {
+        "cur": 80,
+        "max": 80
+      },
+      "morale": 70,
+      "training": 65,
+      "support": 40,
+      "move": 2,
+      "favorable_terrain": [
+        "plains",
+        "forest"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_march_1.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_march_2.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_march_3.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_idle_1.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_idle_2.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_attack_1.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_attack_2.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_attack_3.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_attack_4.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_attack_5.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_attack_6.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_impact_1.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_impact_2.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_death_1.png",
+          "res://content/tsb/art/units/hussite_war_wagon/hussite_war_wagon_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "impact": [
+            11,
+            12
+          ],
+          "death": [
+            13,
+            14
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          43
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "janissary",
+      "name": "Jenízaro",
+      "gdd_name": "jenízaros",
+      "type": "infantry",
+      "role": "melee",
+      "factor": 12,
+      "cost_gold": 180,
+      "attack": 13,
+      "defense": 10,
+      "health": {
+        "cur": 100,
+        "max": 100
+      },
+      "morale": 70,
+      "training": 77,
+      "support": 48,
+      "move": 3,
+      "favorable_terrain": [
+        "plains",
+        "city"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/janissary/janissary_march_1.png",
+          "res://content/tsb/art/units/janissary/janissary_march_2.png",
+          "res://content/tsb/art/units/janissary/janissary_march_3.png",
+          "res://content/tsb/art/units/janissary/janissary_idle_1.png",
+          "res://content/tsb/art/units/janissary/janissary_idle_2.png",
+          "res://content/tsb/art/units/janissary/janissary_attack_1.png",
+          "res://content/tsb/art/units/janissary/janissary_attack_2.png",
+          "res://content/tsb/art/units/janissary/janissary_attack_3.png",
+          "res://content/tsb/art/units/janissary/janissary_attack_4.png",
+          "res://content/tsb/art/units/janissary/janissary_attack_5.png",
+          "res://content/tsb/art/units/janissary/janissary_attack_6.png",
+          "res://content/tsb/art/units/janissary/janissary_impact_1.png",
+          "res://content/tsb/art/units/janissary/janissary_impact_2.png",
+          "res://content/tsb/art/units/janissary/janissary_death_1.png",
+          "res://content/tsb/art/units/janissary/janissary_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "impact": [
+            11,
+            12
+          ],
+          "death": [
+            13,
+            14
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          64
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    },
+    {
+      "id": "teutonic_knights",
+      "name": "Caballeros teutónicos",
+      "gdd_name": "caballeros teutónicos",
+      "type": "cavalry",
+      "role": "melee",
+      "factor": 15,
+      "cost_gold": 225,
+      "attack": 13,
+      "defense": 10,
+      "health": {
+        "cur": 85,
+        "max": 85
+      },
+      "morale": 70,
+      "training": 77,
+      "support": 48,
+      "move": 3,
+      "favorable_terrain": [
+        "plains",
+        "forest"
+      ],
+      "sprite_sheet": {
+        "frames": [
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_march_1.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_march_2.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_march_3.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_idle_1.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_idle_2.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_attack_1.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_attack_2.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_attack_3.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_attack_4.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_impact_1.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_impact_2.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_death_1.png",
+          "res://content/tsb/art/units/teutonic_knights/teutonic_knights_death_2.png"
+        ],
+        "anim": {
+          "march": [
+            0,
+            1,
+            2
+          ],
+          "idle": [
+            3,
+            4
+          ],
+          "attack": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "impact": [
+            9,
+            10
+          ],
+          "death": [
+            11,
+            12
+          ],
+          "fps": 6,
+          "loop": true,
+          "fps_attack": 9,
+          "fps_impact": 8,
+          "fps_death": 6,
+          "death_hold": true
+        },
+        "size": [
+          64,
+          80
+        ],
+        "anchor": "bottom_center",
+        "facing": "E"
+      }
+    }
+  ]
+}

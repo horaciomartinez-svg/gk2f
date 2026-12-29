@@ -168,6 +168,8 @@ func _load_data() -> void:
 			continue
 		if ministry_id == "economy":
 			ministry["summary"] = eco_text("council.economy.summary")
+		elif ministry_id == "military":
+			ministry["summary"] = mil_text("council.military.summary")
 		_ministries[ministry_id] = ministry
 		_ministry_order.append(ministry_id)
 
@@ -227,6 +229,38 @@ func _refresh_content() -> void:
 			row.add_child(button)
 			row.add_child(UIStyle.make_label(str(data.get("description", "")), 18, UIStyle.COLOR_MUTED, true))
 		return
+	if _current_id == "military" and mil() != null:
+		var campaign_mil: bool = _is_campaign()
+		_actions_heading.text = eco_text("council.actions_enabled_label") if campaign_mil else eco_text("council.actions_label")
+		if not campaign_mil:
+			var unavailable_note: Label = UIStyle.make_label(mil_text("council.military.unavailable"), 18, UIStyle.COLOR_MUTED, true)
+			unavailable_note.name = "MilitaryUnavailableNote"
+			_actions_box.add_child(unavailable_note)
+		for action in mil().get_council_actions():
+			if typeof(action) != TYPE_DICTIONARY:
+				continue
+			var mil_data: Dictionary = action
+			var mil_id: String = str(mil_data.get("id", "military_action"))
+			var mil_row: VBoxContainer = VBoxContainer.new()
+			mil_row.name = "Action_" + mil_id
+			mil_row.add_theme_constant_override("separation", 2)
+			_actions_box.add_child(mil_row)
+			var mil_button: Button = Button.new()
+			mil_button.name = "Action_%s_Button" % mil_id
+			mil_button.focus_mode = Control.FOCUS_NONE
+			mil_button.tooltip_text = str(mil_data.get("description", ""))
+			if campaign_mil:
+				mil_button.text = str(mil_data.get("label", mil_id))
+				UIStyle.apply_button(mil_button, "primary", false)
+				mil_button.pressed.connect(_on_military_action_pressed.bind(str(mil_data.get("action", ""))))
+			else:
+				mil_button.text = eco_text("council.disabled_campaign", {"label": str(mil_data.get("label", mil_id))})
+				mil_button.disabled = true
+				UIStyle.apply_button(mil_button, "secondary", false)
+			mil_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			mil_row.add_child(mil_button)
+			mil_row.add_child(UIStyle.make_label(str(mil_data.get("description", "")), 18, UIStyle.COLOR_MUTED, true))
+		return
 	_actions_heading.text = eco_text("council.actions_label")
 	var actions_value: Variant = ministry.get("actions", [])
 	if typeof(actions_value) == TYPE_ARRAY:
@@ -278,6 +312,28 @@ func _on_economy_action_pressed(action: String) -> void:
 			ui.go_to("expedition", {"step": 1})
 		"build":
 			ui.go_to("build")
+		_:
+			_show_feedback("invalid_argument")
+
+
+func _on_military_action_pressed(action: String) -> void:
+	var military: MilitarySystem = self.mil()
+	var state: GameState = get_node_or_null("/root/State") as GameState
+	if military == null or state == null:
+		_show_feedback("no_game")
+		return
+	if not state.is_campaign:
+		_show_feedback("campaign_only")
+		return
+	match action:
+		"recruit":
+			ui.go_to("recruit")
+		"armies":
+			ui.go_to("armies")
+		"move":
+			ui.go_to("army_move")
+		"attack":
+			ui.go_to("attack")
 		_:
 			_show_feedback("invalid_argument")
 

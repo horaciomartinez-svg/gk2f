@@ -20,6 +20,7 @@ func get_help_context() -> String:
 func build() -> void:
 	var state: GameState = get_node("/root/State") as GameState
 	var eco: EconomySystem = self.eco()
+	var military: MilitarySystem = self.mil()
 	var margin: MarginContainer = make_root_margin(104, 36, 36, 28)
 	var page: VBoxContainer = VBoxContainer.new()
 	page.add_theme_constant_override("separation", 10)
@@ -56,6 +57,16 @@ func build() -> void:
 		legend.add_child(UIStyle.make_swatch(state.get_faction_color(fid), 14))
 		legend.add_child(UIStyle.make_label(str(faction.get("short_name", faction.get("name", fid))), 15, UIStyle.COLOR_TEXT))
 
+	# Aviso de batalla en curso (R3): botón que lleva al tablero táctico.
+	if military != null and military.has_active_battle():
+		var active_battle: Dictionary = military.get_battle()
+		var battle_banner: Button = Button.new()
+		battle_banner.name = "BattleBannerButton"
+		battle_banner.text = eco_text("screens.battle.battle_active_banner", {"region": str(active_battle.get("region_name", ""))})
+		UIStyle.apply_button(battle_banner, "primary", false)
+		battle_banner.pressed.connect(_on_battle_banner_pressed)
+		page.add_child(battle_banner)
+
 	var content: HBoxContainer = HBoxContainer.new()
 	content.add_theme_constant_override("separation", 22)
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -74,68 +85,109 @@ func build() -> void:
 
 	# Panel lateral: gobernante, región y Consejero.
 	var side: VBoxContainer = VBoxContainer.new()
-	side.custom_minimum_size.x = 462
-	side.add_theme_constant_override("separation", 14)
+	side.custom_minimum_size.x = 482
+	side.add_theme_constant_override("separation", 10)
 	content.add_child(side)
 
-	var ruler_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_BORDER, 1, 16, 20))
+	var ruler_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_BORDER, 1, 14, 12))
 	side.add_child(ruler_panel)
 	var ruler_box: HBoxContainer = HBoxContainer.new()
 	ruler_box.add_theme_constant_override("separation", 18)
 	ruler_panel.add_child(ruler_box)
-	var portrait: PanelContainer = UIStyle.make_panel(UIStyle.box(state.get_faction_color(state.player_faction).darkened(0.22), UIStyle.COLOR_GOLD, 2, 12, 10, 10))
-	portrait.name = "PortraitPlaceholder"
-	portrait.custom_minimum_size = Vector2(100, 122)
+	# Retrato real del soberano (arte TSB transferido); si no existe, iniciales.
+	var portrait_path: String = military.get_commander_portrait_path(state.player_faction) if military != null else ""
+	var portrait_texture: Texture2D = null
+	if portrait_path != "" and FileAccess.file_exists(portrait_path):
+		portrait_texture = load(portrait_path) as Texture2D
+	var portrait: PanelContainer = UIStyle.make_panel(UIStyle.box(state.get_faction_color(state.player_faction).darkened(0.22), UIStyle.COLOR_GOLD, 2, 12, 8, 8))
+	portrait.name = "RulerPortrait"
+	portrait.custom_minimum_size = Vector2(106, 106)
+	portrait.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	ruler_box.add_child(portrait)
-	var initials: Label = UIStyle.make_label(eco_text("screens.map.ruler_initials"), 40, UIStyle.COLOR_GOLD)
-	initials.name = "PortraitInitialsLabel"
-	initials.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	initials.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	portrait.add_child(initials)
+	if portrait_texture != null:
+		var portrait_rect: TextureRect = TextureRect.new()
+		portrait_rect.name = "PortraitTexture"
+		portrait_rect.texture = portrait_texture
+		portrait_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portrait_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		portrait_rect.custom_minimum_size = Vector2(90, 90)
+		portrait_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		portrait.add_child(portrait_rect)
+	else:
+		var fallback_box: VBoxContainer = VBoxContainer.new()
+		fallback_box.name = "PortraitPlaceholder"
+		fallback_box.alignment = BoxContainer.ALIGNMENT_CENTER
+		fallback_box.add_theme_constant_override("separation", 2)
+		portrait.add_child(fallback_box)
+		var initials: Label = UIStyle.make_label(eco_text("screens.map.ruler_initials"), 38, UIStyle.COLOR_GOLD)
+		initials.name = "PortraitInitialsLabel"
+		initials.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		initials.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		fallback_box.add_child(initials)
+		var no_portrait: Label = UIStyle.make_label(eco_text("screens.map.ruler_no_portrait"), 12, UIStyle.COLOR_MUTED, true)
+		no_portrait.name = "NoPortraitLabel"
+		no_portrait.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		fallback_box.add_child(no_portrait)
 	var ruler_text: VBoxContainer = VBoxContainer.new()
 	ruler_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ruler_text.add_theme_constant_override("separation", 2)
 	ruler_box.add_child(ruler_text)
 	ruler_text.add_child(UIStyle.make_label(eco_text("screens.map.ruler_eyebrow", {"faction": state.get_faction_name(state.player_faction).to_upper()}), 13, UIStyle.COLOR_GOLD))
-	var ruler_name: Label = UIStyle.make_label(eco_text("screens.map.ruler_name"), 26, UIStyle.COLOR_TEXT, true)
+	var commander_name: String = military.get_commander_name(state.player_faction) if military != null else ""
+	if commander_name == "":
+		commander_name = eco_text("screens.map.ruler_name")
+	var commander_command: int = military.get_commander_command(state.player_faction) if military != null else 0
+	var ruler_name: Label = UIStyle.make_label(commander_name, 24, UIStyle.COLOR_TEXT, true)
 	ruler_name.name = "RulerNameLabel"
 	ruler_text.add_child(ruler_name)
-	ruler_text.add_child(UIStyle.make_label(eco_text("screens.map.ruler_house"), 17, UIStyle.COLOR_MUTED, true))
-	ruler_text.add_child(UIStyle.make_label(eco_text("screens.map.ruler_portrait"), 14, UIStyle.COLOR_MUTED, true))
+	var ruler_meta: Label = UIStyle.make_label(eco_text("screens.map.ruler_meta", {
+		"faction": state.get_faction_name(state.player_faction),
+		"command": commander_command,
+	}), 18, UIStyle.COLOR_GOLD, true)
+	ruler_meta.name = "RulerMetaLabel"
+	ruler_text.add_child(ruler_meta)
+	if military != null:
+		var armies_count: int = military.get_armies(state.player_faction).size()
+		var garrison_count: int = 0
+		for owned_rid in state.get_owned_region_ids(state.player_faction):
+			garrison_count += military.get_garrison_count(state.player_faction, str(owned_rid))
+		var armies_badge: Label = UIStyle.make_label(eco_text("screens.map.army_badge", {"count": armies_count, "garrison": garrison_count}), 15, UIStyle.COLOR_MUTED, true)
+		armies_badge.name = "RulerArmyBadgeLabel"
+		ruler_text.add_child(armies_badge)
 	var merchants: int = eco.get_merchants_total(state.player_faction) if eco != null else 0
 	var ruler_stats: Label = UIStyle.make_label(eco_text("screens.map.ruler_stats", {
 		"prestige": state.prestige,
 		"territories": state.get_owned_region_count(),
 		"merchants": merchants,
-	}), 18, UIStyle.COLOR_GOLD, true)
+	}), 17, UIStyle.COLOR_GOLD, true)
 	ruler_stats.name = "RulerStatsLabel"
 	ruler_text.add_child(ruler_stats)
 
-	var region_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_GOLD_DARK, 1, 16, 22))
+	var region_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_GOLD_DARK, 1, 14, 16))
 	region_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	side.add_child(region_panel)
 	var region_box: VBoxContainer = VBoxContainer.new()
-	region_box.add_theme_constant_override("separation", 8)
+	region_box.add_theme_constant_override("separation", 5)
 	region_panel.add_child(region_box)
 	region_box.add_child(UIStyle.make_label(eco_text("screens.map.region_panel_title"), 14, UIStyle.COLOR_GOLD))
-	_region_name_label = UIStyle.make_label(eco_text("screens.map.select_region"), 32, UIStyle.COLOR_TEXT, true)
+	_region_name_label = UIStyle.make_label(eco_text("screens.map.select_region"), 28, UIStyle.COLOR_TEXT, true)
 	_region_name_label.name = "RegionNameLabel"
 	region_box.add_child(_region_name_label)
 	region_box.add_child(UIStyle.make_rule())
-	_region_faction_label = UIStyle.make_label(eco_text("screens.map.select_hint"), 20, UIStyle.COLOR_MUTED, true)
+	_region_faction_label = UIStyle.make_label(eco_text("screens.map.select_hint"), 18, UIStyle.COLOR_MUTED, true)
 	_region_faction_label.name = "RegionFactionLabel"
 	region_box.add_child(_region_faction_label)
-	_region_terrain_label = UIStyle.make_label("", 19, UIStyle.COLOR_TEXT, true)
+	_region_terrain_label = UIStyle.make_label("", 17, UIStyle.COLOR_TEXT, true)
 	_region_terrain_label.name = "RegionTerrainLabel"
 	region_box.add_child(_region_terrain_label)
-	_region_treasure_label = UIStyle.make_label("", 21, UIStyle.COLOR_GOLD, true)
+	_region_treasure_label = UIStyle.make_label("", 19, UIStyle.COLOR_GOLD, true)
 	_region_treasure_label.name = "RegionTreasureLabel"
 	_region_treasure_label.visible = false
 	region_box.add_child(_region_treasure_label)
-	_region_adjacent_label = UIStyle.make_label("", 18, UIStyle.COLOR_MUTED, true)
+	_region_adjacent_label = UIStyle.make_label("", 16, UIStyle.COLOR_MUTED, true)
 	_region_adjacent_label.name = "RegionAdjacentLabel"
 	region_box.add_child(_region_adjacent_label)
-	_region_hint_label = UIStyle.make_label("", 17, UIStyle.COLOR_MUTED, true)
+	_region_hint_label = UIStyle.make_label("", 15, UIStyle.COLOR_MUTED, true)
 	_region_hint_label.name = "RegionHintLabel"
 	region_box.add_child(_region_hint_label)
 
@@ -186,6 +238,10 @@ func _on_region_clicked(region_id: String) -> void:
 	var region_panel_node: PanelContainer = _region_name_label.get_parent().get_parent() as PanelContainer
 	if region_panel_node != null:
 		region_panel_node.add_theme_stylebox_override("panel", faction_box)
+
+
+func _on_battle_banner_pressed() -> void:
+	ui.go_to("battle", {"tactical": true})
 
 
 func _buildings_text(region: Dictionary) -> String:

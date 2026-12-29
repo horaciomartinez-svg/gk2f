@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "campaign_id": "dos_coronas_1337",
+  "maintenance_months": 1,
+  "recruitment": {
+    "pg_cost": 1,
+    "max_per_order": 3,
+    "max_garrison_per_region": 6,
+    "max_units_per_army": 8,
+    "max_armies_per_faction": 4,
+    "order_prefix": "military_recruit:",
+    "requires_own_region": true,
+    "requires_city": false
+  },
+  "army": {
+    "form_pg_cost": 1,
+    "disband_pg_cost": 1,
+    "form_order_prefix": "military_form:",
+    "disband_order_prefix": "military_disband:",
+    "base_morale": 70,
+    "min_morale": 10,
+    "max_morale": 100
+  },
+  "move": {
+    "pg_cost": 1,
+    "gold_per_region": 30,
+    "order_prefix": "military_move:",
+    "requires_adjacent": true,
+    "allow_foreign_at_war": true
+  },
+  "attack": {
+    "pg_cost": 2,
+    "order_id": "military_attack",
+    "auto_declare_war": true,
+    "max_armies_per_attack": 4
+  },
+  "war": {
+    "permanent_in_r3": true,
+    "declare_prestige_cost": 0,
+    "declare_gold_cost": 0,
+    "conquest_prestige_gain": 15,
+    "defeat_prestige_loss": 10,
+    "loot_factor": 0.5
+  },
+  "occupation": {
+    "prestige_gain": 15,
+    "prestige_loss": 10,
+    "loot_factor": 0.5,
+    "produce_for_occupier": true,
+    "annexation": false
+  },
+  "maintenance": {
+    "months": 1,
+    "cost_formula": "factor * months * 15",
+    "gold_per_army_per_quarter": 10,
+    "gold_per_unit_per_quarter": 2,
+    "pg_per_army_per_quarter": 0
+  },
+  "power": {
+    "command_base": 50,
+    "command_factor_per_point": 0.004,
+    "command_factor_min": 0.9,
+    "command_factor_max": 1.15,
+    "morale_base": 0.5,
+    "morale_scale": 0.005,
+    "favorable_terrain_bonus": 0.1,
+    "terrain_defense": {
+      "plains": 1.0,
+      "coast": 1.0,
+      "forest": 1.15,
+      "mountain": 1.25,
+      "city": 1.2
+    },
+    "formula": "unit_power = attack * (hp/hp_max) * (0.5 + morale*0.005) * (1 + 0.10 si terreno favorable); army_power = sum(unit_power) * clamp(1 + (command-50)*0.004, 0.90, 1.15); defensor: * terrain_defense[region.terrain]"
+  },
+  "morale": {
+    "break_threshold": 25,
+    "loss_drop": 30,
+    "min": 10,
+    "max": 100
+  },
+  "battle": {
+    "selector": {
+      "siege_terrain": "city",
+      "tactical_with_defender_army": true
+    },
+    "n1": {
+      "id": "N1",
+      "rounds": 5,
+      "loss_coefficient": 0.28,
+      "max_loss_fraction": 0.45,
+      "roll_min": 0.85,
+      "roll_max": 1.15,
+      "rng": true,
+      "rule": "campo abierto: resolución rápida con la fórmula de poder; se usa si la región destino no es de terreno ciudad y el defensor no tiene ejército en ella"
+    },
+    "n2": {
+      "id": "N2",
+      "rounds": 8,
+      "wall_defense": 1.35,
+      "city_defense": 1.2,
+      "loss_coefficient": 0.26,
+      "max_loss_fraction": 0.4,
+      "attrition_attacker": 0.03,
+      "roll_min": 0.85,
+      "roll_max": 1.15,
+      "rng": true,
+      "rule": "asedio: región destino con terreno ciudad; rondas con defensa de murallas y ciudad, y desgaste del atacante; si el defensor resiste todas las rondas, conserva la plaza"
+    },
+    "n3": {
+      "id": "N3",
+      "cols": 4,
+      "rows": 3,
+      "tiles": 12,
+      "max_rounds": 12,
+      "damage_base": 3.0,
+      "damage_hp_scale": 2.0,
+      "defense_scale": 0.05,
+      "terrain_defense_scale": 0.15,
+      "hold_bonus": 0.2,
+      "roll_min": 0.85,
+      "roll_max": 1.15,
+      "retreat_hp_ratio": 0.25,
+      "rng": true,
+      "rule": "batalla táctica por turnos en malla 4x3 (12 tiles) si la región no es ciudad y el defensor tiene ejército en ella; comandos por unidad: advance, hold, retreat, attack"
+    }
+  },
+  "tactical_grid": [
+    [
+      "pastizal",
+      "colina",
+      "bosque",
+      "villa"
+    ],
+    [
+      "puente",
+      "pradera",
+      "camino",
+      "villa_calle"
+    ],
+    [
+      "pastizal_arbustos",
+      "colina",
+      "pradera",
+      "pastizal"
+    ]
+  ],
+  "tactical_tiles": [
+    {
+      "tile": "pastizal",
+      "file": "tiles/tile_pastizal.png",
+      "move_cost": 1,
+      "defense": 0,
+      "passable": true
+    },
+    {
+      "tile": "pastizal_arbustos",
+      "file": "tiles/tile_pastizal_arbustos.png",
+      "move_cost": 1,
+      "defense": 0,
+      "passable": true
+    },
+    {
+      "tile": "pradera",
+      "file": "tiles/tile_pradera.png",
+      "move_cost": 1,
+      "defense": 0,
+      "passable": true
+    },
+    {
+      "tile": "rio",
+      "file": "tiles/tile_rio.png",
+      "move_cost": 0,
+      "defense": 0,
+      "passable": false
+    },
+    {
+      "tile": "puente",
+      "file": "tiles/tile_puente.png",
+      "move_cost": 1,
+      "defense": 0,
+      "passable": true
+    },
+    {
+      "tile": "puente_villa",
+      "file": "tiles/tile_puente_villa.png",
+      "move_cost": 1,
+      "defense": 1,
+      "passable": true
+    },
+    {
+      "tile": "colina",
+      "file": "tiles/tile_colina.png",
+      "move_cost": 2,
+      "defense": 1,
+      "passable": true
+    },
+    {
+      "tile": "bosque",
+      "file": "tiles/tile_bosque.png",
+      "move_cost": 2,
+      "defense": 1,
+      "passable": true
+    },
+    {
+      "tile": "montana",
+      "file": "tiles/tile_montana.png",
+      "move_cost": 0,
+      "defense": 0,
+      "passable": false
+    },
+    {
+      "tile": "villa",
+      "file": "tiles/tile_villa.png",
+      "move_cost": 1,
+      "defense": 1,
+      "passable": true
+    },
+    {
+      "tile": "villa_calle",
+      "file": "tiles/tile_villa_calle.png",
+      "move_cost": 1,
+      "defense": 0,
+      "passable": true
+    },
+    {
+      "tile": "camino",
+      "file": "tiles/tile_camino.png",
+      "move_cost": 1,
+      "defense": 0,
+      "passable": true
+    }
+  ],
+  "ai": {
+    "reserve_gold": 3000,
+    "recruit_gold_min": 3200,
+    "recruit_max_per_quarter": 2,
+    "max_armies": 3,
+    "max_units_per_army": 6,
+    "attack_min_turn": 6,
+    "attack_ratio": 1.35,
+    "defense_ratio": 0.9,
+    "move_gold_reserve": 500,
+    "note": "IA determinista sin RNG; juega N1/N2 headless con la fórmula de poder; recluta, forma, mueve y ataca desde el turno 6 (7.º trimestre) para no alterar los escenarios cortos de R2"
+  },
+  "postures": {
+    "defensiva": 0,
+    "equilibrada": 1,
+    "agresiva": 2
+  },
+  "commanders": {
+    "aragon": {
+      "name": "Pedro IV el Ceremonioso",
+      "command": 82,
+      "portrait": "portraits/pere_iv_d_arago.png",
+      "portrait_source": "res://assets/art/portraits/pere_iv_d_arago.png"
+    },
+    "bohemia": {
+      "name": "Juan I de Luxemburgo, rey de Bohemia",
+      "command": 78,
+      "portrait": "portraits/jan_lucembursky.png",
+      "portrait_source": "res://assets/art/portraits/jan_lucembursky.png"
+    },
+    "byzantium": {
+      "name": "Andrónico III Paleólogo",
+      "command": 76,
+      "portrait": "portraits/andronikos_iii_palaiologos.png",
+      "portrait_source": "res://assets/art/portraits/andronikos_iii_palaiologos.png"
+    },
+    "castile": {
+      "name": "Alfonso XI el Justiciero",
+      "command": 84,
+      "portrait": "portraits/alfonso_xi_borgona.png",
+      "portrait_source": "res://assets/art/portraits/alfonso_xi_borgona.png"
+    },
+    "england": {
+      "name": "Eduardo III",
+      "command": 88,
+      "portrait": "portraits/edward_iii_plantagenet.png",
+      "portrait_source": "res://assets/art/portraits/edward_iii_plantagenet.png"
+    },
+    "france": {
+      "name": "Felipe VI de Valois",
+      "command": 74,
+      "portrait": "portraits/philippe_vi_de_valois.png",
+      "portrait_source": "res://assets/art/portraits/philippe_vi_de_valois.png"
+    },
+    "golden_horde": {
+      "name": "Öz Beg Kan",
+      "command": 84,
+      "portrait": "portraits/oz_beg.png",
+      "portrait_source": "res://assets/art/portraits/oz_beg.png"
+    },
+    "granada": {
+      "name": "Yusuf I de Granada",
+      "command": 78,
+      "portrait": "portraits/yusuf_i_nazari.png",
+      "portrait_source": "res://assets/art/portraits/yusuf_i_nazari.png"
+    },
+    "hre": {
+      "name": "Luis IV de Baviera",
+      "command": 80,
+      "portrait": "portraits/ludwig_iv_wittelsbach.png",
+      "portrait_source": "res://assets/art/portraits/ludwig_iv_wittelsbach.png"
+    },
+    "hungary": {
+      "name": "Carlos Roberto de Anjou",
+      "command": 80,
+      "portrait": "portraits/karoly_robert_anjou.png",
+      "portrait_source": "res://assets/art/portraits/karoly_robert_anjou.png"
+    },
+    "mamluks": {
+      "name": "An-Nasir Muhammad",
+      "command": 82,
+      "portrait": "portraits/an_nasir_muhammad.png",
+      "portrait_source": "res://assets/art/portraits/an_nasir_muhammad.png"
+    },
+    "papacy": {
+      "name": "Benedicto XII (Jacques Fournier)",
+      "command": 72,
+      "portrait": "portraits/benedict_xii.png",
+      "portrait_source": "res://assets/art/portraits/benedict_xii.png"
+    },
+    "poland": {
+      "name": "Casimiro III el Grande",
+      "command": 82,
+      "portrait": "portraits/kazimierz_iii_piast.png",
+      "portrait_source": "res://assets/art/portraits/kazimierz_iii_piast.png"
+    },
+    "scotland": {
+      "name": "David II de Escocia",
+      "command": 70,
+      "portrait": "portraits/david_ii_bruce.png",
+      "portrait_source": "res://assets/art/portraits/david_ii_bruce.png"
+    }
+  },
+  "tactical_grid_note": "malla 4x3 = 12 tiles; todas las celdas son pasables para que cualquier fila pueda avanzar; rio y montana forman parte del set de 12 tiles transferidos (tactical_tiles) con passable=false"
+}

@@ -107,6 +107,9 @@ func begin_turn() -> void:
 	var economy: EconomySystem = get_node_or_null("/root/Economy") as EconomySystem
 	if economy != null and state.is_campaign:
 		economy.reset_quarter_ledger()
+	var military: MilitarySystem = get_node_or_null("/root/Military") as MilitarySystem
+	if military != null and state.is_campaign:
+		military.on_turn_begin()
 
 
 func get_season_name(season_number: int = -1) -> String:
@@ -219,9 +222,25 @@ func end_turn() -> Dictionary:
 	# R2: resolver la economía antes de construir el boletín (sin Economy o en
 	# partidas de muestra R1 se conserva el camino R1).
 	var economy: EconomySystem = get_node_or_null("/root/Economy") as EconomySystem
+	var military: MilitarySystem = get_node_or_null("/root/Military") as MilitarySystem
+	# R3: si quedara una batalla táctica activa al cerrar el trimestre, se
+	# auto-resuelve para no dejar estado militar inconsistente.
+	if military != null and state.is_campaign and military.has_active_battle():
+		military.tactical_auto_resolve()
 	var econ_result: Dictionary = {}
 	if economy != null and state.is_campaign:
 		econ_result = economy.resolve_quarter()
+	var mil_result: Dictionary = {}
+	var mil_annual: Array = []
+	if military != null and state.is_campaign:
+		mil_result = military.resolve_quarter()
+		econ_result["military"] = mil_result
+		if economy != null:
+			var ledger_value: Variant = state.economy.get("quarter_ledger", {}) if typeof(state.economy) == TYPE_DICTIONARY else {}
+			if typeof(ledger_value) == TYPE_DICTIONARY:
+				econ_result["ledger"] = (ledger_value as Dictionary).duplicate(true)
+			econ_result["treasury_after"] = state.treasury
+			econ_result["prestige"] = state.prestige
 	var vars: Dictionary = {
 		"season_label": resolved_label,
 		"year": resolved_year,
@@ -254,9 +273,18 @@ func end_turn() -> Dictionary:
 					"title": str(category.get("title", "")),
 					"lines": lines,
 				})
+	# R3: las batallas del jugador y las guerras del trimestre se añaden a
+	# «Acciones» y «Eventos»; las batallas IA vs IA no alteran el boletín.
+	if military != null and state.is_campaign and not mil_result.is_empty():
+		var mil_lines: Dictionary = military.build_bulletin_lines(mil_result)
+		_merge_category_lines(categories, "actions", mil_lines.get("actions", []))
+		_merge_category_lines(categories, "events", mil_lines.get("events", []))
+		mil_annual = mil_lines.get("annual", [])
 	var bulletin_title: String = _format_text(str(_bulletin_texts.get("bulletin_title", "Boletín de {season_label}")), vars)
 	# Nota anual: se conserva durante el año y se vuelca en la crónica al cerrarlo.
 	state.annual_notes.append(_format_text(str(_bulletin_texts.get("annual_line", "{season_label}: Tesoro {treasury} oro.")), vars))
+	for note in mil_annual:
+		state.annual_notes.append(str(note))
 	var year_ended: bool = resolved_quarter >= 4
 	var chronicle_entry: Dictionary = {}
 	if year_ended:
@@ -315,3 +343,15 @@ func _format_text(template: String, vars: Dictionary) -> String:
 	for key in vars.keys():
 		text = text.replace("{%s}" % str(key), str(vars[key]))
 	return text
+
+
+func _merge_category_lines(categories: Array, category_id: String, lines: Variant) -> void:
+	if typeof(lines) != TYPE_ARRAY or (lines as Array).is_empty():
+		return
+	for cv in categories:
+		if typeof(cv) == TYPE_DICTIONARY and str((cv as Dictionary).get("id", "")) == category_id:
+			var current: Variant = (cv as Dictionary).get("lines", [])
+			if typeof(current) == TYPE_ARRAY:
+				for line in (lines as Array):
+					(current as Array).append(str(line))
+			return

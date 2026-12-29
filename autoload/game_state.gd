@@ -9,6 +9,7 @@ extends Node
 ##
 ## R2: la campaña «Dos Coronas» 1337 carga el content pack `content/tsb/`;
 ## `new_game("francia", …)` conserva el camino de muestra R1 para el harness R1.
+## R3: estado militar (`military`) en la campaña, con save v3.
 
 const REGIONS_PATH := "res://data/regions.json"
 const CAMPAIGN_REGIONS_PATH := "res://content/tsb/data/regions.json"
@@ -51,6 +52,8 @@ var enabled_campaigns: Array = ["dos_coronas_1337"]
 var rng_state: String = ""
 var rng_position: int = 0
 var economy: Dictionary = {}
+## R3 — estado militar: ejércitos, guarniciones, guerras, ocupaciones, batalla.
+var military: Dictionary = {}
 
 ## Estado efímero de sesión (no se serializa en el estado del mundo).
 var has_game: bool = false
@@ -92,7 +95,9 @@ func new_game(faction_id: String = START_FACTION, seed_value: int = START_SEED, 
 	rng_state = ""
 	rng_position = 0
 	economy = {}
+	military = {}
 	_ensure_economy_state()
+	_ensure_military_state()
 	has_game = true
 
 
@@ -124,7 +129,9 @@ func new_campaign_game(faction_id: String = "france", seed_value: int = START_SE
 	rng_state = ""
 	rng_position = 0
 	economy = {}
+	military = {}
 	_ensure_economy_state()
+	_ensure_military_state()
 	has_game = true
 
 
@@ -222,6 +229,7 @@ func _load_campaign_dataset() -> Dictionary:
 				"prestige": int(f.get("prestige", 0)),
 				"merchants": int(f.get("merchants", 0)),
 				"start_year": int(f.get("start_year", 1337)),
+				"military_posture": str(f.get("military_posture", "equilibrada")),
 			}
 	var regions_out: Dictionary = {}
 	var regions_in: Variant = (reg_raw as Dictionary).get("regions", [])
@@ -294,6 +302,7 @@ func _new_ledger() -> Dictionary:
 		"construction_gold": 0,
 		"upkeep_gold": 0,
 		"event_gold": 0,
+		"military_gold": 0,
 	}
 
 
@@ -360,6 +369,162 @@ func _string_array(value: Variant) -> Array:
 	return out
 
 
+func _normalize_unit_list(value: Variant) -> Array:
+	var out: Array = []
+	if typeof(value) == TYPE_ARRAY:
+		for uv in (value as Array):
+			if typeof(uv) == TYPE_DICTIONARY:
+				var u: Dictionary = uv
+				out.append({
+					"unit_id": str(u.get("unit_id", "")),
+					"hp": int(u.get("hp", 0)),
+					"hp_max": int(u.get("hp_max", 1)),
+					"morale": int(u.get("morale", 70)),
+				})
+	return out
+
+
+## Normaliza el estado militar (R3). Idempotente: se llama tras cargar y en
+## partidas nuevas; los saves v2/v1/v0 sin `military` reciben defaults vacíos.
+func _ensure_military_state() -> void:
+	if typeof(military) != TYPE_DICTIONARY:
+		military = {}
+	# --- ejércitos ---
+	var armies_out: Array = []
+	if military.has("armies") and typeof(military["armies"]) == TYPE_ARRAY:
+		for av in (military["armies"] as Array):
+			if typeof(av) != TYPE_DICTIONARY:
+				continue
+			var a: Dictionary = av
+			armies_out.append({
+				"id": str(a.get("id", "")),
+				"faction": str(a.get("faction", "")),
+				"region": str(a.get("region", "")),
+				"units": _normalize_unit_list(a.get("units", [])),
+				"moved": bool(a.get("moved", false)),
+				"morale": int(a.get("morale", 70)),
+				"created_turn": int(a.get("created_turn", 0)),
+			})
+	military["armies"] = armies_out
+	# --- guarniciones ---
+	var g_out: Dictionary = {}
+	if military.has("garrisons") and typeof(military["garrisons"]) == TYPE_DICTIONARY:
+		for fid_var in (military["garrisons"] as Dictionary).keys():
+			var fid: String = str(fid_var)
+			var gv: Variant = (military["garrisons"] as Dictionary)[fid_var]
+			if typeof(gv) != TYPE_DICTIONARY:
+				continue
+			var regions_out: Dictionary = {}
+			for rid_var in (gv as Dictionary).keys():
+				regions_out[str(rid_var)] = _normalize_unit_list((gv as Dictionary)[rid_var])
+			g_out[fid] = regions_out
+	military["garrisons"] = g_out
+	# --- guerras ---
+	var wars_out: Array = []
+	if military.has("wars") and typeof(military["wars"]) == TYPE_ARRAY:
+		for wv in (military["wars"] as Array):
+			if typeof(wv) != TYPE_DICTIONARY:
+				continue
+			var w: Dictionary = wv
+			wars_out.append({
+				"a": str(w.get("a", "")),
+				"b": str(w.get("b", "")),
+				"since_turn": int(w.get("since_turn", 0)),
+				"since_year": int(w.get("since_year", START_YEAR)),
+				"since_quarter": int(w.get("since_quarter", 1)),
+			})
+	military["wars"] = wars_out
+	# --- ocupaciones ---
+	var occ_out: Dictionary = {}
+	if military.has("occupations") and typeof(military["occupations"]) == TYPE_DICTIONARY:
+		for rid_var in (military["occupations"] as Dictionary).keys():
+			var ov: Variant = (military["occupations"] as Dictionary)[rid_var]
+			if typeof(ov) != TYPE_DICTIONARY:
+				continue
+			occ_out[str(rid_var)] = {
+				"by": str((ov as Dictionary).get("by", "")),
+				"from": str((ov as Dictionary).get("from", "")),
+				"since_turn": int((ov as Dictionary).get("since_turn", 0)),
+				"since_year": int((ov as Dictionary).get("since_year", START_YEAR)),
+				"since_quarter": int((ov as Dictionary).get("since_quarter", 1)),
+			}
+	military["occupations"] = occ_out
+	# --- contadores y listas del trimestre ---
+	for key in ["army_counter", "battle_counter", "war_counter"]:
+		if not military.has(key):
+			military[key] = 0
+		else:
+			military[key] = int(military[key])
+	if typeof(military.get("quarter_reports", [])) != TYPE_ARRAY:
+		military["quarter_reports"] = []
+	if typeof(military.get("quarter_wars", [])) != TYPE_ARRAY:
+		military["quarter_wars"] = []
+	if typeof(military.get("last_battle", {})) != TYPE_DICTIONARY:
+		military["last_battle"] = {}
+	if typeof(military.get("ai_last", {})) != TYPE_DICTIONARY:
+		military["ai_last"] = {}
+	# --- batalla táctica en curso ---
+	if not military.has("battle") or typeof(military["battle"]) != TYPE_DICTIONARY:
+		military["battle"] = {}
+	else:
+		var bv: Dictionary = military["battle"]
+		if not bv.is_empty():
+			for key2 in ["round", "max_rounds", "cols", "rows", "attacker_start_hp", "defender_start_hp", "turn"]:
+				if bv.has(key2):
+					bv[key2] = int(bv[key2])
+			bv["id"] = str(bv.get("id", ""))
+			bv["attacker"] = str(bv.get("attacker", ""))
+			bv["defender"] = str(bv.get("defender", ""))
+			bv["region_id"] = str(bv.get("region_id", ""))
+			bv["attacker_armies"] = _string_array(bv.get("attacker_armies", []))
+			bv["finished"] = bool(bv.get("finished", false))
+			bv["war_declared"] = bool(bv.get("war_declared", false))
+			bv["winner"] = str(bv.get("winner", ""))
+			var units_out: Array = []
+			if typeof(bv.get("units", [])) == TYPE_ARRAY:
+				for uv in (bv["units"] as Array):
+					if typeof(uv) != TYPE_DICTIONARY:
+						continue
+					var u: Dictionary = uv
+					units_out.append({
+						"idx": int(u.get("idx", 0)),
+						"side": str(u.get("side", "")),
+						"unit_id": str(u.get("unit_id", "")),
+						"army_id": str(u.get("army_id", "")),
+						"hp": int(u.get("hp", 0)),
+						"hp_max": int(u.get("hp_max", 1)),
+						"attack": int(u.get("attack", 1)),
+						"defense": int(u.get("defense", 1)),
+						"morale": int(u.get("morale", 70)),
+						"training": int(u.get("training", 50)),
+						"col": int(u.get("col", 0)),
+						"row": int(u.get("row", 0)),
+						"moved": bool(u.get("moved", false)),
+						"acted": bool(u.get("acted", false)),
+						"holding": bool(u.get("holding", false)),
+						"retreated": bool(u.get("retreated", false)),
+						"alive": bool(u.get("alive", true)),
+					})
+			bv["units"] = units_out
+			var tiles_out: Array = []
+			if typeof(bv.get("tiles", [])) == TYPE_ARRAY:
+				for tv in (bv["tiles"] as Array):
+					if typeof(tv) != TYPE_DICTIONARY:
+						continue
+					var t: Dictionary = tv
+					tiles_out.append({
+						"col": int(t.get("col", 0)),
+						"row": int(t.get("row", 0)),
+						"tile": str(t.get("tile", "")),
+						"file": str(t.get("file", "")),
+						"move_cost": float(t.get("move_cost", 1)),
+						"defense": int(t.get("defense", 0)),
+						"passable": bool(t.get("passable", true)),
+					})
+			bv["tiles"] = tiles_out
+			bv["log"] = _string_array(bv.get("log", []))
+
+
 func to_dict() -> Dictionary:
 	return {
 		"year": year,
@@ -384,6 +549,7 @@ func to_dict() -> Dictionary:
 		"rng_state": rng_state,
 		"rng_position": rng_position,
 		"economy": economy.duplicate(true),
+		"military": military.duplicate(true),
 	}
 
 
@@ -414,6 +580,8 @@ func from_dict(data: Dictionary) -> void:
 					fd[int_key] = int(fd[int_key])
 			if fd.has("playable"):
 				fd["playable"] = bool(fd["playable"])
+			if fd.has("military_posture"):
+				fd["military_posture"] = str(fd["military_posture"])
 			normalized_factions[fid] = fd
 		if not normalized_factions.is_empty():
 			factions = normalized_factions
@@ -486,6 +654,10 @@ func from_dict(data: Dictionary) -> void:
 	var raw_economy: Variant = data.get("economy", {})
 	economy = (raw_economy as Dictionary).duplicate(true) if typeof(raw_economy) == TYPE_DICTIONARY else {}
 	_ensure_economy_state()
+	# R3: estado militar. Los saves v2/v1/v0 no traen `military`: defaults vacíos.
+	var raw_military: Variant = data.get("military", {})
+	military = (raw_military as Dictionary).duplicate(true) if typeof(raw_military) == TYPE_DICTIONARY else {}
+	_ensure_military_state()
 	has_game = true
 
 

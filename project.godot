@@ -1,11 +1,11 @@
 ; Engine configuration file.
-; GK2F — Fase R2: economía jugable (content pack TSB-2, mercado, oficios, expediciones, construcción).
+; GK2F — Fase R3: militar y batallas (unidades, ejércitos, N1 campo, N2 asedio, N3 táctica).
 config_version=5
 
 [application]
 
 config/name="GK2F — Crónica de los Reinos"
-config/description="Motor de gran estrategia por turnos — Fase R2 (economía jugable)"
+config/description="Motor de gran estrategia por turnos — Fase R3 (militar y batallas)"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
@@ -15,6 +15,7 @@ State="*res://autoload/game_state.gd"
 Save="*res://autoload/save_manager.gd"
 Engine="*res://autoload/turn_engine.gd"
 Economy="*res://autoload/economy_system.gd"
+Military="*res://autoload/military_system.gd"
 UI="*res://autoload/ui_manager.gd"
 
 [display]
