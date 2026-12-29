@@ -1,0 +1,84 @@
+{
+  "lot": "a",
+  "kind": "goods_icons",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "prompts_file": "prompts.json",
+  "preview_contact_sheet": "contact_sheet.png",
+  "approved": true,
+  "date_utc": "2026-12-29T05:46:14+00:00",
+  "user_decision": "Aprobar el lote (a) completo",
+  "files": [
+    {
+      "good_id": "grano",
+      "file": "icons/grano.png",
+      "sha256": "45236dc7048f1a9b9955ccc96a0ab0563c1b7d09163b74a6b852b5f43c258bab",
+      "bytes": 1882582
+    },
+    {
+      "good_id": "pescado",
+      "file": "icons/pescado.png",
+      "sha256": "e0277d7ec597bd61b735d1745284baaf357b16c547d94481b3b46fc0fed7bf67",
+      "bytes": 1927506
+    },
+    {
+      "good_id": "sal",
+      "file": "icons/sal.png",
+      "sha256": "991709c58cefac3189527da1e660891a315c9066e6d1f97b4b02528dc13bcd77",
+      "bytes": 1969761
+    },
+    {
+      "good_id": "madera",
+      "file": "icons/madera.png",
+      "sha256": "f464d58bdcb5a54b17b75a54555e52a0477c7efd4c21942a9c493ed300e61b21",
+      "bytes": 1832354
+    },
+    {
+      "good_id": "lana",
+      "file": "icons/lana.png",
+      "sha256": "27fbe748c5ba05425849dde9f8aabbd7e89b16e3216a45ca37e2957b78fa8d9b",
+      "bytes": 1975264
+    },
+    {
+      "good_id": "vino",
+      "file": "icons/vino.png",
+      "sha256": "0c88e4913c4857ff3fdb2e090ff763329cc06b974343d7fece53ca3fbc4e14c5",
+      "bytes": 1771064
+    },
+    {
+      "good_id": "hierro",
+      "file": "icons/hierro.png",
+      "sha256": "e6fda971e16f6ae8bfb56c5871f3498d74dbb92f6fe3ebc292142edd203a353f",
+      "bytes": 1826725
+    },
+    {
+      "good_id": "pieles",
+      "file": "icons/pieles.png",
+      "sha256": "b6e81b2a9959a955636d1d0d470b4122b3fc15c768fe6876997fc795342b1758",
+      "bytes": 1993028
+    },
+    {
+      "good_id": "armas",
+      "file": "icons/armas.png",
+      "sha256": "f3e9f30711eead6dd485a0fdf97c3134b0dc92b28dc00e802cc1cbc6dc76ce00",
+      "bytes": 1640104
+    },
+    {
+      "good_id": "caballos",
+      "file": "icons/caballos.png",
+      "sha256": "11d3ce714ec38386d262e01db256802a3382065b150304cc7dbc4fb38b68c3f9",
+      "bytes": 1928676
+    },
+    {
+      "good_id": "seda",
+      "file": "icons/seda.png",
+      "sha256": "a12276c1b1c01961cc96c585aaf744bf65983ec764e76e68dda26ec4bf1db7a1",
+      "bytes": 1861920
+    },
+    {
+      "good_id": "especias",
+      "file": "icons/especias.png",
+      "sha256": "cdaac78f6b3ef7344b3226af85a8b91782cc6e2e3afd3b4b71a497d70dfccaf1",
+      "bytes": 1952329
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "locale": "es",
+  "version": 1,
+  "campaign_id": "dos_coronas_1337",
+  "sections": {
+    "common": {
+      "back": "Volver",
+      "back_to_council": "Volver al Consejo",
+      "back_to_map": "Volver al mapa",
+      "continue": "Continuar",
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "help": "?",
+      "advisor": "Consejero",
+      "gold": "oro",
+      "pg": "PG",
+      "quarter": "trimestre",
+      "quarters": "trimestres",
+      "merchants": "Mercaderes",
+      "treasury": "Tesoro",
+      "risk": "Riesgo",
+      "unknown": "—",
+      "yes": "Sí",
+      "no": "No"
+    },
+    "campaigns": {
+      "dos_coronas_1337": {
+        "name": "Dos Coronas",
+        "subtitle": "Campaña MVP · 1337-1399 · Francia",
+        "description": "Gobierna Francia en la primavera de 1337. Economía habilitada: mercado, oficios, expediciones y construcción.",
+        "new_game_subtitle": "Dos Coronas · 1337 · 47 regiones · Gobierno de la Corona francesa · dificultad principiante.",
+        "frozen": "Escenario congelado"
+      }
+    },
+    "council": {
+      "title": "Consejo de la Corona",
+      "subtitle": "Cuatro ministerios · R2: Economía habilitada; Militar, Familia y Diplomacia siguen deshabilitados",
+      "help_button": "? Guía del Consejo",
+      "actions_label": "ACCIONES PREVISTAS",
+  "actions_enabled_label": "ACCIONES DISPONIBLES",
+      "footer_note": "Economía ejecuta órdenes reales en R2; las acciones de fases posteriores siguen deshabilitadas.",
+  "disabled_action": "{label} · Deshabilitada en R1 · {phase}",
+  "disabled_campaign": "{label} · Solo campaña Dos Coronas",
+  "economy_unavailable": "La economía solo está disponible en la campaña «Dos Coronas» (1337). Esta partida de muestra de R1 conserva sus acciones deshabilitadas.",
+      "roadmap": {
+        "title": "HOJA DE RUTA DE LOS MINISTERIOS",
+        "economy_title": "R2 · Economía (habilitada)",
+        "economy_text": "Mercado, oficios, expediciones comerciales y construcción.",
+        "military_title": "R3 · Militar",
+        "military_text": "Reclutamiento, ejércitos, movimiento, batallas y comandantes.",
+        "family_title": "R4 · Familia y Diplomacia",
+        "family_text": "Dinastía, matrimonios, herencia, alianzas, tributo y vasallaje.",
+        "note": "La Economía ya consume PG y aplica gating; Militar, Familia y Diplomacia seguirán deshabilitados hasta sus fases."
+      },
+      "economy": {
+        "summary": "Mercado, oficios, expediciones comerciales y construcción.",
+        "actions": {
+          "market": {
+            "label": "Abrir mercado",
+            "description": "Comerciar los bienes del reino con los mercaderes disponibles (1 PG por trimestre)."
+          },
+          "crafts": {
+            "label": "Asignar oficios",
+            "description": "Asignar agricultura, artesanía o comercio en regiones propias (1 PG por asignación)."
+          },
+          "expedition": {
+            "label": "Enviar expedición",
+            "description": "Financiar una ruta comercial guiada de retorno diferido (2 PG por trimestre)."
+          },
+          "build": {
+            "label": "Construir",
+            "description": "Levantar una mejora en una región propia con coste en oro y PG."
+          }
+        }
+      }
+    },
+    "screens": {
+      "map": {
+        "title": "Mapa del reino",
+        "subtitle": "Dos Coronas · 1337 · {count} regiones · clic en una región para inspeccionarla",
+        "factions_title": "FACCIONES · {count}",
+        "region_panel_title": "FICHA DE REGIÓN",
+        "select_region": "Selecciona una región",
+        "select_hint": "Haz clic sobre una región del mapa para consultar su nombre, facción, terreno y adyacencias.",
+        "faction": "Facción: {faction}",
+        "terrain_line": "Terreno: {terrain} · Cultura: {culture} · Clima: {climate}",
+        "adjacent": "Adyacentes: {names}",
+        "own": "Región propia: su tesoro, oficio y mejoras están disponibles en la ficha económica.",
+        "foreign": "Región no propia: el tesoro, el oficio y las mejoras no se muestran.",
+        "treasury": "Tesoro de tu facción: {gold} oro",
+        "ruler_eyebrow": "GOBIERNO DE {faction}",
+        "ruler_name": "Felipe VI de Valois",
+        "ruler_house": "Monarca de Francia · Casa de Valois",
+        "ruler_portrait": "Retrato: iniciales del soberano (arte del gobernante en fase posterior)",
+        "ruler_stats": "Prestigio {prestige} · Territorios {territories} · Mercaderes {merchants}",
+        "capital": "Capital: {region}",
+        "ruler_initials": "FV",
+        "craft_line": "Oficio: {craft} · Edificios: {buildings} · Cola: {queue}"
+      },
+      "market": {
+        "title": "Mercado del reino",
+        "subtitle": "Mercado de {region} · {season} · {faction}",
+        "merchants_line": "Mercaderes disponibles: {available}/{total}",
+        "volume_line": "Volumen máximo por operación: {volume} unidades",
+        "treasury_line": "Tesoro: {gold} oro",
+        "column_good": "Bien",
+        "column_category": "Categoría",
+        "column_price": "Precio",
+        "column_stock": "Stock",
+        "buy": "Comprar 1",
+        "sell": "Vender 1",
+        "hint": "Compra y venta contra el tesoro del reino. El precio regional aplica zona cultural, clima y recargo interzonal del 20 % cuando el bien no es nativo de la zona.",
+        "blocked_title": "Mercado cerrado",
+        "blocked_no_merchants": "No hay mercaderes disponibles: sin mercaderes no se puede abrir el mercado ni comerciar.",
+        "blocked_not_open": "Primero abre el mercado desde el Consejo (cuesta 1 PG y se habilita por este trimestre).",
+        "blocked_hint": "Vuelve al Consejo y abre el mercado cuando tengas mercaderes libres y PG suficientes.",
+        "bought": "Comprado: {good} ×{qty} por {cost} oro.",
+        "sold": "Vendido: {good} ×{qty} por {income} oro.",
+        "advisor": "Este es el mercado de tu capital. Cada bien tiene precio regional según la zona cultural y el clima; si el bien viene de otra zona se aplica un recargo del 20 %. Comprar sube tu stock; vender lo baja y suma oro al tesoro.",
+        "help_button": "?"
+      },
+      "crafts": {
+        "title": "Asignar oficios",
+        "subtitle": "Solo regiones propias · cada asignación consume 1 PG y se limita a una por región y trimestre",
+        "column_region": "Región",
+        "column_terrain": "Terreno",
+        "column_culture": "Cultura",
+        "column_climate": "Clima",
+        "column_craft": "Oficio actual",
+        "assign": "Asignar",
+        "cost_line": "Coste por asignación: 1 PG · La producción se aplica al resolver el trimestre.",
+        "hint": "Elige un oficio por región propia. La producción trimestral combina oficio, terreno, cultura y clima; las mejoras activas la aumentan.",
+        "advisor": "Asigna cada región a agricultura, artesanía o comercio. Las regiones ajenas no se pueden tocar: el motor rechaza la reasignación de una región que no sea tuya. Cada cambio cuesta 1 PG y solo se permite una vez por región y trimestre.",
+        "back": "Volver al Consejo",
+        "empty": "No hay regiones propias.",
+        "assigned": "Oficio asignado en {region}: {craft}.",
+        "current_craft": "Oficio actual: {craft}",
+        "pg_line": "PG disponibles: {pg}",
+        "region_meta": "{terrain} · {culture} · {climate}",
+        "help_button": "?"
+      },
+      "expedition": {
+        "title": "Enviar expedición",
+        "subtitle": "Ruta guiada en tres pasos · retorno en {quarters} trimestres · coste 2 PG por trimestre",
+        "step_indicator": "Paso {step} de 3",
+        "step_1": "Paso 1 · Destino",
+        "step_2": "Paso 2 · Mercaderes y capital",
+        "step_3": "Paso 3 · Confirmar",
+        "dest_intro": "Elige una región de destino. Las recomendaciones se ordenan con la función de mejor comercio (beneficio esperado).",
+        "choose": "Elegir",
+        "destination": "Destino",
+        "owner": "Facción",
+        "culture": "Cultura",
+        "terrain": "Terreno",
+        "best_good": "Mejor bien",
+        "est_profit": "Beneficio esperado",
+        "no_destinations": "No hay destinos disponibles.",
+        "merchants": "Mercaderes a enviar",
+        "capital": "Capital a comprometer (oro)",
+        "available": "Mercaderes disponibles: {n}",
+        "origin_price": "Precio en origen: {price} oro",
+        "destination_price": "Precio en destino: {price} oro",
+        "units": "Unidades: {n}",
+        "capital_used": "Capital usado: {gold} oro",
+        "revenue": "Ingreso estimado: {gold} oro",
+        "gross": "Margen bruto: {gold} oro",
+        "risk": "Riesgo: {risk}% ({label})",
+        "expected": "Beneficio esperado: {gold} oro",
+        "next": "Continuar",
+        "prev": "Atrás",
+        "confirm": "Confirmar expedición",
+        "cancel": "Cancelar",
+        "success_title": "Expedición enviada",
+        "success_text": "La expedición parte hacia {destination} con {merchants} mercaderes y {capital} oro. Regresa al final del trimestre {return_label}. El resultado se resolverá con el RNG de la partida.",
+        "back_map": "Volver al mapa",
+        "back_council": "Volver al Consejo",
+        "settings_prefix": "Mercaderes: {merchants} · Capital: {capital} oro",
+        "destinations_count": "Destinos recomendados: {count}",
+        "no_available": "No hay mercaderes disponibles para una expedición. Espera al retorno de los que están en ruta o contrata más.",
+        "estimated_title": "ESTIMACIÓN DE MEJOR COMERCIO",
+        "controls_title": "PARÁMETROS DE LA EXPEDICIÓN",
+        "summary_title": "RESUMEN DE LA EXPEDICIÓN",
+        "destinations_title": "DESTINOS DISPONIBLES",
+        "step_advice_title": "GUÍA PASO A PASO",
+        "destination_line": "Destino: {destination} ({faction})",
+        "merchants_line": "Mercaderes: {merchants}",
+        "capital_line": "Capital comprometido: {capital} oro",
+        "return_line": "Retorno previsto: {label}",
+        "capital_hint": "El capital usado se descuenta del tesoro; el sobrante no se compromete. Los mercaderes enviados quedan reservados hasta el retorno.",
+        "step_error_prefix": "No se puede continuar: {message}",
+        "advisor_step_1": "Paso 1: elige un destino. La lista muestra el mejor bien y el beneficio esperado según la función de mejor comercio; cuanto mayor sea la diferencia de cultura y clima, mayor puede ser el margen.",
+        "advisor_step_2": "Paso 2: decide cuántos mercaderes y cuánto capital enviar. Los mercaderes quedan reservados hasta el retorno y dejan de estar disponibles para el mercado. La estimación muestra ingreso, riesgo y beneficio esperado.",
+        "advisor_step_3": "Paso 3: revisa la estación de origen, el destino, el bien, los mercaderes, el capital y el riesgo. Confirmar consume 2 PG y descuenta el capital; la expedición regresa en 2 trimestres con oro o mercancías.",
+        "advisor": "Una expedición envía mercaderes y capital a una región extranjera. Elige el destino, ajusta mercaderes y capital, revisa la estimación y confirma. La función de mejor comercio es determinista; el resultado final usa el RNG persistido de la partida.",
+        "help_button": "?"
+      },
+      "build": {
+        "title": "Construir mejoras",
+        "subtitle": "Solo regiones propias · coste en oro y PG · la obra tarda varios trimestres y el efecto se activa al terminar",
+        "available_title": "MEJORAS CONSTRUCTIBLES",
+        "build": "Construir",
+        "built": "Construido",
+        "in_queue": "En obra: {improvement} · {remaining} trimestre(s)",
+        "queue_empty": "Sin obras en curso",
+        "buildings": "Edificios: {buildings}",
+        "none": "Ninguno",
+        "cost_line": "{gold} oro · {pg} PG · {quarters} trimestres",
+        "feedback_queued": "Obra iniciada en {region}: {improvement}. Termina en {quarters} trimestres.",
+        "build_button": "Construir · {name} · {gold} oro · {pg} PG · {quarters} trim.",
+        "resources": "Tesoro: {gold} oro · PG disponibles: {pg}",
+        "built_button": "{name} · Construido",
+        "advisor": "Construye graneros, mercados, talleres o caminos en tus regiones. Cada obra descuenta oro y PG al iniciarse, se ve en la cola de la región y su efecto solo cuenta cuando termina. Una región no puede repetir la misma mejora.",
+        "back": "Volver al Consejo",
+        "help_button": "?"
+      }
+    },
+    "goods": {
+      "grano": { "name": "Grano" },
+      "pescado": { "name": "Pescado" },
+      "sal": { "name": "Sal" },
+      "madera": { "name": "Madera" },
+      "lana": { "name": "Lana" },
+      "vino": { "name": "Vino" },
+      "hierro": { "name": "Hierro" },
+      "pieles": { "name": "Pieles" },
+      "armas": { "name": "Armas" },
+      "caballos": { "name": "Caballos" },
+      "seda": { "name": "Seda" },
+      "especias": { "name": "Especias" }
+    },
+    "categories": {
+      "alimentacion": "Alimentación",
+      "materias_primas": "Materias primas",
+      "lujo": "Lujo",
+      "militar": "Militar"
+    },
+    "crafts": {
+      "agriculture": { "name": "Agricultura" },
+      "crafts": { "name": "Artesanía" },
+      "commerce": { "name": "Comercio" }
+    },
+    "improvements": {
+      "granary": { "name": "Granero", "effect": "+25 % de producción de grano en la región." },
+      "market": { "name": "Mercado", "effect": "+25 % de oro de comercio en la región." },
+      "workshops": { "name": "Talleres", "effect": "+25 % de producción de artesanía en la región." },
+      "roads": { "name": "Caminos", "effect": "−20 % de riesgo en expediciones que salgan o lleguen a la región." }
+    },
+    "terrain": {
+      "plains": "Llanura",
+      "forest": "Bosque",
+      "mountain": "Montaña",
+      "coast": "Costa",
+      "city": "Ciudad"
+    },
+    "risk": {
+      "low": "bajo",
+      "medium": "medio",
+      "high": "alto"
+    },
+    "bulletin": {
+      "categories": {
+        "income_expenses": "Ingresos y gastos",
+        "support": "Apoyo",
+        "actions": "Acciones",
+        "court": "Corte",
+        "events": "Eventos"
+      },
+      "lines": {
+        "production": "Producción del trimestre: {goods}.",
+        "production_gold": "Oro de comercio producido: +{gold} oro.",
+        "no_production": "Sin producción de bienes este trimestre.",
+        "market": "Mercado: ventas +{sales} oro · compras −{buys} oro.",
+        "expeditions": "Expediciones: capital −{capital} oro · retornos +{income} oro.",
+        "upkeep": "Salarios y mantenimiento: −{upkeep} oro.",
+        "construction": "Construcción: −{construction} oro.",
+        "events_gold": "Eventos económicos: {sign}{amount} oro.",
+        "result": "Resultado del trimestre: {sign}{net} oro · Tesoro: {treasury} oro.",
+        "support": "Apoyo del reino: {season_label} con {treasury} oro en el tesoro y prestigio {prestige}.",
+        "court": "La corte de {faction_name} observa el pulso económico del reino.",
+        "no_events": "Sin eventos económicos este trimestre.",
+        "completed_builds": "Obras terminadas: {list}.",
+        "actions": "Órdenes del trimestre: {summary}"
+      },
+      "production_icons": "Producción del trimestre"
+    },
+    "events": {
+      "abundancia": { "name": "Abundancia", "text": "Abundancia: la cosecha rinde y entran +6 grano en el stock del reino." },
+      "escasez": { "name": "Escasez", "text": "Escasez: la mala cosecha reduce el stock de grano en 5 unidades." },
+      "feria": { "name": "Feria", "text": "Feria comercial: los mercaderes del reino aportan +40 oro al tesoro." },
+      "calma": { "name": "Calma", "text": "Trimestre tranquilo: sin sucesos económicos." }
+    },
+    "errors": {
+      "no_game": "No hay una partida iniciada.",
+      "invalid_faction": "La facción indicada no existe.",
+      "invalid_region": "La región indicada no existe.",
+      "invalid_good": "El bien indicado no existe.",
+      "invalid_craft": "El oficio indicado no existe.",
+      "invalid_quantity": "La cantidad debe ser mayor que cero.",
+      "invalid_improvement": "La mejora indicada no existe.",
+      "invalid_destination": "El destino no es válido para una expedición.",
+      "same_region": "El destino debe ser distinto de la región de origen.",
+      "foreign_region": "Solo puedes asignar oficios o construir en regiones propias.",
+      "same_craft": "La región ya tiene asignado ese oficio.",
+      "already_built": "Esa mejora ya está construida en la región.",
+      "in_queue": "Esa mejora ya está en la cola de obra de la región.",
+      "no_merchants": "No hay mercaderes disponibles. Sin mercaderes no se puede abrir el mercado ni enviar expediciones.",
+      "market_closed": "El mercado no está abierto en este trimestre. Ábrelo primero desde el Consejo.",
+      "insufficient_gold": "No hay oro suficiente en el tesoro.",
+      "insufficient_stock": "No hay stock suficiente de ese bien.",
+      "insufficient_pg": "No quedan PG suficientes para esta orden.",
+      "order_used": "Esta orden ya se usó en el trimestre.",
+      "volume_exceeded": "La cantidad supera el volumen que permiten tus mercaderes.",
+      "insufficient_capital": "El capital no alcanza para financiar al menos una unidad con los mercaderes elegidos.",
+      "not_built": "La mejora no está construida en esa región.",
+      "pending_build": "Hay limpieza de obra pendiente en la región.",
+  "disabled": "La acción está deshabilitada en esta fase.",
+  "campaign_only": "La economía solo está disponible en la campaña «Dos Coronas» (1337).",
+  "invalid_argument": "Los argumentos de la orden no son válidos."
+    },
+    "help": {
+      "council": {
+        "title": "Consejo de la Corona",
+        "text": "R2 habilita las cuatro órdenes del ministerio de Economía: Abrir mercado (1 PG, requiere mercaderes), Asignar oficios (1 PG por región propia), Enviar expedición (2 PG, flujo guiado en tres pasos) y Construir (oro + PG, con cola de obra y efecto al terminar). Militar (R3), Familia (R4) y Diplomacia (R4) siguen deshabilitadas y etiquetadas con su fase.",
+        "advisor": "Usa la pestaña Economía para actuar este trimestre. Cada orden consume PG y solo puede usarse una vez por trimestre; las acciones de otros ministerios seguirán deshabilitadas hasta sus fases."
+      },
+      "world_map": {
+        "title": "Mapa de la campaña",
+        "text": "Mapa de «Dos Coronas» 1337 con las 47 regiones del content pack TSB-2, coloreadas por facción. Haz clic en una región para ver su dueño, terreno, cultura, clima Köppen y adyacentes. En las regiones propias se muestra además tu tesoro, el oficio actual y las mejoras en curso; las regiones ajenas no muestran tu tesoro.",
+        "advisor": "Haz clic en tus regiones para planificar oficios y obras; las regiones ajenas son destinos posibles de expediciones. Usa el Consejo → Economía para abrir el mercado, asignar oficios, enviar expediciones o construir."
+      },
+      "economy": {
+        "title": "Economía del reino",
+        "text": "R2 habilita cuatro órdenes de Economía, todas con gating y PG: Abrir mercado (1 PG) exige mercaderes disponibles y permite comprar y vender bienes del reino; Asignar oficios (1 PG por región) cambia la producción de una región propia; Enviar expedición (2 PG) es un flujo guiado de destino, mercaderes y capital con retorno en 2 trimestres; Construir inicia una mejora con coste en oro y PG y un efecto que se activa al terminar la obra.",
+        "advisor": "R2 economía: abre el mercado si tienes mercaderes, asigna oficios en tus regiones y usa el mejor comercio para planificar expediciones. Recuerda que cada orden consume PG y solo se usa una vez por trimestre."
+      },
+      "market": {
+        "title": "Mercado del reino",
+        "text": "El mercado se abre desde el Consejo (1 PG, una vez por trimestre) y exige al menos un mercader disponible. Cada bien muestra precio regional y stock. El precio combina precio base, factor de zona cultural, factor climático Köppen y un recargo del 20 % si el bien procede de otra zona cultural. Comprar suma stock y resta oro; vender resta stock y suma oro. El volumen máximo por operación es mercaderes disponibles × 5.",
+        "advisor": "Observa el precio y tu stock antes de operar. Un bien importado de otra zona cultural cuesta un 20 % más. Los mercaderes que enviís a una expedición no estarán disponibles para el mercado hasta que regresen."
+      },
+      "crafts": {
+        "title": "Asignar oficios",
+        "text": "Solo puedes asignar oficios en regiones propias. Cada asignación cuesta 1 PG y se limita a una por región y trimestre. La producción trimestral de cada región es función de su oficio, terreno, cultura y clima Köppen; las mejoras activas (granero, mercado, talleres) aumentan los bienes u oro correspondientes. El motor rechaza la reasignación en regiones de facciones ajenas.",
+        "advisor": "Asigna el oficio que mejor aproveche el terreno y el clima: agricultura en llanuras y costas, artesanía en bosques y montañas, comercio en ciudades. La producción entra al stock al resolver el trimestre."
+      },
+      "build": {
+        "title": "Construir mejoras",
+        "text": "Las mejoras se construyen en regiones propias. Cada una tiene coste en oro y PG, una duración en trimestres y un efecto. Al iniciar la obra se descuentan oro y PG y la mejora aparece en la cola de la región; cuando la cola llega a cero, la mejora pasa a edificios construidos y su efecto se activa en la producción de esa resolución. Granero: +25 % grano; Mercado: +25 % oro de comercio; Talleres: +25 % artesanía; Caminos: −20 % riesgo de expediciones que toquen la región.",
+        "advisor": "Construye según lo que produzca tu región: granero para grano, mercado para comercio, talleres para artesanía y caminos para reducir el riesgo de las expediciones que salen o llegan a esa región."
+      },
+      "expedition": {
+        "title": "Enviar expedición · paso a paso",
+        "text": "PASO 1 · DESTINO: elige una región extranjera. La lista muestra el mejor bien y el beneficio esperado que calcula la función de mejor comercio; el desempate es determinista por el orden de los bienes.\nPASO 2 · MERCADERES Y CAPITAL: elige cuántos mercaderes disponibles enviar (1 o más) y cuánto capital comprometer. El capital usado es el coste de las unidades del mejor bien; el volumen máximo es mercaderes × 4. La estimación muestra precio de origen, precio de destino, unidades, ingreso, margen bruto, riesgo y beneficio esperado.\nPASO 3 · CONFIRMAR: revisa el resumen y confirma. Se consumen 2 PG, se descuenta el capital y los mercaderes quedan reservados hasta el retorno. La expedición vuelve al final del trimestre N+2: puede retornar en oro (capital + beneficio esperado), en mercancías (unidades del bien) o sufrir una pérdida parcial, según el RNG persistido y el riesgo de la ruta. El riesgo combina base, diferencia de zona cultural, terreno de destino, clima Köppen y los caminos de origen/destino.",
+        "advisor": "Sigue los tres pasos: destino, mercaderes y capital, y confirmación. El riesgo alto reduce el beneficio esperado pero no lo elimina; los caminos de origen y destino rebajan el riesgo un 20 % por región."
+      }
+    }
+  }
+}

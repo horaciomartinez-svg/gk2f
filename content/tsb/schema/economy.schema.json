@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/horaciomartinez-svg/gk2f/blob/main/content/tsb/schema/economy.schema.json",
+  "title": "TSB-2 economy rules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "campaign_id", "enabled_campaigns", "player_faction", "start_year", "start_quarter", "factor_default", "crafts", "default_craft_by_terrain", "craft_order", "improvements", "improvement_order", "market", "jobs", "expedition", "build", "upkeep", "initial_stock", "price_climate_factors", "ai", "events"],
+  "properties": {
+    "version": { "const": 1 },
+    "campaign_id": { "const": "dos_coronas_1337" },
+    "enabled_campaigns": { "type": "array", "minItems": 1, "items": { "enum": ["dos_coronas_1337"] } },
+    "player_faction": { "const": "france" },
+    "start_year": { "const": 1337 },
+    "start_quarter": { "const": 1 },
+    "factor_default": { "type": "number" },
+    "crafts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["agriculture", "crafts", "commerce"],
+      "properties": {
+        "agriculture": { "type": "object", "required": ["id", "order", "outputs"], "properties": { "id": { "const": "agriculture" }, "order": { "type": "integer" }, "outputs": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["good", "base", "terrain", "culture", "koeppen"], "properties": { "good": { "type": "string" }, "base": { "type": "number", "minimum": 0.1 }, "terrain": { "type": "object" }, "culture": { "type": "object" }, "koeppen": { "type": "object" } } } } } },
+        "crafts": { "type": "object", "required": ["id", "order", "outputs"], "properties": { "id": { "const": "crafts" }, "order": { "type": "integer" }, "outputs": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["good", "base", "terrain", "culture", "koeppen"] } } } },
+        "commerce": { "type": "object", "required": ["id", "order", "outputs", "gold"], "properties": { "id": { "const": "commerce" }, "order": { "type": "integer" }, "outputs": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["good", "base", "terrain", "culture", "koeppen"] } }, "gold": { "type": "object", "required": ["base", "terrain", "culture", "koeppen", "good"] } } }
+      }
+    },
+    "default_craft_by_terrain": { "type": "object", "required": ["plains", "forest", "mountain", "coast", "city"], "additionalProperties": { "enum": ["agriculture", "crafts", "commerce"] } },
+    "craft_order": { "type": "array", "minItems": 3, "items": { "enum": ["agriculture", "crafts", "commerce"] } },
+    "improvements": {
+      "type": "object", "additionalProperties": { "type": "object", "required": ["id", "cost_gold", "cost_pg", "build_quarters", "effect"] }
+    },
+    "improvement_order": { "type": "array", "minItems": 1, "items": { "enum": ["granary", "market", "workshops", "roads"] } },
+    "market": { "type": "object", "required": ["hub", "pg_cost", "order_id", "volume_per_merchant"] },
+    "jobs": { "type": "object", "required": ["pg_cost", "order_prefix"] },
+    "expedition": { "type": "object", "required": ["pg_cost", "order_id", "return_quarters", "volume_per_merchant", "goods_chance", "loss_ratio", "risk"] },
+    "build": { "type": "object", "required": ["order_prefix"] },
+    "upkeep": { "type": "object", "required": ["per_region_gold", "per_building_gold", "per_merchant_gold"] },
+    "initial_stock": { "type": "object", "required": ["default", "goods"] },
+    "price_climate_factors": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cfb", "dfb", "dfc", "csa", "bsk", "bwh"],
+      "properties": { "cfb": { "type": "object" }, "dfb": { "type": "object" }, "dfc": { "type": "object" }, "csa": { "type": "object" }, "bsk": { "type": "object" }, "bwh": { "type": "object" } }
+    },
+    "ai": { "type": "object", "required": ["enabled", "sell_reserve", "grain_reserve", "sell_price_factor"] },
+    "events": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "weight", "effect"] } }
+  }
+}

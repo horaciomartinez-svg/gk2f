@@ -1,0 +1,14 @@
+# Normaliza los finales de línea en el repositorio y en los clones (Windows incluido).
+# Los JSON de content/tsb se validan por SHA-256 en IMPORT_MANIFEST.md y el
+# harness R2: un core.autocrlf=true global los convertiría a CRLF y rompería
+# los hashes. Los binarios (PNG del arte R2) no se normalizan.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary

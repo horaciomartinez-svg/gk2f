@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/horaciomartinez-svg/gk2f/blob/main/content/tsb/schema/culture_zones.schema.json",
+  "title": "TSB-2 culture zones and price factors",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "campaign_id", "interzonal_surcharge", "zones"],
+  "properties": {
+    "version": { "const": 1 },
+    "campaign_id": { "const": "dos_coronas_1337" },
+    "interzonal_surcharge": { "type": "number", "minimum": 0.15, "maximum": 0.25 },
+    "zones": {
+      "type": "array", "minItems": 6, "maxItems": 6,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "goods_factors"],
+        "properties": {
+          "id": { "enum": ["occidental", "iberica", "italiana", "balcanica", "esteparia", "mameluca"] },
+          "name": { "type": "string", "minLength": 1 },
+          "goods_factors": {
+            "type": "object", "additionalProperties": false,
+            "required": ["grano", "pescado", "sal", "madera", "lana", "vino", "hierro", "pieles", "armas", "caballos", "seda", "especias"],
+            "properties": {
+              "grano": { "type": "number", "minimum": 0.5, "maximum": 2 },
+              "pescado": { "type": "number", "minimum": 0.5, "maximum": 2 },
+              "sal": { "type": "number", "minimum": 0.5, "maximum": 2 },
+              "madera": { "type": "number", "minimum": 0.5, "maximum": 2 },
+              "lana": { "type": "number", "minimum": 0.5, "maximum": 2 },
+              "vino": { "type": "number", "minimum": 0.5, "maximum": 2 },
+              "hierro": { "type": "number", "minimum": 0.5, "maximum": 2 },
+              "pieles": { "type": "number", "minimum": 0.5, "maximum": 2 },
+              "armas": { "type": "number", "minimum": 0.5, "maximum": 2 },
+              "caballos": { "type": "number", "minimum": 0.5, "maximum": 2 },
+              "seda": { "type": "number", "minimum": 0.5, "maximum": 2 },
+              "especias": { "type": "number", "minimum": 0.5, "maximum": 2 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

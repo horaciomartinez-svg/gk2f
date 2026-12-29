@@ -6,8 +6,18 @@ extends Node
 ## referencia desde los scripts mediante `/root/Engine`; el resto de autoloads
 ## se acceden igualmente por ruta para que el harness `--script` pueda
 ## instanciarlos sin depender de la carga automática de autoloads.
+##
+## R2: la campaña «Dos Coronas» 1337 carga el content pack `content/tsb/`;
+## `new_game("francia", …)` conserva el camino de muestra R1 para el harness R1.
 
 const REGIONS_PATH := "res://data/regions.json"
+const CAMPAIGN_REGIONS_PATH := "res://content/tsb/data/regions.json"
+const CAMPAIGN_FACTIONS_PATH := "res://content/tsb/data/factions.json"
+const GOODS_PATH := "res://content/tsb/data/goods.json"
+const ECONOMY_DATA_PATH := "res://content/tsb/data/economy.json"
+const CAMPAIGN_ID := "dos_coronas_1337"
+const SAMPLE_CAMPAIGN_ID := "muestra_r1"
+const ENABLED_CAMPAIGNS: Array[String] = ["dos_coronas_1337"]
 const START_YEAR := 1337
 const START_QUARTER := 1
 const START_TREASURY := 8000
@@ -34,6 +44,14 @@ var order_log: Array = []
 var pg_bonus: int = 0
 var pg_penalties: int = 0
 
+## R2 — campaña, RNG persistido y economía.
+var campaign_id: String = SAMPLE_CAMPAIGN_ID
+var is_campaign: bool = false
+var enabled_campaigns: Array = ["dos_coronas_1337"]
+var rng_state: String = ""
+var rng_position: int = 0
+var economy: Dictionary = {}
+
 ## Estado efímero de sesión (no se serializa en el estado del mundo).
 var has_game: bool = false
 
@@ -45,6 +63,9 @@ func _ready() -> void:
 
 
 func new_game(faction_id: String = START_FACTION, seed_value: int = START_SEED, difficulty_value: String = START_DIFFICULTY) -> void:
+	if _is_campaign_faction(faction_id):
+		new_campaign_game(faction_id, seed_value, difficulty_value)
+		return
 	var dataset: Dictionary = _load_dataset()
 	factions = dataset.get("factions", {}).duplicate(true)
 	regions = dataset.get("regions", {}).duplicate(true)
@@ -65,7 +86,65 @@ func new_game(faction_id: String = START_FACTION, seed_value: int = START_SEED, 
 	order_log = []
 	pg_bonus = 0
 	pg_penalties = 0
+	campaign_id = SAMPLE_CAMPAIGN_ID
+	is_campaign = false
+	enabled_campaigns = ENABLED_CAMPAIGNS.duplicate()
+	rng_state = ""
+	rng_position = 0
+	economy = {}
+	_ensure_economy_state()
 	has_game = true
+
+
+func new_campaign_game(faction_id: String = "france", seed_value: int = START_SEED, difficulty_value: String = START_DIFFICULTY) -> void:
+	var dataset: Dictionary = _load_campaign_dataset()
+	factions = dataset.get("factions", {}).duplicate(true)
+	regions = dataset.get("regions", {}).duplicate(true)
+	if not factions.has(faction_id) or not bool((factions.get(faction_id, {}) as Dictionary).get("playable", false)):
+		faction_id = "france" if factions.has("france") else str(factions.keys()[0])
+	var faction: Dictionary = factions.get(faction_id, {})
+	year = START_YEAR
+	quarter = START_QUARTER
+	treasury = int(faction.get("treasury", START_TREASURY))
+	prestige = int(faction.get("prestige", START_PRESTIGE))
+	player_faction = faction_id
+	seed = seed_value
+	difficulty = difficulty_value if difficulty_value != "" else START_DIFFICULTY
+	advisor_enabled = difficulty == START_DIFFICULTY
+	chronicle = []
+	annual_notes = []
+	used_orders = {}
+	pg_spent = 0
+	order_log = []
+	pg_bonus = 0
+	pg_penalties = 0
+	campaign_id = CAMPAIGN_ID
+	is_campaign = true
+	enabled_campaigns = ENABLED_CAMPAIGNS.duplicate()
+	rng_state = ""
+	rng_position = 0
+	economy = {}
+	_ensure_economy_state()
+	has_game = true
+
+
+func _is_campaign_faction(faction_id: String) -> bool:
+	var raw: Variant = _read_json(CAMPAIGN_FACTIONS_PATH)
+	if typeof(raw) != TYPE_DICTIONARY:
+		return false
+	var list_value: Variant = (raw as Dictionary).get("factions", [])
+	if typeof(list_value) != TYPE_ARRAY:
+		return false
+	for item in (list_value as Array):
+		if typeof(item) == TYPE_DICTIONARY and str((item as Dictionary).get("id", "")) == faction_id:
+			return true
+	return false
+
+
+func _read_json(path: String) -> Variant:
+	if not FileAccess.file_exists(path):
+		return null
+	return JSON.parse_string(FileAccess.get_file_as_string(path))
 
 
 func _load_dataset() -> Dictionary:
@@ -114,6 +193,165 @@ func _load_dataset() -> Dictionary:
 	return {"factions": factions_out, "regions": regions_out}
 
 
+func _load_campaign_dataset() -> Dictionary:
+	var reg_raw: Variant = _read_json(CAMPAIGN_REGIONS_PATH)
+	var fac_raw: Variant = _read_json(CAMPAIGN_FACTIONS_PATH)
+	if typeof(reg_raw) != TYPE_DICTIONARY or typeof(fac_raw) != TYPE_DICTIONARY:
+		push_error("GameState: falta o es inválido el content pack TSB-2")
+		return {}
+	var default_crafts: Dictionary = _load_default_crafts()
+	var factions_out: Dictionary = {}
+	var factions_in: Variant = (fac_raw as Dictionary).get("factions", [])
+	if typeof(factions_in) == TYPE_ARRAY:
+		for item in factions_in:
+			if typeof(item) != TYPE_DICTIONARY:
+				continue
+			var f: Dictionary = item
+			var fid: String = str(f.get("id", ""))
+			if fid == "":
+				continue
+			factions_out[fid] = {
+				"id": fid,
+				"name": str(f.get("name", fid)),
+				"short_name": str(f.get("short_name", f.get("name", fid))),
+				"color": str(f.get("color", "#667788")),
+				"capital": str(f.get("capital", "")),
+				"culture": str(f.get("culture", "occidental")),
+				"playable": bool(f.get("playable", false)),
+				"treasury": int(f.get("treasury", 0)),
+				"prestige": int(f.get("prestige", 0)),
+				"merchants": int(f.get("merchants", 0)),
+				"start_year": int(f.get("start_year", 1337)),
+			}
+	var regions_out: Dictionary = {}
+	var regions_in: Variant = (reg_raw as Dictionary).get("regions", [])
+	if typeof(regions_in) == TYPE_ARRAY:
+		for item in regions_in:
+			if typeof(item) != TYPE_DICTIONARY:
+				continue
+			var r: Dictionary = item
+			var rid: String = str(r.get("id", ""))
+			if rid == "":
+				continue
+			var terrain: String = str(r.get("terrain", ""))
+			var initial_buildings: Array = _string_array(r.get("initial_buildings", []))
+			regions_out[rid] = {
+				"id": rid,
+				"name": str(r.get("name", rid)),
+				"faction": str(r.get("faction", "")),
+				"adjacent": _string_array(r.get("adjacent", [])),
+				"terrain": terrain,
+				"culture": str(r.get("culture", "")),
+				"koeppen": str(r.get("koeppen", "")),
+				"population": int(r.get("population", 100000)),
+				"base_wealth": int(r.get("base_wealth", 50)),
+				"has_city": bool(r.get("has_city", false)),
+				"buildings": initial_buildings.duplicate(),
+				"build_queue": [],
+				"craft": str(default_crafts.get(terrain, "agriculture")),
+			}
+	return {"factions": factions_out, "regions": regions_out}
+
+
+func _load_goods_ids() -> Array:
+	var out: Array = []
+	var raw: Variant = _read_json(GOODS_PATH)
+	if typeof(raw) != TYPE_DICTIONARY:
+		return out
+	var list_value: Variant = (raw as Dictionary).get("goods", [])
+	if typeof(list_value) == TYPE_ARRAY:
+		for item in (list_value as Array):
+			if typeof(item) == TYPE_DICTIONARY:
+				out.append(str((item as Dictionary).get("id", "")))
+	return out
+
+
+func _load_default_crafts() -> Dictionary:
+	var raw: Variant = _read_json(ECONOMY_DATA_PATH)
+	if typeof(raw) == TYPE_DICTIONARY:
+		var value: Variant = (raw as Dictionary).get("default_craft_by_terrain", {})
+		if typeof(value) == TYPE_DICTIONARY:
+			return (value as Dictionary).duplicate(true)
+	return {"plains": "agriculture", "coast": "agriculture", "forest": "crafts", "mountain": "crafts", "city": "commerce"}
+
+
+func _load_initial_stock() -> int:
+	var raw: Variant = _read_json(ECONOMY_DATA_PATH)
+	if typeof(raw) == TYPE_DICTIONARY:
+		var value: Variant = (raw as Dictionary).get("initial_stock", {})
+		if typeof(value) == TYPE_DICTIONARY:
+			return int((value as Dictionary).get("default", 12))
+	return 12
+
+
+func _new_ledger() -> Dictionary:
+	return {
+		"production_gold": 0,
+		"market_buy_gold": 0,
+		"market_sell_gold": 0,
+		"expedition_capital": 0,
+		"expedition_income": 0,
+		"construction_gold": 0,
+		"upkeep_gold": 0,
+		"event_gold": 0,
+	}
+
+
+func _ensure_economy_state() -> void:
+	var goods_ids: Array = _load_goods_ids()
+	var stock_initial: int = _load_initial_stock()
+	var default_crafts: Dictionary = _load_default_crafts()
+	if typeof(economy) != TYPE_DICTIONARY:
+		economy = {}
+	for key in ["stock", "expeditions", "event_log", "last_events", "last_production", "last_expedition_results"]:
+		if not economy.has(key):
+			economy[key] = {}
+	if not economy.has("expedition_counter"):
+		economy["expedition_counter"] = 0
+	if typeof(economy.get("stock", {})) != TYPE_DICTIONARY:
+		economy["stock"] = {}
+	if typeof(economy.get("expeditions", [])) != TYPE_ARRAY:
+		economy["expeditions"] = []
+	if typeof(economy.get("event_log", [])) != TYPE_ARRAY:
+		economy["event_log"] = []
+	if typeof(economy.get("last_events", [])) != TYPE_ARRAY:
+		economy["last_events"] = []
+	if typeof(economy.get("last_production", {})) != TYPE_DICTIONARY:
+		economy["last_production"] = {}
+	if typeof(economy.get("last_expedition_results", [])) != TYPE_ARRAY:
+		economy["last_expedition_results"] = []
+	var ledger: Variant = economy.get("quarter_ledger", null)
+	if typeof(ledger) != TYPE_DICTIONARY:
+		economy["quarter_ledger"] = _new_ledger()
+	else:
+		for key in _new_ledger().keys():
+			if not (ledger as Dictionary).has(key):
+				(ledger as Dictionary)[key] = 0
+	var stock: Dictionary = economy["stock"]
+	for fid_var in factions.keys():
+		var fid: String = str(fid_var)
+		if not stock.has(fid) or typeof(stock[fid]) != TYPE_DICTIONARY:
+			stock[fid] = {}
+		var fac_stock: Dictionary = stock[fid]
+		for gid_var in goods_ids:
+			var gid: String = str(gid_var)
+			if not fac_stock.has(gid):
+				fac_stock[gid] = stock_initial
+	for rid_var in regions.keys():
+		var rid: String = str(rid_var)
+		var r: Variant = regions[rid_var]
+		if typeof(r) != TYPE_DICTIONARY:
+			continue
+		var region: Dictionary = r
+		if not region.has("buildings") or typeof(region["buildings"]) != TYPE_ARRAY:
+			var initial: Variant = region.get("initial_buildings", [])
+			region["buildings"] = (initial as Array).duplicate(true) if typeof(initial) == TYPE_ARRAY else []
+		if not region.has("build_queue") or typeof(region["build_queue"]) != TYPE_ARRAY:
+			region["build_queue"] = []
+		if not region.has("craft") or str(region.get("craft", "")) == "":
+			region["craft"] = str(default_crafts.get(str(region.get("terrain", "")), "agriculture"))
+
+
 func _string_array(value: Variant) -> Array:
 	var out: Array = []
 	if typeof(value) == TYPE_ARRAY:
@@ -141,21 +379,46 @@ func to_dict() -> Dictionary:
 		"used_orders": used_orders.duplicate(true),
 		"pg_spent": pg_spent,
 		"order_log": order_log.duplicate(true),
+		"campaign_id": campaign_id,
+		"enabled_campaigns": enabled_campaigns.duplicate(true),
+		"rng_state": rng_state,
+		"rng_position": rng_position,
+		"economy": economy.duplicate(true),
 	}
 
 
 func from_dict(data: Dictionary) -> void:
-	# Carga tolerante: los campos ausentes (saves anteriores a R1) toman los
-	# defaults documentados; los campos desconocidos se ignoran.
-	var dataset: Dictionary = _load_dataset()
+	# Carga tolerante: campos ausentes (saves R1/v1) toman defaults documentados.
+	campaign_id = str(data.get("campaign_id", SAMPLE_CAMPAIGN_ID))
+	is_campaign = campaign_id == CAMPAIGN_ID
+	enabled_campaigns = ENABLED_CAMPAIGNS.duplicate()
+	var dataset: Dictionary = _load_campaign_dataset() if is_campaign else _load_dataset()
 	factions = dataset.get("factions", {}).duplicate(true)
 	regions = dataset.get("regions", {}).duplicate(true)
 	var raw_factions: Variant = data.get("factions", null)
 	if typeof(raw_factions) == TYPE_DICTIONARY and not (raw_factions as Dictionary).is_empty():
-		factions = (raw_factions as Dictionary).duplicate(true)
+		var normalized_factions: Dictionary = {}
+		for fid_var in (raw_factions as Dictionary).keys():
+			var fid: String = str(fid_var)
+			var fv: Variant = (raw_factions as Dictionary)[fid_var]
+			if typeof(fv) != TYPE_DICTIONARY:
+				continue
+			var fd: Dictionary = (fv as Dictionary).duplicate(true)
+			fd["id"] = fid
+			if fd.has("name"):
+				fd["name"] = str(fd["name"])
+			if fd.has("color"):
+				fd["color"] = str(fd["color"])
+			for int_key in ["treasury", "prestige", "merchants", "start_year"]:
+				if fd.has(int_key):
+					fd[int_key] = int(fd[int_key])
+			if fd.has("playable"):
+				fd["playable"] = bool(fd["playable"])
+			normalized_factions[fid] = fd
+		if not normalized_factions.is_empty():
+			factions = normalized_factions
 	var raw_regions: Variant = data.get("regions", null)
 	if typeof(raw_regions) == TYPE_DICTIONARY and not (raw_regions as Dictionary).is_empty():
-		# Se conservan los datos del save; se normalizan los tipos básicos.
 		var normalized_regions: Dictionary = {}
 		for rid_var in (raw_regions as Dictionary).keys():
 			var rid: String = str(rid_var)
@@ -163,7 +426,7 @@ func from_dict(data: Dictionary) -> void:
 			if typeof(rv) != TYPE_DICTIONARY:
 				continue
 			var rd: Dictionary = rv
-			normalized_regions[rid] = {
+			var out: Dictionary = {
 				"id": rid,
 				"name": str(rd.get("name", rid)),
 				"faction": str(rd.get("faction", "")),
@@ -172,15 +435,34 @@ func from_dict(data: Dictionary) -> void:
 				"culture": str(rd.get("culture", "")),
 				"koeppen": str(rd.get("koeppen", "")),
 			}
+			# Campos económicos R2: solo se copian si estaban presentes (roundtrip R1).
+			if rd.has("population"):
+				out["population"] = int(rd["population"])
+			if rd.has("base_wealth"):
+				out["base_wealth"] = int(rd["base_wealth"])
+			if rd.has("has_city"):
+				out["has_city"] = bool(rd["has_city"])
+			if rd.has("buildings") and typeof(rd["buildings"]) == TYPE_ARRAY:
+				out["buildings"] = _string_array(rd["buildings"])
+			if rd.has("build_queue") and typeof(rd["build_queue"]) == TYPE_ARRAY:
+				out["build_queue"] = (rd["build_queue"] as Array).duplicate(true)
+			if rd.has("craft"):
+				out["craft"] = str(rd["craft"])
+			if rd.has("initial_buildings") and typeof(rd["initial_buildings"]) == TYPE_ARRAY:
+				out["initial_buildings"] = _string_array(rd["initial_buildings"])
+			normalized_regions[rid] = out
 		if not normalized_regions.is_empty():
 			regions = normalized_regions
 	year = int(data.get("year", START_YEAR))
 	quarter = clampi(int(data.get("quarter", START_QUARTER)), 1, 4)
 	treasury = int(data.get("treasury", START_TREASURY))
 	prestige = int(data.get("prestige", START_PRESTIGE))
-	player_faction = str(data.get("player_faction", START_FACTION))
+	player_faction = str(data.get("player_faction", "france" if is_campaign else START_FACTION))
 	if not factions.has(player_faction):
-		player_faction = START_FACTION if factions.has(START_FACTION) else str(factions.keys()[0])
+		if is_campaign and factions.has("france"):
+			player_faction = "france"
+		else:
+			player_faction = START_FACTION if factions.has(START_FACTION) else str(factions.keys()[0])
 	seed = int(data.get("seed", START_SEED))
 	difficulty = str(data.get("difficulty", START_DIFFICULTY))
 	# Compatibilidad: un save sin advisor_enabled se carga con Consejero activo.
@@ -196,6 +478,14 @@ func from_dict(data: Dictionary) -> void:
 	pg_spent = maxi(0, int(data.get("pg_spent", 0)))
 	var log_value: Variant = data.get("order_log", [])
 	order_log = (log_value as Array).duplicate(true) if typeof(log_value) == TYPE_ARRAY else []
+	# R2: RNG y economía. Un save v1 no trae estos campos: defaults y RNG se
+	# re-siembra en TurnEngine.on_state_loaded().
+	var raw_rng: Variant = data.get("rng_state", "")
+	rng_state = str(raw_rng) if raw_rng != null else ""
+	rng_position = int(data.get("rng_position", 0))
+	var raw_economy: Variant = data.get("economy", {})
+	economy = (raw_economy as Dictionary).duplicate(true) if typeof(raw_economy) == TYPE_DICTIONARY else {}
+	_ensure_economy_state()
 	has_game = true
 
 
@@ -231,6 +521,17 @@ func get_owned_region_count(owner: String = "") -> int:
 		if typeof(region_var) == TYPE_DICTIONARY and str((region_var as Dictionary).get("faction", "")) == wanted:
 			total += 1
 	return total
+
+
+func get_owned_region_ids(owner: String = "") -> Array:
+	var wanted: String = owner if owner != "" else player_faction
+	var out: Array = []
+	for rid_var in regions.keys():
+		var region: Dictionary = get_region(str(rid_var))
+		if str(region.get("faction", "")) == wanted:
+			out.append(str(rid_var))
+	out.sort()
+	return out
 
 
 func canonical_json() -> String:

@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "campaign_id": "dos_coronas_1337",
+  "goods": [
+    {
+      "id": "grano",
+      "name": "Grano",
+      "base_price": 10,
+      "category": "alimentacion",
+      "origin_zones": [
+        "occidental",
+        "iberica",
+        "balcanica",
+        "esteparia",
+        "mameluca"
+      ],
+      "used_by": [
+        "consumo",
+        "apoyo"
+      ],
+      "icon": "res://content/tsb/art/icons/grano.png"
+    },
+    {
+      "id": "pescado",
+      "name": "Pescado",
+      "base_price": 12,
+      "category": "alimentacion",
+      "origin_zones": [
+        "occidental",
+        "iberica",
+        "italiana",
+        "balcanica"
+      ],
+      "used_by": [
+        "consumo"
+      ],
+      "icon": "res://content/tsb/art/icons/pescado.png"
+    },
+    {
+      "id": "sal",
+      "name": "Sal",
+      "base_price": 15,
+      "category": "alimentacion",
+      "origin_zones": [
+        "occidental",
+        "iberica",
+        "italiana",
+        "balcanica",
+        "mameluca"
+      ],
+      "used_by": [
+        "conservacion"
+      ],
+      "icon": "res://content/tsb/art/icons/sal.png"
+    },
+    {
+      "id": "madera",
+      "name": "Madera",
+      "base_price": 15,
+      "category": "materias_primas",
+      "origin_zones": [
+        "occidental",
+        "balcanica",
+        "esteparia"
+      ],
+      "used_by": [
+        "construccion",
+        "armas"
+      ],
+      "icon": "res://content/tsb/art/icons/madera.png"
+    },
+    {
+      "id": "lana",
+      "name": "Lana",
+      "base_price": 25,
+      "category": "materias_primas",
+      "origin_zones": [
+        "occidental",
+        "iberica",
+        "italiana",
+        "balcanica",
+        "esteparia"
+      ],
+      "used_by": [
+        "comercio"
+      ],
+      "icon": "res://content/tsb/art/icons/lana.png"
+    },
+    {
+      "id": "vino",
+      "name": "Vino",
+      "base_price": 30,
+      "category": "lujo",
+      "origin_zones": [
+        "occidental",
+        "iberica",
+        "italiana",
+        "balcanica"
+      ],
+      "used_by": [
+        "prestigio"
+      ],
+      "icon": "res://content/tsb/art/icons/vino.png"
+    },
+    {
+      "id": "hierro",
+      "name": "Hierro",
+      "base_price": 35,
+      "category": "materias_primas",
+      "origin_zones": [
+        "occidental",
+        "iberica",
+        "balcanica",
+        "esteparia"
+      ],
+      "used_by": [
+        "armas"
+      ],
+      "icon": "res://content/tsb/art/icons/hierro.png"
+    },
+    {
+      "id": "pieles",
+      "name": "Pieles",
+      "base_price": 40,
+      "category": "lujo",
+      "origin_zones": [
+        "occidental",
+        "balcanica",
+        "esteparia"
+      ],
+      "used_by": [
+        "prestigio"
+      ],
+      "icon": "res://content/tsb/art/icons/pieles.png"
+    },
+    {
+      "id": "armas",
+      "name": "Armas",
+      "base_price": 60,
+      "category": "militar",
+      "origin_zones": [
+        "occidental",
+        "iberica",
+        "italiana",
+        "balcanica"
+      ],
+      "used_by": [
+        "reclutamiento"
+      ],
+      "icon": "res://content/tsb/art/icons/armas.png"
+    },
+    {
+      "id": "caballos",
+      "name": "Caballos",
+      "base_price": 60,
+      "category": "militar",
+      "origin_zones": [
+        "occidental",
+        "iberica",
+        "esteparia"
+      ],
+      "used_by": [
+        "caballeria"
+      ],
+      "icon": "res://content/tsb/art/icons/caballos.png"
+    },
+    {
+      "id": "seda",
+      "name": "Seda",
+      "base_price": 70,
+      "category": "lujo",
+      "origin_zones": [
+        "italiana",
+        "balcanica",
+        "mameluca"
+      ],
+      "used_by": [
+        "prestigio"
+      ],
+      "icon": "res://content/tsb/art/icons/seda.png"
+    },
+    {
+      "id": "especias",
+      "name": "Especias",
+      "base_price": 80,
+      "category": "lujo",
+      "origin_zones": [
+        "italiana",
+        "mameluca"
+      ],
+      "used_by": [
+        "prestigio"
+      ],
+      "icon": "res://content/tsb/art/icons/especias.png"
+    }
+  ]
+}

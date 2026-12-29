@@ -1,0 +1,24 @@
+{
+  "lot": "b",
+  "kind": "market_background",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "prompts_file": "prompts.json",
+  "approved": true,
+  "date_utc": "2026-12-29T05:47:38+00:00",
+  "user_decision": "Aprobar el lote (b)",
+  "generated_file": "market_bg.png",
+  "generated_size": [
+    1536,
+    864
+  ],
+  "generated_sha256": "d1a474d76f729ee8cb483a3274ddfec0b6a6c37b01b4f3880894b5088dcab692",
+  "postprocess": "Reescalado Lanczos 1536x864 -> 1920x1080 para cumplir el tamaño exigido; sin recorte ni retoque de contenido.",
+  "final_file": "market_bg.png",
+  "final_path": "content/tsb/art/market_bg.png",
+  "final_size": [
+    1920,
+    1080
+  ],
+  "final_sha256": "1205fef52c6131185fdeb4c7c23b3cfe8e3fa9431153d60a92797df7bb89261b",
+  "final_bytes": 2754339
+}

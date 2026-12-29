@@ -1,0 +1,13 @@
+TSB INTEGRITY CHECK — FASE R2 (C10)
+Timestamp local: 2026-12-29 00:29:00 -06:00
+Timestamp UTC: 2026-12-29T06:29:00Z
+R2 baseline captured: 2026-12-28 22:51:30 -06:00
+Before: 6053 files, 2571107754 bytes
+After:  6053 files, 2571107754 bytes
+Added: 0; Removed: 0; Changed (size or LastWriteTimeUtc): 0
+Path C:\Proyectos\TSB\.git exists: False
+Preexisting nested repo C:\Proyectos\TSB\sovereigns-blood\.git exists: True (already present in R2 baseline; untouched)
+git -C C:\Proyectos\TSB status --short --branch output:
+fatal: not a git repository (or any of the parent directories): .git
+Conclusion: TSB file inventory, sizes and LastWriteTimeUtc are identical before/after. Content hashes were not captured in the baseline; no byte-level comparison is claimed. No .git was created at TSB root and the preexisting nested sovereigns-blood repo was not modified.
+TSB_CHECK_OK

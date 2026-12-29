@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "enabled_campaigns": [
+    "dos_coronas_1337"
+  ],
+  "campaigns": [
+    {
+      "id": "dos_coronas_1337",
+      "name": "Dos Coronas",
+      "start_year": 1337,
+      "end_year": 1399,
+      "enabled": true,
+      "frozen": false,
+      "player_factions": [
+        "france"
+      ]
+    },
+    {
+      "id": "resplandor_este_1402",
+      "name": "El Resplandor del Este",
+      "start_year": 1402,
+      "end_year": 1420,
+      "enabled": false,
+      "frozen": true,
+      "player_factions": []
+    },
+    {
+      "id": "ocaso_alba_1453",
+      "name": "El Ocaso y el Alba",
+      "start_year": 1453,
+      "end_year": 1480,
+      "enabled": false,
+      "frozen": true,
+      "player_factions": []
+    }
+  ]
+}

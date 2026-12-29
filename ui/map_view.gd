@@ -1,11 +1,16 @@
 class_name MapView
 extends Control
-## Mapa de regiones de muestra dibujado con polígonos planos (sin sprites).
+## Mapa de regiones dibujado con polígonos planos (sin sprites).
+## R2: por defecto carga la campaña TSB-2 (47 regiones + facciones aparte);
+## si el dataset es el de muestra R1, usa sus facciones embebidas.
 
 signal region_clicked(region_id: String)
 
-const REGIONS_PATH := "res://data/regions.json"
+const CAMPAIGN_REGIONS_PATH := "res://content/tsb/data/regions.json"
+const CAMPAIGN_FACTIONS_PATH := "res://content/tsb/data/factions.json"
+const SAMPLE_REGIONS_PATH := "res://data/regions.json"
 
+var dataset_path: String = CAMPAIGN_REGIONS_PATH
 var map_width: float = 1000.0
 var map_height: float = 760.0
 var regions: Array = []
@@ -26,12 +31,15 @@ func _ready() -> void:
 
 
 func _load_dataset() -> void:
-	if not FileAccess.file_exists(REGIONS_PATH):
-		push_error("MapView: falta %s" % REGIONS_PATH)
+	var path: String = dataset_path
+	if not FileAccess.file_exists(path):
+		path = SAMPLE_REGIONS_PATH
+	if not FileAccess.file_exists(path):
+		push_error("MapView: falta %s" % str(path))
 		return
-	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(REGIONS_PATH))
+	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(raw) != TYPE_DICTIONARY:
-		push_error("MapView: JSON inválido en %s" % REGIONS_PATH)
+		push_error("MapView: JSON inválido en %s" % str(path))
 		return
 	var data: Dictionary = raw
 	var map_info: Variant = data.get("map", {})
@@ -39,14 +47,27 @@ func _load_dataset() -> void:
 		map_width = float((map_info as Dictionary).get("width", 1000))
 		map_height = float((map_info as Dictionary).get("height", 760))
 	var factions_in: Variant = data.get("factions", [])
-	if typeof(factions_in) == TYPE_ARRAY:
-		for item in factions_in:
-			if typeof(item) == TYPE_DICTIONARY:
-				var f: Dictionary = item
-				factions[str(f.get("id", ""))] = f
+	if typeof(factions_in) == TYPE_ARRAY and not (factions_in as Array).is_empty():
+		_add_factions(factions_in as Array)
+	else:
+		# El content pack R2 separa facciones y regiones en dos datasets.
+		var fpath: String = CAMPAIGN_FACTIONS_PATH
+		if FileAccess.file_exists(fpath):
+			var f_raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(fpath))
+			if typeof(f_raw) == TYPE_DICTIONARY:
+				var f_list: Variant = (f_raw as Dictionary).get("factions", [])
+				if typeof(f_list) == TYPE_ARRAY:
+					_add_factions(f_list as Array)
 	var regions_in: Variant = data.get("regions", [])
 	if typeof(regions_in) == TYPE_ARRAY:
 		regions = (regions_in as Array).duplicate(true)
+
+
+func _add_factions(list_value: Array) -> void:
+	for item in list_value:
+		if typeof(item) == TYPE_DICTIONARY:
+			var f: Dictionary = item
+			factions[str(f.get("id", ""))] = f
 
 
 func _update_transform() -> void:
@@ -74,8 +95,19 @@ func _region_by_id(region_id: String) -> Dictionary:
 	return {}
 
 
+func _short_label(region_name: String) -> String:
+	if regions.size() <= 20:
+		return region_name
+	# Nombres compactos para las 47 etiquetas del mapa de campaña.
+	var base: String = region_name.split(" y ")[0].strip_edges()
+	if base != "":
+		region_name = base
+	return region_name
+
+
 func _draw() -> void:
 	_update_transform()
+	var compact: bool = regions.size() > 20
 	for item in regions:
 		if typeof(item) != TYPE_DICTIONARY:
 			continue
@@ -102,12 +134,12 @@ func _draw() -> void:
 			outline.append(p)
 		if points.size() > 0:
 			outline.append(points[0])
-		draw_polyline(outline, Color("#eadfc9"), 2.0, true)
+		draw_polyline(outline, Color("#eadfc9"), 1.5 if compact else 2.0, true)
 		if selected:
-			draw_polyline(outline, UIStyle.COLOR_GOLD, 5.0, true)
+			draw_polyline(outline, UIStyle.COLOR_GOLD, 4.5, true)
 	# Etiquetas al final para que no las tape ningún polígono.
 	var font: Font = ThemeDB.fallback_font
-	var font_size: int = 24
+	var font_size: int = 13 if compact else 24
 	for item in regions:
 		if typeof(item) != TYPE_DICTIONARY:
 			continue
@@ -115,12 +147,15 @@ func _draw() -> void:
 		var label_pos: Variant = region.get("label_pos", null)
 		if typeof(label_pos) != TYPE_ARRAY or (label_pos as Array).size() < 2:
 			continue
+		var region_id: String = str(region.get("id", ""))
+		var selected: bool = region_id == selected_region_id
+		var size_now: int = (font_size + 2) if selected and compact else font_size
 		var center: Vector2 = _to_view(label_pos)
-		var region_name: String = str(region.get("name", ""))
-		var text_size: Vector2 = font.get_string_size(region_name, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
-		var baseline: Vector2 = Vector2(center.x - text_size.x * 0.5, center.y + float(font_size) * 0.35)
-		draw_string(font, baseline + Vector2(1.5, 2.0), region_name, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(0.04, 0.07, 0.1, 0.72))
-		draw_string(font, baseline, region_name, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color("#fff7e8"))
+		var region_name: String = _short_label(str(region.get("name", "")))
+		var text_size: Vector2 = font.get_string_size(region_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size_now)
+		var baseline: Vector2 = Vector2(center.x - text_size.x * 0.5, center.y + float(size_now) * 0.35)
+		draw_string(font, baseline + Vector2(1.5, 2.0), region_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size_now, Color(0.04, 0.07, 0.1, 0.82))
+		draw_string(font, baseline, region_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size_now, Color("#fff7e8"))
 
 
 func region_at(local_position: Vector2) -> String:

@@ -9,11 +9,18 @@ const SCREEN_PATHS := {
 	"new_game": "res://ui/screens/new_game.gd",
 	"map": "res://ui/screens/map_screen.gd",
 	"council": "res://ui/screens/council_screen.gd",
+	"market": "res://ui/screens/market_screen.gd",
+	"crafts": "res://ui/screens/crafts_screen.gd",
+	"expedition": "res://ui/screens/expedition_screen.gd",
+	"build": "res://ui/screens/build_screen.gd",
 	"confirm": "res://ui/screens/confirm_screen.gd",
 	"bulletin": "res://ui/screens/bulletin_screen.gd",
 	"chronicle": "res://ui/screens/chronicle_screen.gd",
 	"save_load": "res://ui/screens/save_load_screen.gd",
 }
+const CONTENT_TEXT_PATH := "res://content/tsb/text/es.json"
+const ECONOMY_HELP_CONTEXTS := ["economy", "market", "crafts", "expedition", "build"]
+const ADVISOR_PORTRAIT_PATH := "res://content/tsb/art/advisor_economy.png"
 
 var advisor_enabled: bool = true
 var in_game: bool = false
@@ -50,6 +57,32 @@ func _load_help() -> void:
 	var data: Dictionary = raw
 	var contexts_value: Variant = data.get("contexts", {})
 	help_contexts = (contexts_value as Dictionary).duplicate(true) if typeof(contexts_value) == TYPE_DICTIONARY else {}
+	_merge_content_help()
+
+
+func _merge_content_help() -> void:
+	# R2: los textos nuevos de ayuda/Consejero viven en content/tsb/text/es.json.
+	if not FileAccess.file_exists(CONTENT_TEXT_PATH):
+		return
+	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(CONTENT_TEXT_PATH))
+	if typeof(raw) != TYPE_DICTIONARY:
+		return
+	var sections_value: Variant = (raw as Dictionary).get("sections", {})
+	if typeof(sections_value) != TYPE_DICTIONARY:
+		return
+	var help_value: Variant = (sections_value as Dictionary).get("help", {})
+	if typeof(help_value) != TYPE_DICTIONARY:
+		return
+	for key in (help_value as Dictionary).keys():
+		var entry: Variant = (help_value as Dictionary)[key]
+		if typeof(entry) != TYPE_DICTIONARY:
+			continue
+		var merged: Dictionary = {}
+		if help_contexts.has(str(key)) and typeof(help_contexts[str(key)]) == TYPE_DICTIONARY:
+			merged = (help_contexts[str(key)] as Dictionary).duplicate(true)
+		for field in (entry as Dictionary).keys():
+			merged[str(field)] = str((entry as Dictionary)[field])
+		help_contexts[str(key)] = merged
 
 
 func get_help_keys() -> Array:
@@ -361,6 +394,7 @@ func create_advisor_panel(context_id: String) -> PanelContainer:
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.visible = advisor_enabled
 	var box: VBoxContainer = VBoxContainer.new()
+	box.name = "AdvisorBox"
 	box.add_theme_constant_override("separation", 6)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(box)
@@ -369,7 +403,38 @@ func create_advisor_panel(context_id: String) -> PanelContainer:
 	var text: Label = UIStyle.make_label(get_advisor_text(context_id), 19, UIStyle.COLOR_TEXT, true)
 	text.name = "AdvisorText"
 	box.add_child(text)
+	sync_advisor_portrait(panel, context_id)
 	return panel
+
+
+## Mantiene el retrato del Consejero de economía solo en contextos de Economía.
+## Se puede llamar al cambiar de pestaña en el Consejo (la misma pestaña pasa
+## de Familia a Economía sin reconstruir el panel).
+func sync_advisor_portrait(panel: PanelContainer, context_id: String) -> void:
+	if not is_instance_valid(panel):
+		return
+	var box: VBoxContainer = panel.find_child("AdvisorBox", true, false) as VBoxContainer
+	if box == null:
+		return
+	var existing: Node = box.get_node_or_null("AdvisorPortrait")
+	var wanted: bool = ECONOMY_HELP_CONTEXTS.has(context_id)
+	if wanted and existing == null:
+		var portrait_texture: Texture2D = null
+		if ResourceLoader.exists(ADVISOR_PORTRAIT_PATH) or FileAccess.file_exists(ADVISOR_PORTRAIT_PATH):
+			portrait_texture = load(ADVISOR_PORTRAIT_PATH) as Texture2D
+		if portrait_texture != null:
+			var portrait: TextureRect = TextureRect.new()
+			portrait.name = "AdvisorPortrait"
+			portrait.texture = portrait_texture
+			portrait.custom_minimum_size = Vector2(84, 84)
+			portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			portrait.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			box.add_child(portrait)
+			box.move_child(portrait, 0)
+	elif not wanted and existing != null:
+		box.remove_child(existing)
+		existing.free()
 
 
 func show_help(context_id: String) -> void:

@@ -1,0 +1,200 @@
+740eed6f-3d39-40f3-afe5-3fd045c415ea  running    jobs_list
+58c0b88c-64a6-4a45-8d64-925468623404  succeeded  jobs_list
+c5f95d29-6c61-4ea4-ad1e-61c554eac905  succeeded  doctor
+33e8db8d-34ed-44bc-b425-1021238509d3  succeeded  mcp_clients
+ea90a03d-1330-4ae7-83b8-9b7124a2e8f8  succeeded  status
+b5be2383-8d84-4c48-9c6e-5fe75bc219bb  succeeded  jobs_list
+966a5f18-89f0-49e9-8a7a-213de7210b29  succeeded  models
+31fa53dd-9fb4-49c3-a3dd-5ac8b507f9b4  succeeded  godot_run  GK2F_R2_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 events=8 rng_position=9 treasury=7343 hud=Primavera 1339 — Tesoro: 7343 oro — PG: 38/38 state_sha256=7e2118ba0899a10ca8f56a32840a62b6a019883b917eae06c1c8e59fe5f42de1
+572fffc1-7df6-4293-9124-90663a86733f  succeeded  godot_run  Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+ca209375-3541-4487-a0f8-fd31f662c40e  succeeded  jobs_list
+859b9251-1ca4-4bc6-a4f9-7cd99a021d92  succeeded  status
+71e5c1de-50c4-44e2-9f1e-33c845307fec  succeeded  doctor
+851c77db-41c6-4236-8c1e-608cc324b5f2  succeeded  status
+4f872588-a6a4-49e4-90e3-8b479451eff6  succeeded  mcp_clients
+8a9ede2a-01c2-41bb-b360-c410ea90a348  succeeded  jobs_list
+63ab7ee6-ffae-4d69-811a-aa31a9891e1d  succeeded  plugin_list
+dfd8edd5-410e-4781-9624-b2ecbfa74fe7  succeeded  models
+58a11b3e-32a7-4b63-a8d6-ea8597007fc0  succeeded  godot_run  GK2F_R2_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 events=8 rng_position=9 treasury=7343 hud=Primavera 1339 — Tesoro: 7343 oro — PG: 38/38 state_sha256=7e2118ba0899a10ca8f56a32840a62b6a019883b917eae06c1c8e59fe5f42de1
+0c715f6d-53d7-4390-a957-a0d64d4b8b3b  succeeded  godot_run  Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+5380ed83-d448-4d58-8985-637a9fc09bc6  succeeded  gen_image  "Original square portrait of a medieval royal economic advisor: a thoughtful man in his fifties with a short grey beard and calm, intelligent eyes, wearing a dark blue velvet robe with restrained gold…"  Sending to OpenRouter
+c6ab78ed-d107-4d21-82bd-3ac3404c0932  succeeded  gen_image  "Atmospheric wide background artwork for a medieval trade market screen, 16:9: a quiet wooden market stall at dawn with a sturdy table, brass balance scales, wooden crates, barrels, stacked bolts of c…"  Sending to OpenRouter
+72beae46-fb83-4ae8-bb73-a960655ca9cf  succeeded  gen_image  "Game icon for the trade good 'especias': a small burlap sack spilling colorful whole spices (peppercorns, cinnamon sticks, saffron threads) with a brass spoon. Original square game item icon in a sob…"  Sending to OpenRouter
+ec937bbc-6880-441b-a3bc-d5b18c0cd2a3  succeeded  gen_image  "Game icon for the trade good 'seda': a folded bolt of crimson silk cloth with a subtle gold thread edge. Original square game item icon in a sober medieval illuminated miniature painting style; muted…"  Sending to OpenRouter
+d7b323cc-30b5-4a3f-af34-67bee0e5c9f2  succeeded  gen_image  "Game icon for the trade good 'caballos': the head and neck of a chestnut horse in profile wearing a simple leather bridle. Original square game item icon in a sober medieval illuminated miniature pai…"  Sending to OpenRouter
+9389a02a-22b1-4345-a22e-939177294930  succeeded  gen_image  "Game icon for the trade good 'armas': a simple medieval steel sword crossed with a plain wooden spear. Original square game item icon in a sober medieval illuminated miniature painting style; muted h…"  Sending to OpenRouter
+06bd7c66-46d9-447f-a87c-87b19a9b71c6  succeeded  gen_image  "Game icon for the trade good 'pieles': a neat stack of brown and grey fur pelts. Original square game item icon in a sober medieval illuminated miniature painting style; muted historical palette, dar…"  Sending to OpenRouter
+a600028a-6f3f-4942-894b-d30da0df1077  succeeded  gen_image  "Game icon for the trade good 'hierro': three dark iron ingots stacked with a forged iron bar. Original square game item icon in a sober medieval illuminated miniature painting style; muted historical…"  Sending to OpenRouter
+3b91003b-a737-4380-ab47-3de1d78c16b2  succeeded  gen_image  "Game icon for the trade good 'vino': a dark red clay wine amphora beside a simple wooden goblet. Original square game item icon in a sober medieval illuminated miniature painting style; muted histori…"  Sending to OpenRouter
+5a9ce798-84a2-4c13-86f9-0e7cf74415f5  succeeded  gen_image  "Game icon for the trade good 'lana': a rolled bundle of cream-colored wool fleece tied with a leather cord. Original square game item icon in a sober medieval illuminated miniature painting style; mu…"  Sending to OpenRouter
+4fd57de8-143f-4011-91e0-0effdfbe248c  succeeded  gen_image  "Game icon for the trade good 'madera': a bundle of cut timber logs with bark and a small woodcutter axe. Original square game item icon in a sober medieval illuminated miniature painting style; muted…"  Sending to OpenRouter
+11b639c3-68cc-4d06-a74f-b45ee9238365  succeeded  gen_image  "Game icon for the trade good 'sal': a small mound of white salt crystals in a shallow terracotta bowl beside a wooden scoop. Original square game item icon in a sober medieval illuminated miniature p…"  Sending to OpenRouter
+ddf0e530-fca9-4403-a32b-eb0e810cd366  succeeded  gen_image  "Game icon for the trade good 'pescado': a whole silver dried fish on a small dark wooden board with a pinch of coarse salt. Original square game item icon in a sober medieval illuminated miniature pa…"  Sending to OpenRouter
+50e3a76b-5335-4cbe-909d-e4f4097e3daa  succeeded  gen_image  "Game icon for the trade good 'grano': a tied sheaf of golden wheat ears with a few loose grains. Original square game item icon in a sober medieval illuminated miniature painting style; muted histori…"  Sending to OpenRouter
+e619c74f-f2ef-415d-b5af-650c74cd4d46  succeeded  models  "image"
+53ec352f-ad12-4a09-bf62-21802a4b5d9a  succeeded  plugin_config  "openrouter"
+ef718761-c0c2-43cd-85bf-bacd85e4a930  succeeded  chat_models
+b6b77c7a-9b56-425f-a8af-d9eb4301db82  succeeded  project_templates
+b8f8c5d7-3325-4fb3-86c1-ccc910f85007  succeeded  plugin_list
+e5695226-530c-4763-9f00-aaeadff00c2b  succeeded  models
+b2041f9a-371e-4753-a898-79390440b131  succeeded  providers
+b8861f95-78f2-46e4-820b-60505c70a5af  succeeded  plugin_config  "openrouter"
+b3394fa3-2f50-4872-b2e8-ae540bca2172  succeeded  models  "image"
+2f6c297a-f311-4ca5-b320-174ff1cea651  succeeded  plugin_list
+16782a1b-7307-49c7-85d5-8a17ddaaf034  succeeded  models
+3843b82d-1014-4e6c-9a9c-ac86abef3022  succeeded  providers
+72abc34b-2083-4e97-8589-53b60f4ec3ab  succeeded  plugin_list
+1230f145-fdd3-41ef-8809-3f120bd308c1  succeeded  project_templates
+4e0c1666-b41d-4e9c-bac3-d60444b455a1  succeeded  plugin_list
+ea05bbb7-4885-482a-9230-02e92b8ae3e5  succeeded  plugin_config  "openrouter"
+8de2ed7b-468e-4b8c-8c92-ee7c7f7f6f9b  succeeded  plugin_config  "openrouter"
+a6076227-74ce-4af0-a50e-19f52cf8f2d6  succeeded  models  "image"
+ad5c720d-f83d-4e9e-a9d1-71e1a6baaf0f  succeeded  chat_models
+c18b3a65-dae1-4b84-b506-81e6b7c17f4a  succeeded  plugin_list
+dd4b1ee2-8714-40ae-9c10-538f5d1dc573  succeeded  models
+315b5fbc-8739-4d1f-a6fc-a6931bd8fc19  succeeded  providers
+e3cbd829-909a-4dc2-a2ec-a3ce65f2b11c  succeeded  plugin_list
+9b94ba57-a798-4fbe-b091-2e63dc68f6d7  succeeded  models
+ba4e1da5-62b2-4878-840b-f327142287b1  succeeded  providers
+5e640fea-d3a3-429f-acb0-efe6401e1b7b  succeeded  provider_fetch_models
+2dabb2c0-03a3-485c-bd27-d079804e64b6  succeeded  plugin_config  "openrouter"
+87adba63-105c-482d-a727-cb743f53cfaf  succeeded  models  "image"
+aae53fa9-5993-4bbb-8ae9-f8e2de43c4e1  succeeded  plugin_list
+e972f8fb-6a83-4352-bc69-718700a687aa  succeeded  account_whoami
+9c556406-ab73-4253-a03e-d79ba63ba21e  succeeded  chat_models
+835bebf6-ef47-4f4a-81bb-dcf0356beda7  succeeded  providers
+bf1508c0-6ac9-4c16-8b01-17dd867b68b8  succeeded  models  "image"
+8fa83754-322e-443c-804b-84c6ae093e85  succeeded  plugin_list
+73f552c7-d1f1-42e2-af2e-f3f036fb1186  succeeded  models
+187c8dca-6602-48f4-b5d1-eb93887d9075  succeeded  providers
+91479727-8e84-43c0-b597-43b93a8cd584  succeeded  provider_fetch_models
+e18a162f-43c6-4d30-8afd-add4a512ad1d  succeeded  models  "image"
+50dfc51f-5e4e-4a61-8a77-f78d95dc103c  succeeded  plugin_list
+b07934ba-6298-48b1-b3bd-b9fba71f64be  succeeded  models
+fdfc84f5-d5bb-434d-bddb-0fed97a32abd  succeeded  providers
+0478aaa8-b1f9-4bef-9693-7287df5a7c59  succeeded  models  "image"
+b103b712-48c4-4e0e-9d33-d46733769c03  succeeded  chat_models
+62ff12e7-420b-4325-b909-16778120b730  succeeded  plugin_list
+ec3cd581-c579-467f-9864-15aaa2ea0326  succeeded  models
+adf87add-57d3-4d6a-a298-3361228a7993  succeeded  providers
+c97a96a0-050e-407a-92c0-81d9c844b937  succeeded  plugin_list
+d2701325-71a3-433d-8077-806894ad70a4  succeeded  models
+cdf8cc89-926f-4b77-ba4a-a9605c403400  succeeded  providers
+067b5ecb-07b8-4c49-8db5-c4b66369664e  succeeded  provider_login  "openrouter"
+e85c7ab6-25fd-45b9-8591-9aeac2278da9  succeeded  plugin_list
+502c0ba1-83c1-4050-b61b-7f782da7f884  succeeded  models
+e9c648ae-2dd2-479d-b7b2-ffd004dbb482  succeeded  providers
+5167adc1-10c3-4a16-9a4a-d173f96cd8cf  succeeded  account_whoami
+42a07b6c-d49b-4b1b-bdaa-74ac395a7474  succeeded  account_whoami
+1624ca87-1ca0-45bf-9785-ebdc4b198b42  succeeded  models  "image"
+295fd5ec-13bf-4205-bfd7-5fb47a25ebee  succeeded  gateway_status
+979d49b8-db83-43c0-b1e3-bd61abe3101b  succeeded  providers
+879055ca-00f5-4118-9092-3ca331818ae0  succeeded  models
+df3d2469-2a43-4b88-8f89-a987ea7b83fb  succeeded  providers
+c8901460-25eb-4522-b784-8ab82aa1ec0a  succeeded  models
+b191b73f-f3b8-4528-971d-6c582f78a97f  succeeded  account_whoami
+0884d8c3-2973-4362-9ba5-c1a817290f99  succeeded  providers
+31302b4e-8c73-4fed-b900-fd0b097f7ac0  succeeded  models
+28e99a6c-f2af-4107-af6b-d62a9a985c88  succeeded  gateway_status
+23e69b66-9667-460e-9cce-4ca08e5c9939  succeeded  account_subscription
+23b35148-c084-40e7-87c2-a67a5666b34b  succeeded  agents
+5d3b3dcf-5aa4-423a-a274-74823dc5cbe1  succeeded  providers
+a76783e9-e579-4b02-a158-3ba2aa3eece1  succeeded  models
+ea77eccf-4bee-44b5-81ff-6a4ae91f86de  succeeded  config_list
+b7716f8d-1822-4fed-a83f-786c77569738  succeeded  status
+3eefeed8-e056-408b-a6c7-48bd4a611d5a  succeeded  config_list
+3c5d8cfe-43dd-4362-af55-57ca0c04de3c  succeeded  config_list
+65c9e891-6df9-48e1-876f-8149d0c888d6  succeeded  doctor
+9d81f60f-ccdd-4ed5-b6ab-6eb7af8e1804  succeeded  account_whoami
+3a9fcb5b-57d9-462f-a1be-dd41ad7f447e  succeeded  doctor
+7d60aea0-7770-4ff4-85f2-d80e4329f757  succeeded  account_whoami
+8b1e27ca-6b4e-4524-999c-3c6b4d4eeb6c  succeeded  doctor
+a296c4b0-c036-49a7-baa7-d7ed65fc2af0  succeeded  account_whoami
+b782292e-42a3-490e-8f23-05a214e7b2d6  succeeded  doctor
+72b5611b-9731-4053-a170-09a69dae056c  succeeded  account_whoami
+b542941b-9c7c-40b6-977b-2ec4f38b578a  succeeded  doctor
+3b8cbad8-9b7c-4493-a049-b43d960b79e7  succeeded  doctor
+bfd4bab8-742f-4c73-acd2-4ac47390317c  succeeded  account_subscription
+85f58d28-84b3-47da-8e4d-eda69e13ba6b  succeeded  doctor
+1b1971d5-da72-4573-ba46-0e392883b02e  succeeded  account_whoami
+e86233c8-faed-4987-881b-28d86c4a69b4  succeeded  models
+a0eb2f69-a12d-4fb7-8c01-ff6fe4e4b685  succeeded  account_usage
+12a59d68-cfc8-4e64-a77e-881d8b3e2272  succeeded  account_plans
+4e424d05-8ad8-4493-81d6-43ce0ab2c8d1  succeeded  doctor
+58af1a5b-bfb8-4bae-9396-3794ac3e3d81  succeeded  account_whoami
+5b68f71c-d01e-4eea-af36-7d9f5c84bfc9  succeeded  account_subscription
+2f35d6b5-136f-4150-b9c5-578d18766b54  succeeded  models
+28313c1e-a585-487a-afd1-ca30f91bfbd0  succeeded  account_whoami
+aeabfef6-3dbe-44a7-8258-b72b83557738  succeeded  doctor
+0b55913b-392d-49f8-84a7-bf6393293461  succeeded  plugin_list
+9df89912-e464-4a99-8df3-ae22fcd77184  succeeded  plugin_market
+ddb7638b-b1f5-46d7-8b62-1972670a5daa  succeeded  project_templates
+6cfaf26c-41b7-4450-80aa-79e2120530fe  succeeded  plugin_list
+964441e3-a8e0-4773-8d8e-792211cb5fb1  succeeded  community_creator  "1c94c9d0-5c7d-4fda-9242-356cf2f1ebba"
+acf25267-1cff-4cd7-b805-8f934df1c017  succeeded  doctor
+3afbac83-ee58-4262-a3d4-1033a5832b9a  succeeded  gateway_status
+d4ed60a1-da84-4632-bc52-20ee07f67201  succeeded  account_subscription
+12a3f0cb-ec36-4f9d-bad7-839a5b11f8b3  succeeded  account_login  "github"  Waiting for you to sign in in the browser
+7ab4ccb1-fa68-4062-8d01-db3c0160897a  succeeded  account_login  "google"  Waiting for you to sign in in the browser
+f5933a1a-f223-431e-a2fa-83cf0ccd6c36  succeeded  doctor
+dee7491b-05d8-468c-88e7-29dc843a0afd  succeeded  account_whoami
+4d584351-085a-4892-bfc4-2a8f41b60b83  succeeded  models
+e0abac76-a641-4eda-86cb-031152bdab3a  succeeded  account_whoami
+7b8dc2d7-3b9b-4d9e-8383-10264c5790c7  succeeded  doctor
+12016398-f232-416a-99e8-425876551394  succeeded  account_whoami
+505110be-7544-4356-b0b9-2acd95042f25  succeeded  status
+79f76054-1d1c-400e-870f-64fd484d9391  succeeded  providers
+8e08eb9f-fa22-4e07-9175-90dd927f0487  succeeded  config_list
+395aee66-4657-48a2-b31b-2b58c0d562ea  succeeded  skill_list
+dbc3ac0a-0405-49a0-b4da-c23c52d54103  succeeded  plugin_list
+f1e13cf4-c64f-43a8-b2d0-6ef30cf5f07f  succeeded  status
+0a624220-bed6-476c-987c-f0d0790d4a46  succeeded  account_whoami
+3c3bb975-4a16-41b2-8696-bb1cd3e7ed20  succeeded  models
+359323f6-af7c-4157-a39f-10064d2e3d55  succeeded  jobs_list
+de4eb31a-061d-4bf2-bfed-e2e12d56a052  succeeded  status
+d6371c7d-b7ea-4800-869c-28cd3bffb65d  succeeded  godot_run  GK2F_R1_LOOP_SMOKE_OK year=1338 quarter=1 chronicle=1 hud=Primavera 1338 — Tesoro: 8000 oro — PG: 38/38 state_sha256=8966f26eee7cc09f157d27b7d9d3568c70e261c231c58dbaf46522616403d2cd
+e7d3671a-5593-41d8-876b-9912032f0c08  succeeded  godot_run  Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+7ad902a3-2199-4e40-a058-44340f66e6b8  succeeded  plugin_list
+dc6658be-bc16-4465-a0f1-1daf48e87d88  succeeded  jobs_list
+8f1f3565-9528-4c8e-8ab1-9578c9d3f18e  succeeded  mcp_clients
+7784fdd2-b0c9-4d6d-a1fa-2634c2bcd4bc  succeeded  godot_status  4.7.2.stable.official.ed1daf0bf
+ae8f051c-d1b1-4bc9-b05b-1350703df370  succeeded  doctor
+98cf4677-7f39-4d81-9e4e-9298d02e7afb  succeeded  godot_run  GK2F_R1_LOOP_SMOKE_OK year=1338 quarter=1 chronicle=1 hud=Primavera 1338 — Tesoro: 8000 oro — PG: 38/38 state_sha256=8966f26eee7cc09f157d27b7d9d3568c70e261c231c58dbaf46522616403d2cd
+be194159-09a2-4043-a2d7-923ce57dfc26  succeeded  godot_run  Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+1b7d2b42-8edb-44c4-bbc0-968bb5d2207d  succeeded  status
+47399b6a-c811-45a1-b898-44e7cf22dbeb  succeeded  models
+ae71b8c6-b356-4ae6-9709-974e5032f9cb  succeeded  jobs_list
+4266dcdf-6fdd-4a26-8df7-2e1949bebcc1  succeeded  status
+590e035d-dc5f-40e1-94ff-6bdae041eee9  succeeded  godot_status  4.7.2.stable.official.ed1daf0bf
+bd659114-c96c-4477-ae11-1c87f73047dc  succeeded  project_list
+1ebabd4a-43cc-4ad1-b473-155406240327  succeeded  project_list
+951ead70-c390-4171-a455-1209831fe012  succeeded  project_list
+028a7a76-b387-456b-9a2c-ad5c17ae56f0  succeeded  project_init
+08cfe835-e0b4-4456-af0e-c2d065c1c967  succeeded  doctor
+f66a038a-e736-4896-9f6c-112d18a6399c  succeeded  account_whoami
+97fb2cd5-2251-4f5b-adda-e2d52ef83f22  succeeded  plugin_list
+a8816145-ae77-46ac-b384-b334f17dda42  succeeded  status
+42ed6d6b-c549-49bb-891f-6c283c48ced5  succeeded  release_notes
+934663c7-5ea8-4203-a18e-14516853f712  succeeded  project_templates
+f2923f46-5581-4613-9633-e1a36d2e0ea4  succeeded  project_list
+dbc8ee0e-f5b4-4d75-ad9f-e9ba2a6e22c3  succeeded  plugin_list
+64e8d409-1348-4109-9c33-f5ce7eb51066  succeeded  plugin_market
+fb80bf94-876c-4ba3-a162-6affb178cb31  succeeded  skill_market
+aa5cf6a1-d502-4713-adeb-def6eee90028  succeeded  project_examples
+f65f8f83-f28a-4b17-b32d-9a8c66b97b28  succeeded  doctor
+6051e2a7-c320-4111-9ea7-2fc2fe3bcef3  succeeded  godot_run  GK2F_R0_SMOKE_OK root=Node2D label=Label text=GK2F R0 smoke: Node2D + Label
+dba9d99d-0d12-4568-b7ca-026988e0b333  succeeded  mcp_clients
+95ed11b9-9816-4e68-9aee-cf55fe371cfb  succeeded  plugin_list
+44b52008-6a08-4470-be74-5d4d3d12676f  succeeded  status
+271ebaba-2f24-4a13-9fc2-5bd6a0e6e26c  succeeded  doctor
+7f2cc0ad-f792-4ee4-8eb8-c467771626cf  succeeded  godot_run  GK2F_R0_SMOKE_OK root=Node2D label=Label text=GK2F R0 smoke: Node2D + Label
+9e08ba9e-df44-4f70-9006-9a12183e4b88  succeeded  plugin_list
+0340d108-ab70-4b33-a6db-98ea31c6c169  succeeded  mcp_clients
+fd8f40b9-3b25-41d6-9a57-99077fc23142  succeeded  status
+3178fa7a-cf07-4b3a-9fd2-4740718c7d36  succeeded  status
+ffdb15af-f7c8-4927-b87a-1acc4e4c45b7  succeeded  mcp_clients
+c6c442f6-a659-426b-b64f-879d0b8c638d  succeeded  mcp_clients
+a3d3317c-b504-48fc-ba37-53019771753f  succeeded  godot_run  GK2F_R0_SMOKE_OK root=Node2D label=Label text=GK2F R0 smoke: Node2D + Label
+cb858f90-3d48-49f4-b59c-1fab7c390385  succeeded  godot_run  GK2F_R0_SMOKE_OK root=Node2D label=Label text=GK2F R0 smoke: Node2D + Label
+b7ee0751-b6bb-4b51-b82f-63cddb1e377e  succeeded  jobs_list
+2b9b5005-3676-4c95-b7d5-af44a5164aa3  succeeded  project_templates

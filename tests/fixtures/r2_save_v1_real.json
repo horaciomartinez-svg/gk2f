@@ -1,0 +1,218 @@
+{
+	"header": {
+		"player_faction": "francia",
+		"quarter": 3,
+		"saved_at_utc": "2026-12-29T06:15:08Z",
+		"seed": 777,
+		"slot": "r1_fixture_v1",
+		"version": 1,
+		"year": 1337
+	},
+	"state": {
+		"advisor_enabled": true,
+		"annual_notes": [
+			"Primavera 1337: Tesoro 8000 oro; prestigio 80; PG 38/38.",
+			"Verano 1337: Tesoro 8000 oro; prestigio 80; PG 38/38."
+		],
+		"chronicle": [],
+		"difficulty": "principiante",
+		"factions": {
+			"borgona": {
+				"color": "#a2773d",
+				"id": "borgona",
+				"name": "Borgoña"
+			},
+			"francia": {
+				"color": "#3f75a8",
+				"id": "francia",
+				"name": "Francia"
+			},
+			"inglaterra": {
+				"color": "#a54444",
+				"id": "inglaterra",
+				"name": "Inglaterra"
+			}
+		},
+		"order_log": [],
+		"pg_bonus": 0,
+		"pg_penalties": 0,
+		"pg_spent": 0,
+		"player_faction": "francia",
+		"prestige": 80,
+		"quarter": 3,
+		"regions": {
+			"aquitania": {
+				"adjacent": [
+					"berry",
+					"bretana",
+					"gascuna",
+					"languedoc",
+					"normandia"
+				],
+				"culture": "occidental",
+				"faction": "inglaterra",
+				"id": "aquitania",
+				"koeppen": "cfb",
+				"name": "Aquitania",
+				"terrain": "valle"
+			},
+			"berry": {
+				"adjacent": [
+					"aquitania",
+					"borgona",
+					"flandes",
+					"languedoc",
+					"normandia",
+					"picardia"
+				],
+				"culture": "occidental",
+				"faction": "francia",
+				"id": "berry",
+				"koeppen": "cfb",
+				"name": "Berry",
+				"terrain": "llanura"
+			},
+			"borgona": {
+				"adjacent": [
+					"berry",
+					"brabante",
+					"flandes",
+					"languedoc",
+					"provenza",
+					"savoya"
+				],
+				"culture": "occidental",
+				"faction": "borgona",
+				"id": "borgona",
+				"koeppen": "cfb",
+				"name": "Borgoña",
+				"terrain": "colinas"
+			},
+			"brabante": {
+				"adjacent": [
+					"borgona",
+					"flandes",
+					"savoya"
+				],
+				"culture": "occidental",
+				"faction": "borgona",
+				"id": "brabante",
+				"koeppen": "dfb",
+				"name": "Brabante",
+				"terrain": "bosque"
+			},
+			"bretana": {
+				"adjacent": [
+					"aquitania",
+					"gascuna",
+					"normandia"
+				],
+				"culture": "occidental",
+				"faction": "inglaterra",
+				"id": "bretana",
+				"koeppen": "cfb",
+				"name": "Bretaña",
+				"terrain": "costa"
+			},
+			"flandes": {
+				"adjacent": [
+					"berry",
+					"borgona",
+					"brabante",
+					"picardia"
+				],
+				"culture": "occidental",
+				"faction": "borgona",
+				"id": "flandes",
+				"koeppen": "cfb",
+				"name": "Flandes",
+				"terrain": "marisma"
+			},
+			"gascuna": {
+				"adjacent": [
+					"aquitania",
+					"bretana",
+					"languedoc"
+				],
+				"culture": "occidental",
+				"faction": "inglaterra",
+				"id": "gascuna",
+				"koeppen": "cfb",
+				"name": "Gascuña",
+				"terrain": "llanura"
+			},
+			"languedoc": {
+				"adjacent": [
+					"aquitania",
+					"berry",
+					"borgona",
+					"gascuna",
+					"provenza"
+				],
+				"culture": "occidental",
+				"faction": "francia",
+				"id": "languedoc",
+				"koeppen": "csa",
+				"name": "Languedoc",
+				"terrain": "costa"
+			},
+			"normandia": {
+				"adjacent": [
+					"aquitania",
+					"berry",
+					"bretana",
+					"picardia"
+				],
+				"culture": "occidental",
+				"faction": "francia",
+				"id": "normandia",
+				"koeppen": "cfb",
+				"name": "Normandía",
+				"terrain": "llanura"
+			},
+			"picardia": {
+				"adjacent": [
+					"berry",
+					"flandes",
+					"normandia"
+				],
+				"culture": "occidental",
+				"faction": "francia",
+				"id": "picardia",
+				"koeppen": "cfb",
+				"name": "Picardía",
+				"terrain": "llanura"
+			},
+			"provenza": {
+				"adjacent": [
+					"borgona",
+					"languedoc",
+					"savoya"
+				],
+				"culture": "italiana",
+				"faction": "francia",
+				"id": "provenza",
+				"koeppen": "csa",
+				"name": "Provenza",
+				"terrain": "colinas"
+			},
+			"savoya": {
+				"adjacent": [
+					"borgona",
+					"brabante",
+					"provenza"
+				],
+				"culture": "italiana",
+				"faction": "borgona",
+				"id": "savoya",
+				"koeppen": "dfb",
+				"name": "Savoya",
+				"terrain": "montaña"
+			}
+		},
+		"seed": 777,
+		"treasury": 8000,
+		"used_orders": {},
+		"year": 1337
+	}
+}

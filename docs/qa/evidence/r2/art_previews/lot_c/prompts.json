@@ -1,0 +1,10 @@
+{
+  "lot": "c",
+  "kind": "advisor_portrait",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "prompts": {
+    "advisor_economy": "Original square portrait of a medieval royal economic advisor: a thoughtful man in his fifties with a short grey beard and calm, intelligent eyes, wearing a dark blue velvet robe with restrained gold embroidery and a brass chain of office; he holds a small parchment ledger and a brass coin. Sober illuminated manuscript miniature style, warm candlelight from the left, dark slate-blue background, bust in three-quarter view, expressive but dignified face, original character design. No text, no letters, no numerals, no heraldry of real houses, no watermark, no logos, no frame."
+  }
+}

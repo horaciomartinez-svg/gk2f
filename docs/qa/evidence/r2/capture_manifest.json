@@ -1,0 +1,161 @@
+{
+  "captured_by": "tests/ui_smoke_r2.gd (SubViewport 1920x1080 del árbol real de escena y autoloads)",
+  "count": 19,
+  "phase": "R2",
+  "screenshots": [
+    {
+      "bytes": 296735,
+      "description": "Ayuda contextual «?» de expedición: flujo paso a paso (PASO 1 destino, PASO 2 mercaderes/capital, PASO 3 confirmar)",
+      "file": "r2_ayuda_expedicion.png",
+      "height": 1080,
+      "sha256": "9c3dfbee0db8ef79731caaff660f47e68bee866fcacb9ef1e9bdf1e46497bb30",
+      "width": 1920
+    },
+    {
+      "bytes": 211111,
+      "description": "Boletín de Otoño 1337: ingresos/gastos reales, evento RNG, expedición resuelta y obra de talleres terminada (madera 10→12)",
+      "file": "r2_boletin_economico.png",
+      "height": 1080,
+      "sha256": "51d7ec0c62faefa7ea32e3de779d855d49e757c432b2496ee897634f32b4760e",
+      "width": 1920
+    },
+    {
+      "bytes": 225734,
+      "description": "Boletín de Primavera 1337: desglose económico real, evento RNG y construcción de 500 oro",
+      "file": "r2_boletin_trimestral_q1.png",
+      "height": 1080,
+      "sha256": "1ee80437fb123a411f74b742c89133876572f5ef9b3a35935b5b1af5f9d2397c",
+      "width": 1920
+    },
+    {
+      "bytes": 310908,
+      "description": "Cargar partida: Ranura 1 restaura tesoro, stock, edificios, expediciones, RNG y HUD",
+      "file": "r2_cargar_partida.png",
+      "height": 1080,
+      "sha256": "0a6fd5eb9fec072c4002a4d32966ae88a7ab2694a0c1772e31c1e5b6fda65678",
+      "width": 1920
+    },
+    {
+      "bytes": 209439,
+      "description": "Consejo, ministerio de Economía: las 4 acciones habilitadas en R2 y hoja de ruta",
+      "file": "r2_consejo_economia.png",
+      "height": 1080,
+      "sha256": "68c132cc69aa4cc60b59d50d311d3ab1b6a54ab1cdfdafafa5bc7e90f10ff347",
+      "width": 1920
+    },
+    {
+      "bytes": 247531,
+      "description": "Construir: Talleres en cola en Borgoña (500 oro, 3 PG, 3 trimestres); cola visible y botón deshabilitado durante la obra",
+      "file": "r2_construccion_cola.png",
+      "height": 1080,
+      "sha256": "9aebd9b05d78f9067538daacb653bd9e60dd576e13009510975f2a9ff75d3251",
+      "width": 1920
+    },
+    {
+      "bytes": 150625,
+      "description": "Expedición enviada a Burgos: 2 mercaderes y 480 oro comprometidos; retorno al final del trimestre Otoño 1337",
+      "file": "r2_expedicion_enviada.png",
+      "height": 1080,
+      "sha256": "71c6eac9d48fe052662708b064944b233290751ac55a371c4f3bb530276d8e88",
+      "width": 1920
+    },
+    {
+      "bytes": 333184,
+      "description": "Expedición paso 1: destinos ajenos ordenados por beneficio esperado con la función de mejor comercio",
+      "file": "r2_expedicion_paso_1_destinos.png",
+      "height": 1080,
+      "sha256": "27535aae6756ec4a1e2d0221437977e2beb8e5247c14268ec587b5fc606cb116",
+      "width": 1920
+    },
+    {
+      "bytes": 225977,
+      "description": "Expedición paso 2: destino Burgos, 2 mercaderes y 500 oro; mejor bien Caballos, capital 480, beneficio esperado 151 y riesgo 20 %",
+      "file": "r2_expedicion_paso_2_estimacion.png",
+      "height": 1080,
+      "sha256": "b08038c0598868723a95a7da89a9b6e7d7083ec82654e1e5ee0df1d4a73bc7a4",
+      "width": 1920
+    },
+    {
+      "bytes": 208278,
+      "description": "Expedición paso 3: resumen completo (destino, mercaderes, capital, retorno, riesgo y beneficio esperado) y confirmación",
+      "file": "r2_expedicion_paso_3_confirmar.png",
+      "height": 1080,
+      "sha256": "6dd43b1524606cb6f3ec132b129d2da85f0392e21bf75d70d3e623cc03ce6576",
+      "width": 1920
+    },
+    {
+      "bytes": 125275,
+      "description": "Guardar partida: Ranura 1 guardada con metadatos de la campaña (versión 2)",
+      "file": "r2_guardar_partida.png",
+      "height": 1080,
+      "sha256": "e31673b2afc2b9d1f3924858c01ebfbf4f6c47957d0c20b9294c56974aacbda9",
+      "width": 1920
+    },
+    {
+      "bytes": 310557,
+      "description": "Mapa de la campaña Dos Coronas 1337 con 47 regiones coloreadas por facción",
+      "file": "r2_mapa_campana_1337.png",
+      "height": 1080,
+      "sha256": "ccc79c10686aff311981fd72353b68149c2ec7870d586882b6bc85d432fab114",
+      "width": 1920
+    },
+    {
+      "bytes": 310908,
+      "description": "Mapa de la campaña en Primavera 1338 con el estado económico de Francia (47 regiones)",
+      "file": "r2_mapa_campana_1338.png",
+      "height": 1080,
+      "sha256": "0a6fd5eb9fec072c4002a4d32966ae88a7ab2694a0c1772e31c1e5b6fda65678",
+      "width": 1920
+    },
+    {
+      "bytes": 309384,
+      "description": "Mapa de la campaña en Invierno 1337 tras resolver expedición y taller; tesoro y stock actualizados",
+      "file": "r2_mapa_campana_invierno_1337.png",
+      "height": 1080,
+      "sha256": "71379442fa3728dc2295cbc6c414d74d101b6bb74a2d91043827778007a7f38d",
+      "width": 1920
+    },
+    {
+      "bytes": 343195,
+      "description": "Mapa de campaña con Borgoña seleccionada: ficha económica de región propia (tesoro 8000, oficio Artesanía)",
+      "file": "r2_mapa_region_propia.png",
+      "height": 1080,
+      "sha256": "43ababfd46adf89c92195faaeaf2234f35fdbf78a963c0e23b8032b12c132f78",
+      "width": 1920
+    },
+    {
+      "bytes": 749934,
+      "description": "Mercado del reino: 12 bienes con icono, precio regional, stock y botones Comprar/Vender",
+      "file": "r2_mercado_bienes.png",
+      "height": 1080,
+      "sha256": "3258e41081a38ad08e5d45c34509f12cf713219260fb419dfa02624dc044b1ca",
+      "width": 1920
+    },
+    {
+      "bytes": 225968,
+      "description": "Consejo: intento de abrir mercado sin mercaderes; aviso en EconomíaFeedback y en el Consejero; PG intactos",
+      "file": "r2_mercado_bloqueado_sin_mercaderes.png",
+      "height": 1080,
+      "sha256": "f334514c86716eec4ad5c9d1af669c5eaab4220b235a210453239434a1f8c0be",
+      "width": 1920
+    },
+    {
+      "bytes": 818915,
+      "description": "Mercado tras comprar 1 grano: tesoro 7990 oro, stock 13, feedback real de la operación",
+      "file": "r2_mercado_operacion.png",
+      "height": 1080,
+      "sha256": "cc285e8743c29468a3cba020163043486caca3b50fd743e96d565ffbe20520e9",
+      "width": 1920
+    },
+    {
+      "bytes": 242006,
+      "description": "Asignar oficios: Bretaña (región propia) cambia a Comercio; coste 1 PG y producción futura",
+      "file": "r2_oficios.png",
+      "height": 1080,
+      "sha256": "8509eca31ecbadde6e8c12ed07932bf1856925092a4c24b862d1657faca48a61",
+      "width": 1920
+    }
+  ],
+  "timestamp_local": "2026-12-29T00:25:53",
+  "timestamp_utc": "2026-12-29T06:25:53Z"
+}

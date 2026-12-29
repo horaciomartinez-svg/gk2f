@@ -1,0 +1,21 @@
+DSH MCP smoke — R2 — loop de DOS AÑOS (8 trimestres) con economía real
+Herramienta: mcp__ohmygame__godot_run (servidor MCP ohmygame, OMG 0.0.0-beta.6.4, cwd C:\Proyectos\gk2f)
+Escena: res://tests/loop_smoke_r2.tscn
+Argumentos: {"frames":240,"scene":"res://tests/loop_smoke_r2.tscn"}
+Comprobado: 2026-12-29 00:26 (America/Mexico_City)
+
+Resultado devuelto por la herramienta:
+Ran 240 frames with no errors (exit 0).
+Output:
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LOOP_R2 initial_hud=Primavera 1337 — Tesoro: 8000 oro — PG: 38/38 regions=47 events=0
+LOOP_R2 turn_1 Primavera 1337 resolved=Primavera 1337 next=Verano 1337 year_ended=false chronicle=0 autosaved=true events=feria exp_resolved=0 treasury=7444
+LOOP_R2 turn_2 Verano 1337 resolved=Verano 1337 next=Otoño 1337 year_ended=false chronicle=0 autosaved=true events=calma exp_resolved=0 treasury=7328
+LOOP_R2 turn_3 Otoño 1337 resolved=Otoño 1337 next=Invierno 1337 year_ended=false chronicle=0 autosaved=true events=calma exp_resolved=1 treasury=7843
+LOOP_R2 turn_4 Invierno 1337 resolved=Invierno 1337 next=Primavera 1338 year_ended=true chronicle=1 autosaved=true events=feria exp_resolved=0 treasury=7767
+LOOP_R2 turn_5 Primavera 1338 resolved=Primavera 1338 next=Verano 1338 year_ended=false chronicle=1 autosaved=true events=abundancia exp_resolved=0 treasury=7651
+LOOP_R2 turn_6 Verano 1338 resolved=Verano 1338 next=Otoño 1338 year_ended=false chronicle=1 autosaved=true events=feria exp_resolved=0 treasury=7575
+LOOP_R2 turn_7 Otoño 1338 resolved=Otoño 1338 next=Invierno 1338 year_ended=false chronicle=1 autosaved=true events=calma exp_resolved=0 treasury=7459
+LOOP_R2 turn_8 Invierno 1338 resolved=Invierno 1338 next=Primavera 1339 year_ended=true chronicle=2 autosaved=true events=calma exp_resolved=0 treasury=7343
+GK2F_R2_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 events=8 rng_position=9 treasury=7343 hud=Primavera 1339 — Tesoro: 7343 oro — PG: 38/38 state_sha256=7e2118ba0899a10ca8f56a32840a62b6a019883b917eae06c1c8e59fe5f42de1

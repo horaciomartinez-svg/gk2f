@@ -50,15 +50,53 @@ func _state() -> GameState:
 func start_new_game(faction_id: String = "francia", seed_value: int = 1337, difficulty_value: String = "principiante") -> void:
 	var state: GameState = _state()
 	state.new_game(faction_id, seed_value, difficulty_value)
-	rng.seed = state.seed
+	_reset_rng(state.seed)
 	_game_started = true
 	begin_turn()
 
 
 func on_state_loaded() -> void:
 	var state: GameState = _state()
-	rng.seed = state.seed
+	if state.rng_state != "":
+		rng.seed = state.seed
+		rng.state = int(state.rng_state)
+	else:
+		# Saves v1 (o anteriores): sin estado de RNG persistido, se re-siembra.
+		_reset_rng(state.seed)
 	_game_started = true
+
+
+func _reset_rng(seed_value: int) -> void:
+	var state: GameState = _state()
+	rng.seed = seed_value
+	state.rng_state = str(rng.state)
+	state.rng_position = 0
+
+
+## Extrae un float [0, 1) del RNG persistido. Cada llamada actualiza
+## State.rng_state/rng_position, de modo que save→load continúa la secuencia.
+func rng_float() -> float:
+	var state: GameState = _state()
+	if state.rng_state == "":
+		_reset_rng(state.seed)
+	else:
+		rng.state = int(state.rng_state)
+	var value: float = rng.randf()
+	state.rng_state = str(rng.state)
+	state.rng_position += 1
+	return value
+
+
+func rng_int_range(from_value: int, to_value: int) -> int:
+	var state: GameState = _state()
+	if state.rng_state == "":
+		_reset_rng(state.seed)
+	else:
+		rng.state = int(state.rng_state)
+	var value: int = rng.randi_range(from_value, to_value)
+	state.rng_state = str(rng.state)
+	state.rng_position += 1
+	return value
 
 
 func begin_turn() -> void:
@@ -66,6 +104,9 @@ func begin_turn() -> void:
 	state.used_orders = {}
 	state.pg_spent = 0
 	state.order_log = []
+	var economy: EconomySystem = get_node_or_null("/root/Economy") as EconomySystem
+	if economy != null and state.is_campaign:
+		economy.reset_quarter_ledger()
 
 
 func get_season_name(season_number: int = -1) -> String:
@@ -175,6 +216,12 @@ func end_turn() -> Dictionary:
 	var order_summary: String = "Sin órdenes este trimestre."
 	if not order_labels.is_empty():
 		order_summary = "Órdenes: %s." % ", ".join(order_labels)
+	# R2: resolver la economía antes de construir el boletín (sin Economy o en
+	# partidas de muestra R1 se conserva el camino R1).
+	var economy: EconomySystem = get_node_or_null("/root/Economy") as EconomySystem
+	var econ_result: Dictionary = {}
+	if economy != null and state.is_campaign:
+		econ_result = economy.resolve_quarter()
 	var vars: Dictionary = {
 		"season_label": resolved_label,
 		"year": resolved_year,
@@ -188,22 +235,25 @@ func end_turn() -> Dictionary:
 		"order_summary": order_summary,
 	}
 	var categories: Array = []
-	var raw_categories: Variant = _bulletin_texts.get("categories", [])
-	if typeof(raw_categories) == TYPE_ARRAY:
-		for item in raw_categories:
-			if typeof(item) != TYPE_DICTIONARY:
-				continue
-			var category: Dictionary = item
-			var templates: Variant = category.get("templates", [])
-			var lines: Array = []
-			if typeof(templates) == TYPE_ARRAY:
-				for template in templates:
-					lines.append(_format_text(str(template), vars))
-			categories.append({
-				"id": str(category.get("id", "")),
-				"title": str(category.get("title", "")),
-				"lines": lines,
-			})
+	if not econ_result.is_empty() and economy != null:
+		categories = economy.build_bulletin_categories(vars, econ_result)
+	else:
+		var raw_categories: Variant = _bulletin_texts.get("categories", [])
+		if typeof(raw_categories) == TYPE_ARRAY:
+			for item in raw_categories:
+				if typeof(item) != TYPE_DICTIONARY:
+					continue
+				var category: Dictionary = item
+				var templates: Variant = category.get("templates", [])
+				var lines: Array = []
+				if typeof(templates) == TYPE_ARRAY:
+					for template in templates:
+						lines.append(_format_text(str(template), vars))
+				categories.append({
+					"id": str(category.get("id", "")),
+					"title": str(category.get("title", "")),
+					"lines": lines,
+				})
 	var bulletin_title: String = _format_text(str(_bulletin_texts.get("bulletin_title", "Boletín de {season_label}")), vars)
 	# Nota anual: se conserva durante el año y se vuelca en la crónica al cerrarlo.
 	state.annual_notes.append(_format_text(str(_bulletin_texts.get("annual_line", "{season_label}: Tesoro {treasury} oro.")), vars))
@@ -256,6 +306,7 @@ func end_turn() -> Dictionary:
 		"autosaved": autosaved,
 		"hud": get_hud_text(),
 		"faction_name": faction_name,
+		"economy_result": econ_result.duplicate(true),
 	}
 
 

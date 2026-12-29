@@ -1,0 +1,579 @@
+{
+  "version": 1,
+  "campaign_id": "dos_coronas_1337",
+  "enabled_campaigns": [
+    "dos_coronas_1337"
+  ],
+  "player_faction": "france",
+  "start_year": 1337,
+  "start_quarter": 1,
+  "factor_default": 1.0,
+  "crafts": {
+    "agriculture": {
+      "id": "agriculture",
+      "order": 1,
+      "outputs": [
+        {
+          "good": "grano",
+          "base": 6.0,
+          "terrain": {
+            "plains": 1.5,
+            "forest": 0.7,
+            "mountain": 0.4,
+            "coast": 0.6,
+            "city": 0.3
+          },
+          "culture": {
+            "occidental": 1.1,
+            "mameluca": 1.2,
+            "italiana": 0.9
+          },
+          "koeppen": {
+            "cfb": 1.15,
+            "dfb": 1.0,
+            "dfc": 0.85,
+            "csa": 1.05,
+            "bsk": 0.85,
+            "bwh": 1.25
+          }
+        },
+        {
+          "good": "pescado",
+          "base": 3.0,
+          "terrain": {
+            "plains": 0.1,
+            "forest": 0.1,
+            "mountain": 0.0,
+            "coast": 2.0,
+            "city": 0.5
+          },
+          "culture": {
+            "occidental": 1.2,
+            "italiana": 1.2,
+            "esteparia": 0.7
+          },
+          "koeppen": {
+            "csa": 1.1,
+            "bwh": 0.6,
+            "dfc": 0.9,
+            "bsk": 0.7
+          }
+        },
+        {
+          "good": "sal",
+          "base": 2.0,
+          "terrain": {
+            "plains": 0.4,
+            "forest": 0.3,
+            "mountain": 0.5,
+            "coast": 1.5,
+            "city": 0.5
+          },
+          "culture": {
+            "iberica": 1.1,
+            "mameluca": 1.3
+          },
+          "koeppen": {
+            "csa": 1.2,
+            "bwh": 1.5,
+            "dfc": 0.9
+          }
+        },
+        {
+          "good": "lana",
+          "base": 3.0,
+          "terrain": {
+            "plains": 1.4,
+            "forest": 0.8,
+            "mountain": 0.9,
+            "coast": 0.6,
+            "city": 0.3
+          },
+          "culture": {
+            "occidental": 1.3,
+            "iberica": 1.2,
+            "italiana": 0.8,
+            "mameluca": 0.8
+          },
+          "koeppen": {
+            "cfb": 1.1,
+            "csa": 1.0,
+            "bwh": 0.6,
+            "dfc": 0.9
+          }
+        },
+        {
+          "good": "vino",
+          "base": 2.5,
+          "terrain": {
+            "plains": 1.1,
+            "forest": 0.6,
+            "mountain": 0.8,
+            "coast": 0.9,
+            "city": 0.5
+          },
+          "culture": {
+            "occidental": 1.2,
+            "iberica": 1.1,
+            "italiana": 1.3,
+            "esteparia": 0.7,
+            "mameluca": 0.5
+          },
+          "koeppen": {
+            "cfb": 1.1,
+            "dfb": 0.8,
+            "dfc": 0.6,
+            "csa": 1.4,
+            "bsk": 0.9,
+            "bwh": 0.7
+          }
+        }
+      ]
+    },
+    "crafts": {
+      "id": "crafts",
+      "order": 2,
+      "outputs": [
+        {
+          "good": "madera",
+          "base": 5.0,
+          "terrain": {
+            "plains": 0.4,
+            "forest": 1.8,
+            "mountain": 0.8,
+            "coast": 0.5,
+            "city": 0.2
+          },
+          "culture": {
+            "occidental": 1.1,
+            "balcanica": 1.0,
+            "mameluca": 0.4
+          },
+          "koeppen": {
+            "dfb": 1.1,
+            "dfc": 1.15,
+            "bwh": 0.4,
+            "csa": 0.9
+          }
+        },
+        {
+          "good": "hierro",
+          "base": 2.5,
+          "terrain": {
+            "plains": 0.4,
+            "forest": 0.8,
+            "mountain": 1.8,
+            "coast": 0.3,
+            "city": 0.6
+          },
+          "culture": {
+            "occidental": 1.1,
+            "iberica": 1.1,
+            "balcanica": 1.1,
+            "esteparia": 1.0,
+            "mameluca": 0.5
+          },
+          "koeppen": {
+            "bwh": 0.6,
+            "bsk": 0.9
+          }
+        },
+        {
+          "good": "pieles",
+          "base": 2.5,
+          "terrain": {
+            "plains": 0.5,
+            "forest": 1.7,
+            "mountain": 1.2,
+            "coast": 0.4,
+            "city": 0.2
+          },
+          "culture": {
+            "occidental": 1.1,
+            "balcanica": 1.1,
+            "esteparia": 1.3,
+            "mameluca": 0.5
+          },
+          "koeppen": {
+            "dfb": 1.15,
+            "dfc": 1.3,
+            "bwh": 0.4,
+            "csa": 0.9
+          }
+        },
+        {
+          "good": "armas",
+          "base": 1.8,
+          "terrain": {
+            "plains": 0.5,
+            "forest": 0.7,
+            "mountain": 0.9,
+            "coast": 0.4,
+            "city": 1.7
+          },
+          "culture": {
+            "occidental": 1.2,
+            "iberica": 1.1,
+            "italiana": 1.0,
+            "mameluca": 0.8
+          },
+          "koeppen": {
+            "bwh": 0.8,
+            "dfc": 0.9
+          }
+        },
+        {
+          "good": "caballos",
+          "base": 2.0,
+          "terrain": {
+            "plains": 1.6,
+            "forest": 0.5,
+            "mountain": 0.7,
+            "coast": 0.5,
+            "city": 0.4
+          },
+          "culture": {
+            "occidental": 1.0,
+            "iberica": 1.2,
+            "balcanica": 1.1,
+            "esteparia": 1.4,
+            "mameluca": 0.9
+          },
+          "koeppen": {
+            "bsk": 1.2,
+            "bwh": 0.8,
+            "dfc": 0.8
+          }
+        }
+      ]
+    },
+    "commerce": {
+      "id": "commerce",
+      "order": 3,
+      "outputs": [
+        {
+          "good": "seda",
+          "base": 1.6,
+          "terrain": {
+            "plains": 0.6,
+            "forest": 0.4,
+            "mountain": 0.3,
+            "coast": 1.2,
+            "city": 1.7
+          },
+          "culture": {
+            "occidental": 0.8,
+            "iberica": 0.8,
+            "italiana": 1.4,
+            "balcanica": 1.2,
+            "mameluca": 1.4
+          },
+          "koeppen": {
+            "cfb": 0.9,
+            "dfb": 0.8,
+            "dfc": 0.7,
+            "csa": 1.1,
+            "bsk": 0.9,
+            "bwh": 1.2
+          }
+        },
+        {
+          "good": "especias",
+          "base": 1.4,
+          "terrain": {
+            "plains": 0.5,
+            "forest": 0.4,
+            "mountain": 0.3,
+            "coast": 1.4,
+            "city": 1.6
+          },
+          "culture": {
+            "occidental": 0.7,
+            "iberica": 0.8,
+            "italiana": 1.3,
+            "balcanica": 1.0,
+            "mameluca": 1.6
+          },
+          "koeppen": {
+            "cfb": 0.8,
+            "dfb": 0.8,
+            "dfc": 0.7,
+            "csa": 1.1,
+            "bsk": 0.8,
+            "bwh": 1.3
+          }
+        }
+      ],
+      "gold": {
+        "base": 8.0,
+        "terrain": {
+          "plains": 0.8,
+          "forest": 0.6,
+          "mountain": 0.5,
+          "coast": 1.2,
+          "city": 1.6
+        },
+        "culture": {
+          "occidental": 1.1,
+          "italiana": 1.25,
+          "mameluca": 1.3,
+          "esteparia": 0.85
+        },
+        "koeppen": {
+          "dfb": 0.95,
+          "dfc": 0.9,
+          "csa": 1.1,
+          "bsk": 0.85,
+          "bwh": 1.2
+        },
+        "good": "_gold"
+      }
+    }
+  },
+  "default_craft_by_terrain": {
+    "plains": "agriculture",
+    "coast": "agriculture",
+    "forest": "crafts",
+    "mountain": "crafts",
+    "city": "commerce"
+  },
+  "craft_order": [
+    "agriculture",
+    "crafts",
+    "commerce"
+  ],
+  "improvements": {
+    "granary": {
+      "id": "granary",
+      "cost_gold": 300,
+      "cost_pg": 2,
+      "build_quarters": 2,
+      "effect": {
+        "type": "production_bonus",
+        "craft": "agriculture",
+        "good": "grano",
+        "bonus": 0.25
+      }
+    },
+    "market": {
+      "id": "market",
+      "cost_gold": 450,
+      "cost_pg": 2,
+      "build_quarters": 2,
+      "effect": {
+        "type": "production_bonus",
+        "craft": "commerce",
+        "good": "_gold",
+        "bonus": 0.25
+      }
+    },
+    "workshops": {
+      "id": "workshops",
+      "cost_gold": 500,
+      "cost_pg": 3,
+      "build_quarters": 3,
+      "effect": {
+        "type": "production_bonus",
+        "craft": "crafts",
+        "good": "*",
+        "bonus": 0.25
+      }
+    },
+    "roads": {
+      "id": "roads",
+      "cost_gold": 350,
+      "cost_pg": 2,
+      "build_quarters": 2,
+      "effect": {
+        "type": "expedition_risk_multiplier",
+        "value": 0.8
+      }
+    }
+  },
+  "improvement_order": [
+    "granary",
+    "market",
+    "workshops",
+    "roads"
+  ],
+  "market": {
+    "hub": "capital",
+    "pg_cost": 1,
+    "order_id": "economy_market",
+    "volume_per_merchant": 5
+  },
+  "jobs": {
+    "pg_cost": 1,
+    "order_prefix": "economy_jobs:"
+  },
+  "expedition": {
+    "pg_cost": 2,
+    "order_id": "economy_expedition",
+    "return_quarters": 2,
+    "volume_per_merchant": 4,
+    "goods_chance": 0.35,
+    "loss_ratio": 0.5,
+    "risk": {
+      "base": 0.1,
+      "different_zone": 0.06,
+      "min": 0.05,
+      "max": 0.5,
+      "terrain": {
+        "plains": 0.0,
+        "forest": 0.03,
+        "mountain": 0.07,
+        "coast": 0.04,
+        "city": 0.0
+      },
+      "koeppen": {
+        "cfb": 0.02,
+        "dfb": 0.03,
+        "dfc": 0.05,
+        "csa": 0.02,
+        "bsk": 0.04,
+        "bwh": 0.06
+      },
+      "roads_multiplier": 0.8
+    }
+  },
+  "build": {
+    "order_prefix": "economy_build:"
+  },
+  "upkeep": {
+    "per_region_gold": 12,
+    "per_building_gold": 6,
+    "per_merchant_gold": 2
+  },
+  "initial_stock": {
+    "default": 12,
+    "goods": {}
+  },
+  "price_climate_factors": {
+    "cfb": {
+      "grano": 1.0,
+      "pescado": 1.0,
+      "sal": 1.0,
+      "madera": 1.0,
+      "lana": 1.0,
+      "vino": 1.05,
+      "hierro": 1.0,
+      "pieles": 1.0,
+      "armas": 1.0,
+      "caballos": 1.0,
+      "seda": 1.0,
+      "especias": 1.0
+    },
+    "dfb": {
+      "grano": 0.95,
+      "pescado": 1.0,
+      "sal": 1.0,
+      "madera": 1.05,
+      "lana": 1.05,
+      "vino": 0.9,
+      "hierro": 1.0,
+      "pieles": 1.05,
+      "armas": 1.0,
+      "caballos": 1.0,
+      "seda": 1.0,
+      "especias": 1.0
+    },
+    "dfc": {
+      "grano": 0.85,
+      "pescado": 0.95,
+      "sal": 1.0,
+      "madera": 1.1,
+      "lana": 1.0,
+      "vino": 0.8,
+      "hierro": 1.0,
+      "pieles": 1.15,
+      "armas": 1.0,
+      "caballos": 0.9,
+      "seda": 1.0,
+      "especias": 1.0
+    },
+    "csa": {
+      "grano": 1.05,
+      "pescado": 1.0,
+      "sal": 1.0,
+      "madera": 0.95,
+      "lana": 1.0,
+      "vino": 1.15,
+      "hierro": 1.0,
+      "pieles": 1.0,
+      "armas": 1.0,
+      "caballos": 1.0,
+      "seda": 1.05,
+      "especias": 1.05
+    },
+    "bsk": {
+      "grano": 0.9,
+      "pescado": 0.85,
+      "sal": 1.05,
+      "madera": 0.85,
+      "lana": 1.05,
+      "vino": 0.95,
+      "hierro": 1.0,
+      "pieles": 1.05,
+      "armas": 1.0,
+      "caballos": 1.15,
+      "seda": 1.0,
+      "especias": 1.05
+    },
+    "bwh": {
+      "grano": 0.8,
+      "pescado": 0.9,
+      "sal": 1.15,
+      "madera": 0.75,
+      "lana": 0.9,
+      "vino": 0.6,
+      "hierro": 0.9,
+      "pieles": 0.75,
+      "armas": 1.0,
+      "caballos": 1.1,
+      "seda": 1.2,
+      "especias": 1.25
+    }
+  },
+  "ai": {
+    "enabled": true,
+    "sell_reserve": 8,
+    "sell_fraction": 0.5,
+    "grain_reserve": 11,
+    "sell_price_factor": 0.85
+  },
+  "events": [
+    {
+      "id": "abundancia",
+      "weight": 0.2,
+      "effect": {
+        "type": "stock",
+        "good": "grano",
+        "delta": 6
+      }
+    },
+    {
+      "id": "escasez",
+      "weight": 0.15,
+      "effect": {
+        "type": "stock",
+        "good": "grano",
+        "delta": -5
+      }
+    },
+    {
+      "id": "feria",
+      "weight": 0.15,
+      "effect": {
+        "type": "gold",
+        "delta": 40
+      }
+    },
+    {
+      "id": "calma",
+      "weight": 0.5,
+      "effect": {
+        "type": "none"
+      }
+    }
+  ]
+}

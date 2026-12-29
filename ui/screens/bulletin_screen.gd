@@ -14,7 +14,7 @@ func build() -> void:
 	var state: GameState = get_node("/root/State") as GameState
 	var margin: MarginContainer = make_root_margin(104, 36, 36, 28)
 	var page: VBoxContainer = VBoxContainer.new()
-	page.add_theme_constant_override("separation", 14)
+	page.add_theme_constant_override("separation", 10)
 	margin.add_child(page)
 
 	var header: HBoxContainer = HBoxContainer.new()
@@ -23,10 +23,10 @@ func build() -> void:
 	var title_box: VBoxContainer = VBoxContainer.new()
 	title_box.add_theme_constant_override("separation", 2)
 	header.add_child(title_box)
-	title_box.add_child(UIStyle.make_label("Boletín trimestral", 42, UIStyle.COLOR_TEXT))
+	title_box.add_child(UIStyle.make_label("Boletín trimestral", 36, UIStyle.COLOR_TEXT))
 	var season_label: String = str(_result.get("season_label", "—"))
 	var faction_name: String = str(_result.get("faction_name", state.get_faction_name(state.player_faction)))
-	title_box.add_child(UIStyle.make_label("%s  ·  Resultado de %s" % [str(_result.get("title", "Resolución")), faction_name], 22, UIStyle.COLOR_MUTED))
+	title_box.add_child(UIStyle.make_label("%s  ·  Resultado de %s" % [str(_result.get("title", "Resolución")), faction_name], 20, UIStyle.COLOR_MUTED))
 	var header_spacer: Control = Control.new()
 	header_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(header_spacer)
@@ -42,9 +42,10 @@ func build() -> void:
 	main_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(main_panel)
 	var main_box: VBoxContainer = VBoxContainer.new()
-	main_box.add_theme_constant_override("separation", 10)
+	main_box.add_theme_constant_override("separation", 6)
 	main_panel.add_child(main_box)
-	main_box.add_child(UIStyle.make_label("RESOLUCIÓN DEL TRIMESTRE", 15, UIStyle.COLOR_GOLD))
+	main_box.add_child(UIStyle.make_label("RESOLUCIÓN DEL TRIMESTRE", 13, UIStyle.COLOR_GOLD))
+	_add_economy_icons(main_box)
 	var categories_value: Variant = _result.get("categories", [])
 	if typeof(categories_value) == TYPE_ARRAY and not (categories_value as Array).is_empty():
 		var category_index: int = 0
@@ -59,11 +60,11 @@ func build() -> void:
 			main_box.add_child(heading)
 			var number_label: Label = UIStyle.make_label("%02d" % (category_index + 1), 17, UIStyle.COLOR_GOLD)
 			heading.add_child(number_label)
-			heading.add_child(UIStyle.make_label(str(category.get("title", "")), 25, UIStyle.COLOR_GOLD))
+			heading.add_child(UIStyle.make_label(str(category.get("title", "")), 21, UIStyle.COLOR_GOLD))
 			var lines_value: Variant = category.get("lines", [])
 			if typeof(lines_value) == TYPE_ARRAY:
 				for text in (lines_value as Array):
-					main_box.add_child(UIStyle.make_label(str(text), 22, UIStyle.COLOR_TEXT, true))
+					main_box.add_child(UIStyle.make_label(str(text), 19, UIStyle.COLOR_TEXT, true))
 			category_index += 1
 	else:
 		main_box.add_child(UIStyle.make_label("No hay un boletín disponible para mostrar.", 24, UIStyle.COLOR_MUTED, true))
@@ -103,6 +104,57 @@ func build() -> void:
 	continue_button.custom_minimum_size = Vector2(0, 56)
 	actions.add_child(continue_button)
 	continue_button.pressed.connect(_on_continue_pressed.bind(year_ended, closed_year))
+
+
+func _add_economy_icons(parent: VBoxContainer) -> void:
+	var econ_value: Variant = _result.get("economy_result", {})
+	if typeof(econ_value) != TYPE_DICTIONARY:
+		return
+	var production_value: Variant = (econ_value as Dictionary).get("production", {})
+	if typeof(production_value) != TYPE_DICTIONARY or (production_value as Dictionary).is_empty():
+		return
+	var economy: EconomySystem = get_node_or_null("/root/Economy") as EconomySystem
+	if economy == null:
+		return
+	var flow: HFlowContainer = HFlowContainer.new()
+	flow.name = "BulletinProductionIcons"
+	flow.add_theme_constant_override("h_separation", 12)
+	flow.add_theme_constant_override("v_separation", 2)
+	var items: int = 0
+	for gid_var in (production_value as Dictionary).keys():
+		var gid: String = str(gid_var)
+		var qty: int = int((production_value as Dictionary)[gid_var])
+		if qty <= 0:
+			continue
+		var good: Dictionary = economy.get_good(gid)
+		var icon_path: String = str(good.get("icon", ""))
+		if icon_path == "" or not ResourceLoader.exists(icon_path):
+			continue
+		var texture: Texture2D = load(icon_path) as Texture2D
+		if texture == null:
+			continue
+		var item: HBoxContainer = HBoxContainer.new()
+		item.add_theme_constant_override("separation", 7)
+		var icon: TextureRect = TextureRect.new()
+		icon.name = "BulletinIcon_" + gid
+		icon.texture = texture
+		icon.custom_minimum_size = Vector2(26, 26)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		item.add_child(icon)
+		var label_text: String = "%s +%d" % [economy.get_good_name(gid), qty]
+		item.add_child(UIStyle.make_label(label_text, 15, UIStyle.COLOR_TEXT))
+		flow.add_child(item)
+		items += 1
+	if items == 0:
+		# Sin arte todavía: no dejar el contenedor huérfano (leak de CanvasItem).
+		flow.free()
+		return
+	var title: Label = UIStyle.make_label(economy.text("bulletin.production_icons"), 13, UIStyle.COLOR_GOLD)
+	title.name = "BulletinProductionIconsTitle"
+	parent.add_child(title)
+	parent.add_child(flow)
 
 
 func _pg_max() -> int:

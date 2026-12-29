@@ -1,0 +1,15 @@
+{
+  "lot": "c",
+  "kind": "advisor_portrait",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "prompts_file": "prompts.json",
+  "approved": true,
+  "date_utc": "2026-12-29T05:49:04+00:00",
+  "user_decision": "Aprobar el lote (c)",
+  "file": "advisor_economy.png",
+  "final_path": "content/tsb/art/advisor_economy.png",
+  "sha256": "a3c3c131204300c3935282620744d46cca044879577d56cf8ad321d97fd430de",
+  "bytes": 1998291,
+  "width": 1024,
+  "height": 1024
+}

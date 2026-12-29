@@ -31,6 +31,20 @@ func add_advisor(context_id: String, parent: VBoxContainer) -> void:
 	parent.add_child(advisor_panel)
 
 
+func eco() -> EconomySystem:
+	return get_node_or_null("/root/Economy") as EconomySystem
+
+
+func eco_text(key: String, vars: Dictionary = {}) -> String:
+	var e: EconomySystem = eco()
+	return e.text(key, vars) if e != null else key
+
+
+func eco_error(reason: String) -> String:
+	var e: EconomySystem = eco()
+	return e.error_text(reason) if e != null else reason
+
+
 func make_root_margin(top: int = 104, left: int = 36, right: int = 36, bottom: int = 28) -> MarginContainer:
 	var margin: MarginContainer = MarginContainer.new()
 	add_child(margin)

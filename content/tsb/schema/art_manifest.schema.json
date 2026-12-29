@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/horaciomartinez-svg/gk2f/blob/main/content/tsb/schema/art_manifest.schema.json",
+  "title": "TSB-2 OMG art manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "campaign_id", "generated_by", "assets", "rejected"],
+  "properties": {
+    "version": { "const": 1 },
+    "campaign_id": { "const": "dos_coronas_1337" },
+    "generated_by": { "type": "string", "minLength": 1 },
+    "assets": {
+      "type": "array", "minItems": 14, "maxItems": 14,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "kind", "path", "width", "height", "sha256", "prompt", "tool", "model", "created_utc", "author", "originality", "approved", "batch"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["goods_icon", "market_background", "advisor_portrait"] },
+          "good_id": { "type": "string" },
+          "path": { "type": "string", "pattern": "^(icons/[a-z_]+\\.png|market_bg\\.png|advisor_economy\\.png)$" },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "prompt": { "type": "string", "minLength": 10 },
+          "tool": { "type": "string", "minLength": 1 },
+          "model": { "type": "string", "minLength": 1 },
+          "created_utc": { "type": "string", "minLength": 10 },
+          "author": { "const": "OMG generado" },
+          "originality": { "type": "string", "minLength": 10 },
+          "approved": { "const": true },
+          "batch": { "enum": ["a", "b", "c"] },
+          "approval_note": { "type": "string" }
+        }
+      }
+    },
+    "rejected": { "type": "array", "items": { "type": "object", "required": ["id", "prompt", "reason"] } }
+  }
+}

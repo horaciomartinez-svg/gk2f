@@ -38,7 +38,8 @@ func build() -> void:
 	card.add_child(box)
 	box.add_child(UIStyle.make_label("CASA GOBERNANTE", 15, UIStyle.COLOR_GOLD))
 	box.add_child(UIStyle.make_label("Francia", 56, UIStyle.COLOR_TEXT))
-	box.add_child(UIStyle.make_label("La primavera de 1337 aguarda. Gobierno de la Corona francesa · dificultad principiante.", 23, UIStyle.COLOR_MUTED, true))
+	box.add_child(UIStyle.make_label(eco_text("campaigns.dos_coronas_1337.new_game_subtitle"), 23, UIStyle.COLOR_MUTED, true))
+	box.add_child(UIStyle.make_label(eco_text("campaigns.dos_coronas_1337.description"), 20, UIStyle.COLOR_GOLD, true))
 	box.add_child(UIStyle.make_rule())
 
 	var stats: HBoxContainer = HBoxContainer.new()
@@ -122,6 +123,6 @@ func _on_start_pressed() -> void:
 		_error_label.text = "El motor de turno no está disponible."
 		_error_label.visible = true
 		return
-	engine.start_new_game("francia", seed_value, "principiante")
+	engine.start_new_game("france", seed_value, "principiante")
 	ui.enter_game()
 	ui.go_to("map")

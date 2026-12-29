@@ -1,0 +1,10 @@
+{
+  "lot": "b",
+  "kind": "market_background",
+  "model": "openrouter/openai/gpt-image-2.5-flare",
+  "aspect_ratio": "16:9",
+  "resolution": "2K",
+  "prompts": {
+    "market_bg": "Atmospheric wide background artwork for a medieval trade market screen, 16:9: a quiet wooden market stall at dawn with a sturdy table, brass balance scales, wooden crates, barrels, stacked bolts of cloth, parchment ledgers, and hanging lanterns; beyond it, soft silhouettes of a stone town and distant hills. Sober historical illuminated painting style, muted deep navy and warm amber palette, gentle candlelight and soot, brush texture. The central and lower areas are intentionally calmer and darker so interface panels remain readable; no people in the foreground, no text, no letters, no signage, no numerals, no watermark, no logos, no frame, original artwork."
+  }
+}

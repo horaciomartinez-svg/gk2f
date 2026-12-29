@@ -2,7 +2,7 @@ class_name SaveManager
 extends Node
 ## Guardado JSON versionado en user://saves/ (autoload `Save`).
 
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 const SAVE_DIR := "user://saves"
 
 

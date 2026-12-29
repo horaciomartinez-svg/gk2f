@@ -1,0 +1,14 @@
+GK2F R2 — Verificacion en copia limpia (sin .git, .godot ni .ohmygame)
+Fecha local: 2026-12-29 00:29:14 -06:00 | UTC: 2026-12-29T06:29:14Z
+Copia: C:\Users\horac\AppData\Local\Temp\gk2f_r2_fresh_a6e87ed88de04e6aa9b6e4b2359c9a71
+Antes de importar: .godot=False, .git=False, .ohmygame=False
+Archivos versionables antes de importar: 249
+IMPORT exit=0; .godot=True; archivos nuevos fuera de .godot=0
+R1_HARNESS exit=0; error_lines=0; PASS=194 FAIL=0 | R1_HARNESS_OK
+R2_HARNESS exit=0; error_lines=0; PASS=308 FAIL=0 | R2_HARNESS_OK
+LOOP_R2 exit=0; error_lines=0; GK2F_R2_LOOP_SMOKE_OK year=1339 quarter=1 chronicle=2 events=8 rng_position=9 treasury=7343 hud=Primavera 1339 — Tesoro: 7343 oro — PG: 38/38 state_sha256=7e2118ba0899a10ca8f56a32840a62b6a019883b917eae06c1c8e59fe5f42de1
+UI_SMOKE_R2 exit=0; error_lines=0; PASS=278 FAIL=0 CAPTURES=19 | GK2F_R2_UI_SMOKE_OK
+Evidencia con .import generados por el import (no versionados): False
+Capturas R2 en la copia: 19
+RESULTADO: PASS
+Copia temporal eliminada.

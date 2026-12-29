@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/horaciomartinez-svg/gk2f/blob/main/content/tsb/schema/text.schema.json",
+  "title": "TSB-2 localization (es)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["locale", "version", "campaign_id", "sections"],
+  "properties": {
+    "locale": { "const": "es" },
+    "version": { "const": 1 },
+    "campaign_id": { "const": "dos_coronas_1337" },
+    "sections": {
+      "type": "object",
+      "required": ["common", "council", "screens", "goods", "crafts", "improvements", "terrain", "bulletin", "events", "errors", "help", "campaigns"],
+      "properties": {
+        "common": { "type": "object" },
+        "council": { "type": "object" },
+        "screens": { "type": "object" },
+        "goods": { "type": "object" },
+        "crafts": { "type": "object" },
+        "improvements": { "type": "object" },
+        "terrain": { "type": "object" },
+        "bulletin": { "type": "object" },
+        "events": { "type": "object" },
+        "errors": { "type": "object" },
+        "help": { "type": "object" },
+        "campaigns": { "type": "object" }
+      }
+    }
+  }
+}
