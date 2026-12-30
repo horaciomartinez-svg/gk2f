@@ -1,0 +1,176 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[R7_POPULATION_UI] R7 POPULATION UI SMOKE start; viewport=(1920.0, 1080.0) screen=main_menu
+  PASS: campaña Francia 1337 iniciada
+  PASS: UI en partida (HUD activo)
+  PASS: pantalla actual = market (fue market)
+  PASS: mercado: botón PopulationButton presente
+  PASS: mercado: botón etiquetado «Población»
+  PASS: mercado: botón Población habilitado
+  PASS: mercado: botón Población conectado a pressed
+  PASS: mercado: MarketFeedback conservado
+  PASS: mercado: BackButton conservado
+  PASS: mercado cerrado: MarketBlockedPanel conservado (sin cambios en la lógica R2)
+  PASS: viewport: PopulationButton del mercado visible y dentro de 1920×1080 (rect=[P: (1644.0, 104.0), S: (170.0, 90.0)])
+  CAPTURE: population_01_mercado_boton.png (1920x1080)
+[R7_POPULATION_UI] press PopulationButton
+  PASS: pantalla actual = population (fue population)
+  PASS: pantalla population instanciada
+  PASS: RegionSelector (OptionButton) presente
+  PASS: RegionSelector lista las 6 regiones propias de Francia
+  PASS: get_region_ids() devuelve 6 regiones propias
+  PASS: las regiones propias incluyen Normandía, Isla de Francia y Borgoña
+  PASS: PopAgriSlider (HSlider) presente
+  PASS: PopAgriSlider: rango 0–100 con paso 1
+  PASS: PopCraftsSlider (HSlider) presente
+  PASS: PopCraftsSlider: rango 0–100 con paso 1
+  PASS: PopTradeSlider (HSlider) presente
+  PASS: PopTradeSlider: rango 0–100 con paso 1
+  PASS: viewport: RegionSelector visible y dentro de 1920×1080 (rect=[P: (160.0, 228.0), S: (1250.0, 46.0)])
+  PASS: viewport: PopAgriSlider visible y dentro de 1920×1080 (rect=[P: (260.0, 424.0), S: (1066.0, 34.0)])
+  PASS: viewport: PopCraftsSlider visible y dentro de 1920×1080 (rect=[P: (260.0, 468.0), S: (1066.0, 34.0)])
+  PASS: viewport: PopTradeSlider visible y dentro de 1920×1080 (rect=[P: (260.0, 512.0), S: (1066.0, 34.0)])
+  PASS: viewport: PreviewBeforeLabel visible y dentro de 1920×1080 (rect=[P: (176.0, 669.0), S: (1234.0, 26.0)])
+  PASS: viewport: PreviewAfterLabel visible y dentro de 1920×1080 (rect=[P: (176.0, 705.0), S: (1234.0, 26.0)])
+  PASS: viewport: ApplyPopulationButton visible y dentro de 1920×1080 (rect=[P: (1454.0, 411.0), S: (430.0, 50.0)])
+  PASS: viewport: BackButton visible y dentro de 1920×1080 (rect=[P: (1454.0, 535.0), S: (430.0, 50.0)])
+  PASS: PopAgriValue (etiqueta de porcentaje) presente
+  PASS: PopCraftsValue (etiqueta de porcentaje) presente
+  PASS: PopTradeValue (etiqueta de porcentaje) presente
+  PASS: PreviewBeforeLabel presente
+  PASS: PreviewAfterLabel presente
+  PASS: PreviewDeltaLabel presente
+  PASS: ApplyPopulationButton presente
+  PASS: ResetPopulationButton presente
+  PASS: BackButton presente
+  PASS: PopulationFeedback presente
+  PASS: SummaryDefaultsLabel presente
+  PASS: SummaryCurrentLabel presente
+  PASS: botón Aplicar con etiqueta «Aplicar asignación»
+  PASS: botón Aplicar conectado
+  PASS: botón Volver al mercado conectado
+  PASS: nota de ayuda de normalización/persistencia presente
+  PASS: seleccionar región region_normandia
+  PASS: selector: Normandía seleccionada
+  PASS: RegionTitle muestra Normandía
+  PASS: RegionMeta indica el oficio histórico (Agricultura)
+  PASS: RegionMeta muestra la población formateada (520.000 hab.)
+  PASS: sliders Normandía por defecto (100/0/0) = [100, 0, 0]
+  PASS: suma de porcentajes = 100 (Normandía por defecto (100/0/0))
+  PASS: etiquetas etiquetas de porcentaje de Normandía (100/0/0)
+  PASS: vista previa actual de Normandía: Grano +14, Sal +1, Lana +6, Vino +4, oro +0
+  PASS: sin cambios de borrador: producción actual == prevista
+  PASS: sin cambios: diferencia = «Sin cambios»
+  CAPTURE: population_02_inicial_normandia.png (1920x1080)
+  PASS: seleccionar región region_ile_de_france
+  PASS: selector: Isla de Francia seleccionada
+  PASS: sliders Isla de Francia por defecto (0/0/100) = [0, 0, 100]
+  PASS: suma de porcentajes = 100 (Isla de Francia por defecto (0/0/100))
+  PASS: etiquetas etiquetas de porcentaje de Isla de Francia (0/0/100)
+  PASS: vista previa de Isla de Francia por defecto: Seda +2, Especias +1, oro +18
+  CAPTURE: population_03_isla_de_francia_default.png (1920x1080)
+  PASS: seleccionar región region_normandia
+[R7_POPULATION_UI] mover PopTradeSlider (Comercio) a 100 (0 → 100)
+  PASS: sliders tras mover Comercio a 100: sliders 0/0/100 = [0, 0, 100]
+  PASS: suma de porcentajes = 100 (tras mover Comercio a 100: sliders 0/0/100)
+  PASS: etiquetas etiquetas tras 0/0/100
+  PASS: borrador normalizado = 0/0/100 (suma 100)
+  PASS: el borrador suma exactamente 100
+  PASS: vista previa prevista con 100 % comercio: Seda +1, oro +9
+  PASS: diferencia prevista: Grano -14, Seda +1, oro +9
+  PASS: antes de aplicar: el borrador NO ha escrito estado
+  CAPTURE: population_04_borrador_comercio.png (1920x1080)
+[R7_POPULATION_UI] press ApplyPopulationButton
+  PASS: tras aplicar: seguimos en Normandía
+  PASS: apply: resultado ok
+  PASS: estado: population_assignments[region_normandia] = 0/0/100
+  PASS: producción tras aplicar 100 % comercio: Seda +1, oro 9, sin grano
+  PASS: producción de Normandía cambia respecto al default (14 grano → 1 seda, 0 → 9 oro)
+  PASS: tras aplicar, la vista previa «actual» ya muestra Seda +1
+  PASS: tras aplicar, la diferencia vuelve a «Sin cambios»
+  PASS: resumen: reparto vigente = Comercio 100 % (suma 100 %)
+  PASS: feedback visible: «Asignación aplicada a Normandía…»
+  CAPTURE: population_05_aplicado_comercio.png (1920x1080)
+[R7_POPULATION_UI] mover PopAgriSlider (Agricultura) a 100 (0 → 100)
+  PASS: sliders tras mover Agricultura a 100: sliders 100/0/0 = [100, 0, 0]
+  PASS: suma de porcentajes = 100 (tras mover Agricultura a 100: sliders 100/0/0)
+  PASS: etiquetas etiquetas tras 100/0/0
+  PASS: borrador normalizado = 100/0/0 (suma 100)
+  PASS: vista previa prevista con 100 % agricultura: Grano +14, oro +0
+  PASS: diferencia prevista: Grano +14, Seda -1, oro -9
+  CAPTURE: population_06_borrador_agricultura.png (1920x1080)
+[R7_POPULATION_UI] press ApplyPopulationButton
+  PASS: apply 100 % agricultura: resultado ok
+  PASS: estado: population_assignments[region_normandia] = 100/0/0
+  PASS: producción tras aplicar 100 % agricultura: Grano +14, Sal +1, Lana +6, Vino +4, oro 0
+  PASS: 100 % agricultura en Normandía = producción por defecto (grano 14, oro 0)
+  PASS: 100 % agricultura vs 100 % comercio en Normandía: rendimientos medibles y distintos (grano 14/oro 0 vs seda 1/oro 9)
+  PASS: 100 % comercio no produce grano
+  PASS: 100 % agricultura no produce seda
+  CAPTURE: population_07_aplicado_agricultura.png (1920x1080)
+[R7_POPULATION_UI] mover PopAgriSlider (Agricultura) a 50 partiendo de 100/0/0 (100 → 50)
+  PASS: 50 % agricultura desde 100/0/0: el resto (50) se reparte 25/25
+  PASS: sliders sliders tras 50 % agricultura: 50/25/25 = [50, 25, 25]
+  PASS: suma de porcentajes = 100 (sliders tras 50 % agricultura: 50/25/25)
+  PASS: etiquetas etiquetas tras 50 % agricultura
+[R7_POPULATION_UI] mover PopCraftsSlider (Artesanía) a 10 partiendo de 50/25/25 (25 → 10)
+  PASS: 10 % artesanía desde 50/25/25: resto 90 → Agricultura 60 / Comercio 30
+  PASS: sliders sliders tras 10 % artesanía: 60/10/30 = [60, 10, 30]
+  PASS: suma de porcentajes = 100 (sliders tras 10 % artesanía: 60/10/30)
+  PASS: etiquetas etiquetas tras 60/10/30
+  PASS: reparto mixto 60/10/30 suma 100
+  PASS: vista previa mixta 60/10/30: Grano +9, Lana +4, Vino +2, oro +3 (10 % artesanía y 30 % comercio redondean a 0 en bienes de base baja)
+  PASS: vista previa mixta distinta de 100 % agricultura (Grano +9 y oro +3 vs Grano +14 y oro +0)
+  PASS: el borrador mixto no se ha aplicado: el estado sigue 100/0/0
+  CAPTURE: population_08_borrador_mixto.png (1920x1080)
+[R7_POPULATION_UI] press ResetPopulationButton
+  PASS: Restablecer devuelve el borrador al default de Normandía (100/0/0)
+  PASS: sliders sliders tras Restablecer: 100/0/0 = [100, 0, 0]
+  PASS: suma de porcentajes = 100 (sliders tras Restablecer: 100/0/0)
+  PASS: tras Restablecer (default == vigente): diferencia «Sin cambios»
+  PASS: feedback de Restablecer visible
+  CAPTURE: population_09_restablecido.png (1920x1080)
+  PASS: seleccionar región region_ile_de_france
+[R7_POPULATION_UI] Isla de Francia: mover Agricultura a 100 (0 → 100)
+  PASS: sliders Isla de Francia: sliders 100/0/0 = [100, 0, 0]
+  PASS: suma de porcentajes = 100 (Isla de Francia: sliders 100/0/0)
+  PASS: Isla de Francia 100 % agricultura: Grano +2, Pescado +2, …, oro +0
+[R7_POPULATION_UI] press ApplyPopulationButton
+  PASS: estado: population_assignments[region_ile_de_france] = 100/0/0
+  PASS: Isla de Francia 100 % agricultura: Grano +2, Pescado +2, Sal +1, Lana +1, Vino +2, oro 0
+  PASS: 100 % agricultura es distinto por región (Isla de Francia ≠ Normandía)
+  PASS: aplicar en Isla de Francia no altera el reparto de Normandía
+  CAPTURE: population_10_isla_de_francia_agricultura.png (1920x1080)
+[R7_POPULATION_UI] press ResetPopulationButton
+  PASS: Restablecer en Isla de Francia → default 0/0/100
+[R7_POPULATION_UI] press ApplyPopulationButton
+  PASS: Isla de Francia restaurada a su default 0/0/100
+  PASS: Isla de Francia restaurada vuelve a producir 18 de oro (comercio + mercado)
+[R7_POPULATION_UI] press BackButton
+  PASS: pantalla actual = market (fue market)
+  PASS: de vuelta en el mercado: PopulationButton sigue presente
+  CAPTURE: population_11_mercado_con_boton.png (1920x1080)
+[R7_POPULATION_UI] press PopulationButton
+  PASS: pantalla actual = population (fue population)
+  PASS: seleccionar región region_normandia
+  PASS: sliders al reentrar, Normandía muestra su reparto persistido (100/0/0) = [100, 0, 0]
+  PASS: suma de porcentajes = 100 (al reentrar, Normandía muestra su reparto persistido (100/0/0))
+  PASS: estado final persistido en state.economy
+  PASS: captura mínima generada: population_01_mercado_boton.png
+  PASS: captura mínima generada: population_02_inicial_normandia.png
+  PASS: captura mínima generada: population_03_isla_de_francia_default.png
+  PASS: captura mínima generada: population_04_borrador_comercio.png
+  PASS: captura mínima generada: population_05_aplicado_comercio.png
+  PASS: captura mínima generada: population_06_borrador_agricultura.png
+  PASS: captura mínima generada: population_07_aplicado_agricultura.png
+  PASS: captura mínima generada: population_08_borrador_mixto.png
+  PASS: captura mínima generada: population_09_restablecido.png
+  PASS: captura mínima generada: population_10_isla_de_francia_agricultura.png
+  PASS: captura mínima generada: population_11_mercado_con_boton.png
+  PASS: pantalla final válida
+[R7_POPULATION_UI] manifest: 11 captures; UTC=2026-12-30T02:13:04Z
+
+=== R7 POPULATION UI SMOKE SUMMARY ===
+PASS=153 FAIL=0 CAPTURES=11
+R7_POPULATION_UI_SMOKE_OK

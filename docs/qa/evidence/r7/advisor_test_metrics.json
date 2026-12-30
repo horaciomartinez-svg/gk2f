@@ -1,0 +1,104 @@
+{
+  "alliance_expiry": {
+    "reproposed_until": 1343,
+    "timeline": [
+      [
+        1337,
+        3
+      ],
+      [
+        1338,
+        2
+      ],
+      [
+        1339,
+        1
+      ],
+      [
+        1340,
+        "expired"
+      ]
+    ]
+  },
+  "alliance_flow": {
+    "duplicate_pg_spent": 0,
+    "duplicate_reason": "already_allied",
+    "target": "scotland",
+    "until_year": 1340,
+    "years_remaining": 3
+  },
+  "alliance_save_roundtrip": {
+    "loaded": true,
+    "saved": true,
+    "slot": "r7_adv",
+    "years_remaining": 3
+  },
+  "assertions": 243,
+  "difficulty": {
+    "advice_only": "dificil",
+    "direct": "principiante",
+    "sample_r1": "campaign_only"
+  },
+  "diplomacy": {
+    "pg_cost": 1,
+    "score": 87,
+    "target": "scotland",
+    "threshold": 55,
+    "until_year": 1340,
+    "years": 3
+  },
+  "economy": {
+    "capital_used": 432,
+    "destination": "region_el_cairo",
+    "expected_profit": 374,
+    "good": "especias",
+    "merchants": 2,
+    "origin": "region_ile_de_france",
+    "pg_cost": 2
+  },
+  "failed": 0,
+  "failures": [],
+  "family": {
+    "minor_child": {
+      "child_id": "france_child_2",
+      "command_expected": [
+        40,
+        44
+      ],
+      "delta": 4,
+      "education": "marcial"
+    },
+    "minor_heir_fixture": {
+      "child_id": "france_child_1",
+      "delta": 4,
+      "heir_command": [
+        40,
+        44
+      ]
+    }
+  },
+  "military": {
+    "garrison": [
+      0,
+      1
+    ],
+    "gold": 225,
+    "pg_cost": 1,
+    "region": "region_ile_de_france",
+    "unit": "teutonic_knights"
+  },
+  "passed": 243,
+  "portrait": {
+    "all_factions_ok": true,
+    "faction": "france",
+    "fallback_faction": "france",
+    "path": "res://content/tsb/art/portraits/court/france_consejero.png",
+    "pool_role": "consejero",
+    "texture": [
+      256,
+      256
+    ]
+  },
+  "test": "r7_advisor_diplomacy_test",
+  "timestamp_utc": "2026-12-30T02:26:34Z"
+}

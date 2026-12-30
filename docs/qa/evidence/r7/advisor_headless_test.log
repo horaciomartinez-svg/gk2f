@@ -1,0 +1,272 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+R7 Consejero + Diplomacia (Alianza) — harness headless (autoloads reales)
+
+=== R7 CONSEJERO+DIPLOMACIA TEST: Consejero · retrato (pool R6, facción del jugador + consejero/dama, fallback) ===
+  PASS [R7-ADV-001] retrato: Francia usa la primera coincidencia del pool (consejero)
+  PASS [R7-ADV-002] retrato: facción del sello = Francia
+  PASS [R7-ADV-003] retrato: sin fallback para Francia
+  PASS [R7-ADV-004] retrato: ruta del pool existe en disco
+  PASS [R7-ADV-005] retrato: ruta == CourtPortraitMap.asset_path(france, consejero)
+  PASS [R7-ADV-006] retrato: textura cargada y ≥96 px (para el nodo AdvisorPortrait de 120 px)
+  PASS [R7-ADV-007] retrato: facción desconocida marca fallback=true
+  PASS [R7-ADV-008] retrato: fallback documentado a france/consejero
+  PASS [R7-ADV-009] retrato: ruta de fallback existe
+  PASS [R7-ADV-010] retrato: las 14 Casas resuelven retrato del pool sin fallback
+
+=== R7 CONSEJERO+DIPLOMACIA TEST: Consejero · Familia: educar al hijo menor (heredero adulto) ⇒ +4 Mando esperado, 1 PG ===
+  PASS [R7-ADV-011] familia: propuesta disponible y ejecutable en principiante
+  PASS [R7-ADV-012] familia: acción = educate (Family.educate)
+  PASS [R7-ADV-013] familia: candidato determinista = hijo menor Juan (france_child_2)
+  PASS [R7-ADV-014] familia: mejor educación por command_bonus = marcial
+  PASS [R7-ADV-015] familia: coste 1 PG (mismo que Family.EDUCATE_PG_COST)
+  PASS [R7-ADV-016] familia: Mando esperado antes = 40 (50+2−12 regencia)
+  PASS [R7-ADV-017] familia: Mando esperado después = 44 (50+6−12)
+  PASS [R7-ADV-018] familia: título concreto «Educar a Juan en el arte militar»
+  PASS [R7-ADV-019] familia: detalle declara +4 de Mando
+  PASS [R7-ADV-020] familia: Juan parte de educación cortesana
+  PASS [R7-ADV-021] familia: execute() ok
+  PASS [R7-ADV-022] familia: feedback visible del efecto
+  PASS [R7-ADV-023] familia: gasta 1 PG
+  PASS [R7-ADV-024] familia: no toca el tesoro
+  PASS [R7-ADV-025] familia: estado del hijo cambia a marcial
+  PASS [R7-ADV-026] familia: Mando medible +4 con la fórmula de Family
+  PASS [R7-ADV-027] familia: resultado declara delta +4
+  PASS [R7-ADV-028] familia: orden family_educate:france_child_2 marcada como usada
+  PASS [R7-ADV-029] familia: evento education de Juan registrado en dynasty.quarter_events
+  PASS [R7-ADV-030] familia: tras educar no queda candidato (heredero adulto, Juan ya en marcial)
+  PASS [R7-ADV-031] familia: motivo no_candidate
+  PASS [R7-ADV-032] familia: execute() sin candidato → no_candidate
+  PASS [R7-ADV-033] familia: rechazo sin gastar PG
+  PASS [R7-ADV-034] familia/heredero menor: el heredero es Juana (14)
+  PASS [R7-ADV-035] familia/heredero menor: Mando inicial del heredero 40
+  PASS [R7-ADV-036] familia/heredero menor: heredero en regencia
+  PASS [R7-ADV-037] familia/heredero menor: la propuesta elige al heredero
+  PASS [R7-ADV-038] familia/heredero menor: params.is_heir = true
+  PASS [R7-ADV-039] familia/heredero menor: título «Educar a la heredera Juana…»
+  PASS [R7-ADV-040] familia/heredero menor: execute() ok
+  PASS [R7-ADV-041] familia/heredero menor: heredero educado en marcial
+  PASS [R7-ADV-042] familia/heredero menor: Mando del heredero sube +4 (40→44)
+  PASS [R7-ADV-043] familia: sin PG → bloqueada con insufficient_pg
+  PASS [R7-ADV-044] familia: execute() sin PG → insufficient_pg
+  PASS [R7-ADV-045] familia: rechazo por PG no educa
+  PASS [R7-ADV-046] familia/fixture: orden de educación pre-marcada
+  PASS [R7-ADV-047] familia: orden usada → order_used
+  PASS [R7-ADV-048] familia: execute() con orden usada → order_used
+  PASS [R7-ADV-049] familia: rechazo por orden usada no gasta PG
+
+=== R7 CONSEJERO+DIPLOMACIA TEST: Consejero · Diplomacia: alianza con la Casa de mejor relación (Escocia) ⇒ alianza real, 1 PG ===
+  PASS [R7-ADV-050] diplomacia: propuesta disponible y ejecutable
+  PASS [R7-ADV-051] diplomacia: acción = propose_alliance (Diplomacy.propose_alliance)
+  PASS [R7-ADV-052] diplomacia: candidato determinista = scotland (mejor relación que acepta)
+  PASS [R7-ADV-053] diplomacia: duración estándar = 3 años (alliance.default_years)
+  PASS [R7-ADV-054] diplomacia: coste 1 PG (alliance.pg_cost)
+  PASS [R7-ADV-055] diplomacia: evaluate_alliance ok (score ≥ umbral)
+  PASS [R7-ADV-056] diplomacia: título concreto con reino y duración
+  PASS [R7-ADV-057] diplomacia: execute() ok
+  PASS [R7-ADV-058] diplomacia: feedback visible
+  PASS [R7-ADV-059] diplomacia: are_allied(france, scotland) = true
+  PASS [R7-ADV-060] diplomacia: alianza con 3 años restantes
+  PASS [R7-ADV-061] diplomacia: until_year = 1340
+  PASS [R7-ADV-062] diplomacia: gasta 1 PG
+  PASS [R7-ADV-063] diplomacia: relación +5
+  PASS [R7-ADV-064] diplomacia: apoyo +3
+  PASS [R7-ADV-065] diplomacia: la siguiente propuesta no repite Escocia
+  PASS [R7-ADV-066] diplomacia: la siguiente propuesta es con una Casa no aliada
+  PASS [R7-ADV-067] diplomacia/pendiente: acción = accept_offer
+  PASS [R7-ADV-068] diplomacia/pendiente: oferta concreta
+  PASS [R7-ADV-069] diplomacia/pendiente: aceptar no cuesta PG
+  PASS [R7-ADV-070] diplomacia/pendiente: aceptar es ejecutable
+  PASS [R7-ADV-071] diplomacia/pendiente: execute() acepta la oferta y crea la alianza
+  PASS [R7-ADV-072] diplomacia/pendiente: aceptar no gasta PG
+  PASS [R7-ADV-073] diplomacia/pendiente: alianza de 3 años
+  PASS [R7-ADV-074] diplomacia/pendiente: la oferta aceptada desaparece
+
+=== R7 CONSEJERO+DIPLOMACIA TEST: Consejero · Economía: expedición de mercaderes al mercado con mejor beneficio esperado ===
+  PASS [R7-ADV-075] economía: propuesta disponible y ejecutable
+  PASS [R7-ADV-076] economía: acción = send_expedition (Economy.send_expedition)
+  PASS [R7-ADV-077] economía: origen = mercado propio (get_market_hub)
+  PASS [R7-ADV-078] economía: destino = mejor beneficio esperado (determinista)
+  PASS [R7-ADV-079] economía: bien = mejor comercio del destino
+  PASS [R7-ADV-080] economía: 2 mercaderes (o todos los disponibles si hay menos)
+  PASS [R7-ADV-081] economía: capital usado = get_best_trade
+  PASS [R7-ADV-082] economía: beneficio esperado = get_best_trade
+  PASS [R7-ADV-083] economía: resultado positivo declarado
+  PASS [R7-ADV-084] economía: coste 2 PG (expedition.pg_cost)
+  PASS [R7-ADV-085] economía: título con destino concreto «El Cairo»
+  PASS [R7-ADV-086] economía: execute() ok
+  PASS [R7-ADV-087] economía: feedback visible con destino
+  PASS [R7-ADV-088] economía: expedición registrada en state.economy.expeditions
+  PASS [R7-ADV-089] economía: expedición de Francia
+  PASS [R7-ADV-090] economía: expedición al destino propuesto
+  PASS [R7-ADV-091] economía: expedición con el bien propuesto
+  PASS [R7-ADV-092] economía: expedición con 2 mercaderes
+  PASS [R7-ADV-093] economía: expected_profit persistido coincide
+  PASS [R7-ADV-094] economía: tesoro −capital_used
+  PASS [R7-ADV-095] economía: gasta 2 PG
+  PASS [R7-ADV-096] economía: mercaderes disponibles −2
+  PASS [R7-ADV-097] economía: misma orden en el trimestre → order_used
+  PASS [R7-ADV-098] economía: execute() repetido → order_used
+  PASS [R7-ADV-099] economía: rechazo por orden usada no gasta PG
+  PASS [R7-ADV-100] economía: rechazo no crea expedición
+  PASS [R7-ADV-101] economía: tras cambiar de trimestre la propuesta vuelve a estar disponible
+  PASS [R7-ADV-102] economía: sin mercaderes → no_merchants
+  PASS [R7-ADV-103] economía: execute() sin mercaderes → no_merchants
+  PASS [R7-ADV-104] economía: rechazo sin mercaderes no gasta PG
+  PASS [R7-ADV-105] economía: tesoro 0 → insufficient_gold
+  PASS [R7-ADV-106] economía: execute() sin oro → insufficient_gold
+
+=== R7 CONSEJERO+DIPLOMACIA TEST: Consejero · Militar: reclutar el mejor batallón asequible en la región más floja ===
+  PASS [R7-ADV-107] militar: propuesta disponible y ejecutable
+  PASS [R7-ADV-108] militar: acción = recruit (Military.recruit)
+  PASS [R7-ADV-109] militar: unidad = mayor factor asequible (tope 300 oro)
+  PASS [R7-ADV-110] militar: 1 batallón por propuesta
+  PASS [R7-ADV-111] militar: coste 1 PG (recruitment.pg_cost)
+  PASS [R7-ADV-112] militar: región propia
+  PASS [R7-ADV-113] militar: región = capital si tiene hueco y orden libre
+  PASS [R7-ADV-114] militar: título concreto de reclutamiento
+  PASS [R7-ADV-115] militar: execute() ok
+  PASS [R7-ADV-116] militar: feedback visible
+  PASS [R7-ADV-117] militar: guarnición de la región +1 batallón
+  PASS [R7-ADV-118] militar: tesoro −coste de la unidad
+  PASS [R7-ADV-119] militar: gasta 1 PG
+  PASS [R7-ADV-120] militar: cupo de reclutamiento de la región +1 (R7 §6)
+  PASS [R7-ADV-121] militar: el batallón reclutado es de la unidad propuesta
+  PASS [R7-ADV-122] militar: segunda propuesta recluta 1 batallón más (teutonic_knights en region_borgona)
+  PASS [R7-ADV-123] militar: contador de reclutamiento coherente (region_borgona)
+  PASS [R7-ADV-124] militar: la región anterior conserva su cupo usado = 1
+  PASS [R7-ADV-125] militar/cupo: la propuesta recluta 4 veces en la capital (una por clic)
+  PASS [R7-ADV-126] militar/cupo: contador de la capital = 4
+  PASS [R7-ADV-127] militar/cupo: 5.º batallón bloqueado con recruit_limit (sin gasto)
+  PASS [R7-ADV-128] militar/cupo: execute() → recruit_limit
+  PASS [R7-ADV-129] militar/cupo: rechazo por cupo no gasta PG
+  PASS [R7-ADV-130] militar: tesoro 10 → insufficient_gold
+  PASS [R7-ADV-131] militar: execute() sin oro → insufficient_gold
+  PASS [R7-ADV-132] militar: rechazo sin oro no toca el tesoro
+  PASS [R7-ADV-133] militar: sin PG → insufficient_pg
+  PASS [R7-ADV-134] militar: execute() sin PG → insufficient_pg
+
+=== R7 CONSEJERO+DIPLOMACIA TEST: Consejero · dificultad (principiante ejecuta; superiores solo aconsejan), muestra R1 y mapa ===
+  PASS [R7-ADV-135] principiante: family disponible, ejecutable y sin advice_only
+  PASS [R7-ADV-136] principiante: diplomacy disponible, ejecutable y sin advice_only
+  PASS [R7-ADV-137] principiante: economy disponible, ejecutable y sin advice_only
+  PASS [R7-ADV-138] principiante: military disponible, ejecutable y sin advice_only
+  PASS [R7-ADV-139] dificil: la propuesta sigue disponible como consejo
+  PASS [R7-ADV-140] dificil: advice_only=true y executable=false
+  PASS [R7-ADV-141] dificil: difficulty reportada
+  PASS [R7-ADV-142] dificil: execute() → advisor_advice_only
+  PASS [R7-ADV-143] dificil: texto explica que solo aconseja
+  PASS [R7-ADV-144] dificil: no gasta PG
+  PASS [R7-ADV-145] dificil: no educa (solo consejo)
+  PASS [R7-ADV-146] muestra R1: is_campaign=false (muestra con «francia»)
+  PASS [R7-ADV-147] muestra R1: family bloqueada con campaign_only
+  PASS [R7-ADV-148] muestra R1: execute(family) → campaign_only
+  PASS [R7-ADV-149] muestra R1: diplomacy bloqueada con campaign_only
+  PASS [R7-ADV-150] muestra R1: execute(diplomacy) → campaign_only
+  PASS [R7-ADV-151] muestra R1: economy bloqueada con campaign_only
+  PASS [R7-ADV-152] muestra R1: execute(economy) → campaign_only
+  PASS [R7-ADV-153] muestra R1: military bloqueada con campaign_only
+  PASS [R7-ADV-154] muestra R1: execute(military) → campaign_only
+  PASS [R7-ADV-155] mapa: propuesta destacada inicial = Familia (primera ejecutable)
+  PASS [R7-ADV-156] mapa: propuesta destacada ejecutable en principiante
+  PASS [R7-ADV-157] mapa: ejecutar la propuesta destacada funciona
+  PASS [R7-ADV-158] mapa: tras ejecutar Familia pasa a la siguiente área ejecutable
+
+=== R7 CONSEJERO+DIPLOMACIA TEST: Alianza · aceptación → «Aliados (3 años restantes)» → duplicado bloqueado sin PG ===
+  PASS [R7-ADV-159] alianza: propose_alliance ok
+  PASS [R7-ADV-160] alianza: gasta 1 PG
+  PASS [R7-ADV-161] alianza: get_alliance_status = allied
+  PASS [R7-ADV-162] alianza: years_remaining = 3
+  PASS [R7-ADV-163] alianza: until_year = 1340
+  PASS [R7-ADV-164] alianza: texto visible «Aliados (3 años restantes)»
+  PASS [R7-ADV-165] alianza: botón bloqueado con código already_allied
+  PASS [R7-ADV-166] alianza: motivo visible «Ya sois aliados · Alianza vigente hasta 1340»
+  PASS [R7-ADV-167] alianza: propuesta duplicada → already_allied
+  PASS [R7-ADV-168] alianza: duplicado NO gasta PG
+  PASS [R7-ADV-169] alianza: duplicado no añade orden al registro
+  PASS [R7-ADV-170] alianza: solo hay 1 alianza con Escocia
+  PASS [R7-ADV-171] alianza: duplicado no cambia la relación
+  PASS [R7-ADV-172] alianza: duplicado no cambia el apoyo
+  PASS [R7-ADV-173] alianza: el tratado vigente mantiene 3 años
+  PASS [R7-ADV-174] alianza: evaluate_alliance → already_allied (previsión coherente)
+
+=== R7 CONSEJERO+DIPLOMACIA TEST: Alianza · persistencia en save/load: «Aliados (3 años restantes)» y bloqueo tras reabrir la partida ===
+  PASS [R7-ADV-175] save: alianza Francia–Escocia firmada
+  PASS [R7-ADV-176] save: slot r7_adv válido
+  PASS [R7-ADV-177] save: partida guardada (r7_adv)
+  PASS [R7-ADV-178] save: nueva partida sin alianza (estado limpio)
+  PASS [R7-ADV-179] save: antes de cargar, «Sin alianza»
+  PASS [R7-ADV-180] save: partida cargada (r7_adv)
+  PASS [R7-ADV-181] save/load: la alianza con Escocia persiste
+  PASS [R7-ADV-182] save/load: 3 años restantes
+  PASS [R7-ADV-183] save/load: until_year = 1340
+  PASS [R7-ADV-184] save/load: texto «Aliados (3 años restantes)» desde el estado cargado
+  PASS [R7-ADV-185] save/load: botón bloqueado con already_allied tras reabrir
+  PASS [R7-ADV-186] save/load: duplicado bloqueado tras reabrir
+  PASS [R7-ADV-187] save/load: duplicado no gasta PG tras reabrir
+
+=== R7 CONSEJERO+DIPLOMACIA TEST: Alianza · propuesta pendiente ⇒ bloqueo treaty_active sin gastar PG ===
+  PASS [R7-ADV-188] pendiente: oferta de alianza de Castilla registrada
+  PASS [R7-ADV-189] pendiente: get_pending_offer devuelve la oferta
+  PASS [R7-ADV-190] pendiente: texto de estado «Propuesta pendiente»
+  PASS [R7-ADV-191] pendiente: botón bloqueado con código treaty_active
+  PASS [R7-ADV-192] pendiente: motivo visible «Propuesta pendiente…»
+  PASS [R7-ADV-193] pendiente: propose_alliance → treaty_active
+  PASS [R7-ADV-194] pendiente: bloqueo NO gasta PG
+  PASS [R7-ADV-195] pendiente: no se crea alianza mientras la oferta siga pendiente
+  PASS [R7-ADV-196] pendiente: get_alliances vacío
+  PASS [R7-ADV-197] pendiente: evaluate_alliance → treaty_active
+  PASS [R7-ADV-198] pendiente: aceptar la oferta crea la alianza
+  PASS [R7-ADV-199] pendiente: aceptar la oferta no gasta PG
+  PASS [R7-ADV-200] pendiente: tras aceptar, propose → already_allied
+  PASS [R7-ADV-201] pendiente: already_allied tras aceptar no gasta PG
+  PASS [R7-ADV-202] pendiente: oferta en dirección jugador→IA también bloquea (treaty_active)
+  PASS [R7-ADV-203] pendiente: sin gasto de PG (38/38)
+
+=== R7 CONSEJERO+DIPLOMACIA TEST: Alianza · cuenta regresiva 3→2→1 años, expiración al cerrar 1339 y re-proposición en 1340 ===
+  PASS [R7-ADV-204] expiración: alianza de 3 años firmada en 1337
+  PASS [R7-ADV-205] expiración: 3 años restantes en 1337
+  PASS [R7-ADV-206] expiración: en Q4 de 1337 antes del cierre
+  PASS [R7-ADV-207] expiración: tras Q4 1337 → 1338 Q1
+  PASS [R7-ADV-208] expiración: trimestre 1 de 1338
+  PASS [R7-ADV-209] expiración: sigue aliada en 1338
+  PASS [R7-ADV-210] expiración: 2 años restantes en 1338
+  PASS [R7-ADV-211] expiración: texto «Aliados (2 años restantes)» en 1338
+  PASS [R7-ADV-212] expiración: duplicado bloqueado en 1338
+  PASS [R7-ADV-213] expiración: duplicado en 1338 no gasta PG
+  PASS [R7-ADV-214] expiración: tras Q4 1338 → 1339 Q1
+  PASS [R7-ADV-215] expiración: 1 año restante en 1339
+  PASS [R7-ADV-216] expiración: texto «Aliados (1 año restante)» en 1339
+  PASS [R7-ADV-217] expiración: botón bloqueado con «Alianza vigente hasta 1340 (1 año restante)»
+  PASS [R7-ADV-218] expiración: duplicado bloqueado en 1339
+  PASS [R7-ADV-219] expiración: duplicado en 1339 no gasta PG
+  PASS [R7-ADV-220] expiración: tras Q4 1339 → 1340 Q1
+  PASS [R7-ADV-221] expiración: en 1340 are_allied = false
+  PASS [R7-ADV-222] expiración: get_alliance vacío en 1340
+  PASS [R7-ADV-223] expiración: get_alliances vacío en 1340
+  PASS [R7-ADV-224] expiración: con oferta de la IA pendiente el estado es pending
+  PASS [R7-ADV-225] expiración: oferta pendiente bloquea re-proponer con «Propuesta pendiente»
+  PASS [R7-ADV-226] expiración: oferta pendiente de la IA rechazada
+  PASS [R7-ADV-227] expiración: get_alliance_status = none en 1340
+  PASS [R7-ADV-228] expiración: texto «Sin alianza» en 1340
+  PASS [R7-ADV-229] expiración: la alianza caducada Francia–Escocia se elimina de state.diplomacy.alliances
+  PASS [R7-ADV-230] expiración: el botón vuelve a estar habilitado en 1340
+  PASS [R7-ADV-231] expiración: boletín de eventos registra «Expira el tratado con Reino de Escocia»
+  PASS [R7-ADV-232] expiración: la alianza vuelve a ser proponible en 1340
+  PASS [R7-ADV-233] expiración: re-proponer gasta 1 PG
+  PASS [R7-ADV-234] expiración: nueva alianza con 3 años restantes
+  PASS [R7-ADV-235] expiración: nueva alianza until_year = 1343
+  PASS [R7-ADV-236] expiración: una sola alianza activa tras re-proponer
+
+=== R7 CONSEJERO+DIPLOMACIA TEST: Alianza · helpers de texto y estado (singular/plural, sin alianza) ===
+  PASS [R7-ADV-237] texto: 1 año restante (singular)
+  PASS [R7-ADV-238] texto: 3 años restantes (plural)
+  PASS [R7-ADV-239] texto: sin alianza
+  PASS [R7-ADV-240] texto: consigo misma = sin alianza
+  PASS [R7-ADV-241] estado: get_pending_offer vacío sin ofertas
+  PASS [R7-ADV-242] estado: get_alliance_status = none sin alianza
+  PASS [R7-ADV-243] estado: sin objetivo → botón bloqueado con no_target
+[R7] métricas: C:/Proyectos/gk2f/docs/qa/evidence/r7/advisor_test_metrics.json
+
+=== R7 CONSEJERO+DIPLOMACIA RESUMEN: PASS=243 FAIL=0 ===
+GK2F_R7_ADVISOR_DIPLOMACY_OK

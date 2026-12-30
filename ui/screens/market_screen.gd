@@ -62,6 +62,14 @@ func build() -> void:
 	var header_spacer: Control = Control.new()
 	header_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(header_spacer)
+	# R7 §4: acceso a la nueva pantalla de asignación de población.
+	var population_button: Button = Button.new()
+	population_button.name = "PopulationButton"
+	population_button.text = "Población"
+	UIStyle.apply_button(population_button, "secondary", true)
+	population_button.custom_minimum_size.x = 170
+	population_button.pressed.connect(_on_population_pressed)
+	header.add_child(population_button)
 	header.add_child(make_help_button("market", "?"))
 
 	var feedback_text: String = str(params.get("message", ""))
@@ -260,3 +268,8 @@ func _on_sell_pressed(gid: String) -> void:
 
 func _on_back_pressed() -> void:
 	ui.go_to("council", {"ministry": "economy"})
+
+
+## R7 §4: abre la pantalla de asignación de población por actividad.
+func _on_population_pressed() -> void:
+	ui.go_to("population", {})

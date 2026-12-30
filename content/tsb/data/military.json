@@ -4,13 +4,54 @@
   "maintenance_months": 1,
   "recruitment": {
     "pg_cost": 1,
-    "max_per_order": 3,
+    "max_per_order": 4,
+    "max_per_region_per_quarter": 4,
     "max_garrison_per_region": 6,
     "max_units_per_army": 8,
     "max_armies_per_faction": 4,
     "order_prefix": "military_recruit:",
     "requires_own_region": true,
-    "requires_city": false
+    "requires_city": false,
+    "note": "R7: hasta 4 batallones por provincia y trimestre de juego (antes 1 orden por región/trimestre). Cada orden cuesta 1 PG y hasta max_per_order=4 unidades; el contador recruit_counts se limpia en on_turn_begin. El 5.º batallón en la misma provincia/trimestre se rechaza con recruit_limit."
+  },
+  "initial": {
+    "enabled": true,
+    "ai_factions": false,
+    "ai_only": false,
+    "army_id_prefix": "army_home_",
+    "default_units": ["militia_spearman", "crossbowmen"],
+    "factions": {
+      "france": ["militia_spearman", "militia_spearman", "crossbowmen"]
+    },
+    "note": "R7 §5: ejército inicial gratuito (sin coste ni PG) en la capital de factions.json. Francia: 3 batallones (2 milicia de lanza + 1 ballesteros = 600 soldados). Cada batallón son 200 miembros (battle.n3.members_per_unit); el id army_home_<faccion> no consume army_counter para no alterar los ids army_N de las órdenes. Solo se siembra en partida nueva (initial_armies_seeded); nunca al cargar saves antiguos. ai_factions=false por defecto: se probó sembrar 1 ejército por facción IA y rompía las fixtures R3–R6 (Papado en Aviñón para N2, Inglaterra en Sur de Inglaterra para N3, 100 años R5); el código soporta ai_factions=true si se recalibran. ai_only=false: la simulación de calibración R5 (400 trimestres) no siembra ejércitos iniciales para conservar sus bandas; la partida normal sí."
+  },
+  "training": {
+    "pg_cost": 1,
+    "gold_cost": 40,
+    "training_gain": 8,
+    "morale_gain": 6,
+    "max_training": 100,
+    "max_morale": 100,
+    "max_per_quarter_per_battalion": 1,
+    "power_per_point": 0.004,
+    "max_bonus": 0.2,
+    "order_prefix": "military_train:",
+    "formula": "training_bonus = clamp((training_actual - training_base_tipo) * 0.004, 0, 0.20). unit_power (N1/N2 y estimación) *= (1 + training_bonus); daño N3 *= (1 + training_bonus). La moral sube +6 y ya entra en el factor de moral existente (0.5 + moral*0.005). Neutral en los valores base de units.json (no altera fórmulas R3–R6).",
+    "note": "R7 §7: train_unit(faction, army_id, unit_index) entrena un batallón de un ejército propio: 40 oro + 1 PG, +8 entrenamiento y +6 moral (topes 100), 1 uso por batallón y trimestre (used_orders military_train:<army>:<idx>)."
+  },
+  "armory": {
+    "gold_cost_per_pack": 25,
+    "pg_cost": 0,
+    "arrows_per_pack": 20,
+    "default_ammo": 40,
+    "max_ammo": 100,
+    "ammo_types": ["ranged", "artillery"],
+    "arrows_per_volley_n3": 5,
+    "arrows_per_battle_n1_n2": 20,
+    "no_ammo_penalty": 0.5,
+    "order_prefix": "military_ammo:",
+    "formula": "Los batallones de tipo ranged/artillery llevan ammo (flechas/munición, 40 por defecto, tope 100). N3: cada ataque a distancia consume 5 flechas; con ammo<=0 el daño se multiplica por no_ammo_penalty (0.5). N1/N2: el poder de la ronda inicial se calcula con el ammo de entrada y cada batallón de proyectiles del jugador consume 20 flechas al inicio del combate; en rondas posteriores con ammo 0 su poder cae ×0.5. La IA no gestiona armería: sus arqueros no consumen flechas en N1/N2 (cupo abstracto). buy_ammo(faction, army_id, unit_index, packs) repone +20 por 25 oro (sin PG, tope 100).",
+    "note": "R7 §7: armería/compra de flechas y munición por batallón; sin flechas los arqueros pierden efectividad (×0.5) pero pueden seguir disparando. El desgaste N1/N2 aplica a los batallones del jugador (partida normal); la IA y ai_only no consumen en N1/N2 para no mover la calibración R5. En N3 el consumo de 5/volea es para todos los batallones."
   },
   "army": {
     "form_pg_cost": 1,
@@ -71,7 +112,7 @@
       "mountain": 1.25,
       "city": 1.2
     },
-    "formula": "unit_power = attack * (hp/hp_max) * (0.5 + morale*0.005) * (1 + 0.10 si terreno favorable); army_power = sum(unit_power) * clamp(1 + (command-50)*0.004, 0.90, 1.15); defensor: * terrain_defense[region.terrain]"
+    "formula": "unit_power = attack * (hp/hp_max) * (0.5 + morale*0.005) * (1 + 0.10 si terreno favorable) * (1 + training_bonus) * (no_ammo_penalty si el batallón es ranged/artillery y no le quedan flechas); training_bonus = clamp((training_actual - training_base_tipo)*0.004, 0, 0.20); army_power = sum(unit_power) * clamp(1 + (command-50)*0.004, 0.90, 1.15); defensor: * terrain_defense[region.terrain]"
   },
   "morale": {
     "break_threshold": 25,
@@ -329,6 +370,7 @@
     "recruit_max_per_quarter": 2,
     "recruit_max_war": 4,
     "recruit_max_rich": 6,
+    "recruit_max_per_region_per_quarter": 6,
     "rich_treasury": 5000,
     "max_armies": 3,
     "max_armies_rich": 4,
@@ -349,7 +391,7 @@
     "max_attacks_per_year": 1,
     "max_conquests_per_war": 1,
     "move_gold_reserve": 200,
-    "note": "R5: IA estratégica determinista sin RNG. Juega N1/N2 headless con la fórmula de poder (N3 queda para el jugador). Recluta según tesoro/guerra, forma ejércitos, ataca con casus belli (reclamo/debilidad del vecino) y cupo anual de guerras, defiende el núcleo, mueve ejércitos con objetivo por territorio propio y busca paz con evaluate_peace. Desde el turno 6 para no alterar los escenarios cortos de R2."
+    "note": "R5: IA estratégica determinista sin RNG. Juega N1/N2 headless con la fórmula de poder (N3 queda para el jugador). Recluta según tesoro/guerra, forma ejércitos, ataca con casus belli (reclamo/debilidad del vecino) y cupo anual de guerras, defiende el núcleo, mueve ejércitos con objetivo por territorio propio y busca paz con evaluate_peace. Desde el turno 6 para no alterar los escenarios cortos de R2. R7: la IA no usa recruit(); conserva su cupo calibrado R5 (2/4/6 global) y su tope de guarnición 6. `recruit_max_per_region_per_quarter` es un tope opcional por región/trimestre para la IA (6 por defecto = sin restricción adicional; 4 aplicaría el límite del jugador). Se probó con 4 y movía la simulación de 100 años (mamluks sin guerra en 25 años; hash y métricas distintas), por lo que el 4/provincia/trimestre se aplica al jugador."
   },
   "conquest": {
     "conquered_vassals": "liberar",

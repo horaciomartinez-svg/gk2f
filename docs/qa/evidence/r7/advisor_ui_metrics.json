@@ -1,0 +1,26 @@
+{
+  "alliance": {
+    "duplicate_reason": "already_allied",
+    "pending_block": true,
+    "target": "scotland",
+    "until_year": 1340,
+    "years_remaining_1337": 3,
+    "years_remaining_1339": 1
+  },
+  "captures": 15,
+  "council": {
+    "pg_after": 33,
+    "pg_start": 38,
+    "treasury_after": 7343
+  },
+  "failed": 0,
+  "failures": [],
+  "map_execute": {
+    "action": "propose_alliance",
+    "area": "diplomacy",
+    "pg_cost": 1
+  },
+  "passed": 167,
+  "test": "r7_advisor_ui_smoke",
+  "timestamp_utc": "2026-12-30T02:21:21Z"
+}

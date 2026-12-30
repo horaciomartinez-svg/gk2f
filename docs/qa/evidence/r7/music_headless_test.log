@@ -1,0 +1,341 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== R7 MUSIC TEST: A · archivos OGG, origen TSB, manifest y schema ===
+  PASS [R7-MUS-001] existe content/tsb/art/audio/music/
+  PASS [R7-MUS-002] hay exactamente 6 OGG en content/tsb/art/audio/music/
+  PASS [R7-MUS-003] manifest.json de arte carga como JSON
+  PASS [R7-MUS-004] art_manifest.schema.json carga como JSON
+  PASS [R7-MUS-005] manifest.json tiene bloque nuevo music
+  PASS [R7-MUS-006] music.campaign_id = dos_coronas_1337
+  PASS [R7-MUS-007] music.approved es booleano
+  PASS [R7-MUS-008] music.approval_note documenta el estado de aprobación
+  PASS [R7-MUS-009] music.license = CC0
+  PASS [R7-MUS-010] music cita el manifest de TSB
+  PASS [R7-MUS-011] music.assets tiene las 6 pistas
+  PASS [R7-MUS-012] schema.properties.music existe
+  PASS [R7-MUS-013] schema music.additionalProperties = false
+  PASS [R7-MUS-014] schema music.required incluye approved/approval_note/assets
+  PASS [R7-MUS-015] schema music.assets.items existe
+  PASS [R7-MUS-016] schema: kind const = music_bgm
+  PASS [R7-MUS-017] schema: loop const = true
+  PASS [R7-MUS-018] schema: sample_rate const = 44100
+  PASS [R7-MUS-019] schema: license const = CC0
+  PASS [R7-MUS-020] schema: author const = TSB original (KIMI)
+  PASS [R7-MUS-021] schema: item.required incluye todos los campos del contrato
+  PASS [R7-MUS-022] TSB (solo lectura) accesible en C:/Proyectos/TSB/sovereigns-blood/assets/audio/music/
+  PASS [R7-MUS-023] menu_consort: existe res://content/tsb/art/audio/music/menu_consort.ogg
+  PASS [R7-MUS-024] menu_consort: SHA-256 idéntico a TSB (d2e4870a4f922b5b…)
+  PASS [R7-MUS-025] menu_consort: bytes idénticos a TSB (744564)
+  PASS [R7-MUS-026] menu_consort: registrada en manifest.music.assets
+  PASS [R7-MUS-027] menu_consort: kind = music_bgm
+  PASS [R7-MUS-028] menu_consort: path = audio/music/menu_consort.ogg
+  PASS [R7-MUS-029] menu_consort: manifest.sha256 = SHA-256 del archivo
+  PASS [R7-MUS-030] menu_consort: manifest.bytes = tamaño real
+  PASS [R7-MUS-031] menu_consort: duration_s de TSB (80.000 s)
+  PASS [R7-MUS-032] menu_consort: sample_rate = 44100
+  PASS [R7-MUS-033] menu_consort: channels = 1 (mono)
+  PASS [R7-MUS-034] menu_consort: loop = true (música de fondo continua)
+  PASS [R7-MUS-035] menu_consort: license = CC0
+  PASS [R7-MUS-036] menu_consort: author = TSB original (KIMI)
+  PASS [R7-MUS-037] menu_consort: source_path cita el OGG de TSB
+  PASS [R7-MUS-038] menu_consort: source_sha256 = sha256
+  PASS [R7-MUS-039] menu_consort: approved booleano + approval_note
+  PASS [R7-MUS-040] menu_consort: approved=false coherente con el bloque (pendiente de preview)
+  PASS [R7-MUS-041] menu_consort: existe en TSB (solo lectura)
+  PASS [R7-MUS-042] menu_consort: hash del OGG de TSB = hash copiado
+  PASS [R7-MUS-043] menu_consort: figura en el manifest de TSB
+  PASS [R7-MUS-044] menu_consort: SHA-256 del manifest de TSB coincide
+  PASS [R7-MUS-045] menu_consort: licencia de TSB = Original TSB (CC0)
+  PASS [R7-MUS-046] menu_consort: TSB declara 44100 Hz
+  PASS [R7-MUS-047] menu_consort: ffprobe responde JSON válido
+  PASS [R7-MUS-048] menu_consort: códec OGG Vorbis
+  PASS [R7-MUS-049] menu_consort: ffprobe sample_rate = 44100 Hz
+  PASS [R7-MUS-050] menu_consort: ffprobe channels = 1
+  PASS [R7-MUS-051] menu_consort: duración ffprobe ≈ 80.000 s
+  PASS [R7-MUS-052] menu_consort: duración ≥ 20 s
+  PASS [R7-MUS-053] menu_consort: Godot load() -> AudioStreamOggVorbis
+  PASS [R7-MUS-054] menu_consort: stream.loop = true
+  PASS [R7-MUS-055] menu_consort: get_length() de Godot ≈ 80.000 s
+  PASS [R7-MUS-056] menu_consort: get_length() ≥ 20 s
+  PASS [R7-MUS-057] map_estampie: existe res://content/tsb/art/audio/music/map_estampie.ogg
+  PASS [R7-MUS-058] map_estampie: SHA-256 idéntico a TSB (1e34a2c4acc60295…)
+  PASS [R7-MUS-059] map_estampie: bytes idénticos a TSB (620796)
+  PASS [R7-MUS-060] map_estampie: registrada en manifest.music.assets
+  PASS [R7-MUS-061] map_estampie: kind = music_bgm
+  PASS [R7-MUS-062] map_estampie: path = audio/music/map_estampie.ogg
+  PASS [R7-MUS-063] map_estampie: manifest.sha256 = SHA-256 del archivo
+  PASS [R7-MUS-064] map_estampie: manifest.bytes = tamaño real
+  PASS [R7-MUS-065] map_estampie: duration_s de TSB (72.000 s)
+  PASS [R7-MUS-066] map_estampie: sample_rate = 44100
+  PASS [R7-MUS-067] map_estampie: channels = 1 (mono)
+  PASS [R7-MUS-068] map_estampie: loop = true (música de fondo continua)
+  PASS [R7-MUS-069] map_estampie: license = CC0
+  PASS [R7-MUS-070] map_estampie: author = TSB original (KIMI)
+  PASS [R7-MUS-071] map_estampie: source_path cita el OGG de TSB
+  PASS [R7-MUS-072] map_estampie: source_sha256 = sha256
+  PASS [R7-MUS-073] map_estampie: approved booleano + approval_note
+  PASS [R7-MUS-074] map_estampie: approved=false coherente con el bloque (pendiente de preview)
+  PASS [R7-MUS-075] map_estampie: existe en TSB (solo lectura)
+  PASS [R7-MUS-076] map_estampie: hash del OGG de TSB = hash copiado
+  PASS [R7-MUS-077] map_estampie: figura en el manifest de TSB
+  PASS [R7-MUS-078] map_estampie: SHA-256 del manifest de TSB coincide
+  PASS [R7-MUS-079] map_estampie: licencia de TSB = Original TSB (CC0)
+  PASS [R7-MUS-080] map_estampie: TSB declara 44100 Hz
+  PASS [R7-MUS-081] map_estampie: ffprobe responde JSON válido
+  PASS [R7-MUS-082] map_estampie: códec OGG Vorbis
+  PASS [R7-MUS-083] map_estampie: ffprobe sample_rate = 44100 Hz
+  PASS [R7-MUS-084] map_estampie: ffprobe channels = 1
+  PASS [R7-MUS-085] map_estampie: duración ffprobe ≈ 72.000 s
+  PASS [R7-MUS-086] map_estampie: duración ≥ 20 s
+  PASS [R7-MUS-087] map_estampie: Godot load() -> AudioStreamOggVorbis
+  PASS [R7-MUS-088] map_estampie: stream.loop = true
+  PASS [R7-MUS-089] map_estampie: get_length() de Godot ≈ 72.000 s
+  PASS [R7-MUS-090] map_estampie: get_length() ≥ 20 s
+  PASS [R7-MUS-091] battle_n2_march: existe res://content/tsb/art/audio/music/battle_n2_march.ogg
+  PASS [R7-MUS-092] battle_n2_march: SHA-256 idéntico a TSB (9fee71bb7e26151d…)
+  PASS [R7-MUS-093] battle_n2_march: bytes idénticos a TSB (715905)
+  PASS [R7-MUS-094] battle_n2_march: registrada en manifest.music.assets
+  PASS [R7-MUS-095] battle_n2_march: kind = music_bgm
+  PASS [R7-MUS-096] battle_n2_march: path = audio/music/battle_n2_march.ogg
+  PASS [R7-MUS-097] battle_n2_march: manifest.sha256 = SHA-256 del archivo
+  PASS [R7-MUS-098] battle_n2_march: manifest.bytes = tamaño real
+  PASS [R7-MUS-099] battle_n2_march: duration_s de TSB (64.286 s)
+  PASS [R7-MUS-100] battle_n2_march: sample_rate = 44100
+  PASS [R7-MUS-101] battle_n2_march: channels = 1 (mono)
+  PASS [R7-MUS-102] battle_n2_march: loop = true (música de fondo continua)
+  PASS [R7-MUS-103] battle_n2_march: license = CC0
+  PASS [R7-MUS-104] battle_n2_march: author = TSB original (KIMI)
+  PASS [R7-MUS-105] battle_n2_march: source_path cita el OGG de TSB
+  PASS [R7-MUS-106] battle_n2_march: source_sha256 = sha256
+  PASS [R7-MUS-107] battle_n2_march: approved booleano + approval_note
+  PASS [R7-MUS-108] battle_n2_march: approved=false coherente con el bloque (pendiente de preview)
+  PASS [R7-MUS-109] battle_n2_march: existe en TSB (solo lectura)
+  PASS [R7-MUS-110] battle_n2_march: hash del OGG de TSB = hash copiado
+  PASS [R7-MUS-111] battle_n2_march: figura en el manifest de TSB
+  PASS [R7-MUS-112] battle_n2_march: SHA-256 del manifest de TSB coincide
+  PASS [R7-MUS-113] battle_n2_march: licencia de TSB = Original TSB (CC0)
+  PASS [R7-MUS-114] battle_n2_march: TSB declara 44100 Hz
+  PASS [R7-MUS-115] battle_n2_march: ffprobe responde JSON válido
+  PASS [R7-MUS-116] battle_n2_march: códec OGG Vorbis
+  PASS [R7-MUS-117] battle_n2_march: ffprobe sample_rate = 44100 Hz
+  PASS [R7-MUS-118] battle_n2_march: ffprobe channels = 1
+  PASS [R7-MUS-119] battle_n2_march: duración ffprobe ≈ 64.286 s
+  PASS [R7-MUS-120] battle_n2_march: duración ≥ 20 s
+  PASS [R7-MUS-121] battle_n2_march: Godot load() -> AudioStreamOggVorbis
+  PASS [R7-MUS-122] battle_n2_march: stream.loop = true
+  PASS [R7-MUS-123] battle_n2_march: get_length() de Godot ≈ 64.286 s
+  PASS [R7-MUS-124] battle_n2_march: get_length() ≥ 20 s
+  PASS [R7-MUS-125] battle_n3_combat: existe res://content/tsb/art/audio/music/battle_n3_combat.ogg
+  PASS [R7-MUS-126] battle_n3_combat: SHA-256 idéntico a TSB (f694b834590804c2…)
+  PASS [R7-MUS-127] battle_n3_combat: bytes idénticos a TSB (763060)
+  PASS [R7-MUS-128] battle_n3_combat: registrada en manifest.music.assets
+  PASS [R7-MUS-129] battle_n3_combat: kind = music_bgm
+  PASS [R7-MUS-130] battle_n3_combat: path = audio/music/battle_n3_combat.ogg
+  PASS [R7-MUS-131] battle_n3_combat: manifest.sha256 = SHA-256 del archivo
+  PASS [R7-MUS-132] battle_n3_combat: manifest.bytes = tamaño real
+  PASS [R7-MUS-133] battle_n3_combat: duration_s de TSB (65.455 s)
+  PASS [R7-MUS-134] battle_n3_combat: sample_rate = 44100
+  PASS [R7-MUS-135] battle_n3_combat: channels = 1 (mono)
+  PASS [R7-MUS-136] battle_n3_combat: loop = true (música de fondo continua)
+  PASS [R7-MUS-137] battle_n3_combat: license = CC0
+  PASS [R7-MUS-138] battle_n3_combat: author = TSB original (KIMI)
+  PASS [R7-MUS-139] battle_n3_combat: source_path cita el OGG de TSB
+  PASS [R7-MUS-140] battle_n3_combat: source_sha256 = sha256
+  PASS [R7-MUS-141] battle_n3_combat: approved booleano + approval_note
+  PASS [R7-MUS-142] battle_n3_combat: approved=false coherente con el bloque (pendiente de preview)
+  PASS [R7-MUS-143] battle_n3_combat: existe en TSB (solo lectura)
+  PASS [R7-MUS-144] battle_n3_combat: hash del OGG de TSB = hash copiado
+  PASS [R7-MUS-145] battle_n3_combat: figura en el manifest de TSB
+  PASS [R7-MUS-146] battle_n3_combat: SHA-256 del manifest de TSB coincide
+  PASS [R7-MUS-147] battle_n3_combat: licencia de TSB = Original TSB (CC0)
+  PASS [R7-MUS-148] battle_n3_combat: TSB declara 44100 Hz
+  PASS [R7-MUS-149] battle_n3_combat: ffprobe responde JSON válido
+  PASS [R7-MUS-150] battle_n3_combat: códec OGG Vorbis
+  PASS [R7-MUS-151] battle_n3_combat: ffprobe sample_rate = 44100 Hz
+  PASS [R7-MUS-152] battle_n3_combat: ffprobe channels = 1
+  PASS [R7-MUS-153] battle_n3_combat: duración ffprobe ≈ 65.455 s
+  PASS [R7-MUS-154] battle_n3_combat: duración ≥ 20 s
+  PASS [R7-MUS-155] battle_n3_combat: Godot load() -> AudioStreamOggVorbis
+  PASS [R7-MUS-156] battle_n3_combat: stream.loop = true
+  PASS [R7-MUS-157] battle_n3_combat: get_length() de Godot ≈ 65.455 s
+  PASS [R7-MUS-158] battle_n3_combat: get_length() ≥ 20 s
+  PASS [R7-MUS-159] year_end: existe res://content/tsb/art/audio/music/year_end.ogg
+  PASS [R7-MUS-160] year_end: SHA-256 idéntico a TSB (6610faa53fe76700…)
+  PASS [R7-MUS-161] year_end: bytes idénticos a TSB (377047)
+  PASS [R7-MUS-162] year_end: registrada en manifest.music.assets
+  PASS [R7-MUS-163] year_end: kind = music_bgm
+  PASS [R7-MUS-164] year_end: path = audio/music/year_end.ogg
+  PASS [R7-MUS-165] year_end: manifest.sha256 = SHA-256 del archivo
+  PASS [R7-MUS-166] year_end: manifest.bytes = tamaño real
+  PASS [R7-MUS-167] year_end: duration_s de TSB (43.636 s)
+  PASS [R7-MUS-168] year_end: sample_rate = 44100
+  PASS [R7-MUS-169] year_end: channels = 1 (mono)
+  PASS [R7-MUS-170] year_end: loop = true (música de fondo continua)
+  PASS [R7-MUS-171] year_end: license = CC0
+  PASS [R7-MUS-172] year_end: author = TSB original (KIMI)
+  PASS [R7-MUS-173] year_end: source_path cita el OGG de TSB
+  PASS [R7-MUS-174] year_end: source_sha256 = sha256
+  PASS [R7-MUS-175] year_end: approved booleano + approval_note
+  PASS [R7-MUS-176] year_end: approved=false coherente con el bloque (pendiente de preview)
+  PASS [R7-MUS-177] year_end: existe en TSB (solo lectura)
+  PASS [R7-MUS-178] year_end: hash del OGG de TSB = hash copiado
+  PASS [R7-MUS-179] year_end: figura en el manifest de TSB
+  PASS [R7-MUS-180] year_end: SHA-256 del manifest de TSB coincide
+  PASS [R7-MUS-181] year_end: licencia de TSB = Original TSB (CC0)
+  PASS [R7-MUS-182] year_end: TSB declara 44100 Hz
+  PASS [R7-MUS-183] year_end: ffprobe responde JSON válido
+  PASS [R7-MUS-184] year_end: códec OGG Vorbis
+  PASS [R7-MUS-185] year_end: ffprobe sample_rate = 44100 Hz
+  PASS [R7-MUS-186] year_end: ffprobe channels = 1
+  PASS [R7-MUS-187] year_end: duración ffprobe ≈ 43.636 s
+  PASS [R7-MUS-188] year_end: duración ≥ 20 s
+  PASS [R7-MUS-189] year_end: Godot load() -> AudioStreamOggVorbis
+  PASS [R7-MUS-190] year_end: stream.loop = true
+  PASS [R7-MUS-191] year_end: get_length() de Godot ≈ 43.636 s
+  PASS [R7-MUS-192] year_end: get_length() ≥ 20 s
+  PASS [R7-MUS-193] end_fanfare: existe res://content/tsb/art/audio/music/end_fanfare.ogg
+  PASS [R7-MUS-194] end_fanfare: SHA-256 idéntico a TSB (f40d98d93e162ec1…)
+  PASS [R7-MUS-195] end_fanfare: bytes idénticos a TSB (382227)
+  PASS [R7-MUS-196] end_fanfare: registrada en manifest.music.assets
+  PASS [R7-MUS-197] end_fanfare: kind = music_bgm
+  PASS [R7-MUS-198] end_fanfare: path = audio/music/end_fanfare.ogg
+  PASS [R7-MUS-199] end_fanfare: manifest.sha256 = SHA-256 del archivo
+  PASS [R7-MUS-200] end_fanfare: manifest.bytes = tamaño real
+  PASS [R7-MUS-201] end_fanfare: duration_s de TSB (36.000 s)
+  PASS [R7-MUS-202] end_fanfare: sample_rate = 44100
+  PASS [R7-MUS-203] end_fanfare: channels = 1 (mono)
+  PASS [R7-MUS-204] end_fanfare: loop = true (música de fondo continua)
+  PASS [R7-MUS-205] end_fanfare: license = CC0
+  PASS [R7-MUS-206] end_fanfare: author = TSB original (KIMI)
+  PASS [R7-MUS-207] end_fanfare: source_path cita el OGG de TSB
+  PASS [R7-MUS-208] end_fanfare: source_sha256 = sha256
+  PASS [R7-MUS-209] end_fanfare: approved booleano + approval_note
+  PASS [R7-MUS-210] end_fanfare: approved=false coherente con el bloque (pendiente de preview)
+  PASS [R7-MUS-211] end_fanfare: existe en TSB (solo lectura)
+  PASS [R7-MUS-212] end_fanfare: hash del OGG de TSB = hash copiado
+  PASS [R7-MUS-213] end_fanfare: figura en el manifest de TSB
+  PASS [R7-MUS-214] end_fanfare: SHA-256 del manifest de TSB coincide
+  PASS [R7-MUS-215] end_fanfare: licencia de TSB = Original TSB (CC0)
+  PASS [R7-MUS-216] end_fanfare: TSB declara 44100 Hz
+  PASS [R7-MUS-217] end_fanfare: ffprobe responde JSON válido
+  PASS [R7-MUS-218] end_fanfare: códec OGG Vorbis
+  PASS [R7-MUS-219] end_fanfare: ffprobe sample_rate = 44100 Hz
+  PASS [R7-MUS-220] end_fanfare: ffprobe channels = 1
+  PASS [R7-MUS-221] end_fanfare: duración ffprobe ≈ 36.000 s
+  PASS [R7-MUS-222] end_fanfare: duración ≥ 20 s
+  PASS [R7-MUS-223] end_fanfare: Godot load() -> AudioStreamOggVorbis
+  PASS [R7-MUS-224] end_fanfare: stream.loop = true
+  PASS [R7-MUS-225] end_fanfare: get_length() de Godot ≈ 36.000 s
+  PASS [R7-MUS-226] end_fanfare: get_length() ≥ 20 s
+  PASS [R7-MUS-227] las 6 pistas existen, son copia literal válida de TSB y cargan en Godot
+
+=== R7 MUSIC TEST: B · autoload Music, mapeo de pantallas y batalla N2/N3 ===
+  PASS [R7-MUS-228] autoload Music presente en /root/Music
+  PASS [R7-MUS-229] Music.play_for() expuesto
+  PASS [R7-MUS-230] Music.set_volume_0_100() expuesto
+  PASS [R7-MUS-231] Music.set_volume_db() expuesto
+  PASS [R7-MUS-232] Music.get_current_track() expuesto
+  PASS [R7-MUS-233] Music.is_playing() expuesto
+  PASS [R7-MUS-234] Music.stop() expuesto
+  PASS [R7-MUS-235] Music.set_enabled() expuesto
+  PASS [R7-MUS-236] Music.resolve_track() expuesto
+  PASS [R7-MUS-237] Music.get_mapping() expuesto
+  PASS [R7-MUS-238] Music tiene exactamente 1 AudioStreamPlayer (BgmPlayer)
+  PASS [R7-MUS-239] el reproductor es BgmPlayer (AudioStreamPlayer)
+  PASS [R7-MUS-240] Music.get_mapping() devuelve el mapeo
+  PASS [R7-MUS-241] main_menu → menu_consort
+  PASS [R7-MUS-242] new_game → menu_consort
+  PASS [R7-MUS-243] map → map_estampie
+  PASS [R7-MUS-244] gestión: council → map_estampie
+  PASS [R7-MUS-245] gestión: market → map_estampie
+  PASS [R7-MUS-246] gestión: crafts → map_estampie
+  PASS [R7-MUS-247] gestión: expedition → map_estampie
+  PASS [R7-MUS-248] gestión: build → map_estampie
+  PASS [R7-MUS-249] gestión: family → map_estampie
+  PASS [R7-MUS-250] gestión: diplomacy → map_estampie
+  PASS [R7-MUS-251] gestión: governors → map_estampie
+  PASS [R7-MUS-252] gestión: army → map_estampie
+  PASS [R7-MUS-253] gestión: armies → map_estampie
+  PASS [R7-MUS-254] gestión: recruit → map_estampie
+  PASS [R7-MUS-255] gestión: attack → map_estampie
+  PASS [R7-MUS-256] gestión: population → map_estampie
+  PASS [R7-MUS-257] gestión: army_move → map_estampie
+  PASS [R7-MUS-258] gestión: confirm → map_estampie
+  PASS [R7-MUS-259] bulletin → year_end
+  PASS [R7-MUS-260] chronicle → year_end
+  PASS [R7-MUS-261] year_end → year_end
+  PASS [R7-MUS-262] campaign_end → end_fanfare
+  PASS [R7-MUS-263] intro → silencio (el video trae su propia pista)
+  PASS [R7-MUS-264] battle (por defecto/N2) → battle_n2_march
+  PASS [R7-MUS-265] resolve_track(battle,N2,false) = battle_n2_march
+  PASS [R7-MUS-266] resolve_track(battle,N1,false) = battle_n2_march
+  PASS [R7-MUS-267] resolve_track(battle,N3,true) = battle_n3_combat
+  PASS [R7-MUS-268] resolve_track(battle,'',activa) = battle_n3_combat
+  PASS [R7-MUS-269] batalla activa N3 manda aunque la pantalla sea map
+  PASS [R7-MUS-270] batalla activa N2 manda aunque la pantalla sea map
+  PASS [R7-MUS-271] las 6 pistas están usadas en algún mapeo (pantalla o batalla)
+  PASS [R7-MUS-272] Music.get_track_ids() = 6 pistas
+
+=== R7 MUSIC TEST: C · reproducción headless, play_for, transición, loop y un solo player ===
+  PASS [R7-MUS-273] headless con driver de audio Dummy
+  PASS [R7-MUS-274] play_for(main_menu) devuelve menu_consort
+  PASS [R7-MUS-275] get_current_track() = menu_consort tras play_for
+  PASS [R7-MUS-276] is_playing() = true tras el fundido de entrada (0.4 s)
+  PASS [R7-MUS-277] get_audible_track() = menu_consort reproducible
+  PASS [R7-MUS-278] exactamente 1 AudioStreamPlayer en playing (sin solapamiento)
+  PASS [R7-MUS-279] BgmPlayer.stream es AudioStreamOggVorbis
+  PASS [R7-MUS-280] stream.loop = true en reproducción
+  PASS [R7-MUS-281] longitud del stream en reproducción ≈ 80 s (menu_consort)
+  PASS [R7-MUS-282] get_playback_position() válido en headless (0.3744)
+  PASS [R7-MUS-283] play_for(map) devuelve map_estampie
+  PASS [R7-MUS-284] get_current_track() refleja map_estampie al instante
+  PASS [R7-MUS-285] durante la transición nunca hay más de 1 AudioStreamPlayer en playing
+  PASS [R7-MUS-286] is_playing() = true tras cambiar a map_estampie
+  PASS [R7-MUS-287] audible = map_estampie tras el fundido
+  PASS [R7-MUS-288] audible y current coinciden una vez asentado
+  PASS [R7-MUS-289] sigue existiendo un único BgmPlayer
+  PASS [R7-MUS-290] longitud del stream ≈ 72 s (map_estampie)
+  PASS [R7-MUS-291] map_estampie loop = true
+  PASS [R7-MUS-292] play_for(bulletin) → year_end suena, 1 player, loop y longitud ≈ 43.6 s
+  PASS [R7-MUS-293] play_for(chronicle) → year_end suena, 1 player, loop y longitud ≈ 43.6 s
+  PASS [R7-MUS-294] play_for(battle) → battle_n2_march suena, 1 player, loop y longitud ≈ 64.3 s
+  PASS [R7-MUS-295] play_for(campaign_end) → end_fanfare suena, 1 player, loop y longitud ≈ 36.0 s
+  PASS [R7-MUS-296] play_for(main_menu) → menu_consort suena, 1 player, loop y longitud ≈ 80.0 s
+  PASS [R7-MUS-297] play_for(map) → map_estampie suena, 1 player, loop y longitud ≈ 72.0 s
+
+=== R7 MUSIC TEST: D · volumen 0..100, silencio, set_volume_db y settings.cfg ===
+  PASS [R7-MUS-298] volumen 100 → -5.0 dB (trim base)
+  PASS [R7-MUS-299] player.volume_db = -5.0 dB con volumen 100
+  PASS [R7-MUS-300] volumen 70 (por defecto) → ≈ -8.1 dB
+  PASS [R7-MUS-301] player.volume_db ≈ -8.1 dB con volumen 70
+  PASS [R7-MUS-302] el volumen dB es monótono decreciente 100 > 70 > 50 > 0 (-5.00 > -8.10 > -11.02 > -80.00)
+  PASS [R7-MUS-303] volumen 0 silencia (player.volume_db=-80.0 ≤ -60 dB)
+  PASS [R7-MUS-304] ganancia lineal con volumen 0 ≈ 0 (silencio real)
+  PASS [R7-MUS-305] con volumen 0 el stream sigue activo (silencio, no stop; el slider responde al instante)
+  PASS [R7-MUS-306] set_volume_db(-12) aplica -12.0 dB al player
+  PASS [R7-MUS-307] get_volume_db() = -12.0 dB
+  PASS [R7-MUS-308] user://settings.cfg existe y carga
+  PASS [R7-MUS-309] settings.cfg tiene [audio] music_volume
+  PASS [R7-MUS-310] settings.cfg persiste music_volume = 63
+  PASS [R7-MUS-311] get_volume_0_100() = 63 tras el slider
+  PASS [R7-MUS-312] la persistencia es legible por un ConfigFile nuevo
+
+=== R7 MUSIC TEST: E · stop, set_enabled y restauración de settings ===
+  PASS [R7-MUS-313] stop() → is_playing() = false inmediato
+  PASS [R7-MUS-314] stop() → get_current_track() = ''
+  PASS [R7-MUS-315] stop() → get_audible_track() = ''
+  PASS [R7-MUS-316] stop() libera el stream del player
+  PASS [R7-MUS-317] stop() sigue detenido tras 0.5 s
+  PASS [R7-MUS-318] play_for(map) reanuda tras stop()
+  PASS [R7-MUS-319] set_enabled(false) detiene la música tras el fundido
+  PASS [R7-MUS-320] set_enabled(false) → current = ''
+  PASS [R7-MUS-321] con música desactivada play_for() no arranca y devuelve ''
+  PASS [R7-MUS-322] con música desactivada no hay reproducción
+  PASS [R7-MUS-323] is_enabled() = false
+  PASS [R7-MUS-324] settings.cfg persiste music_enabled = false
+  PASS [R7-MUS-325] set_enabled(true) + play_for(map) vuelve a reproducir map_estampie
+
+=== R7 MUSIC SUMMARY ===
+PASS=325 FAIL=0
+R7_MUSIC_HARNESS_OK

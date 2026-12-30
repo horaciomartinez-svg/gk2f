@@ -494,6 +494,216 @@
         }
       }
     },
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "campaign_id",
+        "approved",
+        "approval_note",
+        "created_utc",
+        "tool",
+        "source_root",
+        "source_dir",
+        "source_manifest_path",
+        "source_manifest_sha256",
+        "license_doc_path",
+        "license_doc_sha256",
+        "qa_report_path",
+        "qa_report_sha256",
+        "license",
+        "cost_usd",
+        "assets_dir",
+        "assets"
+      ],
+      "properties": {
+        "campaign_id": {
+          "const": "dos_coronas_1337"
+        },
+        "title": {
+          "type": "string"
+        },
+        "approved": {
+          "type": "boolean"
+        },
+        "approval_note": {
+          "type": "string",
+          "minLength": 10
+        },
+        "created_utc": {
+          "type": "string",
+          "minLength": 10
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_manifest_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "license_doc_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license_doc_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "qa_report_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qa_report_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "license": {
+          "const": "CC0"
+        },
+        "cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "assets_dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assets": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "track",
+              "title",
+              "kind",
+              "context",
+              "path",
+              "sha256",
+              "bytes",
+              "duration_s",
+              "sample_rate",
+              "channels",
+              "codec",
+              "loop",
+              "source_loop",
+              "source_path",
+              "source_sha256",
+              "license",
+              "source_license",
+              "author",
+              "composition",
+              "approved",
+              "approval_note",
+              "transfer"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "track": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+\\.ogg$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "music_bgm"
+              },
+              "context": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^audio/music/[a-z0-9_]+\\.ogg$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "duration_s": {
+                "type": "number",
+                "minimum": 20
+              },
+              "sample_rate": {
+                "const": 44100
+              },
+              "channels": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "codec": {
+                "type": "string",
+                "minLength": 1
+              },
+              "loop": {
+                "const": true
+              },
+              "source_loop": {
+                "type": "boolean"
+              },
+              "source_path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "license": {
+                "const": "CC0"
+              },
+              "source_license": {
+                "type": "string",
+                "minLength": 1
+              },
+              "author": {
+                "const": "TSB original (KIMI)"
+              },
+              "composition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "approved": {
+                "type": "boolean"
+              },
+              "approval_note": {
+                "type": "string",
+                "minLength": 10
+              },
+              "transfer": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
     "battle_audio": {
       "type": "object",
       "additionalProperties": false,

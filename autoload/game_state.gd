@@ -156,6 +156,14 @@ func new_campaign_game(faction_id: String = "france", seed_value: int = START_SE
 	_ensure_dynasty_state(1)
 	_ensure_diplomacy_state(1)
 	has_game = true
+	# R7 §5: ejército(s) inicial(es) en la capital (sin coste ni PG). Se
+	# siembran aquí, ya con regiones/facciones cargadas; si Military aún no
+	# existe (arranque temprano), on_turn_begin lo reintenta porque la marca
+	# initial_armies_seeded queda en false.
+	military["initial_armies_seeded"] = false
+	var mil_seed: Node = get_node_or_null("/root/Military")
+	if mil_seed != null and mil_seed.has_method("seed_initial_armies"):
+		mil_seed.call("seed_initial_armies")
 
 
 func _is_campaign_faction(faction_id: String) -> bool:
@@ -404,6 +412,12 @@ func _normalize_unit_list(value: Variant) -> Array:
 					"hp": int(u.get("hp", 0)),
 					"hp_max": int(u.get("hp_max", 1)),
 					"morale": int(u.get("morale", 70)),
+					# R7 §7: entrenamiento y munición por batallón. -1 = no
+					# especificado (saves v6 o anteriores): Military resuelve el
+					# valor base del tipo (training de units.json / ammo 40).
+					"training": int(u.get("training", -1)),
+					"ammo": int(u.get("ammo", -1)),
+					"ammo_max": int(u.get("ammo_max", 0)),
 				})
 	return out
 
@@ -479,6 +493,46 @@ func _ensure_military_state() -> void:
 			military[key] = 0
 		else:
 			military[key] = int(military[key])
+	# R7 §6: contador de batallones reclutados por facción+provincia en el
+	# trimestre de juego en curso. Forma: {"fid|region": {"turn": int, "count": int}}.
+	# on_turn_begin lo limpia; el turno almacenado evita contar de más si un
+	# save se carga en otro trimestre. Los saves v6 o anteriores no lo traen: {}.
+	var rc_out: Dictionary = {}
+	if typeof(military.get("recruit_counts")) == TYPE_DICTIONARY:
+		for key_v in (military["recruit_counts"] as Dictionary).keys():
+			var rv: Variant = (military["recruit_counts"] as Dictionary)[key_v]
+			if typeof(rv) != TYPE_DICTIONARY:
+				continue
+			rc_out[str(key_v)] = {
+				"turn": int((rv as Dictionary).get("turn", -1)),
+				"count": maxi(0, int((rv as Dictionary).get("count", 0))),
+			}
+	# R7 §6 (migración): saves anteriores a R7 sin recruit_counts pero con
+	# órdenes de reclutamiento en used_orders. El formato antiguo
+	# "military_recruit:<region>" podía reclutar hasta 3 batallones: se cuenta
+	# como 3 (tope seguro). El formato nuevo "...:<region>:<n>" cuenta al menos n.
+	if rc_out.is_empty() and typeof(used_orders) == TYPE_DICTIONARY:
+		var prefix_r: String = "military_recruit:"
+		var turn_now: int = (year - START_YEAR) * 4 + (quarter - 1)
+		for okey_v in used_orders.keys():
+			var okey: String = str(okey_v)
+			if not okey.begins_with(prefix_r):
+				continue
+			var rest: String = okey.substr(prefix_r.length())
+			var parts: PackedStringArray = rest.split(":")
+			var rid_m: String = str(parts[0]) if parts.size() > 0 else ""
+			if rid_m == "":
+				continue
+			var cnt: int = 3
+			if parts.size() > 1 and str(parts[1]).is_valid_int():
+				cnt = maxi(1, int(parts[1]))
+			var key_m: String = "%s|%s" % [player_faction, rid_m]
+			var prev_m: int = int((rc_out[key_m] as Dictionary).get("count", 0)) if rc_out.has(key_m) else 0
+			rc_out[key_m] = {"turn": turn_now, "count": maxi(prev_m, cnt)}
+	military["recruit_counts"] = rc_out
+	# R7 §5: los ejércitos iniciales solo se siembran en partida nueva. En
+	# saves v6 o anteriores (sin la marca) se asume true para no sembrar de más.
+	military["initial_armies_seeded"] = bool(military.get("initial_armies_seeded", true))
 	if typeof(military.get("quarter_reports", [])) != TYPE_ARRAY:
 		military["quarter_reports"] = []
 	if typeof(military.get("quarter_wars", [])) != TYPE_ARRAY:
@@ -617,6 +671,12 @@ func _normalize_tactical_battle(src: Dictionary) -> Dictionary:
 			u["defense"] = int(u.get("defense", 1))
 			u["morale"] = int(u.get("morale", 70))
 			u["training"] = int(u.get("training", 50))
+			# R7 §7: base de entrenamiento del tipo y munición del batallón.
+			# ammo = -1 en saves anteriores sin el campo: Military resuelve el
+			# valor por defecto del tipo (no penaliza a arqueros de saves viejos).
+			u["training_base"] = int(u.get("training_base", 50))
+			u["ammo"] = int(u.get("ammo", -1))
+			u["ammo_max"] = int(u.get("ammo_max", 0))
 			u["x"] = x
 			u["y"] = y
 			u["prev_x"] = clampf(float(u.get("prev_x", x)), 0.0, 1.0)

@@ -1,0 +1,185 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[R7_ADVISOR_UI] R7 ADVISOR UI SMOKE start; viewport=(1920.0, 1080.0) screen=main_menu
+  PASS: campaña Francia 1337 iniciada
+  PASS: UI en partida (HUD activo)
+  PASS: pantalla actual = map (fue map)
+  PASS: mapa (inicial): AdvisorPanel visible
+  PASS: mapa (inicial): AdvisorProposalPanel visible
+  PASS: mapa (inicial): AdvisorPortrait con textura visible y ≥96 px (grande)
+  PASS: mapa (inicial): retrato del pool R6 de Francia (rol consejero)
+  PASS: mapa (inicial): ruta real del pool R6 (res://content/tsb/art/portraits/court/france_consejero.png)
+  PASS: mapa (inicial): sin fallback para Francia
+  PASS: mapa (inicial): propuesta concreta (título + texto)
+  PASS: mapa (inicial): botón «Hacerlo» habilitado y conectado
+  PASS: mapa (inicial): MapView presente
+  PASS: mapa (inicial): el panel del Consejero no se solapa con el mapa
+  PASS: viewport: AdvisorProposalPanel (inicial) visible y dentro de 1920×1080 (rect=[P: (1420.0, 772.0), S: (446.0, 265.0)])
+  PASS: viewport: MapView (inicial) visible y dentro de 1920×1080 (rect=[P: (46.0, 246.0), S: (1324.0, 796.0)])
+  PASS: viewport: HUD visible y dentro de 1920×1080 (rect=[P: (0.0, 0.0), S: (1920.0, 84.0)])
+  PASS: Consejero activado por defecto en principiante
+  CAPTURE: advisor_mapa_retrato.png (1920x1080)
+[R7_ADVISOR_UI] press HudAdvisorButton
+  PASS: HUD Consejero OFF: AdvisorPanel oculto
+  PASS: HUD Consejero OFF: estado advisor_enabled=false
+[R7_ADVISOR_UI] press HudAdvisorButton
+  PASS: HUD Consejero ON: AdvisorPanel visible de nuevo
+  PASS: HUD Consejero ON: estado advisor_enabled=true
+  PASS: pantalla actual = council (fue council)
+  PASS: Consejo abre en el ministerio family
+  PASS: Consejo family: AdvisorText R4 intacto
+  PASS: Consejo family: sin AdvisorPortrait de economía (compatibilidad R3/R4)
+  PASS: Consejo family: R7AdvisorProposalPanel visible
+  PASS: Consejo family: R7AdvisorPortrait con textura visible
+  PASS: Consejo family: propuesta concreta con título y texto
+  PASS: Consejo family: la propuesta corresponde al ministerio
+  PASS: Consejo family: propuesta disponible y ejecutable en principiante
+  PASS: Consejo family: botón «Hacerlo» habilitado y conectado
+  PASS: Consejo family: texto del botón = «Hacerlo»
+  PASS: Consejo family: sin feedback antes de ejecutar
+  PASS: council_family: cero botones habilitados sin conexión (10 habilitados)
+  PASS: Consejo Familia: propone educar a Juan (hijo menor; heredera adulta)
+  CAPTURE: advisor_ministerio_family.png (1920x1080)
+[R7_ADVISOR_UI] press R7AdvisorExecuteButton
+  PASS: Consejo family: pulsado R7AdvisorExecuteButton
+  PASS: Consejo family: feedback visible con el resultado de la ejecución
+  PASS: Consejo family: el estado cambia tras ejecutar (edu:cortesana → edu:marcial)
+  PASS: Consejo family: PG descontados o iguales (sin gasto extra)
+  PASS: Consejo family: HUD sincronizado tras ejecutar
+  PASS: Familia: 1 PG gastado
+  PASS: Familia: Juan queda educado en marcial
+  PASS: Familia: no toca el tesoro
+  PASS: Familia: feedback con Mando 40 → 44 (+4)
+  PASS: Consejo family: la propuesta se recalcula desde el estado tras ejecutar
+  CAPTURE: advisor_ministerio_family_ejecutado.png (1920x1080)
+  PASS: pantalla actual = council (fue council)
+  PASS: Consejo abre en el ministerio diplomacy
+  PASS: Consejo diplomacy: AdvisorText R4 intacto
+  PASS: Consejo diplomacy: R7AdvisorProposalPanel visible
+  PASS: Consejo diplomacy: R7AdvisorPortrait con textura visible
+  PASS: Consejo diplomacy: propuesta concreta con título y texto
+  PASS: Consejo diplomacy: la propuesta corresponde al ministerio
+  PASS: Consejo diplomacy: propuesta disponible y ejecutable en principiante
+  PASS: Consejo diplomacy: botón «Hacerlo» habilitado y conectado
+  PASS: Consejo diplomacy: texto del botón = «Hacerlo»
+  PASS: Consejo diplomacy: sin feedback antes de ejecutar
+  PASS: council_diplomacy: cero botones habilitados sin conexión (13 habilitados)
+  PASS: Consejo Diplomacia: propone alianza con Escocia (mejor relación que acepta)
+  CAPTURE: advisor_ministerio_diplomacy.png (1920x1080)
+[R7_ADVISOR_UI] press R7AdvisorExecuteButton
+  PASS: Consejo diplomacy: pulsado R7AdvisorExecuteButton
+  PASS: Consejo diplomacy: feedback visible con el resultado de la ejecución
+  PASS: Consejo diplomacy: el estado cambia tras ejecutar (allied:false:count:0 → allied:true:count:1)
+  PASS: Consejo diplomacy: PG descontados o iguales (sin gasto extra)
+  PASS: Consejo diplomacy: HUD sincronizado tras ejecutar
+  PASS: Diplomacia: alianza Francia–Escocia creada
+  PASS: Diplomacia: alianza con 3 años restantes
+  PASS: Diplomacia: until_year = 1340
+  PASS: Diplomacia: 1 PG gastado
+  PASS: Consejo diplomacy: la propuesta se recalcula desde el estado tras ejecutar
+  CAPTURE: advisor_ministerio_diplomacy_ejecutado.png (1920x1080)
+  PASS: Diplomacia: get_alliance_status = allied tras ejecutar
+  PASS: pantalla actual = council (fue council)
+  PASS: Consejo abre en el ministerio economy
+  PASS: Consejo economy: AdvisorText R4 intacto
+  PASS: Consejo Economía: retrato OMG del Consejero de economía conservado
+  PASS: Consejo economy: R7AdvisorProposalPanel visible
+  PASS: Consejo economy: R7AdvisorPortrait con textura visible
+  PASS: Consejo economy: propuesta concreta con título y texto
+  PASS: Consejo economy: la propuesta corresponde al ministerio
+  PASS: Consejo economy: propuesta disponible y ejecutable en principiante
+  PASS: Consejo economy: botón «Hacerlo» habilitado y conectado
+  PASS: Consejo economy: texto del botón = «Hacerlo»
+  PASS: Consejo economy: sin feedback antes de ejecutar
+  PASS: council_economy: cero botones habilitados sin conexión (11 habilitados)
+  PASS: Consejo Economía: propone expedición al mejor mercado (El Cairo)
+  CAPTURE: advisor_ministerio_economy.png (1920x1080)
+[R7_ADVISOR_UI] press R7AdvisorExecuteButton
+  PASS: Consejo economy: pulsado R7AdvisorExecuteButton
+  PASS: Consejo economy: feedback visible con el resultado de la ejecución
+  PASS: Consejo economy: el estado cambia tras ejecutar (exp:0:treasury:8000 → exp:1:treasury:7568)
+  PASS: Consejo economy: PG descontados o iguales (sin gasto extra)
+  PASS: Consejo economy: HUD sincronizado tras ejecutar
+  PASS: Economía: expedición registrada en el estado
+  PASS: Economía: tesoro −capital de la expedición (8000 → 7568)
+  PASS: Economía: 2 PG gastados
+  PASS: Economía: feedback con el resultado de la expedición
+  PASS: Consejo economy: la propuesta se recalcula desde el estado tras ejecutar
+  CAPTURE: advisor_ministerio_economy_ejecutado.png (1920x1080)
+  PASS: pantalla actual = council (fue council)
+  PASS: Consejo abre en el ministerio military
+  PASS: Consejo military: AdvisorText R4 intacto
+  PASS: Consejo military: sin AdvisorPortrait de economía (compatibilidad R3/R4)
+  PASS: Consejo military: R7AdvisorProposalPanel visible
+  PASS: Consejo military: R7AdvisorPortrait con textura visible
+  PASS: Consejo military: propuesta concreta con título y texto
+  PASS: Consejo military: la propuesta corresponde al ministerio
+  PASS: Consejo military: propuesta disponible y ejecutable en principiante
+  PASS: Consejo military: botón «Hacerlo» habilitado y conectado
+  PASS: Consejo military: texto del botón = «Hacerlo»
+  PASS: Consejo military: sin feedback antes de ejecutar
+  PASS: council_military: cero botones habilitados sin conexión (11 habilitados)
+  PASS: Consejo Militar: propone reclutar batallón
+  CAPTURE: advisor_ministerio_military.png (1920x1080)
+[R7_ADVISOR_UI] press R7AdvisorExecuteButton
+  PASS: Consejo military: pulsado R7AdvisorExecuteButton
+  PASS: Consejo military: feedback visible con el resultado de la ejecución
+  PASS: Consejo military: el estado cambia tras ejecutar (garrison:0:sum:0:treasury:7568 → garrison:1:sum:1:treasury:7343)
+  PASS: Consejo military: PG descontados o iguales (sin gasto extra)
+  PASS: Consejo military: HUD sincronizado tras ejecutar
+  PASS: Militar: guarnición de region_ile_de_france +1 batallón
+  PASS: Militar: tesoro −coste del batallón
+  PASS: Militar: 1 PG gastado
+  PASS: Consejo military: la propuesta se recalcula desde el estado tras ejecutar
+  CAPTURE: advisor_ministerio_military_ejecutado.png (1920x1080)
+  PASS: pantalla actual = map (fue map)
+  PASS: Mapa: propuesta destacada calculada desde el estado
+[R7_ADVISOR_UI] press AdvisorExecuteButton
+  PASS: Mapa: pulsado AdvisorExecuteButton
+  PASS: Mapa: «Hacerlo» ejecuta la propuesta destacada y muestra el resultado en el panel (línea de efecto)
+  PASS: viewport: AdvisorProposalPanel tras ejecutar (mapa) visible y dentro de 1920×1080 (rect=[P: (1420.0, 754.0), S: (446.0, 283.0)])
+  PASS: viewport: MapView tras ejecutar (mapa) visible y dentro de 1920×1080 (rect=[P: (46.0, 246.0), S: (1324.0, 796.0)])
+  PASS: Mapa: el estado cambia tras ejecutar (diplomacy)
+  PASS: Mapa: PG descontados según la propuesta (diplomacy)
+  PASS: Mapa: HUD sincronizado tras ejecutar
+  CAPTURE: advisor_mapa_ejecutado.png (1920x1080)
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: Diplomacia/Resumen: Relation_scotland_Label muestra «Aliados (3 años restantes)»
+  PASS: Diplomacia/Resumen: ficha de relación con «Aliados (3 años restantes) · Alianza vigente hasta 1340»
+  PASS: Diplomacia/Resumen: tratado de alianza listado
+  CAPTURE: diplomacy_aliados_resumen.png (1920x1080)
+[R7_ADVISOR_UI] press DiplomacyTab_alliance
+  PASS: Diplomacia: pestaña Alianza activa
+  PASS: Alianza: AllianceStatusLabel «Aliados (3 años restantes) · Alianza vigente hasta 1340»
+  PASS: Alianza: motivo visible «Ya sois aliados · Alianza vigente hasta 1340 (3 años restantes)»
+  PASS: Alianza: AllianceProposeButton deshabilitado
+  PASS: Alianza: tooltip del botón con el motivo
+  PASS: Alianza: el selector de Casa de Escocia muestra «Aliados (3 años restantes)»
+  PASS: Diplomacia: sin AdvisorPortrait de economía (compatibilidad)
+  PASS: diplomacy_alianza_bloqueada: cero botones habilitados sin conexión (23 habilitados)
+  CAPTURE: diplomacy_alianza_bloqueada.png (1920x1080)
+  PASS: Alianza: propose_alliance duplicado → already_allied
+  PASS: Alianza: duplicado sin gasto de PG
+  PASS: Alianza: una sola alianza con Escocia (sin duplicados)
+[R7_ADVISOR_UI] press DiplomacyTab_treaties
+  PASS: Diplomacia: tras cambiar de pestaña el listado sigue mostrando «Aliados (3 años restantes)»
+[R7_ADVISOR_UI] press DiplomacyTab_alliance
+  PASS: Alianza: el objetivo Escocia persiste al volver a la pestaña
+  PASS: Alianza: botón y motivo persisten tras cambiar de pestaña (recalculado desde estado)
+  CAPTURE: diplomacy_alianza_bloqueada_tras_pestana.png (1920x1080)
+  PASS: Alianza: al reabrir Diplomacia el botón sigue deshabilitado con motivo
+  PASS: Alianza/pendiente: hay una Casa no aliada para la oferta pendiente
+  PASS: Alianza/pendiente: estado «Propuesta pendiente»
+  PASS: Alianza/pendiente: motivo visible con la oferta de Corona de Aragón
+  PASS: Alianza/pendiente: AllianceProposeButton deshabilitado
+  PASS: Alianza/pendiente: ficha de relación con «Propuesta pendiente…»
+  CAPTURE: diplomacy_alianza_pendiente.png (1920x1080)
+  PASS: Diplomacia/1339: listado con «Aliados (1 año restante)»
+  PASS: Diplomacia/1339: ficha «Aliados (1 año restante) · Alianza vigente hasta 1340»
+  CAPTURE: diplomacy_aliados_1_anio.png (1920x1080)
+  PASS: Diplomacia: de vuelta en 1337 el estado vuelve a «Aliados (3 años restantes)»
+[R7_ADVISOR_UI] manifest: 15 captures; UTC=2026-12-30T02:21:21Z
+
+R7 ADVISOR UI SMOKE RESUMEN: PASS=167 FAIL=0 CAPTURES=15
+GK2F_R7_ADVISOR_UI_SMOKE_OK

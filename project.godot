@@ -19,6 +19,7 @@ Military="*res://autoload/military_system.gd"
 Family="*res://autoload/family_system.gd"
 Diplomacy="*res://autoload/diplomacy_system.gd"
 UI="*res://autoload/ui_manager.gd"
+Music="*res://autoload/music_manager.gd"
 
 [display]
 

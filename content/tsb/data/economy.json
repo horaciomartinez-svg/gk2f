@@ -337,6 +337,33 @@
     "mountain": "crafts",
     "city": "commerce"
   },
+  "population": {
+    "activities": [
+      "agriculture",
+      "crafts",
+      "commerce"
+    ],
+    "default_policy": "historical_craft_100",
+    "defaults_by_craft": {
+      "agriculture": {
+        "agriculture": 100,
+        "crafts": 0,
+        "commerce": 0
+      },
+      "crafts": {
+        "agriculture": 0,
+        "crafts": 100,
+        "commerce": 0
+      },
+      "commerce": {
+        "agriculture": 0,
+        "crafts": 0,
+        "commerce": 100
+      }
+    },
+    "normalization": "largest_remainder",
+    "note": "R7 §4 — Asignación de población por actividad (state.economy.population_assignments[region_id] = {agriculture, crafts, commerce}, enteros 0..100 que suman 100). Producción de la región = Σ_actividad (peso/100) × producción cruda de esa actividad (base × terreno × cultura × Köppen × mejoras × bonus de gobernador), redondeada una sola vez por bien y por oro. Defaults por región: 100 % en su oficio histórico (region.craft, derivado del terreno por default_craft_by_terrain) → la producción por defecto es idéntica a R2–R6. Un default mixto (50/30/20) cambiaría los valores base y se descartó. Normalización por mayor resto; al cargar solo se normalizan entradas presentes (los saves v5/R1 sin mapa usan defaults implícitos sin escribir estado)."
+  },
   "craft_order": [
     "agriculture",
     "crafts",

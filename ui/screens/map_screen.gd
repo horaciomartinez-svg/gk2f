@@ -2,6 +2,7 @@ extends BaseScreen
 
 const CAMPAIGN_REGIONS_PATH := "res://content/tsb/data/regions.json"
 const SAMPLE_REGIONS_PATH := "res://data/regions.json"
+const AdvisorUI := preload("res://ui/r7_advisor_ui.gd")
 
 var selected_region_id: String = ""
 var _map_view: MapView
@@ -12,6 +13,8 @@ var _region_treasure_label: Label
 var _region_adjacent_label: Label
 var _region_treaties_label: Label
 var _region_hint_label: Label
+## R7 §2 — Panel del Consejero en el mapa (retrato grande + propuesta accionable).
+var _r7_panel: PanelContainer = null
 
 
 func get_help_context() -> String:
@@ -213,7 +216,37 @@ func build() -> void:
 	_region_hint_label.name = "RegionHintLabel"
 	region_box.add_child(_region_hint_label)
 
-	add_advisor("world_map", side)
+	_build_advisor_panel(side)
+
+
+## R7 §2 — Consejero visible desde el mapa del reino: retrato grande del pool R6
+## (120 px, facción del jugador + consejero/dama) junto a su propuesta
+## accionable. Vive en la columna lateral (no tapa el mapa ni el HUD). El panel
+## exterior se llama `AdvisorPanel` (lo conmuta el botón del HUD, BaseScreen) y
+## el interior `AdvisorProposalPanel` / `AdvisorPortrait` / `AdvisorExecuteButton`.
+func _build_advisor_panel(side: VBoxContainer) -> void:
+	var style: StyleBoxFlat = UIStyle.box(Color("#1c2d39"), UIStyle.COLOR_GOLD_DARK, 1, 12, 18, 15)
+	style.border_width_left = 4
+	var outer: PanelContainer = UIStyle.make_panel(style)
+	outer.name = "AdvisorPanel"
+	outer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	outer.visible = ui.advisor_enabled
+	var box: VBoxContainer = VBoxContainer.new()
+	box.name = "AdvisorBox"
+	box.add_theme_constant_override("separation", 6)
+	outer.add_child(box)
+	_r7_panel = AdvisorUI.create("", "", 120, self)
+	box.add_child(_r7_panel)
+	AdvisorUI.wire(_r7_panel, ui)
+	side.add_child(outer)
+	advisor_panel = outer
+
+
+## Llamado por UIManager al conmutar el Consejero (HUD) o sincronizar estado.
+func refresh_advisor() -> void:
+	super.refresh_advisor()
+	if is_instance_valid(_r7_panel):
+		AdvisorUI.refresh(_r7_panel, "", self)
 
 
 func _on_region_clicked(region_id: String) -> void:

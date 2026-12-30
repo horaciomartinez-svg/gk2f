@@ -200,7 +200,9 @@ func _run() -> void:
 	await _press("MarriageTarget_england_Button")
 	_check(_ui.get_current_screen().call("get_active_tab") == "marriage", "matrimonio: sigue en la pestaña tras seleccionar Juana e Inglaterra")
 	var preview_reject: Label = _find_node(_ui.get_current_screen(), "MarriagePreviewLabel") as Label
-	_check(preview_reject != null and preview_reject.text == _fam.text("screens.family.acceptance_no", {"score": 19, "threshold": 50}), "matrimonio: previsión de rechazo 19/50 (no alcanza el umbral)")
+	# R7 §5: Francia arranca con army_home_france (600 soldados) → su poder diplomático
+	# entra en la previsión (19 → 34). El rechazo sigue siendo relation_too_low.
+	_check(preview_reject != null and preview_reject.text == _fam.text("screens.family.acceptance_no", {"score": 34, "threshold": 50}), "R7: matrimonio: previsión de rechazo 34/50 (incluye poder del ejército inicial)")
 	_check_button_contains("MarriageTarget_england_Button", "Inglaterra · relación -60 (Hostil)", "matrimonio: Inglaterra mostrada con relación −60 (Hostil)")
 	_audit_enabled_buttons(_ui.get_current_screen(), "family_matrimonio_rechazo_previo")
 	_assert_in_viewport(_find_node(_ui.get_current_screen(), "MarryButton"), "MarryButton (rechazo)")
@@ -218,11 +220,11 @@ func _run() -> void:
 
 	await _press("MarriageTarget_scotland_Button")
 	var preview_accept: Label = _find_node(_ui.get_current_screen(), "MarriagePreviewLabel") as Label
-	_check(preview_accept != null and preview_accept.text == _fam.text("screens.family.acceptance_preview", {"score": 66, "threshold": 50}), "matrimonio: previsión de aceptación 66/50 con Escocia")
+	_check(preview_accept != null and preview_accept.text == _fam.text("screens.family.acceptance_preview", {"score": 81, "threshold": 50}), "R7: matrimonio: previsión de aceptación 81/50 con Escocia (incluye poder del ejército inicial)")
 	_check(_find_node(_ui.get_current_screen(), "MarriageChild_france_child_1_Button") != null, "matrimonio: Juana sigue seleccionada")
 	_audit_enabled_buttons(_ui.get_current_screen(), "family_matrimonio_escoscia_previo")
 	_assert_in_viewport(_find_node(_ui.get_current_screen(), "MarryButton"), "MarryButton (Escocia)")
-	await _capture("r4_familia_matrimonio.png", "Pestaña Matrimonio: Juana (18, Cortesana) seleccionada, Escocia elegida con previsión de aceptación 66/50 y las 13 Casas con relación/estado")
+	await _capture("r4_familia_matrimonio.png", "Pestaña Matrimonio: Juana (18, Cortesana) seleccionada, Escocia elegida con previsión de aceptación 81/50 (R7: incluye poder del ejército inicial) y las 13 Casas con relación/estado")
 	await _press("MarryButton")
 	_check_screen("family")
 	var ok_feedback: Label = _find_node(_ui.get_current_screen(), "MarriageFeedback") as Label
@@ -335,7 +337,9 @@ func _run() -> void:
 	_check(_find_node(_ui.get_current_screen(), "AllianceYearsSpin") != null, "alianza: AllianceYearsSpin presente")
 	await _press("Target_scotland_Button")
 	var alliance_preview: Label = _find_node(_ui.get_current_screen(), "AlliancePreviewLabel") as Label
-	_check(alliance_preview != null and alliance_preview.text == _dip.text("screens.diplomacy.preview_ok", {"score": 82, "threshold": 55}), "alianza: previsión 82/55 con Escocia")
+	# R7 §5: con la relación 70 tras el matrimonio, el poder del ejército inicial
+	# (16 vs 0) suma el término de potencia máximo (+20): 35 + 0,6×70 + 20 + 5 = 102.
+	_check(alliance_preview != null and alliance_preview.text == _dip.text("screens.diplomacy.preview_ok", {"score": 102, "threshold": 55}), "R7: alianza: previsión 102/55 con Escocia (relación 70 + poder del ejército inicial)")
 	_assert_in_viewport(_find_node(_ui.get_current_screen(), "AllianceProposeButton"), "AllianceProposeButton")
 	await _press("AllianceProposeButton")
 	_check_screen("diplomacy")
@@ -433,7 +437,8 @@ func _run() -> void:
 	_check_screen("armies")
 	await _press("FormArmy_region_normandia")
 	_check_screen("armies")
-	_check(_mil.get_armies("france").size() == 1 and _mil.get_army("army_1").get("units", []).size() == 2, "preparación: army_1 formado en Normandía con 2 unidades")
+	# R7 §5: Francia arranca con army_home_france; el formado con la orden es army_1.
+	_check(_mil.get_armies("france").size() == 2 and _mil.get_army("army_1").get("units", []).size() == 2, "R7: preparación: army_1 formado en Normandía con 2 unidades (más army_home_france inicial)")
 	_check_eq(_engine.get_pg_remaining(), 31, "formar army_1: 1 PG gastado (32→31)")
 	var base_power: float = _mil.get_army_power(_mil.get_army("army_1"), "region_normandia", false, "N1")
 	_check(is_equal_approx(base_power, 8.2), "preparación: poder base de army_1 = 8.20 (Mando del gobernante 74)")
@@ -536,12 +541,14 @@ func _run() -> void:
 	var power_castile: int = _dip.get_power("castile")
 	_check(power_castile >= power_france * 2 and power_france > 0, "fixture vasallaje: potencia de Castilla (%d) ≥ 2× Francia (%d)" % [power_castile, power_france])
 	var vassal_eval: Dictionary = _dip.evaluate_vassalage("france", "castile")
-	_check(bool(vassal_eval.get("ok", false)) and int(vassal_eval.get("score", 0)) == 85 and int(vassal_eval.get("threshold", 0)) == 55, "fixture vasallaje: evaluate_vassalage 85/55 aceptable (relación +20, ratio %.2f)" % float(vassal_eval.get("ratio", 0.0)))
+	# R7 §5: el poder de Francia incluye el ejército inicial (24 en vez de 8) → el
+	# ratio Castilla/Francia baja de 6,9 a 2,29 y la puntuación de 85 a 68 (sigue ≥ 55).
+	_check(bool(vassal_eval.get("ok", false)) and int(vassal_eval.get("score", 0)) == 68 and int(vassal_eval.get("threshold", 0)) == 55, "R7: fixture vasallaje: evaluate_vassalage 68/55 aceptable (relación +20, ratio %.2f)" % float(vassal_eval.get("ratio", 0.0)))
 	await _press("DiplomacyTab_vassal")
 	_check(_find_node(_ui.get_current_screen(), "VassalStatusLabel") != null and not (_find_node(_ui.get_current_screen(), "VassalStatusLabel") as Label).visible, "vasallaje: sin VassalStatusLabel visible antes de ser vasallo")
 	await _press("VassalTarget_castile_Button")
 	var vassal_preview: Label = _find_node(_ui.get_current_screen(), "VassalPreviewLabel") as Label
-	_check(vassal_preview != null and vassal_preview.text.begins_with("Aceptación prevista: 85/55"), "vasallaje: previsión 85/55 con Castilla")
+	_check(vassal_preview != null and vassal_preview.text.begins_with("Aceptación prevista: 68/55"), "R7: vasallaje: previsión 68/55 con Castilla")
 	_check_button_contains("VassalTarget_castile_Button", "potencia %d" % power_castile, "vasallaje: botón de Castilla con su potencia (%d)" % power_castile)
 	_assert_in_viewport(_find_node(_ui.get_current_screen(), "VassalProposeButton"), "VassalProposeButton")
 	await _press("VassalProposeButton")
@@ -559,7 +566,7 @@ func _run() -> void:
 	_check(vassal_label_found, "vasallaje: tratado «Vasallo de Reino de Castilla (tributo 150 oro/año)» en get_treaties")
 	_check(_find_node(_ui.get_current_screen(), "VassalStatusLabel") != null and (_find_node(_ui.get_current_screen(), "VassalStatusLabel") as Label).visible, "vasallaje: VassalStatusLabel visible tras el tratado")
 	_audit_enabled_buttons(_ui.get_current_screen(), "diplomacy_vasallaje_hecho")
-	await _capture("r4_diplomacia_vasallaje.png", "Diplomacia → Vasallaje: Francia se ofrece vasalla de Castilla (potencia 55 vs 8; ratio 6.9), aceptada 85/55, tratado «Vasallo de Reino de Castilla (tributo 150 oro/año)», apoyo 58→53 y 2 PG gastados")
+	await _capture("r4_diplomacia_vasallaje.png", "Diplomacia → Vasallaje: Francia se ofrece vasalla de Castilla (potencia 55 vs 24 con el ejército inicial; ratio 2.29), aceptada 68/55, tratado «Vasallo de Reino de Castilla (tributo 150 oro/año)», apoyo 58→53 y 2 PG gastados")
 
 	# =====================================================================
 	# 11. Atacar Sur de Inglaterra (N1 sin defensores) → victoria, ocupación, guerra
@@ -615,7 +622,9 @@ func _run() -> void:
 	var bulletin_screen: BaseScreen = _ui.get_current_screen()
 	_check_eq(_state.year, 1337, "boletín: tras resolver Primavera 1337 sigue el año 1337")
 	_check_eq(_state.quarter, 2, "boletín: el trimestre avanza a Q2 1337")
-	_check_eq(_state.treasury, 7624, "boletín: tesoro 7624 tras el cierre de Q1")
+	# R7 §5: el mantenimiento del ejército inicial (10 + 2×3 = 16 oro/trimestre) se
+	# suma al gasto: 7624 − 16 = 7608.
+	_check_eq(_state.treasury, 7608, "R7: boletín: tesoro 7608 tras el cierre de Q1 (7624 − 16 de mantenimiento del ejército inicial)")
 	_check_eq(_state.prestige, 95, "boletín: prestigio 95")
 	_check_eq(_dip.get_support("france"), 58, "boletín: apoyo popular 58/100 tras resolver Q1")
 	_check_eq(_engine.get_pg_remaining(), 39, "boletín: PG 39/39 (máximo elevado por prestigio 95)")

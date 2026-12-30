@@ -1,0 +1,583 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== R4 TEST: C1 · family.json / diplomacy.json, schemas y coherencia con military.json ===
+  PASS [R4-001] family.json valida contra family.schema.json ([])
+  PASS [R4-002] diplomacy.json valida contra diplomacy.schema.json ([])
+  PASS [R4-003] military.json (con vigor en comandantes) valida contra su schema ([])
+  PASS [R4-004] 14 facciones en el pack
+  PASS [R4-005] mayoría de edad = 16
+  PASS [R4-006] edad mínima de matrimonio = 16
+  PASS [R4-007] máximo de hijos = 6
+  PASS [R4-008] Mando base adulto = 50
+  PASS [R4-009] tope de experiencia de Mando = 12
+  PASS [R4-010] regencia: penalización de Mando = 12
+  PASS [R4-011] regencia: penalización de prestigio = 5
+  PASS [R4-012] matrimonio: +25 de relación
+  PASS [R4-013] matrimonio: 3 años
+  PASS [R4-014] sucesión: cónyuge excluido (D-068f)
+  PASS [R4-015] tabla de mortalidad con 9 bandas
+  PASS [R4-016] tabla de mortalidad continua 0..120 y tasa 1,0 desde los 85
+  PASS [R4-017] peste: probabilidad anual 0,05
+  PASS [R4-018] peste: +0,08 de mortalidad
+  PASS [R4-019] 3 formaciones educativas
+  PASS [R4-020] marcial: Mando +6
+  PASS [R4-021] marcial: vigor +2
+  PASS [R4-022] marcial: prestigio +1 a la mayoría
+  PASS [R4-023] marcial: prestigio +0 al heredar
+  PASS [R4-024] cortesana: Mando +2
+  PASS [R4-025] cortesana: prestigio +5 al heredar
+  PASS [R4-026] eclesiástica: Mando +0
+  PASS [R4-027] eclesiástica: prestigio +8 al heredar
+  PASS [R4-028] family.json define las 14 facciones
+  PASS [R4-029] los 14 gobernantes coinciden con military.json (nombre, Mando, vigor, retrato, edad, corte) []
+  PASS [R4-030] los 14 retratos de los gobernantes existen en content/tsb/art/
+  PASS [R4-031] Francia: Felipe VI de Valois
+  PASS [R4-032] Francia: Mando 74
+  PASS [R4-033] Francia: cónyuge definido
+  PASS [R4-034] Francia: 2 hijos
+  PASS [R4-035] Francia: cortesano con Mando 84
+  PASS [R4-036] Francia: cortesano con Mando 60
+  PASS [R4-037] hay facciones sin cónyuge con pariente de la casa para el fallback (3)
+  PASS [R4-038] relaciones por defecto = 0
+  PASS [R4-039] relations.pairs: 35 pares válidos, simétricos y sin duplicados
+  PASS [R4-040] relaciones iniciales dentro de [-100, +100]
+  PASS [R4-041] tabla de aceptación 'marriage' con base y umbral
+  PASS [R4-042] tabla de aceptación 'alliance' con base y umbral
+  PASS [R4-043] tabla de aceptación 'tribute' con base y umbral
+  PASS [R4-044] tabla de aceptación 'vassal' con base y umbral
+  PASS [R4-045] tabla de aceptación 'peace' con base y umbral
+  PASS [R4-046] alianza: mínimo 1 año
+  PASS [R4-047] alianza: máximo 5 años
+  PASS [R4-048] soborno: coste 200 oro
+  PASS [R4-049] soborno: ganancia base +20
+  PASS [R4-050] soborno: rendimiento decreciente ×0,5
+  PASS [R4-051] paz forzosa: 5 años
+  PASS [R4-052] romper paz: −20 prestigio
+  PASS [R4-053] romper paz: −30 relación
+  PASS [R4-054] romper paz: −10 apoyo
+  PASS [R4-055] gobernador: +10 % de producción
+  PASS [R4-056] gobernador: 1 PG
+  PASS [R4-057] comandante: 1 PG
+  PASS [R4-058] vasallaje: 2 PG
+  PASS [R4-059] vasallaje: ratio mínimo de potencia 2,0
+  PASS [R4-060] vasallaje: tributo anual 150 oro
+  PASS [R4-061] apoyo inicial 50
+  PASS [R4-062] umbral bajo de apoyo = 25
+  PASS [R4-063] umbral alto de apoyo = 75
+  PASS [R4-064] apoyo bajo: −2 PG máximos
+  PASS [R4-065] apoyo alto: +3 prestigio anual
+  PASS [R4-066] estado: gobernante de Francia
+  PASS [R4-067] estado: apoyo inicial de Francia = 50
+  PASS [R4-068] estado: relación Francia–Inglaterra = −60
+  PASS [R4-069] estado: relación simétrica (Inglaterra–Francia = −60)
+  PASS [R4-070] estado: Francia–Inglaterra = hostil
+  PASS [R4-071] estado: relación Francia–Escocia = +45
+  PASS [R4-072] estado: Francia–Escocia = cordial
+  PASS [R4-073] estado: 2 hijos de Francia
+  PASS [R4-074] estado: cónyuge de Francia
+  PASS [R4-075] estado: 1 hijo menor de Francia (Juan, 12)
+  PASS [R4-076] estado: heredera de Francia = Juana
+  PASS [R4-077] estado: Mando esperado de Juana (18, cortesana) = 54
+  PASS [R4-078] estado: Juana no es regencia
+  PASS [R4-079] estado: mayoría de edad 16
+  PASS [R4-080] estado: 3 formaciones
+  PASS [R4-081] estado: nombre de la formación marcial
+  PASS [R4-082] estado: get_tree_data devuelve ruler/heir/spouse
+  PASS [R4-083] Family.get_council_actions devuelve 3 acciones
+  PASS [R4-084] Diplomacy.get_council_actions devuelve 5 acciones
+  PASS [R4-085] estado: retrato TSB del gobernante de Francia
+
+=== R4 TEST: C2/C4 · Familia: educar, matrimonio aceptado/rechazado/viudo y eventos ===
+  PASS [R4-086] educar a Juan (12) en marcial: aceptado
+  PASS [R4-087] Juan queda con formación marcial
+  PASS [R4-088] educar consume 1 PG
+  PASS [R4-089] repetir la educación del mismo hijo en el trimestre: order_used
+  PASS [R4-090] educar a un hijo adulto: invalid_character
+  PASS [R4-091] formación inexistente: invalid_argument
+  PASS [R4-092] hijo inexistente: invalid_character
+  PASS [R4-093] boda Francia→Inglaterra rechazada (relation_too_low)
+  PASS [R4-094] R7: puntuación de boda Francia→Inglaterra = 34 (incluye poder del ejército inicial)
+  PASS [R4-095] umbral de boda = 50
+  PASS [R4-096] rechazo de boda: relación intacta (−60)
+  PASS [R4-097] rechazo de boda: no gasta PG
+  PASS [R4-098] rechazo de boda: sin matrimonio registrado
+  PASS [R4-099] boda Francia→Escocia aceptada
+  PASS [R4-100] boda: relation_after = 70 (45+25)
+  PASS [R4-101] boda: relación Francia–Escocia 45→70 (+25)
+  PASS [R4-102] boda: apoyo 50→54 (+4)
+  PASS [R4-103] boda aceptada: consume 1 PG
+  PASS [R4-104] boda: 1 matrimonio registrado
+  PASS [R4-105] boda: hijo enlazado = france_child_1
+  PASS [R4-106] boda: cuenta regresiva = 3 años
+  PASS [R4-107] boda: until_year = 1340
+  PASS [R4-108] boda: Juana marcada como casada
+  PASS [R4-109] repetir la misma boda: order_used
+  PASS [R4-110] hijo menor no casadero: no_suitor
+  PASS [R4-111] sin hijos casaderos y con cónyuge: no_suitor
+  PASS [R4-112] gobernante viudo: boda aceptada
+  PASS [R4-113] viudo: selector = ruler
+  PASS [R4-114] viudo: se crea nuevo cónyuge
+  PASS [R4-115] viudo: gobernante marcado como casado
+  PASS [R4-116] viudo: relación 45→70
+  PASS [R4-117] Q1: resolve_quarter devuelve events (array)
+  PASS [R4-118] Q1: family.resolve_quarter no consume RNG
+  PASS [R4-119] Q1: sin nacimientos
+  PASS [R4-120] Q4: family.resolve_quarter consume el RNG persistido (0→113)
+  PASS [R4-121] Q4 semilla 1337: nace Carlos en Francia (2 nacimientos)
+  PASS [R4-122] Q4: Francia pasa a 3 hijos
+  PASS [R4-123] Q4: nombre del recién nacido = Carlos (pool de nombres)
+  PASS [R4-124] Q4: Juana alcanza la mayoría y queda con Mando 52 (cortesana)
+  PASS [R4-125] Q4: Juana queda educada
+  PASS [R4-126] Q4: prestigio de Francia 80→82 por la mayoría de Juana
+  PASS [R4-127] boletín de familia: «Nace Carlos…»
+  PASS [R4-128] boletín de familia: mayoría de Juana
+  PASS [R4-129] crónica anual: nacimiento de Carlos
+  PASS [R4-130] boletín Acciones: formación de Juan
+  PASS [R4-131] boletín Eventos: nacimiento de Carlos
+  PASS [R4-132] boletín Eventos: mayoría de Juana
+  PASS [R4-133] boletín Apoyo: línea propia de apoyo popular
+  PASS [R4-134] crónica: 1 entrada anual tras Q4
+  PASS [R4-135] crónica 1337: nacimiento de Carlos
+  PASS [R4-136] crónica 1337: formación de Juan
+  PASS [R4-137] crónica 1337: línea de apoyo popular
+  PASS [R4-138] economy_result.family: nacimientos registrados en el mundo (4)
+  PASS [R4-139] quarter_events vacío tras begin_turn del trimestre siguiente
+  PASS [R4-140] muestra R1: family.marry → campaign_only
+  PASS [R4-141] muestra R1: family.educate → campaign_only
+  PASS [R4-142] muestra R1: sin gobernante dinástico
+  PASS [R4-143] muestra R1: Familia conserva 3 acciones (deshabilitadas en UI)
+
+=== R4 TEST: C2/C5 · Herencia adulta (Juana 19 · Mando 55), regencia (44→56) y fallback sin cónyuge (D-068f) ===
+  PASS [R4-144] herencia adulta: hereda Juana (hija mayor adulta)
+  PASS [R4-145] herencia adulta: Juana hereda con 19 años (envejece antes)
+  PASS [R4-146] herencia adulta: Mando 50+2+min(19−16,12) = 55
+  PASS [R4-147] herencia adulta: el heredero no tiene retrato TSB (fallback iniciales)
+  PASS [R4-148] herencia: Military.get_commander_name = Juana
+  PASS [R4-149] herencia: Military.get_commander_command = 55
+  PASS [R4-150] herencia: retrato del comandante vacío
+  PASS [R4-151] herencia: el cónyuge del difunto no pasa al heredero
+  PASS [R4-152] herencia adulta: sin regencia
+  PASS [R4-153] herencia adulta: prestigio 80 +2 (mayoría) +5 (cortesana al heredar) = 87
+  PASS [R4-154] resolve_quarter informa de la herencia
+  PASS [R4-155] poder con el heredero (Mando 55): 7,48×1,02 = 7,63 (id army_53)
+  PASS [R4-156] Q4 de herencia: el RNG persistido avanza
+  PASS [R4-157] boletín Eventos: muerte del gobernante
+  PASS [R4-158] boletín Eventos: sucesión de Juana
+  PASS [R4-159] crónica: muerte del gobernante
+  PASS [R4-160] crónica: sucesión
+  PASS [R4-161] regencia: hereda Juan (hijo menor)
+  PASS [R4-162] regencia: Juan hereda con 13 años
+  PASS [R4-163] regencia: Mando max(20, 50+6−12) = 44
+  PASS [R4-164] regencia: indicador activo
+  PASS [R4-165] regencia: Mando de facción = 44
+  PASS [R4-166] regencia: prestigio 80−5 = 75
+  PASS [R4-167] regencia: el boletín indica la regencia
+  PASS [R4-168] fin de regencia: Mando 50+6 = 56 al cumplir 16
+  PASS [R4-169] fin de regencia: regencia desactivada
+  PASS [R4-170] fin de regencia: Mando de facción = 56
+  PASS [R4-171] fin de regencia: evento en boletín
+  PASS [R4-172] fin de regencia: RNG persistido coherente
+  PASS [R4-173] fallback D-068f: hereda el pariente adulto (Carlos de Valois)
+  PASS [R4-174] fallback D-068f: el cónyuge vivo NO hereda
+  PASS [R4-175] fallback: Mando del pariente (39 años, cortesana por defecto) = 64
+  PASS [R4-176] fallback: cónyuge retirado tras la sucesión
+  PASS [R4-177] muerte por edad: Juana (100) fallece y sale de get_children_of
+  PASS [R4-178] muerte por edad: evento «Fallece Juana…» en el boletín
+  PASS [R4-179] tras fallecer Juana, el heredero es Juan (menor)
+  PASS [R4-180] peste forzada: evento «La peste azota…» en el boletín
+  PASS [R4-181] apoyo por peste: 50−6 (peste) +1 (deriva) = 45
+  PASS [R4-182] apoyo por peste: delta del trimestre = −5
+  PASS [R4-183] apoyo por muerte del gobernante: 50−5 +1 deriva = 46
+  PASS [R4-184] apoyo por muerte del gobernante: delta = −4
+  PASS [R4-185] fertilidad 1,0 en Q4: nace un tercer hijo
+  PASS [R4-186] recién nacido: edad 0
+  PASS [R4-187] recién nacido: nombre del pool de la casa
+  PASS [R4-188] recién nacido: educación por defecto (cortesana)
+
+=== R4 TEST: C2/C4 · Diplomacia: alianza (3 años), tributo, soborno decreciente, paz forzosa y ruptura ===
+  PASS [R4-189] alianza Francia–Escocia aceptada
+  PASS [R4-190] R7: alianza: puntuación 87 ≥ 55 (incluye poder del ejército inicial)
+  PASS [R4-191] alianza: 1 PG
+  PASS [R4-192] alianza: are_allied = true
+  PASS [R4-193] alianza: relación 45→50 (+5)
+  PASS [R4-194] alianza: apoyo 50→53 (+3)
+  PASS [R4-195] alianza registrada en get_alliances
+  PASS [R4-196] alianza: 3 años restantes en 1337
+  PASS [R4-197] alianza: until_year = 1340
+  PASS [R4-198] segunda alianza con la misma casa: already_allied
+  PASS [R4-199] alianza con 9 años: invalid_argument
+  PASS [R4-200] alianza consigo mismo: invalid_target
+  PASS [R4-201] atacar a un aliado: already_allied
+  PASS [R4-202] rechazo already_allied: no gasta PG
+  PASS [R4-203] rechazo already_allied: no declara guerra
+  PASS [R4-204] cuenta regresiva: tras Q4 1337 estamos en 1338
+  PASS [R4-205] cuenta regresiva: 2 años restantes en 1338
+  PASS [R4-206] cuenta regresiva: tras Q4 1338 estamos en 1339
+  PASS [R4-207] cuenta regresiva: 1 año restante en 1339
+  PASS [R4-208] cuenta regresiva: tras Q4 1339 estamos en 1340
+  PASS [R4-209] alianza de 3 años: expira al cerrar 1339
+  PASS [R4-210] alianza expirada: are_allied = false
+  PASS [R4-211] tributo Francia→Papado 200 oro/año: aceptado
+  PASS [R4-212] tributo 200: puntuación 63 ≥ 55
+  PASS [R4-213] tributo: relación 10→15 (+5)
+  PASS [R4-214] tributo a Inglaterra rechazado (relation_too_low/at_war)
+  PASS [R4-215] tributo 100 oro/año a Castilla: rechazado por puntuación
+  PASS [R4-216] tributo anual: ledger.diplomacy_gold = −200
+  PASS [R4-217] boletín Eventos: tributo anual pagado
+  PASS [R4-218] impago de tributo: casus belli del acreedor (Papado) contra Francia
+  PASS [R4-219] impago: casus belli reason = tribute_default
+  PASS [R4-220] boletín Eventos: impago de tributo
+  PASS [R4-221] soborno 1 a Inglaterra: aceptado
+  PASS [R4-222] soborno 1: +20 de relación
+  PASS [R4-223] soborno 1: relación −60→−40
+  PASS [R4-224] soborno 1: coste 200 oro
+  PASS [R4-225] soborno 1: tesoro 8000−200 = 7800
+  PASS [R4-226] soborno 1: 1 PG
+  PASS [R4-227] segundo soborno en el mismo trimestre: order_used
+  PASS [R4-228] soborno 2 (trimestre siguiente, mismo año): +10 (rendimiento decreciente)
+  PASS [R4-229] soborno 2: relación −40→−30
+  PASS [R4-230] soborno 2: tesoro −200
+  PASS [R4-231] soborno 3: +5
+  PASS [R4-232] soborno: la relación no supera +100
+  PASS [R4-233] soborno con 150 oro: insufficient_gold
+  PASS [R4-234] rechazo insufficient_gold: no descuenta oro
+  PASS [R4-235] rechazo insufficient_gold: no gasta PG
+  PASS [R4-236] paz sin guerra: not_at_war
+  PASS [R4-237] ataque: declara guerra con Inglaterra
+  PASS [R4-238] ataque: relación con Inglaterra sigue −60
+  PASS [R4-239] paz al inicio de la guerra (1 trimestre): rechazada por puntuación
+  PASS [R4-240] paz al inicio: puntuación 36 < 50
+  PASS [R4-241] alianza con facción en guerra: at_war
+  PASS [R4-242] paz con guerra de 6 trimestres, poder 2× y relación −60: aceptada
+  PASS [R4-243] paz: puntuación 61 ≥ 50
+  PASS [R4-244] paz firmada: cese de hostilidades
+  PASS [R4-245] paz firmada: paz forzosa activa
+  PASS [R4-246] paz: 1 paz registrada
+  PASS [R4-247] paz forzosa: 5 años de cuenta regresiva
+  PASS [R4-248] paz forzosa: until_year = 1342
+  PASS [R4-249] paz: la región ocupada sigue en manos del ocupante
+  PASS [R4-250] proponer paz con paz forzosa activa: peace_forced
+  PASS [R4-251] fixture ruptura: existe región inglesa adyacente a Francia (region_londres desde region_inglaterra_sur)
+  PASS [R4-252] atacar durante la paz forzosa: permitido (rompe la paz)
+  PASS [R4-253] ruptura: la paz forzosa desaparece
+  PASS [R4-254] ruptura: se declara guerra
+  PASS [R4-255] ruptura: relación −30
+  PASS [R4-256] ruptura: prestigio = antes −20 (paz rota) +15 victoria batalla (95→90)
+  PASS [R4-257] ruptura: apoyo = antes −10 (paz rota) −4 (guerra declarada) = 45 (actual 45, antes 59)
+  PASS [R4-258] ruptura: evento «…rompe la paz con…» en el boletín
+  PASS [R4-259] ofertas: 4 ofertas al jugador
+  PASS [R4-260] aceptar oferta de paz (0 PG): ok
+  PASS [R4-261] aceptar oferta de paz: paz forzosa firmada
+  PASS [R4-262] aceptar oferta de alianza: aliados
+  PASS [R4-263] aceptar oferta de tributo: ok
+  PASS [R4-264] aceptar oferta de tributo: tributo entrante del Papado (150 oro/año)
+  PASS [R4-265] rechazar oferta: se retira sin efectos
+  PASS [R4-266] aceptar oferta inexistente: invalid_argument
+
+=== R4 TEST: C2/C4 · Gobernador (+10 % producción), comandante (8,20→8,50), cargos y apoyo ===
+  PASS [R4-267] Normandía sin gobernador: grano 14
+  PASS [R4-268] candidatos a gobernador: el gobernante no es asignable
+  PASS [R4-269] candidatos a gobernador: cónyuge, hija adulta, pariente y cortesanos
+  PASS [R4-270] candidatos a gobernador: el hijo menor (12) no es asignable
+  PASS [R4-271] asignar a Godofredo gobernador de Normandía: ok
+  PASS [R4-272] asignar gobernador: 1 PG
+  PASS [R4-273] gobernador de Normandía = france_courtier_1
+  PASS [R4-274] get_governor_name = Godofredo de Charny
+  PASS [R4-275] asignar gobernador: apoyo 50→51 (+1)
+  PASS [R4-276] get_governor_bonus = +0,10
+  PASS [R4-277] Normandía con gobernador: grano 14→16 (+10 % antes de redondear)
+  PASS [R4-278] Normandía con gobernador: lana 6→7
+  PASS [R4-279] producción de la región con bonus declarado (+10 %)
+  PASS [R4-280] candidatos: Godofredo ya no está disponible (ocupa cargo)
+  PASS [R4-281] personaje ya gobernador no puede ser comandante: character_busy
+  PASS [R4-282] gobernador en región ajena: foreign_region
+  PASS [R4-283] el señor (Francia) asigna gobernador en región de su vasallo (Escocia)
+  PASS [R4-284] región del vasallo: bonus +0,10 con gobernador del señor
+  PASS [R4-285] quitar gobernador de región del vasallo: ok
+  PASS [R4-286] quitar gobernador de Normandía: ok
+  PASS [R4-287] quitar gobernador: 1 PG
+  PASS [R4-288] gobernador retirado
+  PASS [R4-289] sin gobernador: grano vuelve a 14
+  PASS [R4-290] quitar gobernador inexistente: no_governor
+  PASS [R4-291] poder de 2 milicias en llanura con Felipe VI (74): 8,20
+  PASS [R4-292] R7: get_power(Francia) = redondeo(inicial 15.65 + 8,20)
+  PASS [R4-293] candidatos a comandante: el gobernante no es asignable (es el mando por defecto)
+  PASS [R4-294] asignar a Godofredo (Mando 84) comandante de army_1: ok
+  PASS [R4-295] asignar comandante: 1 PG
+  PASS [R4-296] poder con Godofredo (84): 7,48 × 1,136 = 8,50
+  PASS [R4-297] R7: get_power(Francia) con comandante 84 = redondeo(inicial 15.65 + 8,50)
+  PASS [R4-298] get_commander_assignment: character = france_courtier_1
+  PASS [R4-299] get_commander_assignment: Mando = 84
+  PASS [R4-300] get_commander_assignment: nombre
+  PASS [R4-301] estimación de ataque con comandante asignado: 8,50
+  PASS [R4-302] quitar comandante: ok
+  PASS [R4-303] sin comandante: poder vuelve a 8,20
+  PASS [R4-304] get_commander_assignment vacío tras quitar
+  PASS [R4-305] quitar comandante inexistente: no_commander
+  PASS [R4-306] asignar a Mateo (Mando 60) en el trimestre siguiente: ok
+  PASS [R4-307] poder con Mateo (60): 7,48 × 1,04 = 7,78
+  PASS [R4-308] reasignar el mismo ejército en el trimestre: order_used
+  PASS [R4-309] apoyo 50: PG máximos = 38
+  PASS [R4-310] apoyo 20 (<25): penalización de 2 PG
+  PASS [R4-311] apoyo 20: PG máximos 38→36
+  PASS [R4-312] apoyo 50: PG máximos de vuelta a 38
+  PASS [R4-313] apoyo 80 (>75): +3 de prestigio al cierre del año
+  PASS [R4-314] apoyo 80: deriva anual hacia 50 (sin otros cambios)
+  PASS [R4-315] build_bulletin_lines: línea de apoyo 20/100
+  PASS [R4-316] build_bulletin_lines: delta del trimestre visible
+
+=== R4 TEST: C4 · órdenes por gating/PG: campaña, rechazos por código y sin gasto ===
+  PASS [R4-317] alianza sin PG: insufficient_pg
+  PASS [R4-318] tributo sin PG: insufficient_pg
+  PASS [R4-319] soborno sin PG: insufficient_pg
+  PASS [R4-320] gobernador sin PG: insufficient_pg
+  PASS [R4-321] comandante sin PG: insufficient_pg
+  PASS [R4-322] boda sin PG: insufficient_pg
+  PASS [R4-323] educación sin PG: insufficient_pg
+  PASS [R4-324] rechazos insufficient_pg: PG intactos
+  PASS [R4-325] rechazos insufficient_pg: tesoro intacto
+  PASS [R4-326] rechazos insufficient_pg: sin tratados aplicados
+  PASS [R4-327] rechazos insufficient_pg: sin cargos aplicados
+  PASS [R4-328] gobernador de personaje inexistente: invalid_character
+  PASS [R4-329] gobernador = gobernante: invalid_character
+  PASS [R4-330] gobernador = hijo menor: invalid_character
+  PASS [R4-331] comandante de personaje inexistente: invalid_character
+  PASS [R4-332] comandante de ejército inexistente: invalid_army
+  PASS [R4-333] comandante de ejército extranjero: invalid_army
+  PASS [R4-334] gobernador de región inexistente: invalid_region
+  PASS [R4-335] fixture busy: Godofredo gobernador de Normandía
+  PASS [R4-336] personaje gobernador no puede ser comandante: character_busy
+  PASS [R4-337] fixture busy: Godofredo comandante de army_1
+  PASS [R4-338] personaje comandante no puede ser gobernador: character_busy
+  PASS [R4-339] muestra R1: las 13 órdenes nuevas devuelven campaign_only []
+  PASS [R4-340] muestra R1: PG intactos (38) tras los rechazos
+  PASS [R4-341] muestra R1: sin apoyo/diplomacia de campaña
+  PASS [R4-342] muestra R1: sin dinastía de campaña
+  PASS [R4-343] los 12 códigos de error R4 tienen texto en es.json []
+  PASS [R4-344] Family.error_text('no_suitor') devuelve el texto
+  PASS [R4-345] Diplomacy.error_text('vassal_too_weak') devuelve el texto
+  PASS [R4-346] Family.error_text('campaign_only') devuelve el texto
+
+=== R4 TEST: C5 · save v4: roundtrip complejo, batalla N3 activa, herencia pendiente y migraciones v3/v2/v1/v0 ===
+  PASS [R4-347] SAVE_VERSION = 6 (R7)
+  PASS [R4-348] fixture save: guerra con Inglaterra y Sur de Inglaterra ocupado
+  PASS [R4-349] guardar partida con estado R4 complejo (r4_v4)
+  PASS [R4-350] cabecera del save nuevo: versión 6 (R7)
+  PASS [R4-351] el save v6 se lista con versión 6
+  PASS [R4-352] cargar el save v4
+  PASS [R4-353] roundtrip v4 complejo: hash canónico idéntico
+  PASS [R4-354] roundtrip v4: rng_state exacto
+  PASS [R4-355] roundtrip v4: rng_position exacto
+  PASS [R4-356] roundtrip v4: educación de Juan restaurada
+  PASS [R4-357] roundtrip v4: matrimonio restaurado
+  PASS [R4-358] roundtrip v4: alianza con Escocia restaurada
+  PASS [R4-359] roundtrip v4: tributo restaurado
+  PASS [R4-360] roundtrip v4: relación Francia–Inglaterra (−40) restaurada
+  PASS [R4-361] roundtrip v4: apoyo popular restaurado
+  PASS [R4-362] roundtrip v4: gobernador de Normandía restaurado
+  PASS [R4-363] roundtrip v4: comandante de army_1 restaurado
+  PASS [R4-364] roundtrip v4: guerra y ocupación restauradas
+  PASS [R4-365] roundtrip v4: tesoro restaurado
+  PASS [R4-366] roundtrip v4: cargar y continuar = no cargar (hash final idéntico)
+  PASS [R4-367] roundtrip v4: end_turn tras cargar devuelve boletín
+  PASS [R4-368] batalla N3 activa antes de guardar
+  PASS [R4-369] batalla N3 sigue activa tras la ronda 1
+  PASS [R4-370] roundtrip batalla N3: hash canónico idéntico
+  PASS [R4-371] roundtrip batalla N3: batalla activa restaurada
+  PASS [R4-372] roundtrip batalla N3: ronda restaurada
+  PASS [R4-373] roundtrip batalla N3: rng_position exacto
+  PASS [R4-374] roundtrip batalla N3: mismo ganador al continuar
+  PASS [R4-375] roundtrip batalla N3: mismas bajas atacantes
+  PASS [R4-376] roundtrip batalla N3: mismas bajas defensoras
+  PASS [R4-377] roundtrip batalla N3: mismo hash final
+  PASS [R4-378] guardar con herencia pendiente (gobernante a 85 años)
+  PASS [R4-379] herencia pendiente (sin cargar): hereda Juana
+  PASS [R4-380] herencia pendiente (sin cargar): Mando 55
+  PASS [R4-381] cargar save con herencia pendiente
+  PASS [R4-382] herencia pendiente: roundtrip hash idéntico
+  PASS [R4-383] herencia pendiente: rng_position exacto
+  PASS [R4-384] herencia pendiente: el gobernante sigue vivo al cargar
+  PASS [R4-385] herencia pendiente: continuar tras cargar = no cargar (hash final)
+  PASS [R4-386] herencia pendiente: misma heredera tras cargar
+  PASS [R4-387] herencia pendiente: mismo Mando tras cargar
+  PASS [R4-388] herencia pendiente: Military.get_commander_command = 55
+  PASS [R4-389] herencia pendiente: retrato vacío (iniciales en el mapa)
+  PASS [R4-390] puede escribirse el fixture v3 (sin dynasty/diplomacy)
+  PASS [R4-391] un save v3 (sin dynasty/diplomacy) carga en R4
+  PASS [R4-392] v3→v4: conserva la campaña
+  PASS [R4-393] R7: v3→v4: conserva el estado militar (army_home_france inicial + army_1)
+  PASS [R4-394] v3→v4: dinastía mínima con las 14 facciones
+  PASS [R4-395] v3→v4: gobernante de Francia según datos
+  PASS [R4-396] v3→v4: edad del gobernante de datos (44)
+  PASS [R4-397] v3→v4: Mando del gobernante de datos (74)
+  PASS [R4-398] v3→v4: vigor del gobernante de datos (78)
+  PASS [R4-399] v3→v4: dinastía mínima sin cónyuge
+  PASS [R4-400] v3→v4: dinastía mínima sin hijos
+  PASS [R4-401] v3→v4: heredero de la dinastía mínima = pariente adulto (fallback D-068f)
+  PASS [R4-402] v3→v4: relaciones neutrales (0)
+  PASS [R4-403] v3→v4: apoyo inicial 50
+  PASS [R4-404] v3→v4: sin tratados
+  PASS [R4-405] v3→v4: Mando de facción = 74
+  PASS [R4-406] v3→v4: el estado migrado se guarda
+  PASS [R4-407] v3→v6: al volver a guardar, cabecera versión 6
+  PASS [R4-408] un save v2 (sin military/dynasty/diplomacy) carga en R4
+  PASS [R4-409] v2→v4: conserva la campaña
+  PASS [R4-410] v2→v4: military con defaults vacíos
+  PASS [R4-411] v2→v4: RNG persistido conservado
+  PASS [R4-412] v2→v4: dinastía mínima con 14 facciones
+  PASS [R4-413] v2→v4: gobernante de Francia
+  PASS [R4-414] v2→v4: relaciones neutrales (0)
+  PASS [R4-415] v2→v4: apoyo 50
+  PASS [R4-416] v2→v4: sin tratados
+  PASS [R4-417] un save v1 real (de gk2f-r1) sigue cargando en R4
+  PASS [R4-418] v1→R1: camino de muestra R1
+  PASS [R4-419] v1→R1: no se convierte en campaña
+  PASS [R4-420] v1→R1: dinastía y diplomacia vacías (sin campaña)
+  PASS [R4-421] v1→R1: sin gobernante dinástico
+  PASS [R4-422] v1→R1: family.marry → campaign_only
+  PASS [R4-423] v1→R1: diplomacy.propose_alliance → campaign_only
+  PASS [R4-424] v1→R1: diplomacy.bribe → campaign_only
+  PASS [R4-425] un save v0 legado sin cabecera carga en R4
+  PASS [R4-426] v0: conserva la facción de muestra
+  PASS [R4-427] v0: muestra R1
+  PASS [R4-428] v0: dinastía y diplomacia vacías
+  PASS [R4-429] v0: family.educate → campaign_only
+  PASS [R4-430] v0: diplomacy.assign_governor → campaign_only
+
+=== R4 TEST: C8 · IA: determinismo (sin RNG en diplomacia), paz IA–IA, ofertas, gobernadores, herencia y educación ===
+  PASS [R4-431] determinismo: 8 trimestres con semilla 1337 → mismo hash canónico
+  PASS [R4-432] determinismo: mismo apoyo popular
+  PASS [R4-433] determinismo: mismo gobernante
+  PASS [R4-434] determinismo: misma posición de RNG
+  PASS [R4-435] IA diplomática: resolve_quarter no consume RNG (Q4)
+  PASS [R4-436] IA diplomática con guerra: resolve_quarter no consume RNG
+  PASS [R4-437] IA propone paz: Inglaterra (agotada / guerra larga) envía oferta de paz
+  PASS [R4-438] boletín: oferta de paz de la IA
+  PASS [R4-439] aceptar la oferta de paz: termina la guerra
+  PASS [R4-440] aceptar la oferta de paz: paz forzosa activa
+  PASS [R4-441] fixture paz IA–IA: HRE (50) más fuerte que Bohemia (0)
+  PASS [R4-442] fixture paz IA–IA: guerra HRE–Bohemia
+  PASS [R4-443] paz IA–IA: sin consumo de RNG
+  PASS [R4-444] paz IA–IA: la guerra HRE–Bohemia termina en paz
+  PASS [R4-445] paz IA–IA: paz forzosa HRE–Bohemia registrada
+  PASS [R4-446] IA–IA: alianza HRE–Bohemia con relación 60
+  PASS [R4-447] oferta de alianza de Escocia (defensiva, relación 45) al jugador
+  PASS [R4-448] oferta de tributo del Papado (defensiva, relación 25) al jugador
+  PASS [R4-449] ofertas IA: no se duplican al repetir la resolución
+  PASS [R4-450] aceptar oferta de alianza de Escocia: aliados
+  PASS [R4-451] aceptar oferta de tributo del Papado: tributo entrante 150 oro/año
+  PASS [R4-452] IA de gobierno: cada facción IA asigna hasta 2 gobernadores (más vigor -> región más rentable) [26 gobernadores] []
+  PASS [R4-453] IA de gobierno: 13 facciones IA × 2 gobernadores = 26
+  PASS [R4-454] IA hereda gobernante: HRE (Luis IV de Baviera → Luis)
+  PASS [R4-455] IA hereda: Military.get_commander_name de HRE actualizado
+  PASS [R4-456] IA hereda: Military.get_commander_command = Mando del heredero (55)
+  PASS [R4-457] IA hereda: cónyuge del difunto retirado
+  PASS [R4-458] IA de familia: hijos menores educados según postura (agresiva→marcial, equilibrada→cortesana, defensiva→eclesiástica) []
+  PASS [R4-459] herencia IA: el evento de HRE (player=false) no aparece en el boletín del jugador
+  PASS [R4-460] herencia IA: economy_result.family.ai.inheritances >= 1 (1)
+
+=== R4 TEST: C7 · textos (es.json, schema, claves R4), errores y pantallas nuevas ===
+  PASS [R4-461] es.json valida contra text.schema.json ([])
+  PASS [R4-462] es.json tiene secciones family y diplomacy
+  PASS [R4-463] es.json: family.lines y family.annual
+  PASS [R4-464] family.lines/annual cubren los 10 tipos de evento []
+  PASS [R4-465] diplomacy.lines/annual cubren los 18 tipos de evento []
+  PASS [R4-466] help: 13 contextos R4 con title/text/advisor completos []
+  PASS [R4-467] council.family (3) y council.diplomacy (5) acciones con etiqueta/descripción
+  PASS [R4-468] screens.family con title
+  PASS [R4-469] screens.diplomacy con title
+  PASS [R4-470] screens.governors con title
+  PASS [R4-471] bulletin.lines.diplomacy_gold definido
+  PASS [R4-472] 12 códigos de error R4 con texto (total errores: 59)
+  PASS [R4-473] es.json conserva los 47 códigos previos + 12 R4 (59)
+  PASS [R4-474] Family.text lee family.educations.marcial.name
+  PASS [R4-475] Family.text sustituye variables
+  PASS [R4-476] Diplomacy.text sustituye variables
+  PASS [R4-477] UI.get_help_text('diplomacy_peace') con PASOS
+  PASS [R4-478] UI.get_help_text('family_educate') con formaciones
+  PASS [R4-479] UI fusiona las ayudas R4 de es.json
+  PASS [R4-480] pantallas R4 presentes, con ayuda y textos externalizados, sin literales prohibidos []
+  PASS [R4-481] familia usa el retrato TSB del gobernante (get_ruler_portrait_path/PortraitTexture) con fallback
+  PASS [R4-482] familia usa get_children_of/get_tree_data
+  PASS [R4-483] diplomacia muestra tratados con cuenta regresiva y ofertas
+  PASS [R4-484] diplomacia usa retratos TSB de las casas
+  PASS [R4-485] gobernadores/comandantes usan assign_governor/assign_commander/get_governor_bonus
+  PASS [R4-486] ui_manager registra family/diplomacy/governors
+  PASS [R4-487] ui_manager conserva el retrato del Consejero de Economía (R2)
+  PASS [R4-488] Consejo integra Familia/Diplomacia y el botón de Gobernadores y comandantes
+  PASS [R4-489] mapa muestra tratados con cuenta regresiva en la ficha de facción
+  PASS [R4-490] mapa sigue usando el retrato del soberano (dinámico)
+
+=== R4 TEST: C6 · arte: 0 generación en R4, 14 retratos TSB usados, manifest.transferred sin altas ===
+  PASS [R4-491] manifest.transferred conserva 264 assets de TSB (sin altas en R4)
+  PASS [R4-492] manifest.assets conserva los 14 assets OMG de R2 (más los court_portrait del encargo de arte)
+  PASS [R4-493] los 264 assets transferidos existen en content/tsb/art/
+  PASS [R4-494] 14 retratos de soberanos transferidos (R3)
+  PASS [R4-495] docs/qa/evidence/r4/art_audit.md existe
+  PASS [R4-496] art_audit.md (R4) documenta decisión por necesidad y 0 generación
+  PASS [R4-497] art_audit.md documenta el fallback de iniciales para personajes sin retrato TSB
+  PASS [R4-498] sin art_previews nuevas en R4 (no hubo generación que aprobar)
+  PASS [R4-499] pantalla de familia usa get_ruler_portrait_path (retrato TSB)
+  PASS [R4-500] pantalla de diplomacia usa retratos TSB de las casas
+
+=== R4 TEST: C10 · reglas inmutables y no regresión (campañas, fases R4, economía R2, fórmula R3) ===
+  PASS [R4-501] REA_GK2_report.md no está en la raíz
+  PASS [R4-502] REA_GK2_report.md no está en docs/
+  PASS [R4-503] ENABLED_CAMPAIGNS = [dos_coronas_1337]
+  PASS [R4-504] council_actions.json conserva Familia y Diplomacia en fase R4 (R3-1187)
+  PASS [R4-505] solo facciones de 1337 (sin 1402/1453)
+  PASS [R4-506] sin escenarios 1402/1453 nuevos
+  PASS [R4-507] autoloads R4 registrados (Family y Diplomacy) sin retirar los R1-R3
+  PASS [R4-508] R2 sin regresión: Normandía grano 14 sin gobernador
+  PASS [R4-509] R2 sin regresión: Normandía lana 6 sin gobernador
+  PASS [R4-510] R2 sin regresión: Isla de Francia oro base 18 sin gobernador
+  PASS [R4-511] ledger: military_gold y diplomacy_gold (0) conservados
+  PASS [R4-512] R3 sin regresión: 2 milicias en llanura con Mando 74 = 8,20
+  PASS [R4-513] R2/R3 sin regresión: coste de milicia = 45 oro
+  PASS [R4-514] R3 sin regresión: power.command_factor_per_point = 0,004
+  PASS [R4-515] R3 sin regresión: power.command_factor_min = 0,90
+  PASS [R4-516] R3 sin regresión: power.command_factor_max = 1,15
+  PASS [R4-517] campaña: 47 regiones
+  PASS [R4-518] 17 unidades
+  PASS [R4-519] 14 comandantes
+  PASS [R4-520] comandante de Francia (retrato TSB) intacto
+  PASS [R4-521] sin exportación web/configuración de export en R4
+
+=== R4 TEST: AG-4 · regresiones R4: comandante huérfano (M-1), heredera casada (m-2), Mando 0 (m-3), gobernador de región perdida (m-4), vasallaje/paz (m-5) y tope de apoyo (m-6) ===
+  PASS [R4-522] AG-4 M-1: asignar comandante a army_1: ok
+  PASS [R4-523] AG-4 M-1: disolver army_1: ok
+  PASS [R4-524] AG-4 M-1: al disolver el ejército se limpia su comandante en diplomacy.commanders
+  PASS [R4-525] AG-4 M-1: get_commander_assignment(army_1) vacío
+  PASS [R4-526] AG-4 M-1: el comandante liberado vuelve a ser candidato
+  PASS [R4-527] AG-4 M-1: el comandante liberado puede ser gobernador (sin character_busy)
+  PASS [R4-528] AG-4 m-3: Juana (Mando 0 antes del primer Q4) no es candidata a comandante
+  PASS [R4-529] AG-4 m-3: Juan (menor) no es candidato a comandante
+  PASS [R4-530] AG-4 m-3: asignar comandante con Mando 0 → invalid_character
+  PASS [R4-531] AG-4 m-3: el rechazo no gasta PG
+  PASS [R4-532] AG-4 m-3: Juana sigue siendo candidata a gobernadora (el bonus no depende del Mando)
+  PASS [R4-533] AG-4 m-6: apoyo 98+5 se recorta a 100
+  PASS [R4-534] AG-4 m-6: support_last_delta refleja el cambio real (+2, no +5)
+  PASS [R4-535] AG-4 m-6: apoyo 3−10 se recorta a 0
+  PASS [R4-536] AG-4 m-6: support_last_delta refleja el cambio real (−3, no −10)
+  PASS [R4-537] AG-4 m-4: gobernador en Normandía: ok
+  PASS [R4-538] AG-4 m-4: bonus 0,10 con la región propia
+  PASS [R4-539] AG-4 m-4: región perdida → bonus 0,0
+  PASS [R4-540] AG-4 m-4: el gobernador de región perdida no suma +1 de apoyo
+  PASS [R4-541] AG-4 m-4: delta de apoyo 0 con el gobernador caducado
+  PASS [R4-542] AG-4 m-5: atacar al propio señor → invalid_target
+  PASS [R4-543] AG-4 m-5: atacar al propio vasallo → invalid_target
+  PASS [R4-544] AG-4 m-5: _sign_peace Francia–Inglaterra con Escocia vasalla: ok
+  PASS [R4-545] AG-4 m-5: la paz forzosa cubre también al vasallo (Escocia–Inglaterra)
+  PASS [R4-546] AG-4 m-5: cesan las guerras de ambos bandos y de sus vasallos
+  PASS [R4-547] AG-4 m-2: Juana casa con Escocia siendo hija: ok
+  PASS [R4-548] AG-4 m-2: Juana hereda casada (married=true y spouse vacío)
+  PASS [R4-549] AG-4 m-2: evaluate_marriage(..., "ruler") de gobernante casada → no_suitor
+  PASS [R4-550] AG-4 m-2: marry(..., "ruler") de gobernante casada → no_suitor
+  PASS [R4-551] AG-4 m-2: gobernante viuda de verdad (married=false, sin cónyuge) sí puede casarse
+  PASS [R4-552] AG-4 O-1: la IA (HRE) nombra gobernador(es) en regiones de su vasallo Bohemia (2)
+  PASS [R4-553] AG-4 O-1: el gobernador del señor en región del vasallo da bonus (+0,10)
+
+=== R4 HARNESS SUMMARY ===
+PASS=553 FAIL=0
+R4_HARNESS_OK

@@ -1,0 +1,789 @@
+{
+  "audio_server_master_db": 0.0,
+  "audio_server_master_mute": false,
+  "audio_server_mix_rate": 48000.0,
+  "captures": [
+    {
+      "bytes": 57663,
+      "description": "Menú principal con el control «Volumen música» (HSlider) al 85 % y música menu_consort sonando",
+      "file": "music_menu_volumen.png",
+      "height": 1080,
+      "sha256": "559680d3f427f8ceb56bd6ac47e529ed52f6f92adacfb2f315630337e9f45719",
+      "width": 1920
+    },
+    {
+      "bytes": 87150,
+      "description": "Crónica del reino con música year_end sonando (pantalla chronicle)",
+      "file": "music_cronica.png",
+      "height": 1080,
+      "sha256": "cea75f6217b86356281ecf157602e165d942ce04a408fe14642ee782baa747c6",
+      "width": 1920
+    },
+    {
+      "bytes": 379674,
+      "description": "Mapa del reino con end_fanfare (play_for campaign_end, hold=true) como cierre de campaña bajo demanda",
+      "file": "music_mapa_fanfarria.png",
+      "height": 1080,
+      "sha256": "4942fbe916507cded5c4655a897a22970aeaf0dad3521bcb2b52e57a8f83e291",
+      "width": 1920
+    }
+  ],
+  "checks": [
+    {
+      "detail": "",
+      "name": "pantalla inicial = main_menu",
+      "ok": true
+    },
+    {
+      "detail": "screen=main_menu current=menu_consort audible=menu_consort playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "menú principal: suena menu_consort (un solo player, loop, pantalla main_menu)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "main_menu: HSlider MusicVolumeSlider presente",
+      "ok": true
+    },
+    {
+      "detail": "texto=Volumen música",
+      "name": "main_menu: etiqueta «Volumen música» presente",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "main_menu: etiqueta de valor MusicVolumeValue presente",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slider de volumen visible en el menú",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slider 0..100 paso 1",
+      "ok": true
+    },
+    {
+      "detail": "esperado=70.0 actual=70.0",
+      "name": "slider arranca en 70 (valor por defecto)",
+      "ok": true
+    },
+    {
+      "detail": "esperado=70 % actual=70 %",
+      "name": "etiqueta de valor = «70 %»",
+      "ok": true
+    },
+    {
+      "detail": "esperado=70.0 actual=70.0",
+      "name": "Music.get_volume_0_100() = 70",
+      "ok": true
+    },
+    {
+      "detail": "esperado=1 actual=1",
+      "name": "un único AudioStreamPlayer (BgmPlayer)",
+      "ok": true
+    },
+    {
+      "detail": "esperado=-8.100±0.080 actual=-8.098",
+      "name": "player.volume_db ≈ -8.1 dB con volumen 70",
+      "ok": true
+    },
+    {
+      "detail": "esperado=1 actual=1",
+      "name": "1 reproductor de música en playing",
+      "ok": true
+    },
+    {
+      "detail": "value=35.0 music_vol=35.0 label=«35 %» db=-14.12",
+      "name": "slider → 35 %: Music.volume=35.0, player.volume_db=-14.12 (esperado -14.11), etiqueta «35 %»",
+      "ok": true
+    },
+    {
+      "detail": "value=0.0 music_vol=0.0 label=«0 %» db=-80.00",
+      "name": "slider → 0 %: Music.volume=0.0, player.volume_db=-80.00 (esperado -80.00), etiqueta «0 %»",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "volumen 0 → silencio real (player.volume_db=-80.0, ganancia 0.00010)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "volumen 0 mantiene el stream activo (silencio, no stop)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bus Master de AudioServer no se altera (mute solo de música por ganancia)",
+      "ok": true
+    },
+    {
+      "detail": "value=85.0 music_vol=85.0 label=«85 %» db=-6.41",
+      "name": "slider → 85 %: Music.volume=85.0, player.volume_db=-6.41 (esperado -6.41), etiqueta «85 %»",
+      "ok": true
+    },
+    {
+      "detail": "size=1920x1080",
+      "name": "captura music_menu_volumen.png a 1920×1080",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "captura music_menu_volumen.png guardada",
+      "ok": true
+    },
+    {
+      "detail": "value=70.0 music_vol=70.0 label=«70 %» db=-8.10",
+      "name": "slider → 70 %: Music.volume=70.0, player.volume_db=-8.10 (esperado -8.10), etiqueta «70 %»",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "botón NewGameButton presente y habilitado",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "NewGameButton → new_game",
+      "ok": true
+    },
+    {
+      "detail": "screen=new_game current=menu_consort audible=menu_consort playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "nueva partida (sigue menu_consort): suena menu_consort (un solo player, loop, pantalla new_game)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "botón StartGameButton presente y habilitado",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "StartGameButton → map",
+      "ok": true
+    },
+    {
+      "detail": "screen=map current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "mapa del reino: suena map_estampie (un solo player, loop, pantalla map)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "botón HudCouncilButton presente y habilitado",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "HudCouncilButton → council",
+      "ok": true
+    },
+    {
+      "detail": "screen=council current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "Consejo: suena map_estampie (un solo player, loop, pantalla council)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "go_to(family) muestra la pantalla",
+      "ok": true
+    },
+    {
+      "detail": "screen=family current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "gestión: family: suena map_estampie (un solo player, loop, pantalla family)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "go_to(diplomacy) muestra la pantalla",
+      "ok": true
+    },
+    {
+      "detail": "screen=diplomacy current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "gestión: diplomacy: suena map_estampie (un solo player, loop, pantalla diplomacy)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "go_to(armies) muestra la pantalla",
+      "ok": true
+    },
+    {
+      "detail": "screen=armies current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "gestión: armies: suena map_estampie (un solo player, loop, pantalla armies)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "go_to(governors) muestra la pantalla",
+      "ok": true
+    },
+    {
+      "detail": "screen=governors current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "gestión: governors: suena map_estampie (un solo player, loop, pantalla governors)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "go_to(market) muestra la pantalla",
+      "ok": true
+    },
+    {
+      "detail": "screen=market current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "gestión: market: suena map_estampie (un solo player, loop, pantalla market)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "go_to(crafts) muestra la pantalla",
+      "ok": true
+    },
+    {
+      "detail": "screen=crafts current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "gestión: crafts: suena map_estampie (un solo player, loop, pantalla crafts)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "go_to(expedition) muestra la pantalla",
+      "ok": true
+    },
+    {
+      "detail": "screen=expedition current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "gestión: expedition: suena map_estampie (un solo player, loop, pantalla expedition)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "go_to(build) muestra la pantalla",
+      "ok": true
+    },
+    {
+      "detail": "screen=build current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "gestión: build: suena map_estampie (un solo player, loop, pantalla build)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "go_to(recruit) muestra la pantalla",
+      "ok": true
+    },
+    {
+      "detail": "screen=recruit current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "gestión: recruit: suena map_estampie (un solo player, loop, pantalla recruit)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "go_to(chronicle) muestra la pantalla",
+      "ok": true
+    },
+    {
+      "detail": "screen=chronicle current=year_end audible=year_end playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "crónica: suena year_end (un solo player, loop, pantalla chronicle)",
+      "ok": true
+    },
+    {
+      "detail": "size=1920x1080",
+      "name": "captura music_cronica.png a 1920×1080",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "captura music_cronica.png guardada",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "go_to(bulletin) muestra la pantalla",
+      "ok": true
+    },
+    {
+      "detail": "screen=bulletin current=year_end audible=year_end playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "boletín: suena year_end (un solo player, loop, pantalla bulletin)",
+      "ok": true
+    },
+    {
+      "detail": "screen=map current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "vuelta al mapa: suena map_estampie (un solo player, loop, pantalla map)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "play_for(campaign_end, true) devuelve end_fanfare",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "end_fanfare suena bajo demanda (hold)",
+      "ok": true
+    },
+    {
+      "detail": "esperado=36.000±0.200 actual=36.000",
+      "name": "longitud del stream end_fanfare ≈ 36 s",
+      "ok": true
+    },
+    {
+      "detail": "size=1920x1080",
+      "name": "captura music_mapa_fanfarria.png a 1920×1080",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "captura music_mapa_fanfarria.png guardada",
+      "ok": true
+    },
+    {
+      "detail": "screen=map current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "mapa tras fanfarria: suena map_estampie (un solo player, loop, pantalla map)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sigue en map durante la batalla activa simulada N3",
+      "ok": true
+    },
+    {
+      "detail": "screen=map current=battle_n3_combat audible=battle_n3_combat playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "batalla activa N3 (detección automática): suena battle_n3_combat (un solo player, loop, pantalla map)",
+      "ok": true
+    },
+    {
+      "detail": "esperado=65.455±0.200 actual=65.455",
+      "name": "longitud del stream battle_n3_combat ≈ 65.5 s",
+      "ok": true
+    },
+    {
+      "detail": "screen=map current=battle_n2_march audible=battle_n2_march playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "batalla activa N2 (detección automática): suena battle_n2_march (un solo player, loop, pantalla map)",
+      "ok": true
+    },
+    {
+      "detail": "esperado=64.286±0.200 actual=64.286",
+      "name": "longitud del stream battle_n2_march ≈ 64.3 s",
+      "ok": true
+    },
+    {
+      "detail": "screen=map current=map_estampie audible=map_estampie playing=true playing_players=1 players=1 loop=true len_ok=true",
+      "name": "fin de batalla simulada → vuelve map_estampie: suena map_estampie (un solo player, loop, pantalla map)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "set_enabled(false) detiene la música",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "set_enabled(true) reanuda automáticamente map_estampie en map",
+      "ok": true
+    }
+  ],
+  "driver": "WASAPI",
+  "fade_in_s": 0.22,
+  "fade_out_s": 0.18,
+  "fade_total_s": 0.4,
+  "failed": 0,
+  "failures": [],
+  "notes": [
+    "Batalla N3/N2: se simula State.military.battle = {type:N3|N2, finished:false} para verificar la detección automática sin librar una batalla real; se restaura al terminar.",
+    "end_fanfare: no existe aún pantalla de fin de campaña; se invoca play_for('campaign_end', true) y se comprueba que suena.",
+    "En GUI el driver de audio real no es Dummy; el smoke headless r7_music_test.gd valida la reproducción con driver Dummy."
+  ],
+  "passed": 70,
+  "phase": "R7 §1 — música de fondo",
+  "poll_interval_s": 0.2,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "screen_initial": "main_menu",
+  "settings_after_restore": {
+    "loaded": true,
+    "music_enabled": true,
+    "music_volume": 70.0
+  },
+  "settings_file": "user://settings.cfg",
+  "steps": [
+    {
+      "audible_track": "menu_consort",
+      "current_track": "menu_consort",
+      "expected_track": "menu_consort",
+      "is_playing": true,
+      "label": "menú principal",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "main_menu",
+      "stream_length_s": 80.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "menu_consort",
+      "current_track": "menu_consort",
+      "expected_track": "menu_consort",
+      "is_playing": true,
+      "label": "nueva partida (sigue menu_consort)",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "new_game",
+      "stream_length_s": 80.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "mapa del reino",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "map",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "Consejo",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "council",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "gestión: family",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "family",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "gestión: diplomacy",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "diplomacy",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "gestión: armies",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "armies",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "gestión: governors",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "governors",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "gestión: market",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "market",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "gestión: crafts",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "crafts",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "gestión: expedition",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "expedition",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "gestión: build",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "build",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "gestión: recruit",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "recruit",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "year_end",
+      "current_track": "year_end",
+      "expected_track": "year_end",
+      "is_playing": true,
+      "label": "crónica",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "chronicle",
+      "stream_length_s": 43.6363716125488,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "year_end",
+      "current_track": "year_end",
+      "expected_track": "year_end",
+      "is_playing": true,
+      "label": "boletín",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "bulletin",
+      "stream_length_s": 43.6363716125488,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "vuelta al mapa",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "map",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "end_fanfare",
+      "current_track": "end_fanfare",
+      "expected_track": "end_fanfare",
+      "is_playing": true,
+      "label": "campaign_end",
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "map",
+      "stream_length_s": 36.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "mapa tras fanfarria",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "map",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "battle_n3_combat",
+      "current_track": "battle_n3_combat",
+      "expected_track": "battle_n3_combat",
+      "is_playing": true,
+      "label": "batalla activa N3 (detección automática)",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "map",
+      "stream_length_s": 65.4545364379883,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "battle_n2_march",
+      "current_track": "battle_n2_march",
+      "expected_track": "battle_n2_march",
+      "is_playing": true,
+      "label": "batalla activa N2 (detección automática)",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "map",
+      "stream_length_s": 64.2857131958008,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "fin de batalla simulada → vuelve map_estampie",
+      "loop": true,
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "map",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    },
+    {
+      "audible_track": "map_estampie",
+      "current_track": "map_estampie",
+      "expected_track": "map_estampie",
+      "is_playing": true,
+      "label": "map (reenable)",
+      "ok": true,
+      "player_count": 1,
+      "player_volume_db": -8.0980396270752,
+      "playing_players": 1,
+      "screen": "map",
+      "stream_length_s": 72.0,
+      "volume_0_100": 70.0
+    }
+  ],
+  "test": "tests/r7/r7_music_ui_smoke.gd",
+  "timestamp_local": "2026-12-29T20:14:22",
+  "timestamp_utc": "2026-12-30T02:14:22Z",
+  "total": 70,
+  "volume_formula": "player.volume_db = linear_to_db(vol/100) + (-5.0) dB; 0 → -80 dB (silencio, stream activo)",
+  "volume_steps": [
+    {
+      "expected_db": -14.11,
+      "is_playing": true,
+      "linear_gain": 0.196819466551304,
+      "ok": true,
+      "player_volume_db": -14.1186389923096,
+      "silent": false,
+      "slider_value": 35.0,
+      "value_label": "35 %",
+      "volume_0_100": 35.0
+    },
+    {
+      "expected_db": -80.0,
+      "is_playing": true,
+      "linear_gain": 0.0001,
+      "ok": true,
+      "player_volume_db": -80.0,
+      "silent": true,
+      "slider_value": 0.0,
+      "value_label": "0 %",
+      "volume_0_100": 0.0
+    },
+    {
+      "expected_db": -6.41,
+      "is_playing": true,
+      "linear_gain": 0.47799012174118,
+      "ok": true,
+      "player_volume_db": -6.41162157058716,
+      "silent": false,
+      "slider_value": 85.0,
+      "value_label": "85 %",
+      "volume_0_100": 85.0
+    },
+    {
+      "expected_db": -8.1,
+      "is_playing": true,
+      "linear_gain": 0.39363890826555,
+      "ok": true,
+      "player_volume_db": -8.0980396270752,
+      "silent": false,
+      "slider_value": 70.0,
+      "value_label": "70 %",
+      "volume_0_100": 70.0
+    }
+  ]
+}

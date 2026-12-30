@@ -1,4 +1,11 @@
 extends BaseScreen
+## Menú principal. R7 §1: incluye el control «Volumen música» (HSlider 0..100)
+## persistido por el autoload `Music` en user://settings.cfg. Los textos son
+## constantes internas de este script para no depender de es.json.
+
+const MUSIC_VOLUME_LABEL := "Volumen música"
+const MUSIC_VOLUME_VALUE_FMT := "%d %%"
+const MUSIC_DEFAULT_VOLUME := 70
 
 
 func get_help_context() -> String:
@@ -75,6 +82,33 @@ func build() -> void:
 	menu.add_child(quit_button)
 	quit_button.pressed.connect(_on_quit_pressed)
 
+	# R7 §1 — control de volumen de música (persistido por el autoload Music).
+	var volume_center: CenterContainer = CenterContainer.new()
+	volume_center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.add_child(volume_center)
+	var volume_row: HBoxContainer = HBoxContainer.new()
+	volume_row.name = "MusicVolumeRow"
+	volume_row.add_theme_constant_override("separation", 12)
+	volume_center.add_child(volume_row)
+	var volume_label: Label = UIStyle.make_label(MUSIC_VOLUME_LABEL, 20, UIStyle.COLOR_MUTED)
+	volume_label.name = "MusicVolumeLabel"
+	volume_row.add_child(volume_label)
+	var volume_slider: HSlider = HSlider.new()
+	volume_slider.name = "MusicVolumeSlider"
+	volume_slider.min_value = 0.0
+	volume_slider.max_value = 100.0
+	volume_slider.step = 1.0
+	volume_slider.tooltip_text = MUSIC_VOLUME_LABEL
+	volume_slider.custom_minimum_size = Vector2(260, 28)
+	volume_slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	volume_slider.value = _music_volume()
+	volume_row.add_child(volume_slider)
+	var volume_value: Label = UIStyle.make_label(MUSIC_VOLUME_VALUE_FMT % int(round(volume_slider.value)), 20, UIStyle.COLOR_GOLD)
+	volume_value.name = "MusicVolumeValue"
+	volume_value.custom_minimum_size.x = 64
+	volume_row.add_child(volume_value)
+	volume_slider.value_changed.connect(_on_music_volume_changed.bind(volume_slider, volume_value))
+
 	var lower_spacer: Control = Control.new()
 	lower_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(lower_spacer)
@@ -94,3 +128,22 @@ func _on_load_game_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+
+func _music() -> Node:
+	return get_node_or_null("/root/Music")
+
+
+func _music_volume() -> float:
+	var music: Node = _music()
+	if music != null and music.has_method("get_volume_0_100"):
+		return float(music.call("get_volume_0_100"))
+	return float(MUSIC_DEFAULT_VOLUME)
+
+
+func _on_music_volume_changed(value: float, _slider: HSlider, value_label: Label) -> void:
+	var music: Node = _music()
+	if music != null and music.has_method("set_volume_0_100"):
+		music.call("set_volume_0_100", value)
+	if is_instance_valid(value_label):
+		value_label.text = MUSIC_VOLUME_VALUE_FMT % int(round(value))

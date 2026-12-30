@@ -94,6 +94,11 @@ $godot = "C:\Godot\Godot_v4.7.2-stable_win64_console.exe"
 & $godot --headless --path . --script res://tests/run_r2_tests.gd   # harness R2 (regresión, 308 aserciones)
 & $godot --headless --path . --script res://tests/run_r3_tests.gd   # harness R3 (militar y batallas, 412 aserciones)
 & $godot --headless --path . --script res://tests/run_r4_tests.gd   # harness R4 (familia, diplomacia, gobernadores, save v4, IA, textos, arte; numerado R4-001…)
+& $godot --headless --path . --script res://tests/run_r7_tests.gd   # contrato R7 (música/consejero/población/militar/TSB §8)
+& $godot --headless --path . --script res://tests/r7/r7_music_test.gd   # música R7 (325 aserciones)
+& $godot --headless --path . --script res://tests/r7/r7_advisor_diplomacy_test.gd   # consejero + alianza R7
+& $godot --headless --path . res://tests/r7/r7_population_test.tscn   # población R7 (200 aserciones)
+& $godot --headless --path . --script res://tests/r7/r7_military_test.gd   # militar R7 (261 aserciones)
 & $godot --headless --path . --script res://tests/run_r6_tests.gd   # harness R6 (batallas 2.5D, 200 miembros, generales, retirada, nav, contrato R6)
 & $godot --headless --path . --script res://tests/r6/r6_audio_test.gd   # audio R6 (8 SFX OGG, −14 LUFS, manifest)
 & $godot --headless --path . res://tests/r6/r6_portraits_test.tscn      # retratos de corte R6 (121 aserciones)

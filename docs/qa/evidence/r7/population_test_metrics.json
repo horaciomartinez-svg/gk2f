@@ -1,0 +1,147 @@
+{
+  "activities": [
+    "agriculture",
+    "crafts",
+    "commerce"
+  ],
+  "assertions": {
+    "fail": 0,
+    "pass": 200,
+    "total": 200
+  },
+  "defaults": {
+    "count": 47,
+    "region_borgona": {
+      "agriculture": 0,
+      "commerce": 0,
+      "crafts": 100
+    },
+    "region_ile_de_france": {
+      "agriculture": 0,
+      "commerce": 100,
+      "crafts": 0
+    },
+    "region_normandia": {
+      "agriculture": 100,
+      "commerce": 0,
+      "crafts": 0
+    }
+  },
+  "ok": true,
+  "phase": "R7",
+  "production": {
+    "borgona_100_agriculture": {
+      "craft": "crafts",
+      "gold": 0,
+      "goods": {
+        "grano": 7,
+        "lana": 3,
+        "sal": 1,
+        "vino": 2
+      }
+    },
+    "borgona_100_commerce": {
+      "craft": "crafts",
+      "gold": 7,
+      "goods": {}
+    },
+    "default_borgona": {
+      "craft": "crafts",
+      "gold": 0,
+      "goods": {
+        "armas": 2,
+        "caballos": 1,
+        "hierro": 2,
+        "madera": 10,
+        "pieles": 5
+      }
+    },
+    "default_ile_de_france": {
+      "craft": "commerce",
+      "gold": 18,
+      "goods": {
+        "especias": 1,
+        "seda": 2
+      }
+    },
+    "default_normandia": {
+      "craft": "agriculture",
+      "gold": 0,
+      "goods": {
+        "grano": 14,
+        "lana": 6,
+        "sal": 1,
+        "vino": 4
+      }
+    },
+    "ile_de_france_100_agriculture": {
+      "craft": "commerce",
+      "gold": 0,
+      "goods": {
+        "grano": 2,
+        "lana": 1,
+        "pescado": 2,
+        "sal": 1,
+        "vino": 2
+      }
+    },
+    "ile_de_france_100_commerce": {
+      "craft": "commerce",
+      "gold": 18,
+      "goods": {
+        "especias": 1,
+        "seda": 2
+      }
+    },
+    "normandia_100_agriculture": {
+      "craft": "agriculture",
+      "gold": 0,
+      "goods": {
+        "grano": 14,
+        "lana": 6,
+        "sal": 1,
+        "vino": 4
+      }
+    },
+    "normandia_100_commerce": {
+      "craft": "agriculture",
+      "gold": 9,
+      "goods": {
+        "seda": 1
+      }
+    },
+    "normandia_100_crafts": {
+      "craft": "agriculture",
+      "gold": 0,
+      "goods": {
+        "armas": 1,
+        "caballos": 3,
+        "hierro": 1,
+        "madera": 2,
+        "pieles": 1
+      }
+    },
+    "normandia_blend_50_30_20": {
+      "craft": "agriculture",
+      "gold": 2,
+      "goods": {
+        "caballos": 1,
+        "grano": 7,
+        "lana": 3,
+        "madera": 1,
+        "vino": 2
+      }
+    }
+  },
+  "save_version": 6,
+  "test": "r7_population_test",
+  "timestamp_local": "2026-12-29T20:18:58",
+  "timestamp_utc": "2026-12-30T02:18:58Z",
+  "turn_delta": {
+    "base_gold": 18,
+    "changed_gold": 27,
+    "grano": -14,
+    "production_gold": 9,
+    "seda": 1
+  }
+}

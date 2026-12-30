@@ -23,6 +23,54 @@
       }
     },
     "default_craft_by_terrain": { "type": "object", "required": ["plains", "forest", "mountain", "coast", "city"], "additionalProperties": { "enum": ["agriculture", "crafts", "commerce"] } },
+    "population": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["activities", "default_policy", "defaults_by_craft", "normalization"],
+      "properties": {
+        "activities": { "type": "array", "minItems": 3, "items": { "enum": ["agriculture", "crafts", "commerce"] } },
+        "default_policy": { "enum": ["historical_craft_100", "mixed_by_terrain"] },
+        "defaults_by_craft": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["agriculture", "crafts", "commerce"],
+          "properties": {
+            "agriculture": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["agriculture", "crafts", "commerce"],
+              "properties": {
+                "agriculture": { "type": "integer", "minimum": 0, "maximum": 100 },
+                "crafts": { "type": "integer", "minimum": 0, "maximum": 100 },
+                "commerce": { "type": "integer", "minimum": 0, "maximum": 100 }
+              }
+            },
+            "crafts": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["agriculture", "crafts", "commerce"],
+              "properties": {
+                "agriculture": { "type": "integer", "minimum": 0, "maximum": 100 },
+                "crafts": { "type": "integer", "minimum": 0, "maximum": 100 },
+                "commerce": { "type": "integer", "minimum": 0, "maximum": 100 }
+              }
+            },
+            "commerce": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["agriculture", "crafts", "commerce"],
+              "properties": {
+                "agriculture": { "type": "integer", "minimum": 0, "maximum": 100 },
+                "crafts": { "type": "integer", "minimum": 0, "maximum": 100 },
+                "commerce": { "type": "integer", "minimum": 0, "maximum": 100 }
+              }
+            }
+          }
+        },
+        "normalization": { "enum": ["largest_remainder"] },
+        "note": { "type": "string" }
+      }
+    },
     "craft_order": { "type": "array", "minItems": 3, "items": { "enum": ["agriculture", "crafts", "commerce"] } },
     "improvements": {
       "type": "object", "additionalProperties": { "type": "object", "required": ["id", "cost_gold", "cost_pg", "build_quarters", "effect"] }

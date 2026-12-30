@@ -1,0 +1,234 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== R7 POPULATION: C1 · datos economy.json + schema ===
+  PASS [R7-POP-001] economy.json existe y parsea
+  PASS [R7-POP-002] economy.schema.json existe y parsea
+  PASS [R7-POP-003] economy.json tiene bloque population
+  PASS [R7-POP-004] population.activities = agricultura, artesanía, comercio (3)
+  PASS [R7-POP-005] política de defaults = 100 % en el oficio histórico
+  PASS [R7-POP-006] normalización = mayor resto
+  PASS [R7-POP-007] population.note documenta la fórmula y el criterio de defaults
+  PASS [R7-POP-008] defaults_by_craft define los 3 oficios
+  PASS [R7-POP-009] default de agriculture = 100 % en agriculture (suma 100)
+  PASS [R7-POP-010] default de crafts = 100 % en crafts (suma 100)
+  PASS [R7-POP-011] default de commerce = 100 % en commerce (suma 100)
+  PASS [R7-POP-012] craft_order contiene las 3 actividades del modelo
+  PASS [R7-POP-013] economy.json válido contra economy.schema.json
+  PASS [R7-POP-014] economy.schema.json declara population
+  PASS [R7-POP-015] Economy.get_population_activity_ids() = las 3 actividades
+  PASS [R7-POP-016] las 3 actividades tienen outputs y por tanto impacto real en producción
+
+=== R7 POPULATION: C2 · defaults por región (100 % oficio histórico) y getters sin efectos ===
+  PASS [R7-POP-017] partida nueva: sin population_assignments (defaults implícitos)
+  PASS [R7-POP-018] campaña con 47 regiones
+  PASS [R7-POP-019] Normandía (plains) → agriculture
+  PASS [R7-POP-020] Borgoña (forest) → crafts
+  PASS [R7-POP-021] Isla de Francia (city) → commerce
+  PASS [R7-POP-022] default de Normandía = 100 % agricultura
+  PASS [R7-POP-023] default de Borgoña = 100 % artesanía
+  PASS [R7-POP-024] default de Isla de Francia = 100 % comercio
+  PASS [R7-POP-025] las 47 regiones: default = 100 % en su oficio histórico y suma 100
+  PASS [R7-POP-026] get_all_population_assignments() cubre las 47 regiones
+  PASS [R7-POP-027] reparto efectivo por defecto de cada región = su default (suma 100)
+  PASS [R7-POP-028] leer defaults/repartos NO escribe population_assignments en el estado
+  PASS [R7-POP-029] getters y preview dejan el hash canónico intacto
+
+=== R7 POPULATION: C3 · normalización a enteros 0..100 que suman 100 (mayor resto) ===
+  PASS [R7-POP-030] 50/30/20 se conserva
+  PASS [R7-POP-031] 10/10/10 → 34/33/33 (mayor resto, empate por orden)
+  PASS [R7-POP-032] 1/1/1 → 34/33/33
+  PASS [R7-POP-033] 150/50 → recorte 100/50 → 67/33/0
+  PASS [R7-POP-034] negativo se recorta a 0 → 0/50/50
+  PASS [R7-POP-035] todo ceros → default de la región (Normandía: 100 agricultura)
+  PASS [R7-POP-036] dict vacío → default de la región (Isla de Francia: 100 comercio)
+  PASS [R7-POP-037] entrada parcial {agricultura:40} → 100 agricultura
+  PASS [R7-POP-038] floats 33,3/33,3/33,4 → 33/33/34
+  PASS [R7-POP-039] valor no numérico se ignora y se normaliza el resto
+  PASS [R7-POP-040] clave desconocida se ignora
+  PASS [R7-POP-041] 70/40/30 (suma 140) → 50/29/21
+  PASS [R7-POP-042] 60 entradas aleatorias (incl. negativas y >100): la normalización suma siempre 100
+  PASS [R7-POP-043] 60 entradas aleatorias: todos los valores son enteros 0..100
+  PASS [R7-POP-044] normalización determinista (misma entrada → mismo reparto)
+  PASS [R7-POP-045] sin región y todo ceros → reparto equitativo 34/33/33
+
+=== R7 POPULATION: C4 · producción: defaults = R2–R6 y 100 % agricultura vs 100 % comercio vs 100 % artesanía ===
+  PASS [R7-POP-046] default Normandía = valores exactos R2 (grano 14, sal 1, lana 6, vino 4, oro 0)
+  PASS [R7-POP-047] default Isla de Francia = valores exactos R2 (seda 2, especias 1, oro 18)
+  PASS [R7-POP-048] default Borgoña = valores exactos R2 (madera 10, hierro 2, pieles 5, armas 2, caballos 1)
+  PASS [R7-POP-049] Normandía → 100 % agricultura aplicado
+  PASS [R7-POP-050] 100 % agricultura en Normandía = producción por defecto (agricultura)
+  PASS [R7-POP-051] 100 % comercio en Normandía: seda 1, oro 9, sin grano
+  PASS [R7-POP-052] Normandía: 100 % agricultura ≠ 100 % comercio (bienes y oro distintos)
+  PASS [R7-POP-053] 100 % comercio elimina el grano y produce seda
+  PASS [R7-POP-054] el oro de producción (comercio) pasa de 0 a 9 en Normandía
+  PASS [R7-POP-055] 100 % artesanía en Normandía: madera 2, hierro 1, pieles 1, armas 1, caballos 3, oro 0
+  PASS [R7-POP-056] Normandía: los 3 repartos puros dan producciones distintas
+  PASS [R7-POP-057] 50/30/20 en Normandía = mezcla ponderada (grano 7, lana 3, vino 2, madera 1, caballos 1, oro 2)
+  PASS [R7-POP-058] el reparto mixto produce un resultado propio distinto de los 3 puros
+  PASS [R7-POP-059] 100 % agricultura en Isla de Francia: grano 2, pescado 2, sal 1, lana 1, vino 2, oro 0
+  PASS [R7-POP-060] 100 % agricultura es distinto por región (Isla de Francia ≠ Normandía)
+  PASS [R7-POP-061] 100 % comercio en Isla de Francia = su producción por defecto (seda 2, especias 1, oro 18)
+  PASS [R7-POP-062] el mismo 100 % comercio rinde oro distinto por región (18 en Isla de Francia vs 9 en Normandía)
+  PASS [R7-POP-063] Isla de Francia: 100 % agricultura (oro 0) vs 100 % comercio (oro 18)
+  PASS [R7-POP-064] 100 % agricultura en Borgoña = valores exactos R2 de assign_craft (grano 7, sal 1, lana 3, vino 2)
+  PASS [R7-POP-065] Borgoña: 100 % comercio produce oro y bienes distintos de 100 % agricultura
+
+=== R7 POPULATION: C5 · resolve_quarter/_produce_faction: el reparto cambia el boletín real ===
+  PASS [R7-POP-066] línea base Q1: Francia produce grano (defaults)
+  PASS [R7-POP-067] Normandía a 100 % comercio: el grano producido por Francia baja exactamente 14 en el trimestre
+  PASS [R7-POP-068] Normandía a 100 % comercio: la seda producida por Francia sube exactamente 1
+  PASS [R7-POP-069] Normandía a 100 % comercio: el oro de producción de Francia sube exactamente 9
+  PASS [R7-POP-070] el reparto altera de forma medible la producción del trimestre (oro +9, grano −14)
+
+=== R7 POPULATION: C6 · preview antes/después sin efectos ===
+  PASS [R7-POP-071] preview devuelve ok
+  PASS [R7-POP-072] preview.before = producción actual (default) de Normandía
+  PASS [R7-POP-073] preview.before.gold = 0
+  PASS [R7-POP-074] preview.after = producción propuesta (100 % comercio) de Normandía
+  PASS [R7-POP-075] preview.after.gold = 9
+  PASS [R7-POP-076] preview.delta.gold = +9
+  PASS [R7-POP-077] preview.delta.goods.grano = −14
+  PASS [R7-POP-078] preview.delta.goods.seda = +1
+  PASS [R7-POP-079] preview.assignment = reparto normalizado propuesto
+  PASS [R7-POP-080] preview.current_assignment = reparto vigente (default)
+  PASS [R7-POP-081] preview.defaults = default de la región
+  PASS [R7-POP-082] preview NO muta el estado (hash canónico idéntico)
+  PASS [R7-POP-083] preview NO crea population_assignments
+  PASS [R7-POP-084] preview sin reparto propuesto: before == after
+  PASS [R7-POP-085] preview sin cambios: delta vacío
+  PASS [R7-POP-086] preview normaliza el reparto propuesto (50/30/20)
+  PASS [R7-POP-087] preview 50/30/20: bienes de la mezcla ponderada
+  PASS [R7-POP-088] preview 50/30/20: oro 2
+  PASS [R7-POP-089] preview de región inexistente → invalid_region
+
+=== R7 POPULATION: C7 · aplicar/gating (solo región propia, sin PG; R1 deshabilitado) ===
+  PASS [R7-POP-090] apply del jugador en región propia funciona
+  PASS [R7-POP-091] apply devuelve el reparto normalizado
+  PASS [R7-POP-092] el reparto queda en state.economy.population_assignments[region_normandia]
+  PASS [R7-POP-093] aplicar el reparto no consume PG
+  PASS [R7-POP-094] aplicar el reparto no consume oro
+  PASS [R7-POP-095] get_population_assignment refleja el reparto aplicado
+  PASS [R7-POP-096] apply devuelve la producción resultante
+  PASS [R7-POP-097] apply normaliza 10/10/10 → 34/33/33
+  PASS [R7-POP-098] tras aplicar, la suma es 100
+  PASS [R7-POP-099] región ajena se rechaza (foreign_region)
+  PASS [R7-POP-100] región inexistente se rechaza (invalid_region)
+  PASS [R7-POP-101] facción no jugadora se rechaza (invalid_faction)
+  PASS [R7-POP-102] la región ajena conserva su oficio
+  PASS [R7-POP-103] los rechazos no alteran el reparto aplicado
+  PASS [R7-POP-104] set_population_assignment (núcleo/QA) permite región no jugadora
+  PASS [R7-POP-105] set_population_assignment persiste el reparto normalizado
+  PASS [R7-POP-106] muestra R1/sin campaña: apply → campaign_only
+  PASS [R7-POP-107] muestra R1/sin campaña: set → campaign_only
+  PASS [R7-POP-108] muestra R1: no se crea population_assignments
+
+=== R7 POPULATION: C8 · SAVE_VERSION 6 y roundtrip de repartos personalizados ===
+  PASS [R7-POP-109] SAVE_VERSION = 6
+  PASS [R7-POP-110] 4 repartos personalizados persistidos en state.economy
+  PASS [R7-POP-111] guardar partida v6 (r7_v6)
+  PASS [R7-POP-112] cabecera del save nuevo: versión 6
+  PASS [R7-POP-113] get_save_slots lista r7_v6 con versión 6
+  PASS [R7-POP-114] cargar save v6 (r7_v6)
+  PASS [R7-POP-115] roundtrip v6: hash canónico idéntico (repartos incluidos)
+  PASS [R7-POP-116] roundtrip v6: population_assignments restaurado exactamente
+  PASS [R7-POP-117] roundtrip v6: Normandía sigue 100 % comercio
+  PASS [R7-POP-118] roundtrip v6: Isla de Francia sigue 50/30/20
+  PASS [R7-POP-119] roundtrip v6: Borgoña sigue 100 % agricultura
+  PASS [R7-POP-120] roundtrip v6: región sin entrada conserva su default (Bretaña 100 % agricultura)
+  PASS [R7-POP-121] roundtrip v6: la producción de las 6 regiones de Francia es idéntica tras cargar
+  PASS [R7-POP-122] roundtrip v6: Normandía produce 9 de oro (100 % comercio)
+
+=== R7 POPULATION: C9 · migración v5→v6 (save sin population_assignments → defaults por región) ===
+  PASS [R7-POP-123] fixture v5 sintético: economy sin population_assignments
+  PASS [R7-POP-124] fixture v5 declara cabecera versión 5
+  PASS [R7-POP-125] un save v5 (sin population_assignments) carga en v6 sin ruptura
+  PASS [R7-POP-126] migración v5→v6: hash canónico idéntico (no se materializan defaults ni se altera el estado)
+  PASS [R7-POP-127] migración v5→v6: no se crea population_assignments en carga (defaults implícitos)
+  PASS [R7-POP-128] migración v5→v6: Normandía recibe default 100 % agricultura
+  PASS [R7-POP-129] migración v5→v6: Isla de Francia recibe default 100 % comercio
+  PASS [R7-POP-130] migración v5→v6: Borgoña recibe default 100 % artesanía
+  PASS [R7-POP-131] migración v5→v6: las 47 regiones tienen reparto efectivo con suma 100
+  PASS [R7-POP-132] migración v5→v6: producción de Normandía idéntica a la previa
+  PASS [R7-POP-133] volver a guardar tras migrar v5→v6
+  PASS [R7-POP-134] v5→v6: al volver a guardar, cabecera versión 6
+  PASS [R7-POP-135] guardar v6 con reparto personalizado sobre estado migrado
+  PASS [R7-POP-136] cargar ese save v6
+  PASS [R7-POP-137] roundtrip tras migración: hash idéntico con reparto personalizado
+  PASS [R7-POP-138] roundtrip tras migración: el reparto personalizado se conserva
+  PASS [R7-POP-139] materialize_population_assignments() escribe las 47 regiones
+  PASS [R7-POP-140] materialización: cada región conserva su reparto efectivo (defaults; Normandía su 100 % comercio)
+  PASS [R7-POP-141] materialización: no pisa el reparto personalizado de Normandía
+  PASS [R7-POP-142] guardar v6 con los defaults materializados
+  PASS [R7-POP-143] save materializado: cabecera versión 6
+  PASS [R7-POP-144] cargar save v6 materializado
+  PASS [R7-POP-145] roundtrip del save materializado: hash canónico idéntico
+  PASS [R7-POP-146] roundtrip materializado: 47 repartos persistidos
+  PASS [R7-POP-147] roundtrip materializado: default de Isla de Francia intacto
+
+=== R7 POPULATION: C10 · normalización en carga de repartos inválidos ===
+  PASS [R7-POP-148] save v6 con repartos inválidos carga sin ruptura
+  PASS [R7-POP-149] 80/80/80 se normaliza en carga → 34/33/33
+  PASS [R7-POP-150] −5/60/45 se normaliza en carga → 0/57/43
+  PASS [R7-POP-151] 0/0/0 en carga → default de la región (Isla de Francia 100 comercio)
+  PASS [R7-POP-152] entrada de región inexistente se descarta en carga
+  PASS [R7-POP-153] entrada corrupta (no diccionario) se descarta en carga
+  PASS [R7-POP-154] tras la normalización en carga, todos los repartos suman 100
+  PASS [R7-POP-155] la producción usa el reparto normalizado (34/33/33 en Normandía)
+
+=== R7 POPULATION: C11 · assign_craft (Consejo, 1 PG) = 100 % de ese oficio ===
+  PASS [R7-POP-156] assign_craft de Borgoña a agricultura funciona
+  PASS [R7-POP-157] assign_craft sigue consumiendo 1 PG
+  PASS [R7-POP-158] assign_craft fija el reparto de la región al 100 % del oficio
+  PASS [R7-POP-159] producción tras assign_craft = valor exacto de R2
+  PASS [R7-POP-160] guardar tras assign_craft
+  PASS [R7-POP-161] cargar tras assign_craft
+  PASS [R7-POP-162] roundtrip: assign_craft + reparto 100 % persisten con hash idéntico
+  PASS [R7-POP-163] roundtrip: oficio de Borgoña restaurado
+  PASS [R7-POP-164] roundtrip: reparto 100 % agricultura restaurado
+
+=== R7 POPULATION: C12 · determinismo ===
+  PASS [R7-POP-165] determinismo: mismos repartos aplicados → mismo estado
+  PASS [R7-POP-166] determinismo: misma producción regional en dos partidas con semilla 1337
+  PASS [R7-POP-167] determinismo: mismo boletín de bienes tras un trimestre
+  PASS [R7-POP-168] determinismo: mismo oro de producción tras un trimestre
+
+=== R7 POPULATION: C13 · contrato estático UI (pantalla nueva + botón en mercado) ===
+  PASS [R7-POP-169] UIManager.SCREEN_PATHS declara 'population'
+  PASS [R7-POP-170] SCREEN_PATHS.population → res://ui/screens/population_screen.gd
+  PASS [R7-POP-171] ui/screens/population_screen.gd existe
+  PASS [R7-POP-172] population_screen extiende BaseScreen
+  PASS [R7-POP-173] population_screen declara el nodo estable RegionSelector
+  PASS [R7-POP-174] population_screen declara el nodo estable PopAgriSlider
+  PASS [R7-POP-175] population_screen declara el nodo estable PopCraftsSlider
+  PASS [R7-POP-176] population_screen declara el nodo estable PopTradeSlider
+  PASS [R7-POP-177] population_screen declara el nodo estable PopAgriValue
+  PASS [R7-POP-178] population_screen declara el nodo estable PopCraftsValue
+  PASS [R7-POP-179] population_screen declara el nodo estable PopTradeValue
+  PASS [R7-POP-180] population_screen declara el nodo estable ApplyPopulationButton
+  PASS [R7-POP-181] population_screen declara el nodo estable ResetPopulationButton
+  PASS [R7-POP-182] population_screen declara el nodo estable BackButton
+  PASS [R7-POP-183] population_screen declara el nodo estable PreviewBeforeLabel
+  PASS [R7-POP-184] population_screen declara el nodo estable PreviewAfterLabel
+  PASS [R7-POP-185] population_screen declara el nodo estable PreviewDeltaLabel
+  PASS [R7-POP-186] population_screen usa apply/preview de Economy (sin lógica de producción propia)
+  PASS [R7-POP-187] population_screen no depende de claves nuevas en es.json (etiquetas propias)
+  PASS [R7-POP-188] population_screen no escribe state.economy directamente (delega en Economy)
+  PASS [R7-POP-189] ui/screens/market_screen.gd existe
+  PASS [R7-POP-190] market_screen añade el botón PopulationButton
+  PASS [R7-POP-191] el botón del mercado navega a la pantalla population
+  PASS [R7-POP-192] market_screen conserva el nodo/contrato existente MarketTable
+  PASS [R7-POP-193] market_screen conserva el nodo/contrato existente MarketFeedback
+  PASS [R7-POP-194] market_screen conserva el nodo/contrato existente MarketTreasuryLabel
+  PASS [R7-POP-195] market_screen conserva el nodo/contrato existente MarketRow_
+  PASS [R7-POP-196] market_screen conserva el nodo/contrato existente Buy_
+  PASS [R7-POP-197] market_screen conserva el nodo/contrato existente Sell_
+  PASS [R7-POP-198] market_screen conserva el nodo/contrato existente BackButton
+  PASS [R7-POP-199] market_screen conserva el nodo/contrato existente MarketBlockedPanel
+  PASS [R7-POP-200] SAVE_VERSION = 6 (contrato de save v6)
+
+[R7-POP-METRIC] métricas en res://docs/qa/evidence/r7/population_test_metrics.json (PASS=200 FAIL=0)
+
+=== R7 POPULATION SUMMARY ===
+PASS=200 FAIL=0
+R7_POPULATION_OK

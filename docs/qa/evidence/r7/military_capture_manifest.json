@@ -1,0 +1,75 @@
+{
+  "campaign": "dos_coronas_1337 / france / seed 1337",
+  "captured_by": "tests/r7/r7_military_ui_smoke.gd (SubViewport 1920×1080 del árbol real de escena y autoloads)",
+  "count": 8,
+  "phase": "R7",
+  "screenshots": [
+    {
+      "bytes": 243876,
+      "description": "Armería (R7 §7): compradas +20 flechas al ballesteros (0→20/100) por 25 oro; el batallón vuelve a estado «listo» y desaparece la penalización ×0,5; tesoro 7935",
+      "file": "military_armeria.png",
+      "height": 1080,
+      "sha256": "30f77930ef50a68a7dc0aeeb5d5fe219b105a0a84c1d6c546c763bc605080f16",
+      "width": 1920
+    },
+    {
+      "bytes": 235663,
+      "description": "Armería (R7 §7) — ballesteros de army_home_france sin flechas (0/100): estado «sin flechas» y bonus «(×0,5)» visibles; el botón «Flechas +20 · 25 oro» permite reponer",
+      "file": "military_armeria_sin_flechas.png",
+      "height": 1080,
+      "sha256": "f990d8602a7993ce15e3234fc17c3768112405167cae548ab7a663ea655a56a5",
+      "width": 1920
+    },
+    {
+      "bytes": 243056,
+      "description": "Ejércitos tras reclutar (R7 §5–§6): TUS FUERZAS 7 batallones · 1400 soldados (3 iniciales + 4 reclutados en guarnición); chip Milicia ×6 y Ballesteros ×1; guarnición de Normandía con sprites y botón Formar ejército",
+      "file": "military_ejercitos_con_reclutas.png",
+      "height": 1080,
+      "sha256": "6e433b843bc34a370f4baf71c17a000c54cc725c3d0ce6ec18af55f372317f98",
+      "width": 1920
+    },
+    {
+      "bytes": 233209,
+      "description": "Ejércitos iniciales (R7 §5): army_home_france en Île-de-France con 3 batallones de 200 (600/600 soldados), cada uno «tipo · 200/200 · moral 70 · listo» con sprite del pack; TUS FUERZAS 3 batallones · 600 soldados; botones Entrenar (40 oro + 1 PG) y Flechas +20 (25 oro)",
+      "file": "military_ejercitos_iniciales.png",
+      "height": 1080,
+      "sha256": "640e7eab6d5adb4c3d9c4a07daa1f92e1b02c6b06232f9a42edc55c1e631b327",
+      "width": 1920
+    },
+    {
+      "bytes": 251621,
+      "description": "Entrenar (R7 §7): milicia 0 de army_home_france entrenada — feedback «entrenamiento 50→58, moral 70→76 (bonus +0.0 % → +3.2 %). Coste: 40 oro + 1 PG», tesoro 7960 y PG 37; batallón «Milicia de lanza · 200/200 · moral 76 · listo»; botón Entrenar deshabilitado este trimestre",
+      "file": "military_entrenar.png",
+      "height": 1080,
+      "sha256": "d826292cccef93c0b4552b384e57a44dd96af4046efcea458813c31a6ce83cc8",
+      "width": 1920
+    },
+    {
+      "bytes": 352269,
+      "description": "Reclutar (R7 §6): reclutados 4 batallones de milicia en Normandía el mismo trimestre — feedback «Reclutadas 4 × Milicia de lanza en Normandía por 180 oro… Quedan 0 plazas», contador 4/4, guarnición con 4 batallones «Milicia de lanza · 200/200 · moral 70» y conteo total 6 (2 ejércitos + 4 guarniciones)",
+      "file": "military_reclutar_4.png",
+      "height": 1080,
+      "sha256": "948dac013abf22acb15925317d4e2cfc747b7c2692c52da94ba7b760be1ca80e",
+      "width": 1920
+    },
+    {
+      "bytes": 324624,
+      "description": "Reclutar tropas (R7 §6) antes de reclutar: sprites del pack en cada fila, conteo real (Milicia: 2 batallones, 2 en ejércitos · Ballesteros: 1), «puedes reclutar 4 más en esta provincia/trimestre», coste 4 × 45 = 180 oro y plazas 0/4; Miembros 200/200",
+      "file": "military_reclutar_antes.png",
+      "height": 1080,
+      "sha256": "12637198f4cdcf37751ca7c5c6974de1cba2a0140aa8459c873ecc56aefc6122",
+      "width": 1920
+    },
+    {
+      "bytes": 352269,
+      "description": "Reclutar (R7 §6) — límite alcanzado: botón «Límite alcanzado este trimestre (4/4)» deshabilitado; el 5.º batallón en Normandía se rechaza por API con recruit_limit sin gastar oro ni PG (tesoro 7755, guarnición 4)",
+      "file": "military_reclutar_limite.png",
+      "height": 1080,
+      "sha256": "948dac013abf22acb15925317d4e2cfc747b7c2692c52da94ba7b760be1ca80e",
+      "width": 1920
+    }
+  ],
+  "test": "r7_military_ui_smoke",
+  "timestamp_local": "2026-12-29T20:26:09",
+  "timestamp_utc": "2026-12-30T02:26:09Z"
+}

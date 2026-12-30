@@ -1,0 +1,135 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[R6_BATTLE_UI] R6 BATTLE UI start; viewport=(1920.0, 1080.0) screen=intro
+[R6_BATTLE_UI] intro saltada con IntroScreen.skip(); screen=main_menu
+  PASS: 8 archivos OGG R6 presentes en res://content/tsb/art/audio/sfx/ (faltan: [])
+  PASS: 8 archivos OGG importados como AudioStreamOggVorbis (no OGG: [])
+  PASS: nueva campaña en el mapa
+  PASS: campaña nueva: PG 38/38
+  PASS: fixture N3: ejército francés (2 milicias, ballesteros, sargentos a caballo) en Normandía
+  PASS: fixture N3: defensor inglés (milicia, arqueros largos, hombres de armas) en region_inglaterra_sur
+  PASS: ataque real: N3 pendiente (region_inglaterra_sur)
+  PASS: pantalla battle con batalla N3 activa
+[R6_BATTLE_UI] motor: events_contract=true units=7 type=N3
+  PASS: pantalla actual = battle (fue battle)
+  PASS: N3: pantalla de batalla en modo táctico
+  PASS: campo 2.5D BattleField presente (R6BattleField)
+  PASS: campo: 12 tiles del campo (4×3) dibujados en perspectiva 2.5D
+  PASS: campo: 7 batallones (4 atacantes + 3 defensores)
+  PASS: campo: informe con 7 unidades
+  PASS: contador de miembros: los 7 batallones muestran su número de vivos (200), legible (fuente ≥ 28 px)
+  PASS: contador: números dentro del campo y válidos (incidencias: [])
+  PASS: contador: ningún número tapa el sprite de su batallón (solapes: [])
+  PASS: sprites del pack: los 7 batallones tienen textura y cuadro de animación válido
+  PASS: animación: el cuadro del sprite cambia con el tiempo (idle 4→3)
+  PASS: campo: batallones sin solapamiento grave (distancia mínima entre anclas 164.9 px, par 1-2)
+  PASS: campo: los 4 batallones atacantes tienen zona de clic BattleUnit_<i>_Button
+  PASS: opciones: toggles de Efectos y Sonido presentes
+  PASS: humo R5 integrado: nodo BattleSmokeOverlay hijo de BattleField
+  PASS: humo R5 activo y visible en N3
+  CAPTURE: r6_batalla_campo_2_5d.png (1920x1080)
+  PASS: nodillo BattleAudio (R6BattleAudio) presente en la batalla
+  PASS: audio: 8/8 SFX R6 cargados (cavalry/infantry loops, volley, impact, melee, rout, victory_trumpet, retreat_horn)
+  PASS: audio: loaded_count=8
+  PASS: audio: sin archivos ausentes
+  PASS: audio: AudioListener2D listo para los players posicionales
+  PASS: audio: los 8 streams son AudioStreamOggVorbis (["AudioStreamOggVorbis", "AudioStreamOggVorbis", "AudioStreamOggVorbis", "AudioStreamOggVorbis", "AudioStreamOggVorbis", "AudioStreamOggVorbis", "AudioStreamOggVorbis", "AudioStreamOggVorbis"])
+  PASS: audio: polifonía en reposo ≤ 8 (0)
+[R6_BATTLE_UI] bench off: 170.6 fps · 5.86 ms/frame · process 296.52 ms · draw_calls 172.6 · particles 0
+[R6_BATTLE_UI] bench all: 143.6 fps · 6.96 ms/frame · process 47.65 ms · draw_calls 187.7 · particles 34
+[R6_BATTLE_UI] bench vfx: 149.7 fps · 6.68 ms/frame · process 10.13 ms · draw_calls 175.1 · particles 32
+[R6_BATTLE_UI] bench smoke: 187.4 fps · 5.34 ms/frame · process 13.89 ms · draw_calls 184.0 · particles 0
+[R6_BATTLE_UI] bench vfx: 194.4 fps · 5.14 ms/frame · process 18.28 ms · draw_calls 177.9 · particles 39
+[R6_BATTLE_UI] bench off: 220.8 fps · 4.53 ms/frame · process 7.58 ms · draw_calls 172.2 · particles 0
+[R6_BATTLE_UI] bench smoke: 199.4 fps · 5.01 ms/frame · process 7.07 ms · draw_calls 184.4 · particles 0
+[R6_BATTLE_UI] bench all: 187.8 fps · 5.33 ms/frame · process 6.65 ms · draw_calls 188.0 · particles 35
+[R6_BATTLE_UI] bench smoke: 176.3 fps · 5.67 ms/frame · process 7.71 ms · draw_calls 184.1 · particles 0
+[R6_BATTLE_UI] bench all: 194.8 fps · 5.13 ms/frame · process 9.12 ms · draw_calls 187.7 · particles 43
+[R6_BATTLE_UI] bench off: 210.1 fps · 4.76 ms/frame · process 8.43 ms · draw_calls 172.0 · particles 0
+[R6_BATTLE_UI] bench vfx: 186.6 fps · 5.36 ms/frame · process 6.40 ms · draw_calls 176.1 · particles 36
+[R6_BATTLE_UI] bench all: 169.2 fps · 5.91 ms/frame · process 17.32 ms · draw_calls 189.0 · particles 42
+[R6_BATTLE_UI] bench smoke: 165.6 fps · 6.04 ms/frame · process 10.63 ms · draw_calls 184.2 · particles 0
+[R6_BATTLE_UI] bench vfx: 164.7 fps · 6.07 ms/frame · process 9.31 ms · draw_calls 176.0 · particles 30
+[R6_BATTLE_UI] bench off: 167.0 fps · 5.99 ms/frame · process 9.89 ms · draw_calls 172.0 · particles 0
+  CAPTURE: r6_batalla_vfx_on.png (1920x1080)
+  CAPTURE: r6_batalla_vfx_off.png (1920x1080)
+  PASS: VFX visibles: la captura con VFX difiere de la de sin VFX un 5.46 % de píxeles
+  PASS: BENCHMARK FPS válido (off=190.4 fps · vfx=175.7 fps · smoke=181.9 fps · all=178.5 fps · caída VFX=7.71 % · humo=4.47 % · VFX+humo=6.25 %)
+  PASS: BENCHMARK: caída de FPS con VFX R6 (sin humo) = 7.71 % ≤ 10.0 % (criterio R6)
+  PASS: BENCHMARK: caída de FPS con VFX+humo = 6.25 % ≤ 10.0 % (criterio R6)
+[R6_BATTLE_UI] BENCHMARK referencia humo R5 solo: caída 4.47 % (informativo; criterio R5 en su propio test)
+[R6_BATTLE_UI] combate real: bucle de rondas con comandos por botones (time_scale del campo 0.4 para capturar VFX)
+[R6_BATTLE_UI] acción (avance de unidad 0): drops+0 volleys+0 flashes+0 shakes+0 dust+2
+[R6_BATTLE_UI] acción (avance de unidad 1): drops+0 volleys+0 flashes+0 shakes+0 dust+0
+[R6_BATTLE_UI] acción (avance de unidad 2): drops+0 volleys+0 flashes+0 shakes+0 dust+0
+  CAPTURE: r6_batalla_impacto_antes.png (1920x1080)
+  PASS: impacto (ataque de unidad 3): el número de vivos se actualizó en el instante del impacto y coincide con el estado (0..200) []
+  PASS: impacto (ataque de unidad 3): al menos un batallón cambió su número de vivos (4:200→134)
+  PASS: impacto (ataque de unidad 3): VFX activos en el mismo instante (partículas=40, flashes=2)
+  CAPTURE: r6_batalla_impacto.png (1920x1080)
+  CAPTURE: r6_batalla_melee.png (1920x1080)
+[R6_BATTLE_UI] acción (ataque de unidad 3): drops+1 volleys+0 flashes+2 shakes+2 dust+8
+[R6_BATTLE_UI] acción (turno enemigo (ronda 1)): drops+3 volleys+0 flashes+6 shakes+2 dust+27
+[R6_BATTLE_UI] acción (avance de unidad 0): drops+0 volleys+0 flashes+0 shakes+0 dust+3
+[R6_BATTLE_UI] acción (avance de unidad 1): drops+0 volleys+0 flashes+0 shakes+0 dust+0
+  CAPTURE: r6_batalla_volea.png (1920x1080)
+[R6_BATTLE_UI] acción (ataque de unidad 2): drops+1 volleys+1 flashes+0 shakes+0 dust+10
+[R6_BATTLE_UI] acción (turno enemigo (ronda 2)): drops+3 volleys+0 flashes+6 shakes+2 dust+23
+[R6_BATTLE_UI] retirada: orden Retirarse a la unidad 2 (distancia al enemigo 2.00 celdas)
+  PASS: retirada: la orden Retirarse inicia la huida (retreating/retreated/retreat_failed) de la unidad 2
+  PASS: retirada: corneta de retirada (retreat_horn) reproducida al ordenar la huida (0→1)
+  CAPTURE: r6_batalla_retirada.png (1920x1080)
+  CAPTURE: r6_batalla_huida.png (1920x1080)
+[R6_BATTLE_UI] acción (avance de unidad 1): drops+0 volleys+0 flashes+0 shakes+0 dust+3
+  PASS: contador de miembros (tras el combate): números siempre en 0..200 y sincronizados con el estado ([])
+  PASS: audio: polifonía máxima observada 8 ≤ 8 voces
+  PASS: audio: pitch aleatorio dentro de 0.92–1.08 (visto 0.926–1.074)
+  PASS: audio: loop posicional de caballería iniciado al moverse (cavalry_charge_loop ×3)
+  PASS: audio: loop posicional de infantería iniciado al moverse (infantry_march_loop ×5)
+  PASS: audio: one-shots de impacto/melee sincronizados (melee ×3, arrow_impact ×1, arrow_volley ×1)
+  PASS: audio: configuración máx. 8 voces y fade de loops 0.2 s (0.2 s)
+  PASS: audio: pitch de todos los loops observados dentro de 0.92–1.08
+  PASS: VFX: polvo emitido bajo los batallones en movimiento (439 partículas)
+  PASS: VFX: ráfagas de impacto emitidas (18)
+  PASS: VFX: flashes de acero en melee (16)
+  PASS: VFX: screenshake de carga en contacto: amplitud configurada 2.4–4.0 px / 0.15 s, offset muestreado máx 3.43 px (≤ 4.0)
+  PASS: auto-resolver: botón BattleAutoButton disponible
+  PASS: al resolverse la batalla se muestra el informe (modo report)
+  PASS: informe disponible en Military.get_last_battle()
+  PASS: informe N3: tipo N3 (fue N3)
+  PASS: informe: no queda batalla activa tras resolver
+  PASS: informe: título BattleResultTitle presente
+  PASS: informe N3: no se dispara la trompeta de victoria N1 (count=0)
+  CAPTURE: r6_batalla_resultado.png (1920x1080)
+  PASS: tras Continuar se vuelve al mapa y se limpia el último informe
+  PASS: acknowledge_battle limpia last_battle tras Continuar
+  PASS: N1 real (intento 1): ataque a region_inglaterra_sur resuelto como N1 (ok)
+[R6_BATTLE_UI] N1 intento 1: target=region_inglaterra_sur winner=france own_won=true losses=0/0
+  PASS: N1: el informe es de tipo N1 (fue N1)
+  PASS: N1: victoria del jugador (Francia)
+  PASS: N1: pantalla de batalla en modo informe
+  PASS: N1: título de resultado visible (Victoria de Reino de Francia)
+  PASS: N1 victoria: trompeta de victoria (victory_trumpet) reproducida como SFX global de UI (count=1)
+  PASS: N1: audio global cargado (8/8 OGG) al reproducir la trompeta
+  CAPTURE: r6_batalla_n1_victoria.png (1920x1080)
+[R6_BATTLE_UI] manifest: 11 captures; UTC=2026-12-30T02:26:38Z
+  PASS: r6_battle_ui_metrics.json escrito
+  PASS: capture_manifest.json escrito
+  PASS: SHA256SUMS escrito
+  PASS: al menos 9 capturas generadas (11)
+  PASS: captura mínima presente: r6_batalla_campo_2_5d.png
+  PASS: captura mínima presente: r6_batalla_impacto_antes.png
+  PASS: captura mínima presente: r6_batalla_impacto.png
+  PASS: captura mínima presente: r6_batalla_melee.png
+  PASS: captura mínima presente: r6_batalla_retirada.png
+  PASS: captura mínima presente: r6_batalla_vfx_on.png
+  PASS: captura mínima presente: r6_batalla_vfx_off.png
+  PASS: captura mínima presente: r6_batalla_resultado.png
+  PASS: captura mínima presente: r6_batalla_n1_victoria.png
+
+=== R6 BATTLE UI SUMMARY ===
+PASS=92 FAIL=0 CAPTURES=11
+R6_BATTLE_UI_FPS off=190.36 vfx=175.68 smoke=181.85 all=178.47 drop_vfx=7.71% drop_smoke=4.47% drop_all=6.25%
+R6_BATTLE_UI simulated_fallback=false real_impacts=8 max_voices=8 max_shake=3.43
+GK2F_R6_BATTLE_UI_OK captures=11

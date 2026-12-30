@@ -1,0 +1,64 @@
+{
+  "agriculture_ile_de_france": {
+    "craft": "commerce",
+    "gold": 0,
+    "goods": {
+      "grano": 2,
+      "lana": 1,
+      "pescado": 2,
+      "sal": 1,
+      "vino": 2
+    }
+  },
+  "agriculture_normandia": {
+    "craft": "agriculture",
+    "gold": 0,
+    "goods": {
+      "grano": 14,
+      "lana": 6,
+      "sal": 1,
+      "vino": 4
+    }
+  },
+  "assertions": {
+    "fail": 0,
+    "pass": 153,
+    "total": 153
+  },
+  "capture_files": [
+    "population_01_mercado_boton.png",
+    "population_02_inicial_normandia.png",
+    "population_03_isla_de_francia_default.png",
+    "population_04_borrador_comercio.png",
+    "population_05_aplicado_comercio.png",
+    "population_06_borrador_agricultura.png",
+    "population_07_aplicado_agricultura.png",
+    "population_08_borrador_mixto.png",
+    "population_09_restablecido.png",
+    "population_10_isla_de_francia_agricultura.png",
+    "population_11_mercado_con_boton.png"
+  ],
+  "captures": 11,
+  "commerce_normandia": {
+    "craft": "agriculture",
+    "gold": 9,
+    "goods": {
+      "seda": 1
+    }
+  },
+  "default_normandia": {
+    "craft": "agriculture",
+    "gold": 0,
+    "goods": {
+      "grano": 14,
+      "lana": 6,
+      "sal": 1,
+      "vino": 4
+    }
+  },
+  "ok": true,
+  "phase": "R7",
+  "test": "r7_population_ui_smoke",
+  "timestamp_local": "2026-12-29T20:13:04",
+  "timestamp_utc": "2026-12-30T02:13:04Z"
+}

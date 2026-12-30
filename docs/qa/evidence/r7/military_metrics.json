@@ -1,0 +1,92 @@
+{
+  "ammo": {
+    "army_power_full": 15.65,
+    "army_power_restored": 15.65,
+    "army_power_zero": 11.55,
+    "ratio_zero": 0.5,
+    "unit_power_full": 7.48,
+    "unit_power_zero": 3.74
+  },
+  "assertions": 261,
+  "config": {
+    "armory": {
+      "default_ammo": 40,
+      "max_ammo": 100,
+      "no_ammo_penalty": 0.5,
+      "pack_arrows": 20,
+      "pack_gold": 25
+    },
+    "initial_france": [
+      "militia_spearman",
+      "militia_spearman",
+      "crossbowmen"
+    ],
+    "recruit_limit": 4,
+    "training": {
+      "gold": 40,
+      "max_bonus": 0.2,
+      "morale_gain": 6,
+      "pg": 1,
+      "power_per_point": 0.004,
+      "training_gain": 8
+    }
+  },
+  "counts": {
+    "france_militia_total": 6,
+    "france_total": 7,
+    "sprites_ok": true
+  },
+  "date_utc": "2026-12-30T02:27:42Z",
+  "failed": 0,
+  "field_ammo": {
+    "ammo_after_n1": 20,
+    "attacker_power_full": 9.22,
+    "attacker_power_zero": 4.61,
+    "ratio": 0.5
+  },
+  "generated_by": "tests/r7/r7_military_test.gd",
+  "initial_army": {
+    "army_id": "army_home_france",
+    "region": "region_ile_de_france",
+    "soldiers": {
+      "cur": 600,
+      "max": 600
+    },
+    "units": [
+      "militia_spearman",
+      "militia_spearman",
+      "crossbowmen"
+    ]
+  },
+  "n3": {
+    "damage_base": 24,
+    "damage_no_ammo": 12,
+    "damage_trained_90": 27,
+    "no_ammo_ratio": 0.5,
+    "training_ratio": 1.125
+  },
+  "passed": 261,
+  "recruit_limit": {
+    "ai_per_region_per_quarter": 6,
+    "ai_regions_recruited": 13,
+    "max_per_order": 4,
+    "player_per_region_per_quarter": 4
+  },
+  "roundtrip": {
+    "army1_ammo": 7,
+    "army1_training": 90,
+    "hash": "66a5d61442a9dc4d",
+    "home_ammo": 60,
+    "home_morale": 76,
+    "home_training": 58,
+    "recruit_used": 4
+  },
+  "training": {
+    "army_power_after": 15.91,
+    "army_power_before": 15.65,
+    "delta_expected": 0.254973439999999,
+    "p_unit_after": 3.63264,
+    "p_unit_base": 3.4,
+    "ratio": 1.06842352941176
+  }
+}

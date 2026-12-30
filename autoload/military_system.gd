@@ -115,7 +115,19 @@ func text(key: String, vars: Dictionary = {}) -> String:
 func error_text(reason: String) -> String:
 	var key: String = "errors." + reason
 	var value: String = text(key)
-	return value if value != key else text("errors.invalid_argument")
+	if value != key:
+		return value
+	# R7: códigos nuevos con etiqueta interna (no se edita es.json).
+	var r7_labels: Dictionary = {
+		"recruit_limit": "Límite de reclutamiento alcanzado: 4 batallones por provincia y trimestre. El contador se reinicia al cambiar de trimestre.",
+		"already_trained": "Este batallón ya se entrenó en este trimestre.",
+		"training_max": "Este batallón ya tiene el entrenamiento al máximo.",
+		"ammo_full": "Este batallón ya lleva la munición completa.",
+		"not_ranged": "Este batallón no usa flechas ni munición.",
+	}
+	if r7_labels.has(reason):
+		return str(r7_labels[reason])
+	return text("errors.invalid_argument")
 
 
 func _round2(value: float) -> float:
@@ -166,6 +178,186 @@ func get_unit_name(unit_id: String) -> String:
 func get_unit_category_name(category: String) -> String:
 	var value: String = text("units.categories." + category)
 	return category if value == "units.categories." + category else value
+
+
+## R7 §6: sprite aprobado del pack para un tipo de unidad (idle 1, luego
+## march 1). Devuelve "" si no hay arte: las pantallas usan fallback sin
+## generar arte nuevo.
+func get_unit_sprite_path(unit_id: String) -> String:
+	if unit_id == "":
+		return ""
+	var base: String = "res://content/tsb/art/units/%s/" % unit_id
+	for suffix in ["_idle_1.png", "_march_1.png"]:
+		var path: String = base + unit_id + suffix
+		if ResourceLoader.exists(path) or FileAccess.file_exists(path):
+			return path
+	return ""
+
+
+func get_unit_texture(unit_id: String) -> Texture2D:
+	var path: String = get_unit_sprite_path(unit_id)
+	if path == "":
+		return null
+	var res: Resource = load(path)
+	return res as Texture2D
+
+
+# ---------------------------------------------------------------------------
+# R7 §5–§7: batallones de 200, entrenamiento y munición
+# ---------------------------------------------------------------------------
+
+## Miembros por batallón (R6: 200). Fuente única: battle.n3.members_per_unit.
+func get_members_per_unit() -> int:
+	return maxi(1, _cfg_int("battle.n3.members_per_unit", 200))
+
+
+## Soldados actuales de un batallón a partir de su salud legacy hp/hp_max.
+## Un batallón recién creado (hp = hp_max) siempre son 200/200; tras bajas
+## baja proporcionalmente (p. ej. hp 67/100 → 134/200). 0 si está destruido.
+func get_unit_members(unit_inst: Dictionary) -> int:
+	var hp: int = int(unit_inst.get("hp", 0))
+	if hp <= 0:
+		return 0
+	var hp_max: int = maxi(1, int(unit_inst.get("hp_max", 1)))
+	var members: int = int(roundf(float(hp) / float(hp_max) * float(get_members_per_unit())))
+	return clampi(members, 1, get_members_per_unit())
+
+
+## Soldados actuales/máximos de un ejército: suma de miembros de sus
+## batallones. `max` = nº de batallones × 200 (p. ej. 3 batallones → 600).
+## (get_army_men se conserva con la suma legacy de hp para compatibilidad R3.)
+func get_army_soldiers(army: Dictionary) -> Dictionary:
+	var cur: int = 0
+	var max_value: int = 0
+	var per: int = get_members_per_unit()
+	var units_v: Variant = army.get("units", [])
+	if typeof(units_v) == TYPE_ARRAY:
+		for uv in (units_v as Array):
+			if typeof(uv) == TYPE_DICTIONARY:
+				cur += get_unit_members(uv)
+				max_value += per
+	return {"cur": cur, "max": max_value}
+
+
+## Conteo real de batallones por tipo de unidad: ejércitos + guarniciones.
+## Devuelve {unit_id: {"armies": n, "garrisons": n, "total": n}}.
+func get_battalion_counts(faction_id: String = "") -> Dictionary:
+	_ensure_loaded()
+	var out: Dictionary = {}
+	var fid: String = faction_id if faction_id != "" else _state().player_faction
+	var add_one: Callable = func(uid: String, field: String) -> void:
+		if uid == "":
+			return
+		if not out.has(uid):
+			out[uid] = {"armies": 0, "garrisons": 0, "total": 0}
+		out[uid][field] = int(out[uid][field]) + 1
+		out[uid]["total"] = int(out[uid]["total"]) + 1
+	for av in get_armies(fid):
+		var units_v: Variant = (av as Dictionary).get("units", [])
+		if typeof(units_v) == TYPE_ARRAY:
+			for uv in (units_v as Array):
+				if typeof(uv) == TYPE_DICTIONARY:
+					add_one.call(str((uv as Dictionary).get("unit_id", "")), "armies")
+	for rid_v in get_owned_region_ids(fid):
+		for uv in _garrison_read(fid, str(rid_v)):
+			if typeof(uv) == TYPE_DICTIONARY:
+				add_one.call(str((uv as Dictionary).get("unit_id", "")), "garrisons")
+	return out
+
+
+## Total de batallones de la facción (ejércitos + guarniciones).
+func get_battalion_total(faction_id: String = "") -> int:
+	var total: int = 0
+	var counts: Dictionary = get_battalion_counts(faction_id)
+	for uid in counts.keys():
+		total += int((counts[uid] as Dictionary).get("total", 0))
+	return total
+
+
+## R7 §6: tope de batallones por provincia y trimestre de juego (4).
+func get_recruit_limit() -> int:
+	return maxi(1, _cfg_int("recruitment.max_per_region_per_quarter", 4))
+
+
+func _recruit_key(faction_id: String, region_id: String) -> String:
+	return "%s|%s" % [faction_id, region_id]
+
+
+## Batallones ya reclutados por `faction_id` en `region_id` en el trimestre de
+## juego en curso (0 si el contador es de otro trimestre o no existe).
+func get_recruit_used(faction_id: String, region_id: String) -> int:
+	var rc: Variant = _mil().get("recruit_counts", {})
+	if typeof(rc) != TYPE_DICTIONARY:
+		return 0
+	var key: String = _recruit_key(faction_id, region_id)
+	if not (rc as Dictionary).has(key) or typeof((rc as Dictionary)[key]) != TYPE_DICTIONARY:
+		return 0
+	var row: Dictionary = (rc as Dictionary)[key]
+	if int(row.get("turn", -1)) != _turn_index():
+		return 0
+	return maxi(0, int(row.get("count", 0)))
+
+
+## Plazas de reclutamiento que quedan en la provincia este trimestre.
+func get_recruit_remaining(faction_id: String, region_id: String) -> int:
+	return maxi(0, get_recruit_limit() - get_recruit_used(faction_id, region_id))
+
+
+func _register_recruit(faction_id: String, region_id: String, qty: int) -> void:
+	var m: Dictionary = _mil()
+	if typeof(m.get("recruit_counts")) != TYPE_DICTIONARY:
+		m["recruit_counts"] = {}
+	var rc: Dictionary = m["recruit_counts"]
+	var key: String = _recruit_key(faction_id, region_id)
+	var used: int = get_recruit_used(faction_id, region_id)
+	rc[key] = {"turn": _turn_index(), "count": used + qty}
+
+
+func _unit_def_training(unit_def: Dictionary) -> int:
+	return int(unit_def.get("training", 50))
+
+
+## Entrenamiento efectivo del batallón (0..max_training). -1/ausente = base
+## del tipo en units.json (compatibilidad con saves/instancias anteriores).
+func _unit_training_value(unit_inst: Dictionary, unit_def: Dictionary = {}) -> int:
+	var def: Dictionary = unit_def if not unit_def.is_empty() else get_unit(str(unit_inst.get("unit_id", "")))
+	var base: int = _unit_def_training(def)
+	var stored: int = int(unit_inst.get("training", -1))
+	if stored < 0:
+		stored = base
+	return clampi(stored, 0, _cfg_int("training.max_training", 100))
+
+
+## Bonus multiplicativo de poder/daño por entrenamiento sobre la base del tipo:
+## clamp((training - base) * power_per_point, 0, max_bonus). En la base = 0.
+func _unit_training_bonus(unit_inst: Dictionary, unit_def: Dictionary = {}) -> float:
+	var def: Dictionary = unit_def if not unit_def.is_empty() else get_unit(str(unit_inst.get("unit_id", "")))
+	var base: float = float(_unit_def_training(def))
+	var bonus: float = maxf(0.0, float(_unit_training_value(unit_inst, def)) - base) * _cfg_float("training.power_per_point", 0.004)
+	return clampf(bonus, 0.0, _cfg_float("training.max_bonus", 0.20))
+
+
+func _unit_is_ammo_type(unit_def: Dictionary) -> bool:
+	var types: Variant = _cfg("armory.ammo_types", ["ranged", "artillery"])
+	return typeof(types) == TYPE_ARRAY and (types as Array).has(str(unit_def.get("type", "")))
+
+
+func _unit_ammo_max(unit_def: Dictionary) -> int:
+	if not _unit_is_ammo_type(unit_def):
+		return 0
+	return _cfg_int("armory.max_ammo", 100)
+
+
+## Munición/flechas del batallón. -1/ausente = default_ammo del tipo (40).
+## Los batallones no proyectiles no usan munición (0).
+func _unit_ammo_value(unit_inst: Dictionary, unit_def: Dictionary = {}) -> int:
+	var def: Dictionary = unit_def if not unit_def.is_empty() else get_unit(str(unit_inst.get("unit_id", "")))
+	if not _unit_is_ammo_type(def):
+		return 0
+	var stored: int = int(unit_inst.get("ammo", -1))
+	if stored < 0:
+		stored = _cfg_int("armory.default_ammo", 40)
+	return clampi(stored, 0, _cfg_int("armory.max_ammo", 100))
 
 
 func get_commander(faction_id: String) -> Dictionary:
@@ -403,7 +595,13 @@ func _unit_power(unit_inst: Dictionary, region_id: String) -> float:
 	var fav_list: Variant = unit.get("favorable_terrain", [])
 	if typeof(fav_list) == TYPE_ARRAY and (fav_list as Array).has(terrain):
 		fav = 1.0 + _cfg_float("power.favorable_terrain_bonus", 0.10)
-	return float(unit.get("attack", 1)) * (hp / hp_max) * morale_factor * fav
+	var power: float = float(unit.get("attack", 1)) * (hp / hp_max) * morale_factor * fav
+	# R7 §7: entrenamiento (sobre la base del tipo; 1.0 en valores base).
+	power *= 1.0 + _unit_training_bonus(unit_inst, unit)
+	# R7 §7: arqueros/artillería sin flechas → penalización definida (×0.5).
+	if _unit_is_ammo_type(unit) and _unit_ammo_value(unit_inst, unit) <= 0:
+		power *= _cfg_float("armory.no_ammo_penalty", 0.5)
+	return power
 
 
 func _commander_factor_from_value(command_value: float) -> float:
@@ -880,7 +1078,21 @@ func _new_unit_instance(unit_id: String) -> Dictionary:
 	if typeof(unit.get("health", {})) == TYPE_DICTIONARY:
 		health = unit.get("health", {})
 	var hp_max: int = int(health.get("max", 100))
-	return {"unit_id": unit_id, "hp": int(health.get("cur", hp_max)), "hp_max": hp_max, "morale": int(unit.get("morale", 70))}
+	var out: Dictionary = {
+		"unit_id": unit_id,
+		"hp": int(health.get("cur", hp_max)),
+		"hp_max": hp_max,
+		"morale": int(unit.get("morale", 70)),
+		# R7 §7: entrenamiento arranca en la base del tipo; munición por defecto
+		# para arqueros/artillería (el resto no consume flechas).
+		"training": int(unit.get("training", 50)),
+		"ammo": 0,
+		"ammo_max": 0,
+	}
+	if _unit_is_ammo_type(unit):
+		out["ammo"] = _cfg_int("armory.default_ammo", 40)
+		out["ammo_max"] = _cfg_int("armory.max_ammo", 100)
+	return out
 
 
 func recruit(faction_id: String, region_id: String, unit_id: String, qty: int = 1) -> Dictionary:
@@ -902,14 +1114,22 @@ func recruit(faction_id: String, region_id: String, unit_id: String, qty: int = 
 	var unit: Dictionary = get_unit(unit_id)
 	if unit.is_empty():
 		return {"ok": false, "reason": "invalid_unit"}
-	if qty < 1 or qty > _cfg_int("recruitment.max_per_order", 3):
+	if qty < 1 or qty > _cfg_int("recruitment.max_per_order", 4):
 		return {"ok": false, "reason": "invalid_quantity"}
+	# R7 §6: hasta 4 batallones por provincia y trimestre de juego. El 5.º (o
+	# cualquier orden que supere el tope) se rechaza con recruit_limit y sin gasto.
+	var used: int = get_recruit_used(faction_id, region_id)
+	var limit: int = get_recruit_limit()
+	if used + qty > limit:
+		return {"ok": false, "reason": "recruit_limit", "used": used, "limit": limit, "remaining": maxi(0, limit - used)}
 	var garrison: Array = _garrison_ref(faction_id, region_id)
 	if garrison.size() + qty > _cfg_int("recruitment.max_garrison_per_region", 6):
 		return {"ok": false, "reason": "garrison_full"}
 	var cost_gold: int = int(unit.get("cost_gold", 0)) * qty
 	var cost_pg: int = _cfg_int("recruitment.pg_cost", 1)
-	var order_id: String = str(_cfg("recruitment.order_prefix", "military_recruit:")) + region_id
+	# R7: una orden por lote (hasta 4 batallones); el sufijo secuencial permite
+	# varios lotes en la misma provincia/trimestre hasta agotar las 4 plazas.
+	var order_id: String = "%s%s:%d" % [str(_cfg("recruitment.order_prefix", "military_recruit:")), region_id, used + 1]
 	if engine.is_order_used(order_id):
 		return {"ok": false, "reason": "order_used"}
 	if engine.get_pg_remaining() < cost_pg:
@@ -922,7 +1142,189 @@ func recruit(faction_id: String, region_id: String, unit_id: String, qty: int = 
 	state.treasury -= cost_gold
 	for i in range(qty):
 		garrison.append(_new_unit_instance(unit_id))
-	return {"ok": true, "reason": "ok", "unit_id": unit_id, "qty": qty, "gold": cost_gold, "pg_cost": cost_pg, "region_id": region_id}
+	_register_recruit(faction_id, region_id, qty)
+	return {
+		"ok": true, "reason": "ok", "unit_id": unit_id, "qty": qty, "gold": cost_gold, "pg_cost": cost_pg, "region_id": region_id,
+		"used": used + qty, "limit": limit, "remaining": maxi(0, limit - used - qty),
+	}
+
+
+## R7 §5: ejército(s) inicial(es) en la capital de cada facción, sin coste ni PG.
+## Idempotente: solo actúa si `initial_armies_seeded` es false (partida nueva).
+## El id `army_home_<faccion>` no consume `army_counter`, de modo que las
+## órdenes normales siguen produciendo army_1, army_2… (compatibilidad R3–R6).
+func seed_initial_armies() -> Dictionary:
+	_ensure_loaded()
+	var state: GameState = _state()
+	var m: Dictionary = _mil()
+	if state == null or m.is_empty() or not state.has_game or not state.is_campaign:
+		return {"ok": false, "reason": "no_game", "created": []}
+	if bool(m.get("initial_armies_seeded", true)):
+		return {"ok": true, "reason": "already_seeded", "created": []}
+	m["initial_armies_seeded"] = true
+	if not bool(_cfg("initial.enabled", true)):
+		return {"ok": true, "reason": "disabled", "created": []}
+	# R7 §5: ai_only es el modo de calibración/simulación (R5, 400 trimestres).
+	# No siembra ejércitos iniciales salvo que initial.ai_only=true, para no
+	# alterar las bandas económicas calibradas en R5.
+	if state.ai_only and not bool(_cfg("initial.ai_only", false)):
+		return {"ok": true, "reason": "ai_only_skipped", "created": []}
+	var prefix: String = str(_cfg("initial.army_id_prefix", "army_home_"))
+	var ai_factions: bool = bool(_cfg("initial.ai_factions", true))
+	var per_faction: Variant = _cfg("initial.factions", {})
+	var default_units: Variant = _cfg("initial.default_units", ["militia_spearman", "crossbowmen"])
+	var fids: Array = state.factions.keys()
+	fids.sort()
+	var created: Array = []
+	for fid_v in fids:
+		var fid: String = str(fid_v)
+		if fid != state.player_faction and not ai_factions:
+			continue
+		if not state.is_faction_active(fid):
+			continue
+		if _faction_army_count(fid) > 0:
+			continue
+		var capital: String = str(state.get_faction(fid).get("capital", ""))
+		var rid: String = capital
+		if rid == "" or state.get_region(rid).is_empty() or str(state.get_region(rid).get("faction", "")) != fid:
+			var owned: Array = state.get_owned_region_ids(fid)
+			owned.sort()
+			rid = str(owned[0]) if not owned.is_empty() else ""
+		if rid == "":
+			continue
+		var unit_ids: Array = []
+		if typeof(per_faction) == TYPE_DICTIONARY and (per_faction as Dictionary).has(fid) and typeof((per_faction as Dictionary)[fid]) == TYPE_ARRAY:
+			unit_ids = ((per_faction as Dictionary)[fid] as Array).duplicate()
+		elif typeof(default_units) == TYPE_ARRAY:
+			unit_ids = (default_units as Array).duplicate()
+		var units: Array = []
+		for uid_v in unit_ids:
+			var uid: String = str(uid_v)
+			if not get_unit(uid).is_empty():
+				units.append(_new_unit_instance(uid))
+		if units.is_empty():
+			continue
+		var army_id: String = prefix + fid
+		var army: Dictionary = {
+			"id": army_id,
+			"faction": fid,
+			"region": rid,
+			"units": units,
+			"moved": false,
+			"morale": _cfg_int("army.base_morale", 70),
+			"created_turn": _turn_index(),
+		}
+		if typeof(m.get("armies")) != TYPE_ARRAY:
+			m["armies"] = []
+		(m["armies"] as Array).append(army)
+		created.append({
+			"faction": fid, "army_id": army_id, "region": rid,
+			"units": units.size(), "members": units.size() * get_members_per_unit(),
+		})
+	return {"ok": true, "reason": "ok", "created": created}
+
+
+## R7 §7: entrena un batallón de un ejército propio. Coste: 40 oro + 1 PG;
+## efecto: +8 entrenamiento y +6 moral (topes 100); 1 uso por batallón y
+## trimestre (used_orders military_train:<army>:<idx>). Devuelve métricas
+## antes/después (entrenamiento, moral, bonus de poder/daño).
+func train_unit(faction_id: String, army_id: String, unit_index: int) -> Dictionary:
+	_ensure_loaded()
+	var state: GameState = _state()
+	var engine: TurnEngine = _engine()
+	var denied: String = _player_only(faction_id)
+	if denied != "":
+		return {"ok": false, "reason": denied}
+	if engine == null:
+		return {"ok": false, "reason": "no_game"}
+	if has_active_battle():
+		return {"ok": false, "reason": "battle_active"}
+	var army: Dictionary = _army_ref(army_id)
+	if army.is_empty() or str(army.get("faction", "")) != faction_id:
+		return {"ok": false, "reason": "invalid_army"}
+	var units_v: Variant = army.get("units", [])
+	if typeof(units_v) != TYPE_ARRAY or unit_index < 0 or unit_index >= (units_v as Array).size() or typeof((units_v as Array)[unit_index]) != TYPE_DICTIONARY:
+		return {"ok": false, "reason": "invalid_unit"}
+	var unit_inst: Dictionary = (units_v as Array)[unit_index]
+	var unit_id: String = str(unit_inst.get("unit_id", ""))
+	var unit_def: Dictionary = get_unit(unit_id)
+	if unit_def.is_empty() or int(unit_inst.get("hp", 0)) <= 0:
+		return {"ok": false, "reason": "invalid_unit"}
+	var cost_gold: int = _cfg_int("training.gold_cost", 40)
+	var cost_pg: int = _cfg_int("training.pg_cost", 1)
+	var order_id: String = "%s%s:%d" % [str(_cfg("training.order_prefix", "military_train:")), army_id, unit_index]
+	if engine.is_order_used(order_id):
+		return {"ok": false, "reason": "already_trained"}
+	if _unit_training_value(unit_inst, unit_def) >= _cfg_int("training.max_training", 100):
+		return {"ok": false, "reason": "training_max"}
+	if engine.get_pg_remaining() < cost_pg:
+		return {"ok": false, "reason": "insufficient_pg"}
+	if state.treasury < cost_gold:
+		return {"ok": false, "reason": "insufficient_gold", "cost_gold": cost_gold, "treasury": state.treasury}
+	var label: String = "Entrenar · %s · %s" % [army_id, get_unit_name(unit_id)]
+	if not engine.issue_order(order_id, cost_pg, label):
+		return {"ok": false, "reason": "order_used"}
+	state.treasury -= cost_gold
+	var base_training: int = _unit_def_training(unit_def)
+	var before_training: int = _unit_training_value(unit_inst, unit_def)
+	var before_morale: int = int(unit_inst.get("morale", 70))
+	var before_bonus: float = _unit_training_bonus(unit_inst, unit_def)
+	var max_training: int = _cfg_int("training.max_training", 100)
+	var max_morale: int = mini(_cfg_int("training.max_morale", 100), _cfg_int("morale.max", 100))
+	unit_inst["training"] = clampi(before_training + _cfg_int("training.training_gain", 8), 0, max_training)
+	unit_inst["morale"] = clampi(before_morale + _cfg_int("training.morale_gain", 6), _cfg_int("morale.min", 10), max_morale)
+	return {
+		"ok": true, "reason": "ok", "army_id": army_id, "unit_index": unit_index, "unit_id": unit_id,
+		"training_base": base_training,
+		"training_before": before_training, "training_after": int(unit_inst["training"]),
+		"morale_before": before_morale, "morale_after": int(unit_inst["morale"]),
+		"power_bonus_before": _r4(before_bonus), "power_bonus_after": _r4(_unit_training_bonus(unit_inst, unit_def)),
+		"gold": cost_gold, "pg_cost": cost_pg,
+	}
+
+
+## R7 §7: armería. Compra `packs` de flechas/munición para un batallón de
+## proyectiles de un ejército propio: +20 por 25 oro (sin PG), tope 100.
+func buy_ammo(faction_id: String, army_id: String, unit_index: int, packs: int = 1) -> Dictionary:
+	_ensure_loaded()
+	var state: GameState = _state()
+	var denied: String = _player_only(faction_id)
+	if denied != "":
+		return {"ok": false, "reason": denied}
+	if state == null:
+		return {"ok": false, "reason": "no_game"}
+	if has_active_battle():
+		return {"ok": false, "reason": "battle_active"}
+	var army: Dictionary = _army_ref(army_id)
+	if army.is_empty() or str(army.get("faction", "")) != faction_id:
+		return {"ok": false, "reason": "invalid_army"}
+	var units_v: Variant = army.get("units", [])
+	if typeof(units_v) != TYPE_ARRAY or unit_index < 0 or unit_index >= (units_v as Array).size() or typeof((units_v as Array)[unit_index]) != TYPE_DICTIONARY:
+		return {"ok": false, "reason": "invalid_unit"}
+	if packs < 1:
+		return {"ok": false, "reason": "invalid_quantity"}
+	var unit_inst: Dictionary = (units_v as Array)[unit_index]
+	var unit_id: String = str(unit_inst.get("unit_id", ""))
+	var unit_def: Dictionary = get_unit(unit_id)
+	if unit_def.is_empty():
+		return {"ok": false, "reason": "invalid_unit"}
+	if not _unit_is_ammo_type(unit_def):
+		return {"ok": false, "reason": "not_ranged"}
+	var ammo_max: int = _unit_ammo_max(unit_def)
+	var before: int = _unit_ammo_value(unit_inst, unit_def)
+	if before >= ammo_max:
+		return {"ok": false, "reason": "ammo_full", "ammo": before, "ammo_max": ammo_max}
+	var cost_gold: int = _cfg_int("armory.gold_cost_per_pack", 25) * packs
+	if state.treasury < cost_gold:
+		return {"ok": false, "reason": "insufficient_gold", "cost_gold": cost_gold, "treasury": state.treasury}
+	state.treasury -= cost_gold
+	var after: int = mini(ammo_max, before + _cfg_int("armory.arrows_per_pack", 20) * packs)
+	unit_inst["ammo"] = after
+	unit_inst["ammo_max"] = ammo_max
+	return {
+		"ok": true, "reason": "ok", "army_id": army_id, "unit_index": unit_index, "unit_id": unit_id,
+		"ammo_before": before, "ammo_after": after, "ammo_max": ammo_max, "packs": packs, "gold": cost_gold,
+	}
 
 
 func _next_army_id() -> String:
@@ -1193,11 +1595,16 @@ func attack_region(faction_id: String, target_region_id: String, army_ids: Array
 # ---------------------------------------------------------------------------
 
 func _unit_copy(uv: Dictionary, army_id: String) -> Dictionary:
+	var unit_def: Dictionary = get_unit(str(uv.get("unit_id", "")))
 	return {
 		"unit_id": str(uv.get("unit_id", "")),
 		"hp": int(uv.get("hp", 0)),
 		"hp_max": int(uv.get("hp_max", 1)),
 		"morale": int(uv.get("morale", 10)),
+		# R7 §7: entrenamiento y munición viajan con la copia de batalla.
+		"training": _unit_training_value(uv, unit_def),
+		"ammo": _unit_ammo_value(uv, unit_def),
+		"ammo_max": _unit_ammo_max(unit_def),
 		"army_id": army_id,
 	}
 
@@ -1571,6 +1978,16 @@ func _resolve_field_battle(attacker: String, defender: String, region_id: String
 	var winner: String = ""
 	var atk_power_start: float = _units_power(attacker, atk_units, region_id, false, battle_type)
 	var def_power_start: float = _units_power(defender, def_units, region_id, true, battle_type)
+	# R7 §7: la ronda inicial usa las flechas de entrada; después cada batallón
+	# de proyectiles del JUGADOR consume `arrows_per_battle_n1_n2` (20) al inicio
+	# del combate. Si se queda a 0, las rondas siguientes lo penalizan (×0.5).
+	# La IA no gestiona armería: sus arqueros no consumen en N1/N2 (cupo
+	# abstracto), para no alterar la calibración de la simulación de 100 años R5.
+	if not bool(state.get("ai_only")):
+		if attacker == state.player_faction:
+			_consume_field_ammo(atk_units)
+		if defender == state.player_faction:
+			_consume_field_ammo(def_units)
 	var r: int = 0
 	while r < rounds_max:
 		r += 1
@@ -1624,6 +2041,22 @@ func _resolve_field_battle(attacker: String, defender: String, region_id: String
 	return _apply_field_outcome(attacker, defender, region_id, attacker_army_ids, battle_type, winner, war_declared, atk_units, def_units, atk_start, def_start, start_atk_hp, start_def_hp, atk_power_start, def_power_start, rounds_log)
 
 
+## R7 §7 (N1/N2): consume flechas/munición a los batallones de proyectiles de
+## una lista de unidades de batalla. No hace nada con melee/caballería.
+func _consume_field_ammo(units: Array) -> void:
+	var cost: int = _cfg_int("armory.arrows_per_battle_n1_n2", 20)
+	if cost <= 0:
+		return
+	for uv in units:
+		if typeof(uv) != TYPE_DICTIONARY:
+			continue
+		var u: Dictionary = uv
+		var unit_def: Dictionary = get_unit(str(u.get("unit_id", "")))
+		if not _unit_is_ammo_type(unit_def):
+			continue
+		u["ammo"] = maxi(0, _unit_ammo_value(u, unit_def) - cost)
+
+
 func _apply_field_outcome(attacker: String, defender: String, region_id: String, attacker_army_ids: Array, battle_type: String, winner: String, war_declared: bool, atk_units: Array, def_units: Array, atk_start: Array, def_start: Array, start_atk_hp: int, start_def_hp: int, atk_power_start: float, def_power_start: float, rounds_log: Array) -> Dictionary:
 	var state: GameState = _state()
 	var attacker_won: bool = winner == attacker
@@ -1635,7 +2068,11 @@ func _apply_field_outcome(attacker: String, defender: String, region_id: String,
 		var survivors: Array = []
 		for uv in atk_units:
 			if typeof(uv) == TYPE_DICTIONARY and str((uv as Dictionary).get("army_id", "")) == str(aid):
-				survivors.append({"unit_id": str((uv as Dictionary).get("unit_id", "")), "hp": int((uv as Dictionary).get("hp", 0)), "hp_max": int((uv as Dictionary).get("hp_max", 1)), "morale": int((uv as Dictionary).get("morale", 10))})
+				var su: Dictionary = uv
+				survivors.append({
+					"unit_id": str(su.get("unit_id", "")), "hp": int(su.get("hp", 0)), "hp_max": int(su.get("hp_max", 1)), "morale": int(su.get("morale", 10)),
+					"training": int(su.get("training", -1)), "ammo": int(su.get("ammo", -1)), "ammo_max": int(su.get("ammo_max", 0)),
+				})
 		if survivors.is_empty():
 			_remove_army(str(aid))
 		else:
@@ -1650,7 +2087,10 @@ func _apply_field_outcome(attacker: String, defender: String, region_id: String,
 		if typeof(uv) != TYPE_DICTIONARY:
 			continue
 		var u: Dictionary = uv
-		var rec: Dictionary = {"unit_id": str(u.get("unit_id", "")), "hp": int(u.get("hp", 0)), "hp_max": int(u.get("hp_max", 1)), "morale": int(u.get("morale", 10))}
+		var rec: Dictionary = {
+			"unit_id": str(u.get("unit_id", "")), "hp": int(u.get("hp", 0)), "hp_max": int(u.get("hp_max", 1)), "morale": int(u.get("morale", 10)),
+			"training": int(u.get("training", -1)), "ammo": int(u.get("ammo", -1)), "ammo_max": int(u.get("ammo_max", 0)),
+		}
 		var aid2: String = str(u.get("army_id", "garrison"))
 		if aid2 == "garrison":
 			def_garrison.append(rec)
@@ -3288,16 +3728,35 @@ func _tactical_attack(battle: Dictionary, attacker_unit: Dictionary, target_unit
 	var roll_max: float = _cfg_float("battle.n3.roll_max", 1.15)
 	var roll: float = _roll(true, roll_min, roll_max)
 	var hp_ratio: float = float(attacker_unit.get("hp", 0)) / maxf(1.0, float(attacker_unit.get("hp_max", 1)))
-	var base: float = float(att_def.get("attack", 1)) * (_cfg_float("battle.n3.damage_base", 3.0) + _cfg_float("battle.n3.damage_hp_scale", 2.0) * hp_ratio) * roll
+	# R7 §7: el entrenamiento por encima de la base del tipo aumenta el daño
+	# (mismo bonus que el poder N1/N2; 1.0 en valores base).
+	var training_base_f: float = float(_unit_def_training(att_def))
+	var training_now_f: float = float(_unit_training_value(attacker_unit, att_def))
+	var training_mult: float = 1.0 + clampf(maxf(0.0, training_now_f - training_base_f) * _cfg_float("training.power_per_point", 0.004), 0.0, _cfg_float("training.max_bonus", 0.20))
+	var base: float = float(att_def.get("attack", 1)) * (_cfg_float("battle.n3.damage_base", 3.0) + _cfg_float("battle.n3.damage_hp_scale", 2.0) * hp_ratio) * roll * training_mult
 	var tile_defense: int = _tactical_tile_defense(battle, target_unit)
 	var def_factor: float = 1.0 + float(tgt_def.get("defense", 1)) * _cfg_float("battle.n3.defense_scale", 0.05) + float(tile_defense) * _cfg_float("battle.n3.terrain_defense_scale", 0.15)
 	var hold_bonus: float = _cfg_float("battle.n3.hold_bonus", 0.20)
 	var q_bonus: float = _quality_bonus_for_side(battle, side_a)
 	var mult: float = 1.0
+	# R7 §7: consumo de flechas en voleas N3 y penalización sin munición.
+	var ammo_before: int = 0
+	var ammo_after: int = 0
+	var no_ammo: bool = false
 	var dir: String = _hit_direction(battle, attacker_unit, target_unit)
 	if kind == "ranged":
 		def_factor += hold_bonus if bool(target_unit.get("holding", false)) else 0.0
 		mult = _cfg_float("battle.n3.combat.ranged_damage_mult", 0.9)
+		if _unit_is_ammo_type(att_def):
+			ammo_before = _unit_ammo_value(attacker_unit, att_def)
+			ammo_after = ammo_before
+			if ammo_before <= 0:
+				no_ammo = true
+			else:
+				ammo_after = maxi(0, ammo_before - _cfg_int("armory.arrows_per_volley_n3", 5))
+			attacker_unit["ammo"] = ammo_after
+			if no_ammo:
+				mult *= _cfg_float("armory.no_ammo_penalty", 0.5)
 	elif kind == "pursuit":
 		dir = "rear"
 		def_factor = 1.0 + float(tgt_def.get("defense", 1)) * _cfg_float("battle.n3.defense_scale", 0.05) * _cfg_float("battle.n3.combat.pursuit_defense_mult", 0.5)
@@ -3360,6 +3819,7 @@ func _tactical_attack(battle: Dictionary, attacker_unit: Dictionary, target_unit
 		"hp_before": hp_before, "hp_after": hp_after, "morale_before": morale_before, "morale_after": morale_after,
 		"x": float(target_unit.get("x", 0.5)), "y": float(target_unit.get("y", 0.5)),
 		"quality_bonus": _r4(q_bonus), "roll": _r4(roll),
+		"training_mult": _r4(training_mult), "ammo_before": ammo_before, "ammo_after": ammo_after, "no_ammo": no_ammo,
 	}
 	_emit(battle, "hit", hit_data, attack_t)
 	if killed:
@@ -3590,7 +4050,11 @@ func _make_battle_unit(idx: int, side: String, unit_id: String, army_id: String,
 		"unit_type": utype, "army_id": army_id,
 		"hp": hp, "hp_max": hp_max, "members": members, "members_max": members_max,
 		"attack": int(udef.get("attack", 1)), "defense": int(udef.get("defense", 1)),
-		"morale": int(uv.get("morale", 70)), "training": int(udef.get("training", 50)),
+		"morale": int(uv.get("morale", 70)),
+		# R7 §7: entrenamiento efectivo del batallón (base del tipo → 1.0) y
+		# flechas/munición para arqueros y artillería.
+		"training": _unit_training_value(uv, udef), "training_base": _unit_def_training(udef),
+		"ammo": _unit_ammo_value(uv, udef), "ammo_max": _unit_ammo_max(udef),
 		"x": float(center["x"]), "y": float(center["y"]),
 		"prev_x": float(center["x"]), "prev_y": float(center["y"]),
 		"col": col, "row": row, "tile": str(tdef.get("tile", "")),
@@ -4341,7 +4805,10 @@ func _finish_tactical(battle: Dictionary) -> Dictionary:
 		var u: Dictionary = uv
 		if not bool(u.get("alive", true)):
 			continue
-		var rec: Dictionary = {"unit_id": str(u.get("unit_id", "")), "hp": maxi(1, int(u.get("hp", 1))), "hp_max": int(u.get("hp_max", 1)), "morale": int(u.get("morale", 10))}
+		var rec: Dictionary = {
+			"unit_id": str(u.get("unit_id", "")), "hp": maxi(1, int(u.get("hp", 1))), "hp_max": int(u.get("hp_max", 1)), "morale": int(u.get("morale", 10)),
+			"training": int(u.get("training", -1)), "ammo": int(u.get("ammo", -1)), "ammo_max": int(u.get("ammo_max", 0)),
+		}
 		if str(u.get("side", "")) == "attacker":
 			atk_hp += int(u.get("hp", 0))
 			atk_members += int(u.get("members", 0))
@@ -4568,6 +5035,13 @@ func on_turn_begin() -> void:
 		return
 	m["quarter_reports"] = []
 	m["quarter_wars"] = []
+	# R7 §6: el contador de reclutamiento por provincia/trimestre se reinicia
+	# al comenzar cada trimestre de juego.
+	m["recruit_counts"] = {}
+	# R7 §5: si new_campaign_game no pudo sembrar los ejércitos iniciales
+	# (Military aún no disponible), se siembran aquí una sola vez.
+	if not bool(m.get("initial_armies_seeded", true)):
+		seed_initial_armies()
 	var armies: Variant = m.get("armies", [])
 	if typeof(armies) == TYPE_ARRAY:
 		for av in (armies as Array):
@@ -5398,6 +5872,12 @@ func _ai_faction_turn(fid: String, turn: int) -> Dictionary:
 	inner_regions.sort()
 	recruit_regions.append_array(inner_regions)
 	var cap_garrison: int = _cfg_int("recruitment.max_garrison_per_region", 6)
+	# R7 §6: la IA tiene su propio cupo calibrado en R5 (recruit_max_per_quarter
+	# /war/rich = 2/4/6 globales; tope de guarnición 6). `ai.recruit_max_per_region_per_quarter`
+	# permite topar también por región/trimestre (4 = límite del jugador); por
+	# defecto 6 (= sin restricción adicional) para no mover la simulación de
+	# 100 años calibrada en R5 (probado con 4: mamluks quedaba sin guerra en 25 años).
+	var region_limit: int = _cfg_int("ai.recruit_max_per_region_per_quarter", 6)
 	var guard_recruit: int = 0
 	while int(info["recruited"]) < max_recruit and total_units < unit_cap and guard_recruit < max_recruit * 4:
 		guard_recruit += 1
@@ -5412,13 +5892,14 @@ func _ai_faction_turn(fid: String, turn: int) -> Dictionary:
 			break
 		var recruit_region: String = ""
 		for rid2 in recruit_regions:
-			if _garrison_read(fid, str(rid2)).size() < cap_garrison:
+			if _garrison_read(fid, str(rid2)).size() < cap_garrison and get_recruit_used(fid, str(rid2)) < region_limit:
 				recruit_region = str(rid2)
 				break
 		if recruit_region == "":
 			break
 		_change_treasury(fid, -cost)
 		_garrison_ref(fid, recruit_region).append(_new_unit_instance(uid))
+		_register_recruit(fid, recruit_region, 1)
 		info["recruited"] = int(info["recruited"]) + 1
 		total_units += 1
 	# --- 2) formación de ejércitos --------------------------------------------

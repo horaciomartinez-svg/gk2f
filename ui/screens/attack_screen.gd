@@ -366,12 +366,12 @@ func _build_step_three(parent: VBoxContainer) -> void:
 		for uv in units:
 			if typeof(uv) == TYPE_DICTIONARY:
 				var inst: Dictionary = uv
-				unit_names.append(mil_text("screens.battle.unit_line", {
-					"name": _mil.get_unit_name(str(inst.get("unit_id", ""))),
-					"hp": int(inst.get("hp", 0)),
-					"hp_max": int(inst.get("hp_max", 1)),
-					"morale": int(inst.get("morale", 70)),
-				}))
+				# R7 §5: soldados actuales/200 por batallón (no salud hp/hp_max).
+				unit_names.append("%s · %d/%d · moral %d" % [
+					_mil.get_unit_name(str(inst.get("unit_id", ""))),
+					_mil.get_unit_members(inst), _mil.get_members_per_unit(),
+					int(inst.get("morale", 70)),
+				])
 		var detail: Label = UIStyle.make_label(" · ".join(unit_names), 16, UIStyle.COLOR_MUTED, true)
 		detail.name = "AttackArmyDetail_" + aid
 		armies_box.add_child(detail)

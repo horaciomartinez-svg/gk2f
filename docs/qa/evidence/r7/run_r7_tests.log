@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  PASS [R7-REG] manifest.music: 6 pistas, approved:false
+  PASS [R7-REG] manifest.music: los 6 OGG existen
+  PASS [R7-REG] MusicManager autoload registrado
+  PASS [R7-REG] MusicManager API play_for/volumen
+  PASS [R7-REG] menú principal con control de volumen
+  PASS [R7-REG] módulos del consejero R7 existen
+  PASS [R7-REG] consejero cableado en mapa/consejo/diplomacia
+  PASS [R7-REG] diplomacia: estado persistente de alianza
+  PASS [R7-REG] diplomacia: bloqueo already_allied/treaty_active
+  PASS [R7-REG] pantalla Población registrada
+  PASS [R7-REG] economía: asignaciones de población persistentes
+  PASS [R7-REG] save v6
+  PASS [R7-REG] militar: train_unit y buy_ammo
+  PASS [R7-REG] militar: límite 4/provincia/trimestre
+  PASS [R7-REG] militar: ejército inicial en capital
+  PASS [R7-REG] evidencias R7: 4 suites headless y 4 UI smoke verdes
+  PASS [R7-REG] R7 §8: MD comparativa TSB v1 vs GK2F presente
+
+=== R7 CONTRACT SUMMARY ===
+PASS=17 FAIL=0
+R7_CONTRACT_OK

@@ -638,7 +638,9 @@ func _test_end_to_end() -> void:
 	_check(income_text.contains("Producción del trimestre:"), "«Ingresos y gastos» muestra la producción real de bienes")
 	_check(income_text.contains("Oro de comercio producido: +18 oro"), "«Ingresos y gastos» muestra el oro de comercio (18)")
 	_check(income_text.contains("Mercado: ventas +30 oro · compras −20 oro"), "«Ingresos y gastos» desglosa compras y ventas de mercado")
-	_check(income_text.contains("Salarios y mantenimiento: −134 oro"), "«Ingresos y gastos» descuenta salarios/mantenimiento (134)")
+	# R7 §5: Francia arranca con un ejército inicial (army_home_france, 3 batallones);
+	# su mantenimiento (10 oro/ejército + 2 oro/unidad = 16) se suma a los 134 de economía.
+	_check(income_text.contains("Salarios y mantenimiento: −150 oro"), "«Ingresos y gastos» descuenta salarios/mantenimiento (150 = 134 economía + 16 ejército inicial R7)")
 	_check(income_text.contains("Construcción: −0 oro"), "«Ingresos y gastos» incluye construcción")
 	_check(income_text.contains("Resultado del trimestre:"), "«Ingresos y gastos» incluye resultado y tesoro")
 	var events: Array = econ.get("events", [])
@@ -662,7 +664,7 @@ func _test_end_to_end() -> void:
 	var ledger: Dictionary = econ.get("ledger", {})
 	var net: int = int(ledger.get("production_gold", 0)) + int(ledger.get("market_sell_gold", 0)) - int(ledger.get("market_buy_gold", 0)) + int(ledger.get("expedition_income", 0)) - int(ledger.get("expedition_capital", 0)) - int(ledger.get("construction_gold", 0)) - int(ledger.get("upkeep_gold", 0)) + int(ledger.get("event_gold", 0))
 	_check_eq(state.treasury, 8000 + net, "tesoro = tesoro inicial del trimestre (8000) + resultado del ledger")
-	_check_eq(int(ledger.get("upkeep_gold", 0)), 134, "mantenimiento del trimestre = 134 oro")
+	_check_eq(int(ledger.get("upkeep_gold", 0)), 150, "R7: mantenimiento del trimestre = 150 oro (134 economía + 16 ejército inicial)")
 	_check_eq(int(econ.get("production_gold", -1)), 18, "oro de comercio de producción = 18")
 	_check(bool(result.get("autosaved", false)), "autosave tras resolver el trimestre")
 	_check_eq(state.used_orders.size(), 0, "begin_turn limpia el gating tras el trimestre")
@@ -874,7 +876,8 @@ func _test_rng_save_v2() -> void:
 	_reset_campaign(2027)
 	# R3: el prompt exige SAVE_VERSION = 3; la comprobación de versión se adapta
 	# al contrato vigente (el resto del harness R2 permanece intacto).
-	_check_eq(SaveManager.SAVE_VERSION, 5, "SAVE_VERSION = 5 (R5)")
+	# R7: el contrato vigente es v6 (asignación de población por región).
+	_check_eq(SaveManager.SAVE_VERSION, 6, "SAVE_VERSION = 6 (R7)")
 	_check(state.rng_state != "", "nueva partida inicializa rng_state")
 	var events_no_load: Array = []
 	for i in range(3):
@@ -887,7 +890,7 @@ func _test_rng_save_v2() -> void:
 	_check(saved_rng_pos > 0, "rng_position avanza con eventos/expediciones (pos=%d)" % saved_rng_pos)
 	_check(bool(save.save_game("r2_rng")), "guardar partida con RNG y economía")
 	var header_info: Dictionary = save._read_header("r2_rng")
-	_check_eq(int(header_info.get("version", -1)), 5, "cabecera del save nuevo: versión 5 (R5)")
+	_check_eq(int(header_info.get("version", -1)), 6, "cabecera del save nuevo: versión 6 (R7)")
 	for i in range(4):
 		var r: Dictionary = engine.end_turn()
 		var evs: Array = (r.get("economy_result", {}) as Dictionary).get("events", [])

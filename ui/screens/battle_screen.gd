@@ -708,11 +708,12 @@ func _rebuild_panel() -> void:
 				var enemy: Dictionary = units[int(eidx)]
 				var target_button: Button = Button.new()
 				target_button.name = "BattleAttackTarget_%d_Button" % int(eidx)
-				target_button.text = "%s · %d/%d · %d" % [
+				# R7 §5: objetivo con soldados actuales/200 (members/members_max), no hp.
+				target_button.text = "%s · %d/%d · moral %d" % [
 					_mil.get_unit_name(str(enemy.get("unit_id", ""))),
-					int(enemy.get("hp", 0)),
-					int(enemy.get("hp_max", 1)),
 					int(enemy.get("members", 0)),
+					int(enemy.get("members_max", _mil.get_members_per_unit())),
+					int(enemy.get("morale", 0)),
 				]
 				target_button.focus_mode = Control.FOCUS_NONE
 				target_button.add_theme_font_size_override("font_size", 16)
@@ -871,12 +872,15 @@ func _make_roster_line(idx: int, unit: Dictionary) -> Label:
 	elif retreated:
 		text = mil_text("screens.battle.unit_retreated", {"name": unit_name, "members": int(unit.get("members", 0))})
 	else:
-		text = mil_text("screens.battle.unit_line", {
-			"name": unit_name,
-			"hp": int(unit.get("hp", 0)),
-			"hp_max": int(unit.get("hp_max", 1)),
-			"morale": int(unit.get("morale", 0)),
-		})
+		# R7 §5: roster con soldados actuales/200 · moral · flechas (proyectiles).
+		text = "%s · %d/%d · moral %d" % [
+			unit_name,
+			int(unit.get("members", 0)),
+			int(unit.get("members_max", _mil.get_members_per_unit())),
+			int(unit.get("morale", 0)),
+		]
+		if str(unit.get("unit_type", "")) == "ranged" or str(unit.get("unit_type", "")) == "artillery":
+			text += " · flechas %d/%d" % [int(unit.get("ammo", 0)), int(unit.get("ammo_max", 0))]
 	var color: Color = UIStyle.COLOR_TEXT
 	if idx == _selected_unit:
 		color = UIStyle.COLOR_GOLD

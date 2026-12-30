@@ -25,7 +25,7 @@
 | `content/tsb/data/regions.json` | `dc9b76956343f44a82863f849dd24605174abefa85e8a1a4a554d71963db0b19` |
 | `content/tsb/data/factions.json` | `5de4531c2be934d16c90aba5f2c5353d03a50c5014201a864db4bf1ec16cd71a` |
 | `content/tsb/data/goods.json` | `11979f7a995a794f9b7b79e0c5a44eb04fd44d7c2d2be4b127349e3cb5b0e074` |
-| `content/tsb/data/economy.json` | `c5a2c735e7f2a7f2b903e53fbee41b53f9f873d5746e214a5dff84ca5fcb37e0` |
+| `content/tsb/data/economy.json` | `80a808a7673956553a4ceef56741584a16bf898eb67791ab74c45095865834c3` |
 | `content/tsb/data/culture_zones.json` | `757eca0bc3e9d6c8829cea9efcbcf9bfabefb97402ac4d12428b06ce483c3740` |
 | `content/tsb/data/campaigns.json` | `dbb91e1b53aa6e64ff60520afca55e132c1b41c318e3b68830698501d2fa23f9` |
 
@@ -335,3 +335,13 @@ Hashes finales de los datasets modificados en R5:
 | `content/tsb/data/economy.json` | `c5a2c735e7f2a7f2b903e53fbee41b53f9f873d5746e214a5dff84ca5fcb37e0` |
 
 Evidencia y detalle en `docs/qa/evidence/r5/reporte_r5_backend.md`, `docs/qa/evidence/r5/backend_test.log` y `docs/qa/evidence/r5/ai_calibration.json`.
+
+## Actualización R7 (§4): asignación de población
+
+**Fecha:** 2026-12-30 (America/Mexico_City) · **Origen:** datos originales de GK2F (no transferidos de TSB).
+
+- `economy.json` añade el bloque `population` (actividades `agriculture`/`crafts`/`commerce`, política de defaults `historical_craft_100`, `defaults_by_craft`, normalización `largest_remainder` y nota con la fórmula de producción ponderada). Los defaults (100 % en el oficio histórico de cada región) conservan exactamente la producción de R2–R6.
+- `economy.schema.json` declara `population` (propiedad nueva; `additionalProperties:false` sigue siendo estricto). `regions.json` no cambió.
+- SHA-256 actual de `content/tsb/data/economy.json`: `80a808a7673956553a4ceef56741584a16bf898eb67791ab74c45095865834c3`.
+
+Evidencia y detalle en `docs/qa/evidence/r7/population_report.md`, `population_test.log` y `population_ui_smoke.log`.

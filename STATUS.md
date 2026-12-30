@@ -1,6 +1,27 @@
 # Estado del proyecto GK2F
 
-**Última actualización:** 2026-12-29/30 (America/Mexico_City).
+**Última actualización:** 2026-12-30 (America/Mexico_City).
+
+## Fase actual — R7: CERRADA
+
+**Fase R7 — Dictamen del usuario: música de fondo (6 pistas CC0 TSB, loop por pantalla, volumen), consejero estilo GK2 (retrato en mapa + propuestas accionables en los 4 ministerios), alianza persistente y sin duplicados (+expiración), población por actividad con impacto en producción (save v6), ejércitos iniciales con batallones 200/200, reclutamiento 4/provincia/trimestre con menús visuales, entrenamiento y armería/flechas, comparativa TSB v1 vs GK2F y análisis REA GK2 (local, fuera del repo): CERRADA.** Tag **`gk2f-r7`**.
+
+| Instrucción | Resultado |
+|---|---|
+| §1 Música | PASS — 6 pistas CC0 (SHA TSB), MusicManager loop/fade 0.40 s, volumen persistente; headless 325/0, UI 70/0 |
+| §2 Consejero | PASS — retrato en mapa + 4 propuestas con «Hacerlo» (principiante); 243/0, UI 167/0/15 |
+| §3 Alianza | PASS — «Aliados (X años)» persistente, duplicados bloqueados con motivo, expiración a 3 años |
+| §4 Población | PASS — 3 actividades, fórmula documentada, UI `population`, save v6 + migración; 200/0, UI 153/0/11 |
+| §5 Ejércitos | PASS — `army_home_france` 600/600 en capital; UI N/200; 261/0, UI 113/0/8 |
+| §6 Reclutamiento | PASS — 4/provincia/trimestre, 5.º `recruit_limit`, reset trimestral; sprites 17/17 + conteos |
+| §7 Entrenar/armería | PASS — +8 ent/+6 moral (40 oro+1 PG), flechas 20/25 oro, sin flechas ×0.5 |
+| §8 TSB vs GK2F | PASS — `docs/qa/r7_tsb_vs_gk2f.md` |
+| §9 REA GK2 | PASS — análisis local de solo lectura; MD `REA GK2 vs GK2F.md` y `REA GK2 vs TSB.md` en `C:\Proyectos\gk2f_r7_evidence\`; cero material REA en repo |
+| §10 Cierre | PASS — R1 194/0 · R2 308/0 · R3 418/0 · R4 553/0 · R5 191/0 · R6 289/0; R7 contrato 17/0 + suites 325/243/200/261; UI R4 508/0/31, R5 240/0/7; TSB 0 cambios; coste $0 |
+
+**Entregables R7:** [reporte QA R7](docs/qa/r7_report.md), [evidencia R7](docs/qa/evidence/r7/), [TSB v1 vs GK2F](docs/qa/r7_tsb_vs_gk2f.md), `tests/run_r7_tests.gd`, `tests/r7/*`, `autoload/music_manager.gd`, `ui/r7_advisor*.gd`, `ui/screens/population_screen.gd`; comparativas REA locales en `C:\Proyectos\gk2f_r7_evidence\` (fuera del repo público).
+
+**Pendientes de preview del usuario:** 8 SFX de batalla (`battle_audio.approved:false`), 6 pistas `music.approved:false` (evidencia CC0 TSB citada), música provisional de intro (Cantiga nº100); `CONQUERED_VASSALS="liberar"` confirmado por el usuario.
 
 ## Fase actual — R6: CERRADA
 

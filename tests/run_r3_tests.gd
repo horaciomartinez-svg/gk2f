@@ -335,25 +335,35 @@ func _test_recruit() -> void:
 	_check_eq(engine.get_pg_remaining(), pg0 - 1, "la orden consume 1 PG")
 	_check_eq(state.treasury, gold0 - 90, "el tesoro baja 90 oro")
 	_check_eq(mil.get_garrison_count("france", "region_normandia"), 2, "guarnición de Normandía = 2 unidades")
+	# R7 §6: hasta 4 batallones por provincia y trimestre de juego; el 5.º se
+	# rechaza con recruit_limit y sin gasto. (Antes: 1 orden por región/trimestre.)
 	var r2: Dictionary = mil.recruit("france", "region_normandia", "crossbowmen", 1)
-	_check_eq(str(r2.get("reason", "")), "order_used", "reclutar otra vez en la misma región/trimestre se rechaza (order_used)")
-	_check_eq(engine.get_pg_remaining(), pg0 - 1, "el rechazo order_used no gasta PG")
-	_check_eq(state.treasury, gold0 - 90, "el rechazo order_used no gasta oro")
+	_check(bool(r2.get("ok", false)), "R7: 2.º lote en la misma región/trimestre (crossbowmen ×1) se permite")
+	_check_eq(engine.get_pg_remaining(), pg0 - 2, "R7: el 2.º lote consume 1 PG (total 2)")
+	_check_eq(state.treasury, gold0 - 180, "R7: el 2.º lote cuesta 90 oro (total 180)")
+	var r2b: Dictionary = mil.recruit("france", "region_normandia", "militia_spearman", 1)
+	_check(bool(r2b.get("ok", false)), "R7: 4.º batallón en la misma provincia/trimestre se permite")
+	_check_eq(mil.get_recruit_used("france", "region_normandia"), 4, "R7: contador de la provincia = 4/4")
+	_check_eq(mil.get_garrison_count("france", "region_normandia"), 4, "R7: guarnición de Normandía = 4 batallones")
+	var r2c: Dictionary = mil.recruit("france", "region_normandia", "militia_spearman", 1)
+	_check_eq(str(r2c.get("reason", "")), "recruit_limit", "R7: el 5.º batallón en la misma provincia/trimestre se rechaza (recruit_limit)")
+	_check_eq(engine.get_pg_remaining(), pg0 - 3, "R7: el rechazo recruit_limit no gasta PG")
+	_check_eq(state.treasury, gold0 - 225, "R7: el rechazo recruit_limit no gasta oro")
 	var r3: Dictionary = mil.recruit("france", "region_londres", "militia_spearman", 1)
 	_check_eq(str(r3.get("reason", "")), "foreign_region", "reclutar en región ajena se rechaza (foreign_region)")
-	_check_eq(engine.get_pg_remaining(), pg0 - 1, "rechazo foreign_region sin gasto de PG")
+	_check_eq(engine.get_pg_remaining(), pg0 - 3, "rechazo foreign_region sin gasto de PG")
 	var r4: Dictionary = mil.recruit("france", "region_borgona", "no_existe", 1)
 	_check_eq(str(r4.get("reason", "")), "invalid_unit", "unidad inexistente se rechaza (invalid_unit)")
 	var r5: Dictionary = mil.recruit("france", "region_borgona", "militia_spearman", 0)
 	_check_eq(str(r5.get("reason", "")), "invalid_quantity", "cantidad 0 se rechaza (invalid_quantity)")
-	var r6: Dictionary = mil.recruit("france", "region_borgona", "militia_spearman", 4)
-	_check_eq(str(r6.get("reason", "")), "invalid_quantity", "cantidad > 3 se rechaza (invalid_quantity)")
+	var r6: Dictionary = mil.recruit("france", "region_borgona", "militia_spearman", 5)
+	_check_eq(str(r6.get("reason", "")), "invalid_quantity", "cantidad > 4 se rechaza (invalid_quantity)")
 	# Oro insuficiente
 	var saved_treasury: int = state.treasury
 	state.treasury = 10
 	var r7: Dictionary = mil.recruit("france", "region_borgona", "crossbowmen", 1)
 	_check_eq(str(r7.get("reason", "")), "insufficient_gold", "oro insuficiente se rechaza (insufficient_gold)")
-	_check_eq(engine.get_pg_remaining(), pg0 - 1, "rechazo insufficient_gold sin gasto de PG")
+	_check_eq(engine.get_pg_remaining(), pg0 - 3, "rechazo insufficient_gold sin gasto de PG")
 	state.treasury = saved_treasury
 	# PG insuficientes
 	var saved_spent: int = state.pg_spent
@@ -420,11 +430,13 @@ func _test_army_ops() -> void:
 	# Mover a región propia y disolver
 	mil.recruit("france", "region_bretana", "crossbowmen", 2)
 	mil.form_army("france", "region_bretana")
-	_check_eq(mil.get_armies("france").size(), 2, "Francia tiene 2 ejércitos")
+	# R7 §5: Francia arranca con 1 ejército inicial (army_home_france); los
+	# formados con órdenes siguen siendo army_1/army_2.
+	_check_eq(mil.get_armies("france").size(), 3, "R7: Francia tiene 3 ejércitos (inicial + army_1 + army_2)")
 	var d: Dictionary = mil.disband_army("france", "army_2")
 	_check(bool(d.get("ok", false)), "disolver army_2 (Bretaña)")
 	_check_eq(mil.get_garrison_count("france", "region_bretana"), 2, "disolver devuelve 2 unidades a la guarnición")
-	_check_eq(mil.get_armies("france").size(), 1, "queda 1 ejército")
+	_check_eq(mil.get_armies("france").size(), 2, "R7: quedan 2 ejércitos (inicial + army_1)")
 	# Sin ejército
 	var pg_before_no_army: int = engine.get_pg_remaining()
 	var a: Dictionary = mil.attack_region("france", "region_inglaterra_sur", [])
@@ -935,7 +947,7 @@ func _test_ai_military() -> void:
 
 func _test_save_v3() -> void:
 	_begin("C5 · SAVE_VERSION = 3, roundtrip militar y migraciones v2/v1/v0 con defaults")
-	_check_eq(SaveManager.SAVE_VERSION, 5, "SAVE_VERSION = 5 (adaptado por R5 a v5)")
+	_check_eq(SaveManager.SAVE_VERSION, 6, "SAVE_VERSION = 6 (adaptado por R7 a v6)")
 	save.clear_all_saves()
 	_reset_campaign(1337)
 	mil.recruit("france", "region_normandia", "militia_spearman", 2)
@@ -946,17 +958,17 @@ func _test_save_v3() -> void:
 	var hash_before: String = state.canonical_hash()
 	_check(bool(save.save_game("r3_v3")), "guardar partida con estado militar")
 	var header: Dictionary = save._read_header("r3_v3")
-	_check_eq(int(header.get("version", -1)), 5, "cabecera del save nuevo: versión 5")
+	_check_eq(int(header.get("version", -1)), 6, "cabecera del save nuevo: versión 6")
 	var listed: Array = save.get_save_slots()
 	var listed_v3: bool = false
 	for sv in listed:
 		if str((sv as Dictionary).get("slot", "")) == "r3_v3":
-			listed_v3 = int((sv as Dictionary).get("version", -1)) == 5
-	_check(listed_v3, "el save v3 se lista con versión 5 (R5)")
+			listed_v3 = int((sv as Dictionary).get("version", -1)) == 6
+	_check(listed_v3, "el save v3 se lista con versión 6 (R7)")
 	_reset_campaign(999)
 	_check(bool(save.load_game("r3_v3")), "cargar el save v3")
 	_check_eq(state.canonical_hash(), hash_before, "roundtrip v3: hash canónico idéntico (ejércitos, guerras, ocupaciones, RNG)")
-	_check_eq(mil.get_armies("france").size(), 1, "roundtrip: ejército de Francia restaurado")
+	_check_eq(mil.get_armies("france").size(), 2, "roundtrip: ejércitos de Francia restaurados (inicial + army_1)")
 	_check_eq(str(mil.get_army("army_1").get("region", "")), "region_inglaterra_sur", "roundtrip: posición del ejército restaurada")
 	_check(mil.are_at_war("france", "england"), "roundtrip: guerra con Inglaterra restaurada")
 	_check_eq(str(state.get_region("region_inglaterra_sur").get("faction", "")), "france", "roundtrip: ocupación restaurada")
@@ -1324,7 +1336,7 @@ func _test_audit_regressions() -> void:
 	var dis: Dictionary = mil.disband_army("france", "army_1")
 	_check_eq(str(dis.get("reason", "")), "garrison_full", "Disolver con la guarnición llena se rechaza (garrison_full)")
 	_check_eq(engine.get_pg_remaining(), pg_before_dis, "el rechazo garrison_full de Disolver no gasta PG")
-	_check_eq(mil.get_armies("france").size(), 1, "el ejército sigue existiendo tras el rechazo")
+	_check_eq(mil.get_armies("france").size(), 2, "R7: el ejército inicial y army_1 siguen existiendo tras el rechazo")
 	_check_eq(mil.get_garrison_count("france", "region_normandia"), 6, "la guarnición no supera el máximo de 6")
 	# 7) En el mundo de 8 trimestres, todo ejército/guarnición IA está en región propia
 	_reset_campaign(1337)

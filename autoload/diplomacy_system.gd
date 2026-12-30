@@ -374,6 +374,55 @@ func get_alliance(a: String, b: String) -> Dictionary:
 	return out
 
 
+## R7 §3 — Oferta pendiente entre dos facciones (por defecto, alianza). Devuelve
+## la oferta (copia) o {} si no existe. `to_fid` vacío = cualquiera.
+func get_pending_offer(from_fid: String, to_fid: String, kind: String = "alliance") -> Dictionary:
+	for ov in _list_read(_dip(), "offers"):
+		if typeof(ov) != TYPE_DICTIONARY:
+			continue
+		var o: Dictionary = ov
+		if str(o.get("from", "")) != from_fid:
+			continue
+		if to_fid != "" and str(o.get("to", "")) != to_fid:
+			continue
+		if kind != "" and str(o.get("kind", "")) != kind:
+			continue
+		return o.duplicate(true)
+	return {}
+
+
+## R7 §3 — Estado de alianza listo para UI/tests, SIEMPRE calculado desde el
+## estado persistente (nunca de variables locales de pantalla):
+##   {state: "allied"|"pending"|"none", other, years_remaining, until_year,
+##    years, since_year, offer?}
+## "allied" solo si la alianza está vigente (`until_year > year`); "pending" si
+## hay una oferta de alianza pendiente en cualquier dirección.
+func get_alliance_status(fid: String, target: String) -> Dictionary:
+	var out: Dictionary = {"state": "none", "other": target, "years_remaining": 0, "until_year": 0, "years": 0, "since_year": 0}
+	if fid == "" or target == "" or fid == target:
+		return out
+	var state: GameState = _state()
+	if state == null:
+		return out
+	var al: Dictionary = get_alliance(fid, target)
+	if not al.is_empty():
+		out["state"] = "allied"
+		out["years_remaining"] = maxi(0, int(al.get("years_remaining", 0)))
+		out["until_year"] = int(al.get("until_year", 0))
+		out["since_year"] = int(al.get("since_year", 0))
+		out["years"] = int(al.get("years", 0))
+		out["treaty"] = al
+		return out
+	var offer: Dictionary = get_pending_offer(target, fid, "alliance")
+	if offer.is_empty():
+		offer = get_pending_offer(fid, target, "alliance")
+	if not offer.is_empty():
+		out["state"] = "pending"
+		out["offer"] = offer
+		out["years"] = int(offer.get("years", _cfg_int("alliance.default_years", 3)))
+	return out
+
+
 func are_peace_forced(a: String, b: String) -> bool:
 	if a == "" or b == "" or a == b:
 		return false
@@ -1214,6 +1263,12 @@ func evaluate_alliance(self_fid: String, target: String, years = 3) -> Dictionar
 		return _reject("at_war", threshold, target, rel)
 	if are_allied(self_fid, target):
 		return _reject("already_allied", threshold, target, rel)
+	# R7 §3: con una propuesta de alianza pendiente (en cualquier dirección) no
+	# se puede volver a proponer: mismo código `treaty_active` que los tratados
+	# vigentes. Se comprueba en evaluate_alliance para que la previsión de la UI
+	# y propose_alliance coincidan (y no se gaste PG).
+	if not get_pending_offer(self_fid, target, "alliance").is_empty() or not get_pending_offer(target, self_fid, "alliance").is_empty():
+		return _reject("treaty_active", threshold, target, rel)
 	if rel < int(cfg.get("min_relation", 0)):
 		return _reject("relation_too_low", threshold, target, rel)
 	var score: float = float(cfg.get("base", 35)) + float(cfg.get("relation_weight", 0.6)) * float(rel)
@@ -1360,6 +1415,15 @@ func propose_alliance(fid: String, target: String, years = 3) -> Dictionary:
 	var denied: String = _player_only(fid)
 	if denied != "":
 		return {"ok": false, "reason": denied}
+	# R7 §3: refuerzo a nivel de sistema del bloqueo de propuestas repetidas.
+	# Si ya hay alianza vigente o una propuesta pendiente con ese reino se
+	# devuelve el código existente (`already_allied` / `treaty_active`) sin
+	# emitir orden ni gastar PG. Se comprueba antes de evaluate_alliance para que
+	# el motivo sea siempre el específico del bloqueo.
+	if are_allied(fid, target):
+		return {"ok": false, "reason": "already_allied", "target": target}
+	if target != "" and target != fid and (not get_pending_offer(fid, target, "alliance").is_empty() or not get_pending_offer(target, fid, "alliance").is_empty()):
+		return {"ok": false, "reason": "treaty_active", "target": target, "pending": true}
 	var ev: Dictionary = evaluate_alliance(fid, target, years)
 	if not bool(ev.get("ok", false)):
 		return {"ok": false, "reason": str(ev.get("reason", "relation_too_low")), "score": int(ev.get("score", 0)), "threshold": int(ev.get("threshold", 0)), "target": target}

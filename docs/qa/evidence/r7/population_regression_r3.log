@@ -1,0 +1,452 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== R3 TEST: C1 · units.json (17 unidades), military.json, posturas y schemas ===
+  PASS [R3-001] units.json válido contra units.schema.json
+  PASS [R3-002] military.json válido contra military.schema.json
+  PASS [R3-003] factions.json válido contra factions.schema.json
+  PASS [R3-004] units.json contiene 17 unidades
+  PASS [R3-005] maintenance_months = 1 (M = 1 mes)
+  PASS [R3-006] factores de coste exactos según la tabla del GDD TSB-2 §6 (3–15); 17.ª unidad de melé = 10
+  PASS [R3-007] coste exacto factor × M × 15 en las 17 unidades (M = 1)
+  PASS [R3-008] rango de factores 3..15 presente
+  PASS [R3-009] cada unidad declara salud cur/max con cur == max > 0
+  PASS [R3-010] cada unidad declara terrenos favorables
+  PASS [R3-011] 235 cuadros de sprite asignados (51 marcha + 184 animación de combate)
+  PASS [R3-012] Military expone las 17 unidades
+  PASS [R3-013] Milicia de lanza: coste 3 × 1 × 15 = 45 oro
+  PASS [R3-014] Milicia de lanza: ataque 4 (fuerza TSB)
+  PASS [R3-015] military.json contiene el bloque 'recruitment'
+  PASS [R3-016] military.json contiene el bloque 'army'
+  PASS [R3-017] military.json contiene el bloque 'move'
+  PASS [R3-018] military.json contiene el bloque 'attack'
+  PASS [R3-019] military.json contiene el bloque 'war'
+  PASS [R3-020] military.json contiene el bloque 'occupation'
+  PASS [R3-021] military.json contiene el bloque 'maintenance'
+  PASS [R3-022] military.json contiene el bloque 'power'
+  PASS [R3-023] military.json contiene el bloque 'morale'
+  PASS [R3-024] military.json contiene el bloque 'battle'
+  PASS [R3-025] military.json contiene el bloque 'ai'
+  PASS [R3-026] military.json contiene el bloque 'commanders'
+  PASS [R3-027] mantenimiento: 10 oro/ejército/trimestre
+  PASS [R3-028] mantenimiento: 2 oro/unidad/trimestre
+  PASS [R3-029] movimiento: 30 oro/región
+  PASS [R3-030] movimiento: 1 PG
+  PASS [R3-031] ataque: 2 PG
+  PASS [R3-032] reclutamiento: 1 PG
+  PASS [R3-033] military.json define N1, N2 y N3
+  PASS [R3-034] N3: malla 4×3 = 12 tiles
+  PASS [R3-035] 12 tipos de tile táctico definidos
+  PASS [R3-036] comandantes de las 14 facciones definidos
+  PASS [R3-037] las 14 facciones declaran postura militar inicial válida
+  PASS [R3-038] la campaña arranca en modo campaña
+  PASS [R3-039] Francia = postura equilibrada
+  PASS [R3-040] Mando de Felipe VI = 74
+  PASS [R3-041] comandante de Francia = Felipe VI de Valois
+  PASS [R3-042] retrato de Francia apunta al arte transferido de TSB
+
+=== R3 TEST: C2 · fórmula de poder del GDD con cifras ===
+  PASS [R3-043] poder atacante: milicia 100/100 moral 70 en ciudad (no favorable) = 3,4 × 1,096 = 3,73
+  PASS [R3-044] terreno favorable: milicia en llanura = 3,4 × 1,10 × 1,096 = 4,10
+  PASS [R3-045] defensor en ciudad: 3,73 × 1,20 = 4,47
+  PASS [R3-046] asedio: defensor en ciudad × murallas 1,35 × ciudad 1,20 = 7,24
+  PASS [R3-047] salud al 50 %: el poder se reduce a la mitad (1,86)
+  PASS [R3-048] Mando: Inglaterra 88 -> factor 1,15 (tope) => 3,4 × 1,15 = 3,91
+  PASS [R3-049] moral 10: (0,5 + 0,05) × 4 × 1,096 = 2,41
+  PASS [R3-050] caballeros teutónicos (ataque 13): 13 × 0,85 × 1,096 = 12,11
+  PASS [R3-051] 2 milicias en ciudad = 2 × 3,73 = 7,45
+
+=== R3 TEST: C4/C1 · Reclutar: coste factor×M×15, PG, gating y rechazos sin gasto ===
+  PASS [R3-052] reclutar 2 milicias en Normandía
+  PASS [R3-053] coste 2 × 45 = 90 oro
+  PASS [R3-054] la orden consume 1 PG
+  PASS [R3-055] el tesoro baja 90 oro
+  PASS [R3-056] guarnición de Normandía = 2 unidades
+  PASS [R3-057] R7: 2.º lote en la misma región/trimestre (crossbowmen ×1) se permite
+  PASS [R3-058] R7: el 2.º lote consume 1 PG (total 2)
+  PASS [R3-059] R7: el 2.º lote cuesta 90 oro (total 180)
+  PASS [R3-060] R7: 4.º batallón en la misma provincia/trimestre se permite
+  PASS [R3-061] R7: contador de la provincia = 4/4
+  PASS [R3-062] R7: guarnición de Normandía = 4 batallones
+  PASS [R3-063] R7: el 5.º batallón en la misma provincia/trimestre se rechaza (recruit_limit)
+  PASS [R3-064] R7: el rechazo recruit_limit no gasta PG
+  PASS [R3-065] R7: el rechazo recruit_limit no gasta oro
+  PASS [R3-066] reclutar en región ajena se rechaza (foreign_region)
+  PASS [R3-067] rechazo foreign_region sin gasto de PG
+  PASS [R3-068] unidad inexistente se rechaza (invalid_unit)
+  PASS [R3-069] cantidad 0 se rechaza (invalid_quantity)
+  PASS [R3-070] cantidad > 4 se rechaza (invalid_quantity)
+  PASS [R3-071] oro insuficiente se rechaza (insufficient_gold)
+  PASS [R3-072] rechazo insufficient_gold sin gasto de PG
+  PASS [R3-073] PG insuficientes se rechaza (insufficient_pg)
+  PASS [R3-074] rechazo insufficient_pg sin gasto de oro
+  PASS [R3-075] guarnición llena se rechaza (garrison_full)
+  PASS [R3-076] rechazo garrison_full no gasta PG
+  PASS [R3-077] muestra R1: reclutar se rechaza con campaign_only
+  PASS [R3-078] muestra R1: sin gasto de PG
+  PASS [R3-079] muestra R1: sin gasto de oro
+
+=== R3 TEST: C3/C4 · Formar/Disolver ejército y Mover con gating, coste y rechazos ===
+  PASS [R3-080] formar ejército en Normandía
+  PASS [R3-081] id del ejército = army_1
+  PASS [R3-082] el ejército reúne 2 unidades
+  PASS [R3-083] formar consume 1 PG
+  PASS [R3-084] la guarnición queda vacía
+  PASS [R3-085] ejército en Normandía
+  PASS [R3-086] hombres actuales = 200
+  PASS [R3-087] hombres máximos = 200
+  PASS [R3-088] formar sin guarnición se rechaza (no_units)
+  PASS [R3-089] mover army_1 Normandía -> Bretaña
+  PASS [R3-090] el ejército está en Bretaña
+  PASS [R3-091] mover cuesta 30 oro
+  PASS [R3-092] segundo movimiento del trimestre se rechaza (army_already_moved)
+  PASS [R3-093] el rechazo no gasta oro
+  PASS [R3-094] mover a región no adyacente se rechaza (not_adjacent)
+  PASS [R3-095] entrar en región ajena en paz se rechaza (at_peace_required)
+  PASS [R3-096] el ejército no se movió
+  PASS [R3-097] R7: Francia tiene 3 ejércitos (inicial + army_1 + army_2)
+  PASS [R3-098] disolver army_2 (Bretaña)
+  PASS [R3-099] disolver devuelve 2 unidades a la guarnición
+  PASS [R3-100] R7: quedan 2 ejércitos (inicial + army_1)
+  PASS [R3-101] atacar sin ejércitos se rechaza (no_army)
+  PASS [R3-102] rechazo no_army no gasta PG
+
+=== R3 TEST: C3/C4 · Atacar: guerra automática, ocupación, botín, prestigio, boletín y crónica ===
+  PASS [R3-103] Francia e Inglaterra no están en guerra al inicio
+  PASS [R3-104] Sur de Inglaterra (llanura, sin ejército defensor) -> N1 campo abierto
+  PASS [R3-105] Aviñón (terreno ciudad) -> N2 asedio
+  PASS [R3-106] objetivo Sur de Inglaterra: dueño Inglaterra
+  PASS [R3-107] el objetivo indica que aún no hay guerra
+  PASS [R3-108] el objetivo indica N1
+  PASS [R3-109] get_attack_targets incluye Sur de Inglaterra desde Normandía con army_1
+  PASS [R3-110] estimación de ataque disponible
+  PASS [R3-111] la estimación indica N1
+  PASS [R3-112] estimación: poder atacante 2 milicias > 1 milicia defensora
+  PASS [R3-113] atacar Sur de Inglaterra con army_1
+  PASS [R3-114] la guerra con Inglaterra se declara automáticamente
+  PASS [R3-115] Francia e Inglaterra quedan en guerra
+  PASS [R3-116] atacar consume 2 PG (pg_spent +2)
+  PASS [R3-117] el informe es N1
+  PASS [R3-118] Francia gana la batalla N1
+  PASS [R3-119] la región queda ocupada
+  PASS [R3-120] Sur de Inglaterra pasa a Francia (ocupación)
+  PASS [R3-121] occupations registra region_inglaterra_sur
+  PASS [R3-122] occupations: ocupada por Francia
+  PASS [R3-123] botín = round(base_wealth × 0,5) = 28 oro
+  PASS [R3-124] prestigio de Francia: 80 + 15 = 95
+  PASS [R3-125] prestigio de Inglaterra: 85 − 10 = 75
+  PASS [R3-126] el ejército vencedor entra en la región ocupada
+  PASS [R3-127] el informe registra bajas atacantes reales
+  PASS [R3-128] el informe registra bajas defensoras reales
+  PASS [R3-129] Francia controla ahora 7 regiones
+  PASS [R3-130] segundo ataque en el trimestre se rechaza
+  PASS [R3-131] motivo del rechazo: army_already_moved
+  PASS [R3-132] el rechazo no gasta oro
+  PASS [R3-133] atacar una región propia se rechaza (own_region)
+  PASS [R3-134] sin PG: atacar se rechaza (insufficient_pg)
+  PASS [R3-135] sin PG no se declara la guerra
+  PASS [R3-136] sin PG el ejército no se mueve
+  PASS [R3-137] atacar desde región no adyacente se rechaza (not_adjacent)
+  PASS [R3-138] rechazo not_adjacent no gasta PG
+  PASS [R3-139] rechazo not_adjacent no declara guerra
+  PASS [R3-140] el boletín conserva las 5 categorías R2
+  PASS [R3-141] «Acciones» incluye la batalla: Órdenes del trimestre: Órdenes: Reclutar tropas · Normandía (Milicia de lanza), Ejércitos · Normandía, Atacar · Sur de I
+  PASS [R3-142] «Acciones» indica el tipo N1
+  PASS [R3-143] «Acciones» indica la victoria
+  PASS [R3-144] «Eventos» incluye la declaración de guerra
+  PASS [R3-145] «Eventos» incluye la ocupación
+  PASS [R3-146] la nota anual (crónica) recoge el resumen militar del trimestre
+  PASS [R3-147] el boletín incluye economy_result.military
+  PASS [R3-148] el resultado militar del trimestre contiene 1 informe del jugador
+  PASS [R3-149] en guerra, Sur de Inglaterra figura como enemiga
+  PASS [R3-150] en guerra se permite mover a la región enemiga adyacente
+  PASS [R3-151] el movimiento a región enemiga en guerra funciona
+
+=== R3 TEST: C2 · N1 campo abierto: fórmula de poder, rondas, bajas reales y salud cur/máx ===
+  PASS [R3-152] el ataque se resuelve como N1
+  PASS [R3-153] 2 milicias contra 1 milicia: gana el atacante
+  PASS [R3-154] N1 resuelve en 2..5 rondas (rondas=3)
+  PASS [R3-155] ronda 1: poder atacante 2 milicias en llanura = 2 × 4,10 = 8,20
+  PASS [R3-156] ronda 1: poder defensor 1 milicia inglesa en llanura = 3,74 × 1,15 = 4,30
+  PASS [R3-157] ronda 1: el defensor sufre bajas
+  PASS [R3-158] salud inicial atacante = 200 (2 × 100)
+  PASS [R3-159] salud inicial defensora = 100
+  PASS [R3-160] el atacante pierde hombres (salud actual < máxima)
+  PASS [R3-161] bajas atacantes > 0
+  PASS [R3-162] el defensor pierde los 100 hombres (unidad eliminada al llegar a 0)
+  PASS [R3-163] baja capturada: 1 × Milicia de lanza
+  PASS [R3-164] la guarnición defensora queda a 0
+  PASS [R3-165] ambas unidades atacantes sobreviven
+  PASS [R3-166] las unidades supervivientes conservan salud cur < máx
+  PASS [R3-167] round_count coincide con las rondas
+  PASS [R3-168] misma semilla -> mismas rondas y potencias de N1
+  PASS [R3-169] misma semilla -> mismas bajas atacantes
+  PASS [R3-170] misma semilla -> mismas bajas defensoras
+  PASS [R3-171] misma semilla -> mismo ganador
+  PASS [R3-172] la batalla N1 consume 2 tiradas de RNG por ronda (persistido)
+  PASS [R3-173] rng_position avanza con la batalla del jugador
+
+=== R3 TEST: C2 · N2 asedio: murallas, ciudad, rondas, desgaste y defensa que resiste ===
+  PASS [R3-174] Aviñón (ciudad) -> N2 en la estimación
+  PASS [R3-175] asedio: atacante 1 milicia en terreno ciudad (no favorable) = 3,73
+  PASS [R3-176] asedio: defensor 1 milicia papalla en ciudad = 3,4 × 1,088 × 1,2 × 1,35 × 1,2 = 7,19
+  PASS [R3-177] el ataque a Aviñón se resuelve como N2 asedio
+  PASS [R3-178] 1 milicia no basta contra murallas: resiste el defensor (Papado)
+  PASS [R3-179] el atacante pierde el asedio
+  PASS [R3-180] Aviñón no es ocupada
+  PASS [R3-181] Aviñón sigue del Papado
+  PASS [R3-182] el ejército atacante queda destruido (0 supervivientes)
+  PASS [R3-183] el asedio se resuelve en varias rondas (3)
+  PASS [R3-184] ronda 1: poder defensor (murallas+ciudad) > poder atacante
+  PASS [R3-185] el atacante pierde 100 hombres (unidad eliminada)
+  PASS [R3-186] el defensor sufre bajas en el asedio
+  PASS [R3-187] la guarnición defensora sobrevive
+  PASS [R3-188] la guarnición superviviente conserva salud reducida
+  PASS [R3-189] prestigio de Francia: 80 − 10 = 70
+  PASS [R3-190] prestigio del Papado: 90 + 15 = 105
+  PASS [R3-191] 3 milicias contra 1 milicia: el atacante gana el asedio
+  PASS [R3-192] Aviñón es ocupada
+  PASS [R3-193] Aviñón pasa a Francia
+  PASS [R3-194] occupations: Aviñón ocupada por Francia
+  PASS [R3-195] asedio ganador resuelto en 2..8 rondas (3)
+  PASS [R3-196] el ejército atacante sobrevive
+  PASS [R3-197] las unidades atacantes conservan salud cur < 100 tras el asedio
+  PASS [R3-198] el ejército vencedor entra en Aviñón
+  PASS [R3-199] botín del asedio = round(base_wealth × 0,5)
+  PASS [R3-200] asedio con caballería defensora sigue siendo N2
+  PASS [R3-201] defensa fuerte rechaza al atacante
+  PASS [R3-202] la plaza resiste
+  PASS [R3-203] el asedio nunca supera las 8 rondas configuradas
+
+=== R3 TEST: C2/C5 · N3 batalla táctica: malla 4×3 (12 tiles), comandos, turnos, sprites y RNG ===
+  PASS [R3-204] Sur de Inglaterra con ejército inglés -> N3 táctica
+  PASS [R3-205] atacar inicia la batalla táctica
+  PASS [R3-206] N3 deja la batalla pendiente (no se auto-resuelve)
+  PASS [R3-207] tipo de batalla = N3
+  PASS [R3-208] has_active_battle() = true
+  PASS [R3-209] estado de batalla tipo N3
+  PASS [R3-210] la malla de batalla tiene 12 tiles
+  PASS [R3-211] malla de 4 columnas
+  PASS [R3-212] malla de 3 filas
+  PASS [R3-213] 4 unidades en batalla (2 atacantes + 2 defensoras)
+  PASS [R3-214] 2 unidades atacantes y 2 defensoras
+  PASS [R3-215] despliegue: atacantes en columna 0, defensores en columna 3
+  PASS [R3-216] los 12 tiles referencian arte transferido de TSB (res://content/tsb/art/tiles/)
+  PASS [R3-217] orden Avanzar de la unidad 0 aceptada
+  PASS [R3-218] la unidad 0 avanza de columna 0 a 1
+  PASS [R3-219] la misma unidad no puede actuar dos veces por ronda
+  PASS [R3-220] orden Mantener de la unidad 1 aceptada
+  PASS [R3-221] la unidad 1 queda en posición defensiva (holding)
+  PASS [R3-222] unidad que ya actuó rechaza órdenes (unit_cannot_act)
+  PASS [R3-223] otra orden de la misma unidad también se rechaza
+  PASS [R3-224] terminar turno no finaliza la batalla
+  PASS [R3-225] la ronda avanza a 2
+  PASS [R3-226] fase enemiga: los defensores avanzan de columna 3 a 2
+  PASS [R3-227] atacar a un enemigo no adyacente se rechaza (not_in_range)
+  PASS [R3-228] avance previo para acercarse
+  PASS [R3-229] auto-resolver termina la batalla
+  PASS [R3-230] informe de batalla táctica N3
+  PASS [R3-231] la batalla táctica tiene ganador válido (england)
+  PASS [R3-232] al terminar, no queda batalla activa
+  PASS [R3-233] last_battle conserva el informe
+  PASS [R3-234] la batalla táctica produce bajas reales
+  PASS [R3-235] el informe conserva la crónica de comandos (37)
+  PASS [R3-236] el informe indica las rondas jugadas
+  PASS [R3-237] N3: misma semilla -> mismo ganador
+  PASS [R3-238] N3: misma semilla -> mismas bajas atacantes
+  PASS [R3-239] N3: misma semilla -> mismas bajas defensoras
+  PASS [R3-240] N3: misma semilla -> mismas rondas
+  PASS [R3-241] fixture N3 para roundtrip a mitad de batalla
+  PASS [R3-242] tras la ronda 1 la batalla sigue en curso
+  PASS [R3-243] batalla sigue en curso tras la ronda 2 (con ataque y RNG)
+  PASS [R3-244] guardar partida con batalla a mitad
+  PASS [R3-245] RNG persistido en la batalla a mitad (pos=3)
+  PASS [R3-246] la batalla a mitad se resuelve hasta el final
+  PASS [R3-247] cargar el save con batalla a mitad
+  PASS [R3-248] tras cargar, la batalla táctica sigue activa
+  PASS [R3-249] el estado de la batalla cargada es idéntico al guardado
+  PASS [R3-250] rng_state restaurado exacto
+  PASS [R3-251] rng_position restaurado exacto
+  PASS [R3-252] hash canónico idéntico al guardar
+  PASS [R3-253] cargar y continuar reproduce el mismo ganador
+  PASS [R3-254] cargar y continuar reproduce las mismas bajas atacantes
+  PASS [R3-255] cargar y continuar reproduce las mismas bajas defensoras
+  PASS [R3-256] cargar y continuar reproduce las mismas rondas
+  PASS [R3-257] cargar y continuar reproduce la misma crónica de comandos
+  PASS [R3-258] hash final idéntico: cargar y continuar = no cargar
+  PASS [R3-259] rng_position final idéntico
+  PASS [R3-260] sin batalla activa, el comando táctico se rechaza (no_battle)
+  PASS [R3-261] sin batalla activa, terminar turno táctico se rechaza (no_battle)
+
+=== R3 TEST: C8 · IA militar determinista: recluta, forma, mueve y ataca sin consumir RNG ===
+  PASS [R3-262] resolve_quarter devuelve resumen militar
+  PASS [R3-263] la resolución militar de la IA no consume RNG del jugador
+  PASS [R3-264] el resumen militar cubre las 13 facciones IA con regiones
+  PASS [R3-265] la IA recluta en la mayoría de facciones (13/13)
+  PASS [R3-266] la IA forma ejércitos (13/13)
+  PASS [R3-267] tras 8 trimestres el año es 1339
+  PASS [R3-268] tras 8 trimestres hay ejércitos IA (52)
+  PASS [R3-269] tras 8 trimestres existe al menos una guerra (11)
+  PASS [R3-270] las ocupaciones son consistentes con el dueño efectivo de cada región (12 ocupaciones)
+  PASS [R3-271] quarter_reports solo contiene batallas con participación del jugador
+  PASS [R3-272] todos los ejércitos IA están en regiones válidas
+  PASS [R3-273] determinismo: misma semilla -> mismo estado final (hash canónico)
+  PASS [R3-274] determinismo: mismo número de ejércitos
+  PASS [R3-275] determinismo: mismas guerras
+  PASS [R3-276] la IA no cambia la facción jugadora
+  PASS [R3-277] resolver la IA militar (incluidas batallas headless) no consume RNG
+
+=== R3 TEST: C5 · SAVE_VERSION = 3, roundtrip militar y migraciones v2/v1/v0 con defaults ===
+  PASS [R3-278] SAVE_VERSION = 6 (adaptado por R7 a v6)
+  PASS [R3-279] guardar partida con estado militar
+  PASS [R3-280] cabecera del save nuevo: versión 6
+  PASS [R3-281] el save v3 se lista con versión 6 (R7)
+  PASS [R3-282] cargar el save v3
+  PASS [R3-283] roundtrip v3: hash canónico idéntico (ejércitos, guerras, ocupaciones, RNG)
+  PASS [R3-284] roundtrip: ejércitos de Francia restaurados (inicial + army_1)
+  PASS [R3-285] roundtrip: posición del ejército restaurada
+  PASS [R3-286] roundtrip: guerra con Inglaterra restaurada
+  PASS [R3-287] roundtrip: ocupación restaurada
+  PASS [R3-288] roundtrip: occupations restaurado
+  PASS [R3-289] puede escribirse el fixture v2 (sin military)
+  PASS [R3-290] un save v2 (sin military) carga en R3
+  PASS [R3-291] save v2 conserva la campaña
+  PASS [R3-292] save v2 -> sin ejércitos por defecto
+  PASS [R3-293] save v2 -> sin guerras por defecto
+  PASS [R3-294] save v2 -> sin ocupaciones por defecto
+  PASS [R3-295] save v2 -> sin batalla activa
+  PASS [R3-296] save v2 -> military inicializado con sus claves
+  PASS [R3-297] save v2 conserva dueños de regiones
+  PASS [R3-298] fixture v1 real archivado disponible
+  PASS [R3-299] un save v1 real (de gk2f-r1) sigue cargando en R3
+  PASS [R3-300] save v1 -> camino de muestra R1
+  PASS [R3-301] save v1 no se convierte en campaña
+  PASS [R3-302] save v1 -> sin ejércitos ni guerras
+  PASS [R3-303] save v1: la economía/militar de campaña no se habilita (campaign_only)
+  PASS [R3-304] un save v0 legado sin cabecera carga en R3
+  PASS [R3-305] save v0 conserva la facción de muestra
+  PASS [R3-306] save v0 -> muestra R1
+  PASS [R3-307] save v0 -> defaults militares vacíos
+
+=== R3 TEST: C7 · textos militares en es.json, ayuda paso a paso y códigos de error ===
+  PASS [R3-308] text/es.json válido contra text.schema.json
+  PASS [R3-309] es.json tiene la sección 'military'
+  PASS [R3-310] es.json tiene la sección 'units'
+  PASS [R3-311] es.json tiene la sección 'battles'
+  PASS [R3-312] es.json tiene la sección 'council'
+  PASS [R3-313] es.json tiene la sección 'screens'
+  PASS [R3-314] es.json tiene la sección 'help'
+  PASS [R3-315] es.json tiene la sección 'errors'
+  PASS [R3-316] es.json tiene la sección 'bulletin'
+  PASS [R3-317] council.military declara las 4 acciones
+  PASS [R3-318] acción militar 'recruit' con etiqueta y descripción
+  PASS [R3-319] acción militar 'armies' con etiqueta y descripción
+  PASS [R3-320] acción militar 'move' con etiqueta y descripción
+  PASS [R3-321] acción militar 'attack' con etiqueta y descripción
+  PASS [R3-322] screens.recruit con textos completos
+  PASS [R3-323] screens.armies con textos completos
+  PASS [R3-324] screens.army_move con textos completos
+  PASS [R3-325] screens.attack con textos completos
+  PASS [R3-326] screens.battle con textos completos
+  PASS [R3-327] battles.types.n1 definido
+  PASS [R3-328] battles.types.n2 definido
+  PASS [R3-329] battles.types.n3 definido
+  PASS [R3-330] comando táctico 'advance' traducido
+  PASS [R3-331] comando táctico 'hold' traducido
+  PASS [R3-332] comando táctico 'retreat' traducido
+  PASS [R3-333] comando táctico 'attack' traducido
+  PASS [R3-334] ayuda 'military' con título, texto y Consejero
+  PASS [R3-335] ayuda 'military_recruit' con título, texto y Consejero
+  PASS [R3-336] ayuda 'military_armies' con título, texto y Consejero
+  PASS [R3-337] ayuda 'military_move' con título, texto y Consejero
+  PASS [R3-338] ayuda 'attack' con título, texto y Consejero
+  PASS [R3-339] ayuda 'battle' con título, texto y Consejero
+  PASS [R3-340] la ayuda de ataque es un paso a paso (PASO 1..4)
+  PASS [R3-341] los 31 códigos de error militares tienen texto
+  PASS [R3-342] error_text cae a invalid_argument para códigos desconocidos
+  PASS [R3-343] text() resuelve claves de ayuda
+  PASS [R3-344] UIManager fusiona las claves de ayuda R3 (military/attack/battle)
+  PASS [R3-345] la ayuda de ataque llega a UIManager
+  PASS [R3-346] el Consejo integra las acciones militares
+  PASS [R3-347] las pantallas nuevas de R3 usan textos externalizados (eco_text/mil_text)
+  PASS [R3-348] contextos de ayuda militar disponibles en la UI
+
+=== R3 TEST: C6 · arte TSB transferido: 235 sprites + 3 proyectiles + 12 tiles + 14 retratos; manifiestos y auditoría ===
+  PASS [R3-349] art/manifest.json válido contra art_manifest.schema.json
+  PASS [R3-350] los 14 assets OMG de R2 se conservan intactos en manifest.assets (los court_portrait del encargo de arte van aparte por kind)
+  PASS [R3-351] manifest.transferred declara los assets transferidos de TSB
+  PASS [R3-352] 264 assets transferidos de TSB (235 sprites + 3 proyectiles + 12 tiles + 14 retratos)
+  PASS [R3-353] los 264 archivos transferidos existen en content/tsb/art/
+  PASS [R3-354] SHA-256 destino y origen de los 264 assets transferidos coinciden con manifest.transferred
+  PASS [R3-355] 235 sprites de unidades (51 marcha + 184 animación de combate)
+  PASS [R3-356] 3 proyectiles
+  PASS [R3-357] 12 tiles de campo de batalla N3
+  PASS [R3-358] 14 retratos de soberanos
+  PASS [R3-359] los 235 cuadros de sprite asignados a las 17 unidades existen en disco
+  PASS [R3-360] sprite de unidad: 64×64
+  PASS [R3-361] tile N3: 512×512
+  PASS [R3-362] retrato de soberano: 256×256
+  PASS [R3-363] proyectil: 256×256
+  PASS [R3-364] los 12 tiles tácticos de military.json existen en content/tsb/art/tiles/
+  PASS [R3-365] los retratos de los 14 comandantes existen en content/tsb/art/portraits/
+  PASS [R3-366] IMPORT_MANIFEST.md documenta las transferencias de arte R3 con hashes
+  PASS [R3-367] docs/qa/evidence/r3/art_audit.md existe
+  PASS [R3-368] art_audit.md registra la decisión por asset (transferido/plano/generado)
+  PASS [R3-369] el mapa usa el retrato transferido del soberano (sustituye el placeholder FV)
+
+=== R3 TEST: C10 · reglas inmutables (comprobaciones automatizables) ===
+  PASS [R3-370] REA_GK2_report.md no está en la raíz del repo
+  PASS [R3-371] REA_GK2_report.md no está en docs/
+  PASS [R3-372] Familia y Diplomacia conservan fase R4 en council_actions.json
+  PASS [R3-373] postura militar de Francia cargada en el estado
+  PASS [R3-374] facciones 1402/1453 no están activas en la campaña 1337
+  PASS [R3-375] ENABLED_CAMPAIGNS = [dos_coronas_1337]
+  PASS [R3-376] escenarios 1402/1453 congelados y deshabilitados
+  PASS [R3-377] .gitignore cubre .godot/ y .ohmygame/ (sin claves ni configuración local)
+  PASS [R3-378] .gitattributes presente (eol=lf)
+  PASS [R3-379] skill de proyecto gk2f-godot-harness presente
+  PASS [R3-380] la skill del proyecto está actualizada para R3
+  PASS [R3-381] muestra R1 sin ejércitos
+  PASS [R3-382] muestra R1 sin objetivos militares
+  PASS [R3-383] muestra R1: reclutar rechazado con campaign_only
+
+=== R3 TEST: C2/C8/C4 · regresiones AG-4: sin ejércitos fantasma, N2 sin defensores, IA sin capital, tope de guarnición y producción en ocupación ===
+  PASS [R3-384] N2 sin defensores: 0 unidades defensoras en la estimación
+  PASS [R3-385] Aviñón (ciudad) sin defensores sigue siendo N2
+  PASS [R3-386] N2 sin defensores se resuelve como N2
+  PASS [R3-387] N2 sin defensores: gana el atacante (ya no es derrota automática)
+  PASS [R3-388] N2 sin defensores: 0 rondas
+  PASS [R3-389] N2 sin defensores: la ciudad queda ocupada
+  PASS [R3-390] N2 sin defensores: Aviñón pasa a Francia
+  PASS [R3-391] N2 sin defensores: Francia gana prestigio (80→95)
+  PASS [R3-392] N2 sin defensores: Papado 90→80
+  PASS [R3-393] N2 sin defensores: botín 30 oro
+  PASS [R3-394] la región ocupada cuenta como propia del ocupante
+  PASS [R3-395] Aviñón produce bienes calculados (comercio) para el ocupante
+  PASS [R3-396] el trimestre siguiente incluye la producción de Aviñón para Francia (produce para el ocupante)
+  PASS [R3-397] N1 sin defensores: gana el atacante en 0 rondas
+  PASS [R3-398] N1 sin defensores: prestigio de Francia 80→95
+  PASS [R3-399] fixture N2: ejército del Papado en Aviñón (2 milicias)
+  PASS [R3-400] N2 con ejército defensor: ganan los caballeros teutónicos
+  PASS [R3-401] N2: el informe registra la baja de las 2 milicias del ejército defensor
+  PASS [R3-402] N2: el ejército defensor aniquilado se elimina (no queda ejército fantasma)
+  PASS [R3-403] N2: no queda ningún ejército con el id del ejército defensor eliminado
+  PASS [R3-404] N2: Aviñón ocupada por Francia
+  PASS [R3-405] N3 con ejército defensor inglés
+  PASS [R3-406] N3: batalla táctica pendiente
+  PASS [R3-407] N3 con caballeros teutónicos: gana Francia
+  PASS [R3-408] N3: el ejército defensor aniquilado se elimina (no queda ejército fantasma)
+  PASS [R3-409] N3: Sur de Inglaterra ocupada por Francia
+  PASS [R3-410] IA con capital perdida: no consume RNG
+  PASS [R3-411] IA con capital perdida: ningún ejército ni guarnición IA queda en región ajena
+  PASS [R3-412] HRE no recluta en su capital ocupada (Austria)
+  PASS [R3-413] el Papado no recluta en su capital ocupada (Aviñón)
+  PASS [R3-414] Disolver con la guarnición llena se rechaza (garrison_full)
+  PASS [R3-415] el rechazo garrison_full de Disolver no gasta PG
+  PASS [R3-416] R7: el ejército inicial y army_1 siguen existiendo tras el rechazo
+  PASS [R3-417] la guarnición no supera el máximo de 6
+  PASS [R3-418] tras 8 trimestres, todo ejército y guarnición IA está en región propia
+
+=== R3 HARNESS SUMMARY ===
+PASS=418 FAIL=0
+R3_HARNESS_OK

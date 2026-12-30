@@ -1,0 +1,100 @@
+{
+  "campaign": "dos_coronas_1337 / france / seed 1337",
+  "captured_by": "tests/r7/r7_population_ui_smoke.gd (SubViewport 1920×1080 del árbol real de escena y autoloads)",
+  "count": 11,
+  "phase": "R7",
+  "screen": "population (acceso desde market_screen.PopulationButton)",
+  "screenshots": [
+    {
+      "bytes": 702914,
+      "description": "Mercado (cerrado en Q1) con el nuevo botón «Población» en la cabecera; se conservan MarketFeedback, MarketBlockedPanel y BackButton",
+      "file": "population_01_mercado_boton.png",
+      "height": 1080,
+      "sha256": "e22019a3c02bffe39e105230cab3e014f093ea5ffcd01a060da695d57fad785d",
+      "width": 1920
+    },
+    {
+      "bytes": 785563,
+      "description": "Población · Normandía por defecto: sliders Agricultura 100 % / Artesanía 0 % / Comercio 0 %, vista previa antes=después (Grano +14, Sal +1, Lana +6, Vino +4, oro +0), resumen con default y reparto vigente",
+      "file": "population_02_inicial_normandia.png",
+      "height": 1080,
+      "sha256": "5927b9ed80a8cc5ffe35676614386102e3cb23be045fc1d7f88e194973068214",
+      "width": 1920
+    },
+    {
+      "bytes": 785408,
+      "description": "Población · Isla de Francia por defecto (ciudad → comercio): 0 % / 0 % / 100 %, vista previa Seda +2, Especias +1, oro +18",
+      "file": "population_03_isla_de_francia_default.png",
+      "height": 1080,
+      "sha256": "33c08db1e180795ce9069234d9b1afae2e535d35d0152d152b82b5399f7762de",
+      "width": 1920
+    },
+    {
+      "bytes": 786890,
+      "description": "Población · Normandía con borrador 0 % / 0 % / 100 % (100 % comercio): vista previa Seda +1, oro +9; diferencia Grano -14 … Seda +1, oro +9 (aún sin aplicar)",
+      "file": "population_04_borrador_comercio.png",
+      "height": 1080,
+      "sha256": "e2b0e54ed405a73afe7b5111d12d13c57a8f869098444da92b5c030cae77fa4c",
+      "width": 1920
+    },
+    {
+      "bytes": 853312,
+      "description": "Población · Normandía tras Aplicar 100 % comercio: estado guardado, producción Seda +1 y oro 9, feedback «Asignación aplicada», resumen con reparto vigente Comercio 100 %",
+      "file": "population_05_aplicado_comercio.png",
+      "height": 1080,
+      "sha256": "72a5c4fe09caa0eaec45e7e08498b1966b8ce22f9b851d7e26966b949403fea3",
+      "width": 1920
+    },
+    {
+      "bytes": 858759,
+      "description": "Población · Normandía con borrador 100 % / 0 % / 0 % (100 % agricultura): vista previa Grano +14, Sal +1, Lana +6, Vino +4, oro +0; diferencia Grano +14 … Seda -1, oro -9",
+      "file": "population_06_borrador_agricultura.png",
+      "height": 1080,
+      "sha256": "d41941eb3215862963b7d90426092a7d3e5dd701e325c27757494fb178d70252",
+      "width": 1920
+    },
+    {
+      "bytes": 857695,
+      "description": "Población · Normandía tras Aplicar 100 % agricultura: estado 100/0/0, producción Grano +14, Sal +1, Lana +6, Vino +4, oro 0; feedback y resumen actualizados",
+      "file": "population_07_aplicado_agricultura.png",
+      "height": 1080,
+      "sha256": "81c2827783dd20edc46fcb22a6a083d488433c992a5ea2d5afb504c0f7758407",
+      "width": 1920
+    },
+    {
+      "bytes": 860255,
+      "description": "Población · Normandía con borrador mixto 60 % / 10 % / 30 % (normalización proporcional al mover los sliders): vista previa de mezcla y diferencia; sin aplicar",
+      "file": "population_08_borrador_mixto.png",
+      "height": 1080,
+      "sha256": "da2807c307547dfa0f9c7a18df764deffe1a84c53e82b7a1505769b4e7bed870",
+      "width": 1920
+    },
+    {
+      "bytes": 856116,
+      "description": "Población · Normandía tras Restablecer: sliders 100/0/0 (default), vista previa = producción actual, feedback «Reparto restablecido…»",
+      "file": "population_09_restablecido.png",
+      "height": 1080,
+      "sha256": "f07b26842d32d2e462f3eab44a546ddcfe7c8f9bec54b7331c6b73f0facf879f",
+      "width": 1920
+    },
+    {
+      "bytes": 859900,
+      "description": "Población · Isla de Francia con 100 % agricultura aplicado: Grano +2, Pescado +2, Sal +1, Lana +1, Vino +2, oro 0 (distinto de Normandía); Normandía conserva su reparto",
+      "file": "population_10_isla_de_francia_agricultura.png",
+      "height": 1080,
+      "sha256": "e2c406f74d6160365eacc73f5c62452acbec1a5ba3f1748b5db168b2db2f5616",
+      "width": 1920
+    },
+    {
+      "bytes": 702914,
+      "description": "Mercado tras volver desde Población (BackButton): el botón «Población» sigue accesible y el mercado conserva sus nodos",
+      "file": "population_11_mercado_con_boton.png",
+      "height": 1080,
+      "sha256": "e22019a3c02bffe39e105230cab3e014f093ea5ffcd01a060da695d57fad785d",
+      "width": 1920
+    }
+  ],
+  "test": "r7_population_ui_smoke",
+  "timestamp_local": "2026-12-29T20:13:04",
+  "timestamp_utc": "2026-12-30T02:13:04Z"
+}

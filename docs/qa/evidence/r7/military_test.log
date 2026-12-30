@@ -1,0 +1,289 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== R7 MILITARY TEST: C1 · military.json/schema: límite 4, ejército inicial, entrenamiento y armería ===
+  PASS [R7-MIL-001] military.json válido contra military.schema.json
+  PASS [R7-MIL-002] units.json válido contra units.schema.json
+  PASS [R7-MIL-003] recruitment.max_per_region_per_quarter = 4
+  PASS [R7-MIL-004] recruitment.max_per_order = 4 (un lote puede reclutar los 4)
+  PASS [R7-MIL-005] tope de guarnición por región = 6 (sin cambios)
+  PASS [R7-MIL-006] initial.enabled = true
+  PASS [R7-MIL-007] initial.factions.france = 3 batallones
+  PASS [R7-MIL-008] composición inicial: 1.º milicia de lanza
+  PASS [R7-MIL-009] composición inicial: 3.º ballesteros
+  PASS [R7-MIL-010] initial.ai_factions = false (fixtures R3–R6/calibración R5)
+  PASS [R7-MIL-011] initial.ai_only = false (simulación R5 sin ejércitos iniciales)
+  PASS [R7-MIL-012] entrenamiento: 40 oro
+  PASS [R7-MIL-013] entrenamiento: 1 PG
+  PASS [R7-MIL-014] entrenamiento: +8 puntos
+  PASS [R7-MIL-015] entrenamiento: +6 moral
+  PASS [R7-MIL-016] entrenamiento: +0,4 % poder/daño por punto
+  PASS [R7-MIL-017] entrenamiento: tope +20 %
+  PASS [R7-MIL-018] armería: 25 oro por cesta
+  PASS [R7-MIL-019] armería: +20 flechas por cesta
+  PASS [R7-MIL-020] flechas por defecto por batallón = 40
+  PASS [R7-MIL-021] tope de flechas = 100
+  PASS [R7-MIL-022] consumo N3: 5 flechas por volea
+  PASS [R7-MIL-023] consumo N1/N2: 20 flechas por batalla
+  PASS [R7-MIL-024] penalización sin flechas = ×0,5
+  PASS [R7-MIL-025] members_per_unit = 200
+
+=== R7 MILITARY TEST: C2 · nueva partida: ejército inicial en la capital, 3 batallones de 200 = 600/600 ===
+  PASS [R7-MIL-026] capital de Francia (factions.json) = region_ile_de_france
+  PASS [R7-MIL-027] nueva partida: Francia tiene 1 ejército inicial
+  PASS [R7-MIL-028] ejército inicial army_home_france presente
+  PASS [R7-MIL-029] ejército inicial en la región capital
+  PASS [R7-MIL-030] ejército inicial: 3 batallones
+  PASS [R7-MIL-031] los 3 batallones iniciales están a 200/200 (hp = hp_max → members 200)
+  PASS [R7-MIL-032] composición: 2 milicia de lanza + 1 ballesteros
+  PASS [R7-MIL-033] soldados actuales del ejército inicial = 600
+  PASS [R7-MIL-034] soldados máximos = nº batallones × 200 = 600
+  PASS [R7-MIL-035] get_army_men legacy = suma hp (100+100+90=290), no soldados
+  PASS [R7-MIL-036] total de batallones de Francia = 3
+  PASS [R7-MIL-037] conteo: 2 milicias en ejércitos
+  PASS [R7-MIL-038] conteo: 1 ballesteros en ejércitos
+  PASS [R7-MIL-039] el ejército inicial NO consume army_counter (queda 0)
+  PASS [R7-MIL-040] seed_initial_armies es idempotente (already_seeded)
+  PASS [R7-MIL-041] sembrar de nuevo no duplica el ejército inicial
+  PASS [R7-MIL-042] reclutar 1 milicia en Normandía
+  PASS [R7-MIL-043] formar ejército produce army_1 (el inicial no consume el contador)
+  PASS [R7-MIL-044] Francia tiene 2 ejércitos (inicial + army_1)
+  PASS [R7-MIL-045] IA (Inglaterra) sin ejército inicial sembrado (ai_factions=false)
+  PASS [R7-MIL-046] muestra R1: sin ejércitos iniciales (solo campaña)
+  PASS [R7-MIL-047] ai_only (calibración R5): sin ejércitos iniciales
+  PASS [R7-MIL-048] new_campaign_game directo siembra el ejército inicial
+  PASS [R7-MIL-049] new_campaign_game: army_home_france presente
+
+=== R7 MILITARY TEST: C3 · reclutar 4 en una provincia/trimestre OK; 5.º rechazado (recruit_limit); reset al cambiar trimestre ===
+  PASS [R7-MIL-050] PG iniciales = 38
+  PASS [R7-MIL-051] reclutar 4 milicias en Normandía en un solo lote: OK
+  PASS [R7-MIL-052] lote de 4 batallones
+  PASS [R7-MIL-053] coste 4 × 45 = 180 oro
+  PASS [R7-MIL-054] contador provincia = 4/4
+  PASS [R7-MIL-055] plazas restantes = 0
+  PASS [R7-MIL-056] get_recruit_used = 4
+  PASS [R7-MIL-057] get_recruit_remaining = 0
+  PASS [R7-MIL-058] guarnición de Normandía = 4 batallones
+  PASS [R7-MIL-059] tesoro 8000 → 7820
+  PASS [R7-MIL-060] 1 PG por lote (38 → 37)
+  PASS [R7-MIL-061] 5.º batallón en la misma provincia/trimestre → recruit_limit
+  PASS [R7-MIL-062] el rechazo informa limit=4
+  PASS [R7-MIL-063] el rechazo informa used=4
+  PASS [R7-MIL-064] el 5.º rechazado no añade batallón
+  PASS [R7-MIL-065] el 5.º rechazado no gasta oro
+  PASS [R7-MIL-066] el 5.º rechazado no gasta PG
+  PASS [R7-MIL-067] mensaje de recruit_limit claro («4 batallones… trimestre»)
+  PASS [R7-MIL-068] el rechazo no marca orden usada
+  PASS [R7-MIL-069] otra provincia (Bretaña) puede reclutar el mismo trimestre
+  PASS [R7-MIL-070] contador de Bretaña = 1
+  PASS [R7-MIL-071] el contador es por provincia (Normandía sigue 4)
+  PASS [R7-MIL-072] qty 5 > max_per_order 4 → invalid_quantity
+  PASS [R7-MIL-073] qty 0 → invalid_quantity
+  PASS [R7-MIL-074] dos lotes de 2 en la misma provincia/trimestre: OK (2+2=4)
+  PASS [R7-MIL-075] contador = 4 tras 2+2
+  PASS [R7-MIL-076] guarnición = 4 tras 2+2
+  PASS [R7-MIL-077] tras 2+2, el 5.º → recruit_limit
+  PASS [R7-MIL-078] lote de 3: OK (3/4)
+  PASS [R7-MIL-079] lote de 2 con 3/4 usadas → recruit_limit (no parcial)
+  PASS [R7-MIL-080] el lote rechazado no altera el contador (3)
+  PASS [R7-MIL-081] el lote rechazado no gasta oro
+  PASS [R7-MIL-082] el lote rechazado no gasta PG
+  PASS [R7-MIL-083] preparación: 4/4 en 1337 Q1
+  PASS [R7-MIL-084] tras cerrar Q1 seguimos en 1337
+  PASS [R7-MIL-085] trimestre actual = 2
+  PASS [R7-MIL-086] contador reiniciado en el trimestre nuevo (0)
+  PASS [R7-MIL-087] plazas restantes = 4 en Q2
+  PASS [R7-MIL-088] se puede volver a reclutar en Normandía en el trimestre siguiente (5.º acumulado de la partida)
+  PASS [R7-MIL-089] guarnición = 5 (4 de Q1 + 1 de Q2)
+  PASS [R7-MIL-090] contador Q2 = 1
+  PASS [R7-MIL-091] resolve_quarter devuelve resumen de IA
+  PASS [R7-MIL-092] la IA registra sus reclutamientos en recruit_counts (13 regiones)
+  PASS [R7-MIL-093] la IA respeta su cupo por región/trimestre (máx observado 6 ≤ 6)
+  PASS [R7-MIL-094] ai.recruit_max_per_region_per_quarter = 6 (cupo R5 calibrado; 4 movería la simulación de 100 años)
+
+=== R7 MILITARY TEST: C4 · conteo real de batallones (ejércitos + guarniciones), soldados y sprites del pack ===
+  PASS [R7-MIL-095] inicio: 2 milicias (ejército inicial)
+  PASS [R7-MIL-096] inicio: 0 milicias en guarnición
+  PASS [R7-MIL-097] inicio: 1 ballesteros
+  PASS [R7-MIL-098] tras reclutar: 2 milicias siguen en ejércitos
+  PASS [R7-MIL-099] tras reclutar: 4 milicias en guarniciones
+  PASS [R7-MIL-100] conteo real milicias = 6 (2 ejércitos + 4 guarniciones)
+  PASS [R7-MIL-101] total de batallones de Francia = 7
+  PASS [R7-MIL-102] batallón con hp 67/100 → 134/200 soldados
+  PASS [R7-MIL-103] batallón con hp 0 → 0 soldados
+  PASS [R7-MIL-104] batallón sano (hp 100/100) → 200/200
+  PASS [R7-MIL-105] ejército dañado: 200 + 100 = 300 soldados actuales
+  PASS [R7-MIL-106] ejército de 2 batallones: máximo 400
+  PASS [R7-MIL-107] units.json: 17 tipos de unidad
+  PASS [R7-MIL-108] los 17 tipos tienen sprite del pack (units/<id>/<id>_idle_1.png)
+  PASS [R7-MIL-109] tipo inexistente → sprite '' (fallback sin generar arte)
+  PASS [R7-MIL-110] la textura de milicia carga en Godot (get_unit_texture)
+  PASS [R7-MIL-111] la textura de arqueros largos carga en Godot
+
+=== R7 MILITARY TEST: C5 · entrenar: 40 oro + 1 PG → +8 entrenamiento, +6 moral; mejora poder/daño; 1 uso/batallón/trimestre ===
+  PASS [R7-MIL-112] milicia inicial: entrenamiento = base 50
+  PASS [R7-MIL-113] sin entrenar: bonus de poder = 0 (fórmula base intacta)
+  PASS [R7-MIL-114] train_unit(milicia 0 de army_home_france): OK
+  PASS [R7-MIL-115] entrenamiento antes = 50
+  PASS [R7-MIL-116] entrenamiento después = 58 (+8)
+  PASS [R7-MIL-117] moral antes = 70
+  PASS [R7-MIL-118] moral después = 76 (+6)
+  PASS [R7-MIL-119] bonus de poder antes = 0
+  PASS [R7-MIL-120] bonus de poder después = (58−50)×0,004 = 0,032 (+3,2 %)
+  PASS [R7-MIL-121] coste 40 oro
+  PASS [R7-MIL-122] coste 1 PG
+  PASS [R7-MIL-123] tesoro 8000 → 7960
+  PASS [R7-MIL-124] PG 38 → 37
+  PASS [R7-MIL-125] el batallón guarda training = 58
+  PASS [R7-MIL-126] el batallón guarda morale = 76
+  PASS [R7-MIL-127] orden military_train:<army>:0 marcada
+  PASS [R7-MIL-128] el poder del batallón entrenado sube (3.4000 → 3.6326)
+  PASS [R7-MIL-129] ratio de poder del batallón = 1,032 × (0,88/0,85) = 1,0684 (+6,8 %)
+  PASS [R7-MIL-130] solo entrenamiento (50→58, moral 70): ratio de poder = 1,032 (+3,2 %)
+  PASS [R7-MIL-131] el poder del ejército sube tras entrenar (15.65 → 15.91)
+  PASS [R7-MIL-132] incremento del poder del ejército = contribución del batallón × bonus (≈0.25)
+  PASS [R7-MIL-133] 2.º entrenamiento del mismo batallón en el trimestre → already_trained
+  PASS [R7-MIL-134] el rechazo already_trained no gasta oro
+  PASS [R7-MIL-135] el rechazo already_trained no gasta PG
+  PASS [R7-MIL-136] otro batallón del mismo ejército se puede entrenar en el trimestre
+  PASS [R7-MIL-137] 2 entrenamientos = 80 oro (8000 → 7920)
+  PASS [R7-MIL-138] el ballesteros también se entrena (+8 entr., +6 moral)
+  PASS [R7-MIL-139] ballesteros: 62 → 70 de entrenamiento
+  PASS [R7-MIL-140] entrenamiento topado en 100 (98+8 → 100)
+  PASS [R7-MIL-141] bonus topado en +20 % con entrenamiento 100
+  PASS [R7-MIL-142] con entrenamiento al máximo → training_max (no gasta)
+  PASS [R7-MIL-143] training_max no gasta oro
+  PASS [R7-MIL-144] bonus(100) = 0,2
+  PASS [R7-MIL-145] bonus(54) = 0,016
+  PASS [R7-MIL-146] sin oro → insufficient_gold
+  PASS [R7-MIL-147] rechazo insufficient_gold no gasta oro
+  PASS [R7-MIL-148] sin PG → insufficient_pg
+  PASS [R7-MIL-149] rechazo insufficient_pg no entrena
+  PASS [R7-MIL-150] ejército inexistente → invalid_army
+  PASS [R7-MIL-151] índice de batallón inválido → invalid_unit
+  PASS [R7-MIL-152] facción ajena → invalid_faction
+
+=== R7 MILITARY TEST: C6 · arqueros sin flechas ×0,5; armería +20 flechas/25 oro; sin flechas no se compra a no-arqueros ===
+  PASS [R7-MIL-153] ballesteros inicial: 40 flechas
+  PASS [R7-MIL-154] ballesteros inicial: tope 100
+  PASS [R7-MIL-155] milicia (melee): sin flechas (0)
+  PASS [R7-MIL-156] milicia: ammo_max 0
+  PASS [R7-MIL-157] ballesteros con 0 flechas: poder = ×0,5 exacto (7.4800 → 3.7400)
+  PASS [R7-MIL-158] ejército con ballesteros sin flechas: poder baja (15.65 → 11.55)
+  PASS [R7-MIL-159] unidades melee no se penalizan por ammo 0
+  PASS [R7-MIL-160] buy_ammo(ballesteros con 0 flechas): OK
+  PASS [R7-MIL-161] flechas antes = 0
+  PASS [R7-MIL-162] flechas después = 20 (+20)
+  PASS [R7-MIL-163] tope 100
+  PASS [R7-MIL-164] coste 25 oro
+  PASS [R7-MIL-165] tesoro 8000 → 7975
+  PASS [R7-MIL-166] el batallón guarda ammo = 20
+  PASS [R7-MIL-167] con flechas repuestas (20>0) el poder vuelve al 100 % (15.65)
+  PASS [R7-MIL-168] buy_ammo 4 cestas (20 → 100): OK
+  PASS [R7-MIL-169] tope de flechas = 100
+  PASS [R7-MIL-170] 4 cestas = 100 oro
+  PASS [R7-MIL-171] con 100/100 → ammo_full
+  PASS [R7-MIL-172] ammo_full no gasta oro
+  PASS [R7-MIL-173] milicia (melee) → not_ranged
+  PASS [R7-MIL-174] not_ranged no gasta oro
+  PASS [R7-MIL-175] índice inválido → invalid_unit
+  PASS [R7-MIL-176] ejército inválido → invalid_army
+  PASS [R7-MIL-177] packs 0 → invalid_quantity
+  PASS [R7-MIL-178] sin oro → insufficient_gold
+  PASS [R7-MIL-179] rechazo insufficient_gold no gasta oro
+  PASS [R7-MIL-180] instancia sin ammo (save viejo): default 40
+  PASS [R7-MIL-181] ammo = -1 (normalización): default 40
+  PASS [R7-MIL-182] ammo fuera de rango: se limita a 100
+
+=== R7 MILITARY TEST: C7 · N1/N2: los batallones de proyectiles consumen 20 flechas por batalla y sin flechas pegan ×0,5 ===
+  PASS [R7-MIL-183] fixture: ejército con 1 arquero largo en Normandía
+  PASS [R7-MIL-184] arquero largo arranca con 40 flechas
+  PASS [R7-MIL-185] estimación de ataque sin flechas = ×0,5 (9.22 → 4.61)
+  PASS [R7-MIL-186] ataque N1 a Sur de Inglaterra (sin defensores): OK
+  PASS [R7-MIL-187] N1 sin defensores: gana el atacante
+  PASS [R7-MIL-188] el ejército atacante conserva su batallón
+  PASS [R7-MIL-189] N1 consume 20 flechas (40 → 20)
+  PASS [R7-MIL-190] N1 sin flechas: ammo permanece en 0 (no negativo)
+  PASS [R7-MIL-191] N1 sin flechas: el atacante igualmente vence a un defensor inexistente
+
+=== R7 MILITARY TEST: C8 · N3: volea −5 flechas; sin flechas daño ×0,5; entrenamiento +16 % daño con 90 (base 50) ===
+  PASS [R7-MIL-192] fixture N3: ballesteros atacante vs milicia defensora
+  PASS [R7-MIL-193] el ataque con ejército defensor se resuelve como N3
+  PASS [R7-MIL-194] batalla N3 pendiente
+  PASS [R7-MIL-195] state.military.battle contiene la batalla activa
+  PASS [R7-MIL-196] unidades localizadas en la batalla (atacante ballesteros, defensora milicia)
+  PASS [R7-MIL-197] ballesteros en batalla: training 62 (base del tipo)
+  PASS [R7-MIL-198] ballesteros en batalla: training_base 62
+  PASS [R7-MIL-199] ballesteros en batalla: ammo 40
+  PASS [R7-MIL-200] volea con flechas: daño > 0 (24)
+  PASS [R7-MIL-201] volea N3 consume 5 flechas (40 → 35)
+  PASS [R7-MIL-202] evento hit registra ammo_before=40, ammo_after=35, no_ammo=false
+  PASS [R7-MIL-203] entrenamiento 90 mejora el daño N3 (24 → 27)
+  PASS [R7-MIL-204] ratio de daño con entrenamiento 90 = 1 + 28×0,004 = 1,112 (±0,035 por redondeo)
+  PASS [R7-MIL-205] sin flechas el daño N3 baja (24 → 12)
+  PASS [R7-MIL-206] sin flechas: daño N3 ×0,5 (±0,035 por redondeo)
+  PASS [R7-MIL-207] sin flechas: ammo sigue en 0
+  PASS [R7-MIL-208] evento hit marca no_ammo=true cuando el batallón dispara sin flechas
+  PASS [R7-MIL-209] milicia en batalla: ammo 0 (no usa flechas)
+  PASS [R7-MIL-210] defensora localizada en batalla N3 de melee
+  PASS [R7-MIL-211] ataque melee de milicia: daño > 0
+  PASS [R7-MIL-212] melee no altera ammo
+
+=== R7 MILITARY TEST: C9 · save v6: roundtrip de ejército inicial, entrenamiento, flechas y recruit_counts ===
+  PASS [R7-MIL-213] fixture: army_1 formado con 4 milicias
+  PASS [R7-MIL-214] fixture: milicia 0 del ejército inicial entrenada
+  PASS [R7-MIL-215] fixture: +20 flechas al ballesteros del ejército inicial
+  PASS [R7-MIL-216] guardar partida en slot r7_military
+  PASS [R7-MIL-217] cabecera del save = versión 6 (R7)
+  PASS [R7-MIL-218] reset a otra partida limpia (contador 0)
+  PASS [R7-MIL-219] cargar save r7_military
+  PASS [R7-MIL-220] roundtrip: hash canónico idéntico
+  PASS [R7-MIL-221] roundtrip: 2 ejércitos (inicial + army_1)
+  PASS [R7-MIL-222] roundtrip: army_home_france restaurado
+  PASS [R7-MIL-223] roundtrip: ejército inicial en la capital
+  PASS [R7-MIL-224] roundtrip: training 58 de la milicia entrenada
+  PASS [R7-MIL-225] roundtrip: moral 76 de la milicia entrenada
+  PASS [R7-MIL-226] roundtrip: ammo 60 del ballesteros (40+20)
+  PASS [R7-MIL-227] roundtrip: army_1 conserva 4 batallones
+  PASS [R7-MIL-228] roundtrip: ammo 7 de army_1[0]
+  PASS [R7-MIL-229] roundtrip: training 90 de army_1[0]
+  PASS [R7-MIL-230] roundtrip: recruit_counts de Normandía = 4
+  PASS [R7-MIL-231] tras cargar, el 5.º de Normandía sigue rechazado (contador persistido)
+  PASS [R7-MIL-232] roundtrip: 4 batallones = 800/800 soldados máximos
+  PASS [R7-MIL-233] tras cargar y cerrar trimestre, el contador se reinicia
+  PASS [R7-MIL-234] tras cargar, se puede reclutar de nuevo en el trimestre siguiente
+
+=== R7 MILITARY TEST: C10 · normalización: save sin initial_armies_seeded/recruit_counts/training/ammo recibe defaults sin resembrar ===
+  PASS [R7-MIL-235] puede escribirse el fixture legacy (sin campos R7)
+  PASS [R7-MIL-236] carga el save legacy sin campos R7
+  PASS [R7-MIL-237] legacy: initial_armies_seeded default = true (no resiembra)
+  PASS [R7-MIL-238] legacy: no se añade un ejército inicial extra al cargar
+  PASS [R7-MIL-239] legacy: el ejército existente conserva sus 3 batallones
+  PASS [R7-MIL-240] legacy: recruit_counts normalizado a diccionario
+  PASS [R7-MIL-241] legacy: orden antigua 'military_recruit:<region>' cuenta como 3 batallones (tope antiguo max_per_order)
+  PASS [R7-MIL-242] legacy: quedan 1 plaza en Normandía este trimestre
+  PASS [R7-MIL-243] legacy: provincia sin orden antigua → contador 0
+  PASS [R7-MIL-244] legacy: training normalizado a -1 (no especificado)
+  PASS [R7-MIL-245] legacy: ammo normalizado a -1 (no especificado)
+  PASS [R7-MIL-246] legacy: training resuelto a la base del tipo (50)
+  PASS [R7-MIL-247] legacy: sin bonus de entrenamiento (base)
+  PASS [R7-MIL-248] legacy: ballesteros sin ammo → default 40 (sin penalización)
+  PASS [R7-MIL-249] legacy: batallón dañado hp 50/100 → 100/200 soldados
+  PASS [R7-MIL-250] legacy: arqueros no penalizados tras cargar
+  PASS [R7-MIL-251] legacy: 3 migrados + lote de 2 → recruit_limit (no supera 4)
+  PASS [R7-MIL-252] legacy: cabe 1 batallón más (3+1=4) → OK
+  PASS [R7-MIL-253] legacy: contador = 4 tras reclutar (tope 4/trimestre)
+  PASS [R7-MIL-254] legacy: 5.º → recruit_limit
+
+=== R7 MILITARY TEST: C11 · textos de error R7 (recruit_limit, already_trained, training_max, ammo_full, not_ranged) ===
+  PASS [R7-MIL-255] error_text(recruit_limit) explica el tope de 4 por provincia/trimestre
+  PASS [R7-MIL-256] error_text(already_trained) indica el uso por trimestre
+  PASS [R7-MIL-257] error_text(training_max) indica entrenamiento máximo
+  PASS [R7-MIL-258] error_text(ammo_full) indica munición completa
+  PASS [R7-MIL-259] error_text(not_ranged) indica que el batallón no usa flechas
+  PASS [R7-MIL-260] mensajes existentes de es.json siguen funcionando (order_used)
+  PASS [R7-MIL-261] código desconocido cae a invalid_argument
+
+=== R7 MILITARY SUMMARY ===
+PASS=261 FAIL=0
+R7_MILITARY_OK

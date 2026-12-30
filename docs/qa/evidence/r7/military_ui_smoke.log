@@ -1,0 +1,131 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[R7_MILITARY_UI] R7 MILITARY UI SMOKE start; viewport=(1920.0, 1080.0) screen=main_menu
+  PASS: campaña Francia 1337 iniciada
+  PASS: UI en partida (HUD activo)
+  PASS: capital de Francia = region_ile_de_france
+  PASS: nueva partida: 1 ejército inicial de Francia
+  PASS: army_home_france en la región capital
+  PASS: ejército inicial: 3 batallones
+  PASS: pantalla actual = armies (fue armies)
+  PASS: ArmyEntry_army_home_france presente
+  PASS: línea del ejército: 3 batallones
+  PASS: línea del ejército: 600/600 soldados (3 × 200)
+  PASS: línea del ejército: poder 15.65 (ciudad, Mando 74)
+  PASS: batallón 0: «Milicia de lanza · 200/200 · moral 70 · listo»
+  PASS: batallón 1: «Milicia de lanza · 200/200 · moral 70 · listo»
+  PASS: batallón 2: «Ballesteros · 200/200 · moral 70 · listo»
+  PASS: stats batallón 0: entrenamiento 50 (base 50)
+  PASS: stats batallón 0: bonus inicial +0.0 %
+  PASS: stats batallón 2: flechas 40/100
+  PASS: sprite de milicia visible en la fila de batallón (textura real)
+  PASS: sprite de ballesteros visible en la fila de batallón (textura real)
+  PASS: sprite de milicia visible en viewport (≥ 40 px)
+  PASS: TUS FUERZAS: 3 batallones · 600 soldados
+  PASS: TUS FUERZAS: chip de milicia presente
+  PASS: TUS FUERZAS: chip de ballesteros presente
+  PASS: botón Entrenar visible: «Entrenar · 40 oro + 1 PG»
+  PASS: botón Armería visible: «Flechas +20 · 25 oro»
+  PASS: viewport: ArmyEntry_army_home_france visible y dentro de 1920×1080 (rect=[P: (58.0, 405.0), S: (1292.0, 379.0)])
+  CAPTURE: military_ejercitos_iniciales.png (1920x1080)
+[R7_MILITARY_UI] press TrainUnit_army_home_france_0
+  PASS: pantalla actual = armies (fue armies)
+  PASS: entrenar: feedback visible
+  PASS: entrenar: feedback con entrenamiento 50→58 y moral 70→76
+  PASS: entrenar: feedback con bonus +3.2 % y coste 40 oro + 1 PG
+  PASS: entrenar: tesoro −40 oro (8000→7960)
+  PASS: entrenar: 1 PG gastado (38→37)
+  PASS: estado: training 58
+  PASS: estado: moral 76
+  PASS: fila del batallón: moral 76 tras entrenar
+  PASS: stats: Entrenamiento 58 (base 50)
+  PASS: stats: bonus de poder/daño +3.2 %
+  PASS: botón Entrenar deshabilitado: «Entrenado este trimestre»
+  PASS: poder del ejército actualizado sin alterar soldados (600/600)
+  CAPTURE: military_entrenar.png (1920x1080)
+  PASS: pantalla actual = armies (fue armies)
+  PASS: sin flechas: batallón «Ballesteros · 200/200 · moral 70 · sin flechas»
+  PASS: sin flechas: stats flechas 0/100
+  PASS: sin flechas: stats indican penalización (×0,5)
+  PASS: sin flechas: botón Armería habilitado
+  CAPTURE: military_armeria_sin_flechas.png (1920x1080)
+[R7_MILITARY_UI] press BuyAmmo_army_home_france_2
+  PASS: pantalla actual = armies (fue armies)
+  PASS: armería: feedback «flechas 0→20/100 por 25 oro»
+  PASS: armería: tesoro −25 oro
+  PASS: estado: ammo 20
+  PASS: tras comprar: batallón vuelve a «listo»
+  PASS: tras comprar: stats flechas 20/100
+  CAPTURE: military_armeria.png (1920x1080)
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: reclutar: línea de región «reclutados 0/4 este trimestre (quedan 4)»
+  PASS: reclutar: coste «plazas 0/4 (quedan 4)»
+  PASS: conteo milicia: «Tienes 2 batallones (2 en ejércitos · 0 en guarniciones)»
+  PASS: conteo milicia: «puedes reclutar 4 más en esta provincia/trimestre»
+  PASS: conteo ballesteros: 1 batallón
+  PASS: stats de unidad: Miembros 200/200 (no salud en %)
+  PASS: reclutar: sprite de milicia visible en la lista (textura real)
+  PASS: reclutar: sprite de ballesteros visible en la lista (textura real)
+  PASS: reclutar: ficha de unidad seleccionada presente
+  PASS: reclutar: sprite del pack presente en la pantalla
+  PASS: viewport: RecruitButton visible y dentro de 1920×1080 (rect=[P: (1404.0, 592.0), S: (460.0, 50.0)])
+  CAPTURE: military_reclutar_antes.png (1920x1080)
+[R7_MILITARY_UI] press RecruitButton
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: reclutar 4: feedback «Reclutadas 4 × Milicia de lanza en Normandía por 180 oro…»
+  PASS: reclutar 4: feedback «Quedan 0 plazas en Normandía este trimestre»
+  PASS: reclutar 4: línea de región «reclutados 4/4 (quedan 0)»
+  PASS: reclutar 4: coste «plazas 4/4 (quedan 0)»
+  PASS: reclutar 4: conteo milicia 6 (2 ejércitos + 4 guarniciones)
+  PASS: reclutar 4: «puedes reclutar 0 más»
+  PASS: estado: contador de Normandía = 4/4
+  PASS: estado: guarnición de Normandía = 4 batallones
+  PASS: estado: tesoro 7935→7755 tras reclutar 4 (180 oro)
+  PASS: guarnición: entrada con 200/200 soldados y moral 70
+  CAPTURE: military_reclutar_4.png (1920x1080)
+  PASS: límite: botón deshabilitado con «Límite alcanzado este trimestre (4/4)»
+  PASS: límite: el botón conserva su conexión pero está deshabilitado
+  PASS: API: 5.º batallón en Normandía/trimestre → recruit_limit
+  PASS: API: mensaje claro «Límite de reclutamiento alcanzado: 4 batallones por provincia y trimestre…»
+  PASS: API: rechazo recruit_limit no gasta oro (7755)
+  PASS: API: rechazo recruit_limit no gasta PG
+  PASS: API: la guarnición sigue con 4 batallones
+  CAPTURE: military_reclutar_limite.png (1920x1080)
+  PASS: pantalla actual = recruit (fue recruit)
+  PASS: otra provincia: Bretaña conserva 4 plazas (0/4)
+  PASS: otra provincia: ballesteros muestran 4 plazas disponibles en Bretaña
+  PASS: pantalla actual = armies (fue armies)
+  PASS: tras reclutar: TUS FUERZAS 7 batallones · 1400 soldados (3 iniciales + 4 en guarnición)
+  PASS: tras reclutar: chip milicia ×6
+  PASS: tras reclutar: guarnición de Normandía listada
+  PASS: tras reclutar: sprite de milicia en la guarnición de Normandía
+  PASS: tras reclutar: botón Formar ejército (Normandía) presente
+  CAPTURE: military_ejercitos_con_reclutas.png (1920x1080)
+  PASS: captura mínima presente: military_ejercitos_iniciales.png
+  PASS: captura mínima presente: military_entrenar.png
+  PASS: captura mínima presente: military_armeria_sin_flechas.png
+  PASS: captura mínima presente: military_armeria.png
+  PASS: captura mínima presente: military_reclutar_antes.png
+  PASS: captura mínima presente: military_reclutar_4.png
+  PASS: captura mínima presente: military_reclutar_limite.png
+  PASS: captura mínima presente: military_ejercitos_con_reclutas.png
+[R7_MILITARY_UI] manifest: 8 captures; UTC=2026-12-30T02:26:09Z
+  PASS: captura con contenido real: military_ejercitos_iniciales.png
+  PASS: captura con contenido real: military_entrenar.png
+  PASS: captura con contenido real: military_armeria_sin_flechas.png
+  PASS: captura con contenido real: military_armeria.png
+  PASS: captura con contenido real: military_reclutar_antes.png
+  PASS: captura con contenido real: military_reclutar_4.png
+  PASS: captura con contenido real: military_reclutar_limite.png
+  PASS: captura con contenido real: military_ejercitos_con_reclutas.png
+
+=== R7 MILITARY UI SMOKE SUMMARY ===
+PASS=113 FAIL=0 CAPTURES=8
+GK2F_R7_MILITARY_UI_SMOKE_OK captures=8
+
+--- STDERR ---
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

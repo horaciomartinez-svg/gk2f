@@ -9,6 +9,7 @@ extends BaseScreen
 
 const TABS: Array = ["treaties", "alliance", "tribute", "vassal", "bribe", "peace"]
 const Portraits := preload("res://ui/court_portrait_map.gd")
+const Advisor := preload("res://ui/r7_advisor.gd")
 
 var _fam: Node
 var _dip: Node
@@ -25,6 +26,11 @@ var _preview_label: Label = null
 var _alliance_years_spin: SpinBox = null
 var _tribute_gold_spin: SpinBox = null
 var _tribute_years_spin: SpinBox = null
+## R7 §3: botón «Proponer alianza» y motivo visible del bloqueo (alianza vigente
+## o propuesta pendiente), recalculados desde el estado en cada build().
+var _alliance_button: Button = null
+var _alliance_gate_label: Label = null
+var _alliance_status_label: Label = null
 
 
 func get_help_context() -> String:
@@ -155,7 +161,9 @@ func build() -> void:
 			_build_alliance()
 			footer.add_child(_make_help_button("DiplomacyHelpButton_Alliance", "diplomacy_alliance"))
 			_add_footer_spacer(footer)
-			footer.add_child(_make_button("AllianceProposeButton", dip_text("screens.diplomacy.propose_alliance"), "primary", false, _on_alliance_pressed))
+			_alliance_button = _make_button("AllianceProposeButton", dip_text("screens.diplomacy.propose_alliance"), "primary", false, _on_alliance_pressed)
+			footer.add_child(_alliance_button)
+			_refresh_alliance_gate()
 		"tribute":
 			_build_tribute()
 			footer.add_child(_make_help_button("DiplomacyHelpButton_Tribute", "diplomacy_tribute"))
@@ -189,6 +197,7 @@ func build() -> void:
 	content.add_child(right)
 	add_advisor("diplomacy", right)
 	_build_house_panel(right)
+	_build_relation_card(right)
 	_build_right_panel(right)
 
 
@@ -214,8 +223,11 @@ func _build_treaties() -> void:
 		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		relations_grid.add_child(row)
 		var text: String = _target_line(fid)
-		if bool(_dip.call("are_allied", player, fid)):
-			text += " \u00b7 " + dip_text("screens.diplomacy.ally_tag")
+		# R7 §3: «Aliados (X años restantes)» / «Propuesta pendiente» calculado
+		# desde el estado (get_alliance_status), nunca de una variable local.
+		var ally_state: String = str((_dip.call("get_alliance_status", player, fid) as Dictionary).get("state", "none"))
+		if ally_state == "allied" or ally_state == "pending":
+			text += " \u00b7 " + Advisor.alliance_status_text(player, fid, self)
 		if _mil != null and _mil.are_at_war(player, fid):
 			text += " \u00b7 " + dip_text("screens.diplomacy.war_tag")
 		elif bool(_dip.call("are_peace_forced", player, fid)):
@@ -310,6 +322,10 @@ func _offer_text(offer: Dictionary) -> String:
 func _build_alliance() -> void:
 	_content.add_child(UIStyle.make_label(dip_text("screens.diplomacy.alliance_title"), 27, UIStyle.COLOR_GOLD))
 	_content.add_child(UIStyle.make_label(dip_text("screens.diplomacy.alliance_hint"), 19, UIStyle.COLOR_MUTED, true))
+	# R7 §3: estado persistente de la alianza con la Casa seleccionada.
+	_alliance_status_label = UIStyle.make_label("", 20, UIStyle.COLOR_GOLD, true)
+	_alliance_status_label.name = "AllianceStatusLabel"
+	_content.add_child(_alliance_status_label)
 	_content.add_child(UIStyle.make_label(dip_text("screens.diplomacy.relations_title"), 14, UIStyle.COLOR_GOLD))
 	_add_target_grid("Target", "AllianceTargets")
 	var row: HBoxContainer = HBoxContainer.new()
@@ -319,10 +335,88 @@ func _build_alliance() -> void:
 	row.add_child(UIStyle.make_label(dip_text("screens.diplomacy.tribute_years"), 19, UIStyle.COLOR_TEXT))
 	_alliance_years_spin = _make_spin("AllianceYearsSpin", 1, 5, 1, _years, _on_alliance_years_changed)
 	row.add_child(_alliance_years_spin)
+	# Motivo visible del bloqueo (botón «Proponer alianza» deshabilitado).
+	_alliance_gate_label = UIStyle.make_label("", 19, UIStyle.COLOR_DANGER, true)
+	_alliance_gate_label.name = "AllianceGateLabel"
+	_alliance_gate_label.visible = false
+	_content.add_child(_alliance_gate_label)
 	_preview_label = UIStyle.make_label("", 21, UIStyle.COLOR_GOLD, true)
 	_preview_label.name = "AlliancePreviewLabel"
 	_content.add_child(_preview_label)
 	_update_alliance_preview()
+	_update_alliance_status()
+
+
+## Texto de estado de la alianza con `target` (o resumen de alianzas si no hay
+## objetivo seleccionado), siempre desde Diplomacy.get_alliance_status().
+func _alliance_detail_text(target: String) -> String:
+	var player: String = _state.player_faction
+	var status: Dictionary = _dip.call("get_alliance_status", player, target)
+	match str(status.get("state", "none")):
+		"allied":
+			return "Aliados (%s) \u00b7 Alianza vigente hasta %d" % [
+				Advisor.alliance_years_text(int(status.get("years_remaining", 0))),
+				int(status.get("until_year", 0)),
+			]
+		"pending":
+			var offer: Dictionary = status.get("offer", {}) if typeof(status.get("offer", {})) == TYPE_DICTIONARY else {}
+			var from_fid: String = str(offer.get("from", ""))
+			var offer_years: int = int(offer.get("years", _years))
+			if from_fid == player:
+				return "Propuesta pendiente enviada a %s (%d años)" % [_state.get_faction_name(target), offer_years]
+			return "Propuesta pendiente \u00b7 %s propone una alianza de %d años" % [_state.get_faction_name(from_fid), offer_years]
+		_:
+			return "Sin alianza"
+
+
+## Resumen de alianzas vigentes del jugador: «Aliados (X años restantes)».
+func _alliances_summary_text() -> String:
+	var player: String = _state.player_faction
+	var parts: Array[String] = []
+	for alliance_value in (_dip.call("get_alliances", player) as Array):
+		if typeof(alliance_value) != TYPE_DICTIONARY:
+			continue
+		var alliance: Dictionary = alliance_value
+		var other: String = str(alliance.get("other", ""))
+		parts.append("%s: %s" % [_state.get_faction_name(other), Advisor.alliance_status_text(player, other, self)])
+	if parts.is_empty():
+		return "Sin alianzas vigentes."
+	return "Alianzas vigentes \u2014 " + " \u00b7 ".join(parts)
+
+
+func _update_alliance_status() -> void:
+	if not is_instance_valid(_alliance_status_label):
+		return
+	var player: String = _state.player_faction
+	if _selected_target == "":
+		var any_ally: bool = not (_dip.call("get_alliances", player) as Array).is_empty()
+		_alliance_status_label.text = _alliances_summary_text()
+		_alliance_status_label.add_theme_color_override("font_color", UIStyle.COLOR_GOLD if any_ally else UIStyle.COLOR_MUTED)
+		return
+	var status: Dictionary = _dip.call("get_alliance_status", player, _selected_target)
+	_alliance_status_label.text = _alliance_detail_text(_selected_target)
+	match str(status.get("state", "none")):
+		"allied":
+			_alliance_status_label.add_theme_color_override("font_color", UIStyle.COLOR_GOOD)
+		"pending":
+			_alliance_status_label.add_theme_color_override("font_color", UIStyle.COLOR_GOLD)
+		_:
+			_alliance_status_label.add_theme_color_override("font_color", UIStyle.COLOR_MUTED)
+
+
+## Habilita/deshabilita «Proponer alianza» según el estado real: ya aliados,
+## alianza vigente o propuesta pendiente ⇒ deshabilitado con motivo visible.
+func _refresh_alliance_gate() -> void:
+	if not is_instance_valid(_alliance_button):
+		return
+	var gate: Dictionary = Advisor.alliance_gate_reason(_state.player_faction, _selected_target, _years, self)
+	var blocked: bool = bool(gate.get("blocked", false))
+	_alliance_button.disabled = blocked
+	_alliance_button.tooltip_text = str(gate.get("text", "")) if blocked else ""
+	if is_instance_valid(_alliance_gate_label):
+		_alliance_gate_label.text = str(gate.get("text", ""))
+		_alliance_gate_label.visible = blocked and _alliance_gate_label.text != ""
+		_alliance_gate_label.add_theme_color_override("font_color", UIStyle.COLOR_GOLD)
 
 
 func _update_alliance_preview() -> void:
@@ -623,12 +717,55 @@ func _build_right_panel(right: VBoxContainer) -> void:
 	box.add_child(casus_label)
 
 
+## R7 §3 — Ficha de relación persistente (todas las pestañas): la Casa
+## seleccionada y su estado de alianza («Aliados (X años restantes)», «Propuesta
+## pendiente» o «Sin alianza»), recalculado desde el estado. Sin selección
+## muestra el resumen de alianzas vigentes.
+func _build_relation_card(right: VBoxContainer) -> void:
+	var panel: PanelContainer = UIStyle.make_panel(UIStyle.box(UIStyle.COLOR_PANEL, UIStyle.COLOR_BORDER_SOFT, 1, 12, 14, 10))
+	panel.name = "RelationCard"
+	right.add_child(panel)
+	var box: VBoxContainer = VBoxContainer.new()
+	box.name = "RelationCardBox"
+	box.add_theme_constant_override("separation", 3)
+	panel.add_child(box)
+	box.add_child(UIStyle.make_label("FICHA DE RELACIÓN", 14, UIStyle.COLOR_GOLD))
+	var player: String = _state.player_faction
+	if _selected_target != "" and _state.factions.has(_selected_target):
+		var target: String = _selected_target
+		box.add_child(UIStyle.make_label(_state.get_faction_name(target), 21, UIStyle.COLOR_TEXT, true))
+		var rel: int = int(_dip.call("get_relation", player, target))
+		var status: String = str(_dip.call("get_relation_status", player, target))
+		var power: int = int(_dip.call("get_power", target))
+		box.add_child(UIStyle.make_label("Relación %d (%s) \u00b7 potencia %d" % [rel, dip_text("diplomacy.relations." + status), power], 17, UIStyle.COLOR_MUTED, true))
+		var ally_status: Dictionary = _dip.call("get_alliance_status", player, target)
+		var ally_line: Label = UIStyle.make_label(_alliance_detail_text(target), 19, UIStyle.COLOR_GOLD, true)
+		ally_line.name = "RelationAllianceLabel"
+		match str(ally_status.get("state", "none")):
+			"allied":
+				ally_line.add_theme_color_override("font_color", UIStyle.COLOR_GOOD)
+			"pending":
+				ally_line.add_theme_color_override("font_color", UIStyle.COLOR_GOLD)
+			_:
+				ally_line.add_theme_color_override("font_color", UIStyle.COLOR_MUTED)
+		box.add_child(ally_line)
+	else:
+		box.add_child(UIStyle.make_label("Sin Casa seleccionada", 21, UIStyle.COLOR_TEXT))
+		box.add_child(UIStyle.make_label("Elige una Casa para ver su ficha de relación.", 17, UIStyle.COLOR_MUTED, true))
+		var any_ally: bool = not (_dip.call("get_alliances", player) as Array).is_empty()
+		var ally_line2: Label = UIStyle.make_label(_alliances_summary_text(), 18, UIStyle.COLOR_GOLD if any_ally else UIStyle.COLOR_MUTED, true)
+		ally_line2.name = "RelationAllianceLabel"
+		box.add_child(ally_line2)
+
+
 # ---------------------------------------------------------------------------
 # Handlers
 # ---------------------------------------------------------------------------
 
 func _on_tab_pressed(tab_id: String) -> void:
-	ui.go_to("diplomacy", {"tab": tab_id})
+	# R7 §3: conservar la Casa seleccionada y la configuración al cambiar de
+	# pestaña; el estado de alianza se recalcula desde el estado en el build().
+	ui.go_to("diplomacy", {"tab": tab_id, "target": _selected_target, "years": _years, "gold": _gold})
 
 
 func _on_target_pressed(fid: String) -> void:
@@ -638,6 +775,7 @@ func _on_target_pressed(fid: String) -> void:
 func _on_alliance_years_changed(value: float) -> void:
 	_years = clampi(int(value), 1, 5)
 	_update_alliance_preview()
+	_refresh_alliance_gate()
 
 
 func _on_tribute_gold_changed(value: float) -> void:
@@ -651,13 +789,21 @@ func _on_tribute_years_changed(value: float) -> void:
 
 
 func _on_alliance_pressed() -> void:
+	# R7 §3: defensa adicional en UI (el sistema también bloquea). No se llama a
+	# propose_alliance si ya sois aliados o hay propuesta pendiente.
+	var gate: Dictionary = Advisor.alliance_gate_reason(_state.player_faction, _selected_target, _years, self)
+	if bool(gate.get("blocked", false)):
+		ui.go_to("diplomacy", {"tab": "alliance", "message": str(gate.get("text", "")), "message_ok": false, "target": _selected_target, "years": _years})
+		return
 	var res: Dictionary = _dip.call("propose_alliance", _state.player_faction, _selected_target, _years)
 	if bool(res.get("ok", false)):
 		var msg: String = dip_text("screens.diplomacy.alliance_ok", {
 			"faction": _state.get_faction_name(_selected_target),
 			"years": int(res.get("years", _years)),
 		})
-		ui.go_to("diplomacy", {"tab": "alliance", "message": msg, "message_ok": true})
+		# R7 §3: conservar el objetivo para que la ficha y el botón muestren al
+		# instante «Aliados (X años restantes)» y el bloqueo con motivo.
+		ui.go_to("diplomacy", {"tab": "alliance", "message": msg, "message_ok": true, "target": _selected_target, "years": _years})
 		return
 	ui.go_to("diplomacy", {"tab": "alliance", "message": dip_error(str(res.get("reason", "invalid_argument"))), "message_ok": false, "target": _selected_target, "years": _years})
 
@@ -811,6 +957,9 @@ func _add_target_grid(prefix: String, grid_name: String, with_power: bool = fals
 	_content.add_child(grid)
 	for fid in _other_factions():
 		var text: String = _target_line(fid)
+		var ally_state: String = str((_dip.call("get_alliance_status", player, fid) as Dictionary).get("state", "none"))
+		if ally_state == "allied" or ally_state == "pending":
+			text += " \u00b7 " + Advisor.alliance_status_text(player, fid, self)
 		if with_power:
 			text += " \u00b7 " + dip_text("screens.diplomacy.power_line", {"power": int(_dip.call("get_power", fid))})
 		if with_bribe:
@@ -891,7 +1040,10 @@ func _preview_text(eval_method: String, _action: String, years: int) -> String:
 	})
 	if not ok:
 		var reason: String = str(eval.get("reason", ""))
-		if reason != "" and reason != "relation_too_low":
+		if reason == "already_allied" or reason == "treaty_active":
+			# R7 §3: el motivo del bloqueo ya es específico; no hablar de «umbral».
+			text = dip_error(reason)
+		elif reason != "" and reason != "relation_too_low":
 			text += " \u00b7 " + dip_error(reason)
 	return text
 

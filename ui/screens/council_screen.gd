@@ -1,6 +1,7 @@
 extends BaseScreen
 
 const COUNCIL_PATH := "res://data/council_actions.json"
+const AdvisorUI := preload("res://ui/r7_advisor_ui.gd")
 
 var _ministries: Dictionary = {}
 var _ministry_order: Array[String] = []
@@ -14,6 +15,8 @@ var _actions_box: VBoxContainer
 var _ministry_help_button: Button
 var _advisor_label: Label
 var _feedback_label: Label
+## R7 §2 — Panel del Consejero con la propuesta accionable del ministerio actual.
+var _r7_panel: PanelContainer = null
 
 
 func get_help_context() -> String:
@@ -94,11 +97,25 @@ func build() -> void:
 	_actions_heading = UIStyle.make_label("", 15, UIStyle.COLOR_GOLD)
 	_actions_heading.name = "ActionsHeading"
 	left_box.add_child(_actions_heading)
+	# R7 §2: la lista de acciones vive en un ScrollContainer para que la
+	# propuesta del Consejero (con retrato) quepa siempre sin recortar el panel
+	# (Diplomacia tiene 6 acciones). Sin scroll en Familia/Economía/Militar.
+	var actions_scroll: ScrollContainer = ScrollContainer.new()
+	actions_scroll.name = "ActionsScroll"
+	actions_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	actions_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	actions_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	left_box.add_child(actions_scroll)
 	_actions_box = VBoxContainer.new()
 	_actions_box.name = "ActionsList"
 	_actions_box.add_theme_constant_override("separation", 8)
-	_actions_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left_box.add_child(_actions_box)
+	_actions_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	actions_scroll.add_child(_actions_box)
+	# R7 §2 — Consejero: propuesta concreta y botón «Hacerlo» que ejecuta la
+	# orden real del ministerio (mismas APIs y gating; ver ui/r7_advisor.gd).
+	_r7_panel = AdvisorUI.create("R7", _current_id, 84, self)
+	left_box.add_child(_r7_panel)
+	AdvisorUI.wire(_r7_panel, ui)
 	_feedback_label = UIStyle.make_label("", 20, UIStyle.COLOR_DANGER, true)
 	_feedback_label.name = "EconomyFeedback"
 	_feedback_label.visible = false
@@ -127,9 +144,19 @@ func build() -> void:
 	var plan_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL_ALT, UIStyle.COLOR_BORDER_SOFT, 1, 16, 22))
 	plan_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	right.add_child(plan_panel)
+	# La hoja de ruta vive en un ScrollContainer: con el retrato del Consejero de
+	# Economía (R2) la columna derecha puede quedarse corta y antes se recortaba.
+	var plan_scroll: ScrollContainer = ScrollContainer.new()
+	plan_scroll.name = "RoadmapScroll"
+	plan_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	plan_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	plan_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	plan_panel.add_child(plan_scroll)
 	var plan_box: VBoxContainer = VBoxContainer.new()
+	plan_box.name = "RoadmapBox"
+	plan_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	plan_box.add_theme_constant_override("separation", 12)
-	plan_panel.add_child(plan_box)
+	plan_scroll.add_child(plan_box)
 	plan_box.add_child(UIStyle.make_label(eco_text("council.roadmap.title"), 14, UIStyle.COLOR_GOLD))
 	plan_box.add_child(UIStyle.make_label(eco_text("council.roadmap.economy_title"), 23, UIStyle.COLOR_TEXT))
 	plan_box.add_child(UIStyle.make_label(eco_text("council.roadmap.economy_text"), 19, UIStyle.COLOR_MUTED, true))
@@ -188,6 +215,7 @@ func _select_ministry(ministry_id: String) -> void:
 			UIStyle.apply_button(tab, "primary" if id == ministry_id else "secondary", false)
 	_feedback_label.visible = false
 	_refresh_content()
+	_refresh_r7_advisor(true)
 	_refresh_advisor_text()
 
 
@@ -475,6 +503,23 @@ func _refresh_advisor_text() -> void:
 	if is_instance_valid(advisor_panel):
 		ui.sync_advisor_portrait(advisor_panel, _current_id)
 	refresh_advisor()
+
+
+## R7 §2: recalcula la propuesta del Consejero para el ministerio activo.
+func _refresh_r7_advisor(clear_feedback: bool = false) -> void:
+	if not is_instance_valid(_r7_panel):
+		return
+	AdvisorUI.refresh(_r7_panel, _current_id, self)
+	if clear_feedback:
+		AdvisorUI.clear_feedback(_r7_panel)
+
+
+## Llamado por UIManager al entrar/sincronizar o conmutar el Consejero (HUD):
+## mantiene la visibilidad del panel y refresca la propuesta desde el estado.
+func refresh_advisor() -> void:
+	super.refresh_advisor()
+	if is_instance_valid(_r7_panel):
+		AdvisorUI.refresh(_r7_panel, _current_id, self)
 
 
 func _on_ministry_help_pressed() -> void:

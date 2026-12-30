@@ -421,7 +421,9 @@ func _test_family_core() -> void:
 	pg0 = engine.get_pg_remaining()
 	var bad: Dictionary = fam.marry("france", "england", "france_child_1")
 	_check_eq(str(bad.get("reason", "")), "relation_too_low", "boda Francia→Inglaterra rechazada (relation_too_low)")
-	_check_eq(int(bad.get("score", 0)), 19, "puntuación de boda Francia→Inglaterra = 19")
+	# R7 §5: Francia arranca con army_home_france (3 batallones) en Île-de-France;
+	# su poder entra en la puntuación diplomática (antes 19 sin ejército inicial).
+	_check_eq(int(bad.get("score", 0)), 34, "R7: puntuación de boda Francia→Inglaterra = 34 (incluye poder del ejército inicial)")
 	_check_eq(int(bad.get("threshold", 0)), 50, "umbral de boda = 50")
 	_check_eq(dip.get_relation("france", "england"), -60, "rechazo de boda: relación intacta (−60)")
 	_check_eq(engine.get_pg_remaining(), pg0, "rechazo de boda: no gasta PG")
@@ -671,7 +673,7 @@ func _test_diplomacy_core() -> void:
 	var pg0: int = engine.get_pg_remaining()
 	var al: Dictionary = dip.propose_alliance("france", "scotland", 3)
 	_check(bool(al.get("ok", false)), "alianza Francia–Escocia aceptada")
-	_check_eq(int(al.get("score", 0)), 67, "alianza: puntuación 67 ≥ 55")
+	_check_eq(int(al.get("score", 0)), 87, "R7: alianza: puntuación 87 ≥ 55 (incluye poder del ejército inicial)")
 	_check_eq(engine.get_pg_remaining(), pg0 - 1, "alianza: 1 PG")
 	_check(dip.are_allied("france", "scotland"), "alianza: are_allied = true")
 	_check_eq(dip.get_relation("france", "scotland"), 50, "alianza: relación 45→50 (+5)")
@@ -825,7 +827,12 @@ func _test_diplomacy_core() -> void:
 	var can_break: bool = target_rid != "" and staging_rid != ""
 	_check(can_break, "fixture ruptura: existe región inglesa adyacente a Francia (%s desde %s)" % [target_rid, staging_rid])
 	if can_break:
-		var army: Dictionary = state.military["armies"][0]
+		# R7 §5: el índice 0 es army_home_france; se busca army_1 por id.
+		var army: Dictionary = {}
+		for av in (state.military["armies"] as Array):
+			if typeof(av) == TYPE_DICTIONARY and str((av as Dictionary).get("id", "")) == "army_1":
+				army = av
+				break
 		army["region"] = staging_rid
 		army["moved"] = false
 		var brk: Dictionary = mil.attack_region("france", target_rid, ["army_1"])
@@ -938,7 +945,9 @@ func _test_governors_commanders_support() -> void:
 	mil.form_army("france", "region_normandia")
 	var p0: float = mil.get_army_power(mil.get_army("army_1"), "region_normandia", false, "N1")
 	_check_eq(p0, 8.2, "poder de 2 milicias en llanura con Felipe VI (74): 8,20")
-	_check_eq(dip.get_power("france"), 8, "get_power(Francia) = 8 (round de 8,20)")
+	# R7 §5: el poder diplomático suma todos los ejércitos (inicial + army_1).
+	var home_power: float = mil.get_army_power(mil.get_army("army_home_france"), "region_ile_de_france", false, "N1")
+	_check_eq(dip.get_power("france"), int(round(home_power + 8.2)), "R7: get_power(Francia) = redondeo(inicial %.2f + 8,20)" % home_power)
 	var c_ids3: Array = []
 	for c in dip.get_commander_candidates("france"):
 		c_ids3.append(str((c as Dictionary).get("id", "")))
@@ -949,7 +958,7 @@ func _test_governors_commanders_support() -> void:
 	_check_eq(engine.get_pg_remaining(), pg0 - 1, "asignar comandante: 1 PG")
 	var p1: float = mil.get_army_power(mil.get_army("army_1"), "region_normandia", false, "N1")
 	_check_eq(p1, 8.5, "poder con Godofredo (84): 7,48 × 1,136 = 8,50")
-	_check_eq(dip.get_power("france"), 9, "get_power(Francia) con comandante 84 = 9 (round de 8,50)")
+	_check_eq(dip.get_power("france"), int(round(home_power + 8.5)), "R7: get_power(Francia) con comandante 84 = redondeo(inicial %.2f + 8,50)" % home_power)
 	var assign: Dictionary = dip.get_commander_assignment("army_1")
 	_check_eq(str(assign.get("character", "")), "france_courtier_1", "get_commander_assignment: character = france_courtier_1")
 	_check_eq(int(assign.get("command", 0)), 84, "get_commander_assignment: Mando = 84")
@@ -1106,7 +1115,7 @@ func _test_orders_rejections() -> void:
 
 func _test_save_v4() -> void:
 	_begin("C5 · save v4: roundtrip complejo, batalla N3 activa, herencia pendiente y migraciones v3/v2/v1/v0")
-	_check_eq(SaveManager.SAVE_VERSION, 5, "SAVE_VERSION = 5 (R5)")
+	_check_eq(SaveManager.SAVE_VERSION, 6, "SAVE_VERSION = 6 (R7)")
 	save.clear_all_saves()
 	# --- roundtrip complejo ---
 	_reset()
@@ -1128,13 +1137,13 @@ func _test_save_v4() -> void:
 	var treasury_before: int = state.treasury
 	_check(bool(save.save_game("r4_v4")), "guardar partida con estado R4 complejo (r4_v4)")
 	var header: Dictionary = save._read_header("r4_v4")
-	_check_eq(int(header.get("version", -1)), 5, "cabecera del save nuevo: versión 5 (R5)")
+	_check_eq(int(header.get("version", -1)), 6, "cabecera del save nuevo: versión 6 (R7)")
 	var listed: Array = save.get_save_slots()
 	var listed_v4: bool = false
 	for sv in listed:
 		if str((sv as Dictionary).get("slot", "")) == "r4_v4":
-			listed_v4 = int((sv as Dictionary).get("version", -1)) == 5
-	_check(listed_v4, "el save v5 se lista con versión 5")
+			listed_v4 = int((sv as Dictionary).get("version", -1)) == 6
+	_check(listed_v4, "el save v6 se lista con versión 6")
 	var r_no_load: Dictionary = engine.end_turn()
 	var hash_no_load: String = state.canonical_hash()
 	_check(bool(save.load_game("r4_v4")), "cargar el save v4")
@@ -1226,7 +1235,7 @@ func _test_save_v4() -> void:
 		f3.close()
 	_check(bool(save.load_game("r4_v3")), "un save v3 (sin dynasty/diplomacy) carga en R4")
 	_check_eq(state.campaign_id, "dos_coronas_1337", "v3→v4: conserva la campaña")
-	_check_eq(mil.get_armies("france").size(), 1, "v3→v4: conserva el estado militar (army_1)")
+	_check_eq(mil.get_armies("france").size(), 2, "R7: v3→v4: conserva el estado militar (army_home_france inicial + army_1)")
 	_check_eq(state.dynasty.get("factions", {}).size(), 14, "v3→v4: dinastía mínima con las 14 facciones")
 	_check_eq(str(fam.get_ruler("france").get("name", "")), "Felipe VI de Valois", "v3→v4: gobernante de Francia según datos")
 	_check_eq(int(fam.get_ruler("france").get("age", 0)), 44, "v3→v4: edad del gobernante de datos (44)")
@@ -1240,7 +1249,7 @@ func _test_save_v4() -> void:
 	_check(dip.get_treaties("france").is_empty(), "v3→v4: sin tratados")
 	_check_eq(mil.get_commander_command("france"), 74, "v3→v4: Mando de facción = 74")
 	_check(save.save_game("r4_v3b"), "v3→v4: el estado migrado se guarda")
-	_check_eq(int(save._read_header("r4_v3b").get("version", -1)), 5, "v3→v5: al volver a guardar, cabecera versión 5")
+	_check_eq(int(save._read_header("r4_v3b").get("version", -1)), 6, "v3→v6: al volver a guardar, cabecera versión 6")
 	# --- migración v2 → v4 ---
 	_reset()
 	engine.end_turn()

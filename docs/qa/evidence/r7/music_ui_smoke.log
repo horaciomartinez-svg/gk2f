@@ -1,0 +1,102 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[R7_MUSIC_UI] R7 MUSIC UI_SMOKE start; viewport=(1920.0, 1080.0) screen=main_menu driver=WASAPI mix_rate=48000.0
+  PASS pantalla inicial = main_menu
+[R7_MUSIC_UI] STATE menú principal: screen=main_menu current=menu_consort audible=menu_consort playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS menú principal: suena menu_consort (un solo player, loop, pantalla main_menu)
+  PASS main_menu: HSlider MusicVolumeSlider presente
+  PASS main_menu: etiqueta «Volumen música» presente
+  PASS main_menu: etiqueta de valor MusicVolumeValue presente
+  PASS slider de volumen visible en el menú
+  PASS slider 0..100 paso 1
+  PASS slider arranca en 70 (valor por defecto)
+  PASS etiqueta de valor = «70 %»
+  PASS Music.get_volume_0_100() = 70
+  PASS un único AudioStreamPlayer (BgmPlayer)
+  PASS player.volume_db ≈ -8.1 dB con volumen 70
+  PASS 1 reproductor de música en playing
+  PASS slider → 35 %: Music.volume=35.0, player.volume_db=-14.12 (esperado -14.11), etiqueta «35 %»
+  PASS slider → 0 %: Music.volume=0.0, player.volume_db=-80.00 (esperado -80.00), etiqueta «0 %»
+  PASS volumen 0 → silencio real (player.volume_db=-80.0, ganancia 0.00010)
+  PASS volumen 0 mantiene el stream activo (silencio, no stop)
+  PASS bus Master de AudioServer no se altera (mute solo de música por ganancia)
+  PASS slider → 85 %: Music.volume=85.0, player.volume_db=-6.41 (esperado -6.41), etiqueta «85 %»
+  PASS captura music_menu_volumen.png a 1920×1080
+  PASS captura music_menu_volumen.png guardada
+  CAPTURE: music_menu_volumen.png (1920x1080) sha256=559680d3f427f8ce
+  PASS slider → 70 %: Music.volume=70.0, player.volume_db=-8.10 (esperado -8.10), etiqueta «70 %»
+  PASS botón NewGameButton presente y habilitado
+  PASS NewGameButton → new_game
+[R7_MUSIC_UI] STATE nueva partida (sigue menu_consort): screen=new_game current=menu_consort audible=menu_consort playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS nueva partida (sigue menu_consort): suena menu_consort (un solo player, loop, pantalla new_game)
+  PASS botón StartGameButton presente y habilitado
+  PASS StartGameButton → map
+[R7_MUSIC_UI] STATE mapa del reino: screen=map current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS mapa del reino: suena map_estampie (un solo player, loop, pantalla map)
+  PASS botón HudCouncilButton presente y habilitado
+  PASS HudCouncilButton → council
+[R7_MUSIC_UI] STATE Consejo: screen=council current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS Consejo: suena map_estampie (un solo player, loop, pantalla council)
+  PASS go_to(family) muestra la pantalla
+[R7_MUSIC_UI] STATE gestión: family: screen=family current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS gestión: family: suena map_estampie (un solo player, loop, pantalla family)
+  PASS go_to(diplomacy) muestra la pantalla
+[R7_MUSIC_UI] STATE gestión: diplomacy: screen=diplomacy current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS gestión: diplomacy: suena map_estampie (un solo player, loop, pantalla diplomacy)
+  PASS go_to(armies) muestra la pantalla
+[R7_MUSIC_UI] STATE gestión: armies: screen=armies current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS gestión: armies: suena map_estampie (un solo player, loop, pantalla armies)
+  PASS go_to(governors) muestra la pantalla
+[R7_MUSIC_UI] STATE gestión: governors: screen=governors current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS gestión: governors: suena map_estampie (un solo player, loop, pantalla governors)
+  PASS go_to(market) muestra la pantalla
+[R7_MUSIC_UI] STATE gestión: market: screen=market current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS gestión: market: suena map_estampie (un solo player, loop, pantalla market)
+  PASS go_to(crafts) muestra la pantalla
+[R7_MUSIC_UI] STATE gestión: crafts: screen=crafts current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS gestión: crafts: suena map_estampie (un solo player, loop, pantalla crafts)
+  PASS go_to(expedition) muestra la pantalla
+[R7_MUSIC_UI] STATE gestión: expedition: screen=expedition current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS gestión: expedition: suena map_estampie (un solo player, loop, pantalla expedition)
+  PASS go_to(build) muestra la pantalla
+[R7_MUSIC_UI] STATE gestión: build: screen=build current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS gestión: build: suena map_estampie (un solo player, loop, pantalla build)
+  PASS go_to(recruit) muestra la pantalla
+[R7_MUSIC_UI] STATE gestión: recruit: screen=recruit current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS gestión: recruit: suena map_estampie (un solo player, loop, pantalla recruit)
+  PASS go_to(chronicle) muestra la pantalla
+[R7_MUSIC_UI] STATE crónica: screen=chronicle current=year_end audible=year_end playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS crónica: suena year_end (un solo player, loop, pantalla chronicle)
+  PASS captura music_cronica.png a 1920×1080
+  PASS captura music_cronica.png guardada
+  CAPTURE: music_cronica.png (1920x1080) sha256=cea75f6217b86356
+  PASS go_to(bulletin) muestra la pantalla
+[R7_MUSIC_UI] STATE boletín: screen=bulletin current=year_end audible=year_end playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS boletín: suena year_end (un solo player, loop, pantalla bulletin)
+[R7_MUSIC_UI] STATE vuelta al mapa: screen=map current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS vuelta al mapa: suena map_estampie (un solo player, loop, pantalla map)
+  PASS play_for(campaign_end, true) devuelve end_fanfare
+  PASS end_fanfare suena bajo demanda (hold)
+  PASS longitud del stream end_fanfare ≈ 36 s
+  PASS captura music_mapa_fanfarria.png a 1920×1080
+  PASS captura music_mapa_fanfarria.png guardada
+  CAPTURE: music_mapa_fanfarria.png (1920x1080) sha256=4942fbe916507cde
+[R7_MUSIC_UI] STATE mapa tras fanfarria: screen=map current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS mapa tras fanfarria: suena map_estampie (un solo player, loop, pantalla map)
+  PASS sigue en map durante la batalla activa simulada N3
+[R7_MUSIC_UI] STATE batalla activa N3 (detección automática): screen=map current=battle_n3_combat audible=battle_n3_combat playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS batalla activa N3 (detección automática): suena battle_n3_combat (un solo player, loop, pantalla map)
+  PASS longitud del stream battle_n3_combat ≈ 65.5 s
+[R7_MUSIC_UI] STATE batalla activa N2 (detección automática): screen=map current=battle_n2_march audible=battle_n2_march playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS batalla activa N2 (detección automática): suena battle_n2_march (un solo player, loop, pantalla map)
+  PASS longitud del stream battle_n2_march ≈ 64.3 s
+[R7_MUSIC_UI] STATE fin de batalla simulada → vuelve map_estampie: screen=map current=map_estampie audible=map_estampie playing=true players=1/1 loop=true len_ok=true vol=70.0% db=-8.10
+  PASS fin de batalla simulada → vuelve map_estampie: suena map_estampie (un solo player, loop, pantalla map)
+  PASS set_enabled(false) detiene la música
+  PASS set_enabled(true) reanuda automáticamente map_estampie en map
+[R7_MUSIC_UI] métricas: r7_music_metrics.json (70 checks, 22 steps, 4 volume steps, 3 captures)
+
+=== R7 MUSIC UI SMOKE SUMMARY ===
+PASS=70 FAIL=0
+R7_MUSIC_UI_SMOKE_OK

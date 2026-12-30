@@ -11,6 +11,7 @@ const SCREEN_PATHS := {
 	"map": "res://ui/screens/map_screen.gd",
 	"council": "res://ui/screens/council_screen.gd",
 	"market": "res://ui/screens/market_screen.gd",
+	"population": "res://ui/screens/population_screen.gd",
 	"crafts": "res://ui/screens/crafts_screen.gd",
 	"expedition": "res://ui/screens/expedition_screen.gd",
 	"build": "res://ui/screens/build_screen.gd",

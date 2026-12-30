@@ -972,8 +972,8 @@ func _test_elimination_d097() -> void:
 # ---------------------------------------------------------------------------
 
 func _test_save_v5() -> void:
-	_begin("C5 · SAVE_VERSION = 5, roundtrip (normal y ai_only) y migración desde v4")
-	_check_eq(SaveManager.SAVE_VERSION, 5, "SAVE_VERSION = 5")
+	_begin("C5 · SAVE_VERSION = 6, roundtrip (normal y ai_only) y migración desde v4")
+	_check_eq(SaveManager.SAVE_VERSION, 6, "SAVE_VERSION = 6 (R7)")
 	save.clear_all_saves()
 	# --- roundtrip v5 en partida normal (con 4 trimestres: IA + diplomacia) ---
 	_reset(1337)
@@ -981,7 +981,7 @@ func _test_save_v5() -> void:
 		engine.end_turn()
 	var hash_normal: String = state.canonical_hash()
 	_check(bool(save.save_game("r5_v5_normal")), "guardar partida normal en slot r5_v5_normal")
-	_check_eq(int(save._read_header("r5_v5_normal").get("version", -1)), 5, "cabecera del save nuevo: versión 5")
+	_check_eq(int(save._read_header("r5_v5_normal").get("version", -1)), 6, "cabecera del save nuevo: versión 6 (R7)")
 	_reset(999)
 	_check(bool(save.load_game("r5_v5_normal")), "cargar save v5 normal")
 	_check_eq(state.canonical_hash(), hash_normal, "roundtrip v5 normal: hash canónico idéntico")
@@ -1047,7 +1047,7 @@ func _test_save_v5() -> void:
 	var turn_res: Dictionary = engine.end_turn()
 	_check(not turn_res.is_empty(), "migración v4→v5: el turno se resuelve tras cargar (sin ruptura)")
 	_check(bool(save.save_game("r5_v5_after_v4")), "volver a guardar tras migrar")
-	_check_eq(int(save._read_header("r5_v5_after_v4").get("version", -1)), 5, "v4→v5: al volver a guardar, cabecera versión 5")
+	_check_eq(int(save._read_header("r5_v5_after_v4").get("version", -1)), 6, "v4→v6: al volver a guardar, cabecera versión 6")
 	# --- roundtrip v5 con facción eliminada (D-097) ---
 	var fx: Dictionary = _prepare_scotland_fixture()
 	mil._resolve_field_battle("england", "scotland", "region_edimburgo", [str(fx["eng_id"])], "N1", false, false)

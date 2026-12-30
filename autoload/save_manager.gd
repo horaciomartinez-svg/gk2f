@@ -2,11 +2,19 @@ class_name SaveManager
 extends Node
 ## Guardado JSON versionado en user://saves/ (autoload `Save`).
 
+## R7 §4: v6 añade `economy.population_assignments` (reparto porcentual de la
+## población de cada región entre `agriculture`/`crafts`/`commerce`, suma 100).
+## Los saves v5 y anteriores (sin ese mapa) cargan sin ruptura: el reparto por
+## defecto es implícito (100 % en el oficio histórico de cada región) y
+## `Economy.normalize_population_assignments_on_load()` normaliza las entradas
+## presentes (si las hay). No se materializan defaults en carga para conservar
+## el hash canónico de roundtrip de saves v5/R1.
+##
 ## R5: v5 añade al estado `ai_only` (modo sin jugador) y, en diplomacia,
 ## `eliminated` (facciones eliminadas por conquista total, D-097), además de
 ## `military.ai_year`/`military.conquest_log`. `from_dict`/`_ensure_*` dan
 ## defaults a los saves v4/v3/v2/v1/v0 (sin esos campos) sin ruptura.
-const SAVE_VERSION := 5
+const SAVE_VERSION := 6
 const SAVE_DIR := "user://saves"
 
 
@@ -108,6 +116,11 @@ func load_game(slot: String) -> bool:
 		push_error("SaveManager: autoload State no disponible")
 		return false
 	state_node.from_dict(state_data)
+	# R7 §4: normaliza el reparto de población guardado (solo si existe; los
+	# saves v5/R1 no lo traen y mantienen defaults implícitos sin tocar el estado).
+	var eco_node: Node = get_node_or_null("/root/Economy")
+	if eco_node != null and eco_node.has_method("normalize_population_assignments_on_load"):
+		eco_node.call("normalize_population_assignments_on_load")
 	var engine_node: TurnEngine = get_node_or_null("/root/Engine") as TurnEngine
 	if engine_node != null:
 		engine_node.on_state_loaded()
