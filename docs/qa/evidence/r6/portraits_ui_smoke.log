@@ -1,0 +1,175 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7088 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[R6_PORTRAITS_UI] R6 PORTRAITS UI SMOKE start; viewport=(1920.0, 1080.0) screen=main_menu
+  PASS: campaña Francia 1337 iniciada
+  PASS: UI en partida (HUD activo)
+  PASS: pantalla actual = family (fue family)
+  PASS: Familia abre en la pestaña Árbol
+  PASS: árbol: RulerPortrait con textura TSB visible
+  PASS: árbol: retrato TSB del gobernante 256×256 (conservado)
+  PASS: árbol de familia: sin nodo PortraitInitials
+  PASS: árbol de familia: sin nodo PortraitPlaceholder
+  PASS: árbol de familia: sin etiquetas de iniciales visibles
+  PASS: árbol: 7 marcos de retrato del pool para personajes no gobernantes
+  PASS: árbol: marco SpousePortraitFrame presente
+  PASS: árbol: SpousePortraitFrame = retrato del pool dama con textura real
+  PASS: árbol: SpousePortraitFrame mide 96–160 px ((104.0, 104.0))
+  PASS: árbol: marco HeirPortraitFrame presente
+  PASS: árbol: HeirPortraitFrame = retrato del pool heredera con textura real
+  PASS: árbol: HeirPortraitFrame mide 96–160 px ((104.0, 104.0))
+  PASS: árbol: marco ChildPortrait_france_child_1 presente
+  PASS: árbol: ChildPortrait_france_child_1 = retrato del pool heredera con textura real
+  PASS: árbol: ChildPortrait_france_child_1 mide 96–160 px ((104.0, 104.0))
+  PASS: árbol: marco ChildPortrait_france_child_2 presente
+  PASS: árbol: ChildPortrait_france_child_2 = retrato del pool nino con textura real
+  PASS: árbol: ChildPortrait_france_child_2 mide 96–160 px ((104.0, 104.0))
+  PASS: árbol: marco RelativePortrait_france_rel_1 presente
+  PASS: árbol: RelativePortrait_france_rel_1 = retrato del pool noble_hombre con textura real
+  PASS: árbol: RelativePortrait_france_rel_1 mide 96–160 px ((104.0, 104.0))
+  PASS: árbol: marco CourtierPortrait_france_courtier_1 presente
+  PASS: árbol: CourtierPortrait_france_courtier_1 = retrato del pool noble_hombre con textura real
+  PASS: árbol: CourtierPortrait_france_courtier_1 mide 96–160 px ((104.0, 104.0))
+  PASS: árbol: marco CourtierPortrait_france_courtier_2 presente
+  PASS: árbol: CourtierPortrait_france_courtier_2 = retrato del pool noble_hombre con textura real
+  PASS: árbol: CourtierPortrait_france_courtier_2 mide 96–160 px ((104.0, 104.0))
+  PASS: viewport: RulerPortrait del árbol visible y dentro de 1920×1080 (rect=[P: (64.0, 288.0), S: (256.0, 256.0)])
+  PASS: viewport: SuccessionLabel del árbol visible y dentro de 1920×1080 (rect=[P: (58.0, 588.0), S: (1342.0, 27.0)])
+  PASS: viewport: SpousePortraitFrame del árbol visible y dentro de 1920×1080 (rect=[P: (1036.0, 312.0), S: (104.0, 104.0)])
+  PASS: viewport: HeirPortraitFrame del árbol visible y dentro de 1920×1080 (rect=[P: (1036.0, 464.0), S: (104.0, 104.0)])
+  PASS: árbol: SpouseNameLabel/HeirNameLabel conservados
+  CAPTURE: portraits_familia_arbol.png (1920x1080)
+  PASS: Familia abre en la pestaña Matrimonio
+  PASS: Familia → Matrimonio: sin nodo PortraitInitials
+  PASS: Familia → Matrimonio: sin nodo PortraitPlaceholder
+  PASS: Familia → Matrimonio: sin etiquetas de iniciales visibles
+  PASS: matrimonio: Juana casadera con retrato del pool (heredera)
+  PASS: matrimonio: botón MarriageChild_france_child_1_Button conservado
+  CAPTURE: portraits_familia_matrimonio.png (1920x1080)
+  PASS: Familia abre en la pestaña Educación
+  PASS: Familia → Educación: sin nodo PortraitInitials
+  PASS: Familia → Educación: sin nodo PortraitPlaceholder
+  PASS: Familia → Educación: sin etiquetas de iniciales visibles
+  PASS: educación: Juan (12) menor con retrato del pool (nino)
+  PASS: educación: botón EducateChild_france_child_2_Button conservado
+  CAPTURE: portraits_familia_educar.png (1920x1080)
+  PASS: pantalla actual = governors (fue governors)
+  PASS: Gobernadores abre en la pestaña Gobernadores
+  PASS: Gobernadores: sin nodo PortraitInitials
+  PASS: Gobernadores: sin nodo PortraitPlaceholder
+  PASS: Gobernadores: sin etiquetas de iniciales visibles
+  PASS: gobernadores: 5 candidatos adultos libres (cónyuge, hija, pariente y 2 cortesanos)
+  PASS: gobernadores: los 5 candidatos tienen retrato del pool (gobernador varón -> noble, mujer -> dama) junto a su botón
+  CAPTURE: portraits_gobernadores.png (1920x1080)
+[R6_PORTRAITS_UI] press GovCandidate_france_courtier_1_Button
+  PASS: pantalla actual = governors (fue governors)
+  PASS: gobernadores: candidato seleccionado Godofredo con retrato del pool (noble)
+  PASS: gobernadores: GovSelectedCandidate conserva el texto del candidato
+  PASS: Gobernadores (selección): sin nodo PortraitInitials
+  PASS: Gobernadores (selección): sin nodo PortraitPlaceholder
+  PASS: Gobernadores (selección): sin etiquetas de iniciales visibles
+  CAPTURE: portraits_gobernadores_seleccion.png (1920x1080)
+[R6_PORTRAITS_UI] press GovRegion_region_normandia_Button
+[R6_PORTRAITS_UI] press AssignGovernorButton
+  PASS: pantalla actual = governors (fue governors)
+  PASS: gobernadores: Godofredo asignado a Normandía
+  PASS: gobernadores: gobernador activo en el resumen con retrato del pool (noble)
+  PASS: gobernadores: región con gobernador muestra su retrato en la fila
+  PASS: gobernadores: GovCurrent_region_normandia (Label) conservado
+  PASS: Gobernadores (asignado): sin nodo PortraitInitials
+  PASS: Gobernadores (asignado): sin nodo PortraitPlaceholder
+  PASS: Gobernadores (asignado): sin etiquetas de iniciales visibles
+  CAPTURE: portraits_gobernadores_asignado.png (1920x1080)
+  PASS: comandantes: fixture army_1 en Normandía (1 milicia)
+  PASS: Gobernadores abre en la pestaña Comandantes
+  PASS: Comandantes: sin nodo PortraitInitials
+  PASS: Comandantes: sin nodo PortraitPlaceholder
+  PASS: Comandantes: sin etiquetas de iniciales visibles
+  PASS: comandantes: ejército sin asignar muestra el retrato TSB del gobernante (Philippe VI)
+  PASS: comandantes: botón CmdArmy_army_1_Button conservado
+  PASS: comandantes: ficha del ejército seleccionado con retrato TSB del gobernante
+  PASS: comandantes: candidatos libres (3)
+  PASS: comandantes: los 3 candidatos tienen retrato del pool militar (general_veteran/general_joven/capitan; mujer -> dama)
+  PASS: comandantes: Mateo de Montmorency (35) -> capitan del pool
+  CAPTURE: portraits_comandantes.png (1920x1080)
+[R6_PORTRAITS_UI] press CmdCandidate_france_courtier_2_Button
+  PASS: pantalla actual = governors (fue governors)
+  PASS: comandantes: candidato seleccionado Mateo con retrato del pool (capitan)
+  PASS: comandantes: CmdSelectedCandidate conserva el texto del candidato
+  PASS: Comandantes (selección): sin nodo PortraitInitials
+  PASS: Comandantes (selección): sin nodo PortraitPlaceholder
+  PASS: Comandantes (selección): sin etiquetas de iniciales visibles
+  CAPTURE: portraits_comandantes_seleccion.png (1920x1080)
+[R6_PORTRAITS_UI] press AssignCommanderButton
+  PASS: pantalla actual = governors (fue governors)
+  PASS: comandantes: Mateo asignado a army_1
+  PASS: comandantes: army_1 con comandante asignado muestra el retrato del pool (capitan)
+  PASS: Comandantes (asignado): sin nodo PortraitInitials
+  PASS: Comandantes (asignado): sin nodo PortraitPlaceholder
+  PASS: Comandantes (asignado): sin etiquetas de iniciales visibles
+  CAPTURE: portraits_comandantes_asignado.png (1920x1080)
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: diplomacia: HousePortraitPanel presente
+  PASS: Diplomacia (Francia): sin nodo PortraitInitials
+  PASS: Diplomacia (Francia): sin nodo PortraitPlaceholder
+  PASS: Diplomacia (Francia): sin etiquetas de iniciales visibles
+  PASS: diplomacia: retrato TSB 256×256 del soberano de Francia (Felipe VI) conservado
+  PASS: diplomacia: cónyuge de Francia (Juana de Borgoña, 40) con retrato del pool (dama)
+  PASS: diplomacia: heredera de Francia (Juana, 18) con retrato del pool (heredera)
+  CAPTURE: portraits_diplomacia_resumen.png (1920x1080)
+  PASS: pantalla actual = diplomacy (fue diplomacy)
+  PASS: diplomacia: Casa objetivo Inglaterra seleccionada
+  PASS: Diplomacia (Inglaterra): sin nodo PortraitInitials
+  PASS: Diplomacia (Inglaterra): sin nodo PortraitPlaceholder
+  PASS: Diplomacia (Inglaterra): sin etiquetas de iniciales visibles
+  PASS: diplomacia: soberano de Inglaterra (Eduardo III) con retrato TSB conservado
+  PASS: diplomacia: cónyuge de Inglaterra (Felipa de Henao, 27) con retrato del pool (cortesana_joven)
+  PASS: diplomacia: heredero de Inglaterra (Eduardo, 9) con retrato del pool (nino)
+  CAPTURE: portraits_diplomacia_casa.png (1920x1080)
+  PASS: pantalla actual = armies (fue armies)
+  PASS: Ejércitos: sin nodo PortraitInitials
+  PASS: Ejércitos: sin nodo PortraitPlaceholder
+  PASS: Ejércitos: sin etiquetas de iniciales visibles
+  PASS: ejércitos: ArmyCommanderRow_army_1 presente
+  PASS: ejércitos: comandante asignado Mateo con retrato del pool (capitan)
+  PASS: ejércitos: ArmyCommanderLabel con «Comandante: Mateo de Montmorency · Mando 60»
+  CAPTURE: portraits_ejercitos.png (1920x1080)
+  PASS: muestra R1: partida de muestra sin campaña activa
+  PASS: muestra R1: facción de la muestra = francia (sin facción de campaña)
+  PASS: pantalla actual = council (fue council)
+  PASS: muestra R1 → Consejo: sin nodo PortraitInitials
+  PASS: muestra R1 → Consejo: sin nodo PortraitPlaceholder
+  PASS: muestra R1 → Consejo: sin etiquetas de iniciales visibles
+  PASS: muestra R1: acción de árbol deshabilitada (Solo campaña Dos Coronas), como en R4
+  CAPTURE: portraits_muestra_r1_consejo.png (1920x1080)
+  PASS: pantalla actual = family (fue family)
+  PASS: muestra R1 → Familia: sin nodo PortraitInitials
+  PASS: muestra R1 → Familia: sin nodo PortraitPlaceholder
+  PASS: muestra R1 → Familia: sin etiquetas de iniciales visibles
+  PASS: muestra R1: RulerPortrait presente con textura de respaldo del pool (sin TSB ni iniciales)
+  PASS: muestra R1: facción 'francia' sin mapeo cae a france/noble_hombre con PNG real
+  PASS: muestra R1: helper con facción/personaje vacíos devuelve textura de respaldo sin crashear
+  PASS: muestra R1: marco de respaldo con textura y sin iniciales
+  CAPTURE: portraits_muestra_r1_familia.png (1920x1080)
+[R6_PORTRAITS_UI] manifest: 14 captures; UTC=2026-12-29T23:54:56Z
+  PASS: portraits_capture_manifest.json escrito
+  PASS: portraits_SHA256SUMS escrito
+  PASS: UI smoke R6 con al menos 14 capturas (14)
+  PASS: captura mínima presente: portraits_familia_arbol.png
+  PASS: captura mínima presente: portraits_familia_matrimonio.png
+  PASS: captura mínima presente: portraits_familia_educar.png
+  PASS: captura mínima presente: portraits_gobernadores.png
+  PASS: captura mínima presente: portraits_gobernadores_seleccion.png
+  PASS: captura mínima presente: portraits_gobernadores_asignado.png
+  PASS: captura mínima presente: portraits_comandantes.png
+  PASS: captura mínima presente: portraits_comandantes_seleccion.png
+  PASS: captura mínima presente: portraits_comandantes_asignado.png
+  PASS: captura mínima presente: portraits_diplomacia_resumen.png
+  PASS: captura mínima presente: portraits_diplomacia_casa.png
+  PASS: captura mínima presente: portraits_ejercitos.png
+  PASS: captura mínima presente: portraits_muestra_r1_consejo.png
+  PASS: captura mínima presente: portraits_muestra_r1_familia.png
+
+=== R6 PORTRAITS UI SMOKE SUMMARY ===
+PASS=161 FAIL=0 CAPTURES=14
+GK2F_R6_PORTRAITS_UI_SMOKE_OK captures=14

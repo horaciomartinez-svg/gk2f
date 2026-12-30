@@ -614,6 +614,568 @@
             },
             "rule": {
               "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "tactical_2_5d"
+              ]
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 6,
+              "maximum": 6
+            },
+            "members_per_unit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "field": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "cols",
+                "rows",
+                "nav_scale"
+              ],
+              "properties": {
+                "cols": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 8
+                },
+                "rows": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "nav_scale": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8
+                }
+              }
+            },
+            "movement": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tick",
+                "accel",
+                "decel",
+                "max_ticks",
+                "speed_cells_s",
+                "move_budget_cells",
+                "separation_cells",
+                "body_sep_cells"
+              ],
+              "properties": {
+                "tick": {
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 0.5
+                },
+                "accel": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "decel": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "max_ticks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "speed_cells_s": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "cavalry",
+                    "light_cavalry",
+                    "infantry",
+                    "ranged",
+                    "artillery",
+                    "special"
+                  ],
+                  "properties": {
+                    "cavalry": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "light_cavalry": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "infantry": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "ranged": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "artillery": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "special": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    }
+                  }
+                },
+                "move_budget_cells": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "cavalry",
+                    "light_cavalry",
+                    "infantry",
+                    "ranged",
+                    "artillery",
+                    "special"
+                  ],
+                  "properties": {
+                    "cavalry": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "light_cavalry": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "infantry": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "ranged": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "artillery": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "special": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    }
+                  }
+                },
+                "separation_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "body_sep_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              }
+            },
+            "combat": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "melee_reach_cells",
+                "ranged_reach_cells",
+                "contact_gap_cells",
+                "block_range_cells",
+                "block_half_width_cells",
+                "ranged_types",
+                "ranged_damage_mult",
+                "rear_damage_mult",
+                "pursuit_defense_mult",
+                "morale_damage_mult",
+                "rout_morale",
+                "engagement_cells"
+              ],
+              "properties": {
+                "melee_reach_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "ranged_reach_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "contact_gap_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "block_range_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "block_half_width_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "ranged_types": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "ranged_damage_mult": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "rear_damage_mult": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "pursuit_defense_mult": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "morale_damage_mult": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "rout_morale": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "engagement_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              }
+            },
+            "retreat": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "catch_range_cells",
+                "pursuit_range_cells",
+                "pursuit_move_cells",
+                "order_budget_cells",
+                "phase_budget_cells",
+                "exit_margin_cells",
+                "morale_penalty",
+                "pursuit_morale_penalty",
+                "prestige_penalty"
+              ],
+              "properties": {
+                "catch_range_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "pursuit_range_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "pursuit_move_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "order_budget_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "phase_budget_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "exit_margin_cells": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "morale_penalty": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "pursuit_morale_penalty": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "prestige_penalty": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            },
+            "general": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "wounds_max",
+                "wound_stat_penalty_per_wound",
+                "wound_vigor_loss",
+                "vigor_recover_per_quarter",
+                "wound_heal_quarters",
+                "quality_scale",
+                "quality_cap",
+                "weights",
+                "strength_base",
+                "strength_command_weight",
+                "strength_vigor_weight",
+                "strength_min",
+                "strength_max",
+                "intelligence_base",
+                "intelligence_command_weight",
+                "intelligence_min",
+                "intelligence_max",
+                "wound_chance_base",
+                "wound_chance_loss_bonus",
+                "wound_chance_rout_bonus",
+                "wound_loss_threshold",
+                "wound_guaranteed_loss_fraction"
+              ],
+              "properties": {
+                "wounds_max": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "wound_stat_penalty_per_wound": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "wound_vigor_loss": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "vigor_recover_per_quarter": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "wound_heal_quarters": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "quality_scale": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "quality_cap": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "weights": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "command",
+                    "strength",
+                    "intelligence"
+                  ],
+                  "properties": {
+                    "command": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "strength": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "intelligence": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    }
+                  }
+                },
+                "strength_base": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "strength_command_weight": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "strength_vigor_weight": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "strength_min": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "strength_max": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "intelligence_base": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "intelligence_command_weight": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "intelligence_min": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "intelligence_max": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "wound_chance_base": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "wound_chance_loss_bonus": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "wound_chance_rout_bonus": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "wound_loss_threshold": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "wound_guaranteed_loss_fraction": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              }
+            },
+            "nav": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "blocked_tiles",
+                "sub_obstacles"
+              ],
+              "properties": {
+                "blocked_tiles": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "sub_obstacles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "tile",
+                      "cells",
+                      "reason"
+                    ],
+                    "properties": {
+                      "tile": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "cells": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 7
+                          }
+                        }
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "victory_trigger": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "types",
+            "event"
+          ],
+          "properties": {
+            "types": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "N1",
+                  "N2",
+                  "N3"
+                ]
+              }
+            },
+            "event": {
+              "type": "string",
+              "minLength": 1
             }
           }
         }

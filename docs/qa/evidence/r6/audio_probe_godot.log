@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE code=0 out={
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "channels": 2
+        }
+    ],
+    "format": {
+        "format_name": "ogg",
+        "duration": "7.150000"
+    }
+}
+
+FFMPEG code=0 tail= -14.0 LUFS
+    Threshold: -24.0 LUFS
+
+  Loudness range:
+    LRA:         0.8 LU
+    Threshold: -33.9 LUFS
+    LRA low:   -14.4 LUFS
+    LRA high:  -13.6 LUFS
+
+  True peak:
+    Peak:       -1.0 dBFS
+[out#0/null @ 0000022c9198df00] video:0KiB audio:1232KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:07.15 bitrate=N/A speed= 173x elapsed=0:00:00.04    
+
+EXISTS=true uid=1750245636328800299
+LOAD=(res://content/tsb/art/audio/sfx/cavalry_charge_loop.ogg):<AudioStreamOggVorbis#-9223372005145836064> class=AudioStreamOggVorbis len=7.15000009536743 loop=false
+PLAYING=true pos=0.00290249427781 driver=Dummy mix_rate=44100.0
+
+--- STDERR ---
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

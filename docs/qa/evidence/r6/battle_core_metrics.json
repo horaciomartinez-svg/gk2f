@@ -1,0 +1,115 @@
+{
+  "checks": 289,
+  "elapsed_ms": 1494,
+  "failed": 0,
+  "groups": {
+    "c1": {
+      "min_sep_spawn": 0.6,
+      "quality": {
+        "attacker": {
+          "bonus": -0.1375,
+          "opponent_rating": 79.5,
+          "rating": 68.5
+        },
+        "cap": 0.2,
+        "defender": {
+          "bonus": 0.1375,
+          "opponent_rating": 68.5,
+          "rating": 79.5
+        },
+        "scale": 1.25
+      },
+      "units": 4
+    },
+    "c10": {
+      "attacker_losses": 213,
+      "attacker_members_lost": 476,
+      "defender_losses": 201,
+      "defender_members_lost": 452,
+      "events": 90,
+      "rounds": 12,
+      "winner": "england"
+    },
+    "c2": {
+      "diag_dx": 1.1456,
+      "diag_dy": 0.6666,
+      "dur_cav": 0.85,
+      "dur_inf": 0.9,
+      "dur_rng": 1.0,
+      "peak_cav": 2.072,
+      "peak_inf": 1.704,
+      "peak_rng": 1.304,
+      "sep_after": 0.599948333194141,
+      "tramo_m": 1.79984159953892
+    },
+    "c3": {
+      "defender_members_end": 0,
+      "duel_hits": 3,
+      "duel_rounds": 4,
+      "first_hit_lost": 84,
+      "first_hit_members_after": 116
+    },
+    "c4": {
+      "bonus_fr": -0.1375,
+      "dmg_godofredo": 18,
+      "dmg_mateo": 14,
+      "margin_A": 184,
+      "margin_B": -82,
+      "quality_rating_en": 79.5,
+      "quality_rating_fr": 68.5,
+      "recovery_quarters_extra": 8,
+      "wound_vigor": 76
+    },
+    "c5": {
+      "ai_retreat_escaped": 1,
+      "escape_x": 0.125,
+      "failed_dist": 0.62,
+      "order_duration": 1.2,
+      "pursuit_lost_r2": 67,
+      "pursuit_total_lost": 67
+    },
+    "c6": {
+      "cross_turns": 1,
+      "rio_samples": 0,
+      "samples_cross": 57,
+      "snap_last_tile": "puente",
+      "villa_samples": 34,
+      "wall_samples": 34
+    },
+    "c7": {
+      "block_x": 0.625,
+      "contact_gap": 0.62,
+      "flank_lat": 1.35,
+      "melee_hit_members_lost": 26,
+      "routed_morale": 10
+    },
+    "c8": {
+      "result_loss": "defeat",
+      "result_win": "victory",
+      "victory_event": {
+        "battle_id": "battle_1",
+        "battle_type": "N1",
+        "faction": "france",
+        "kind": "victory",
+        "quarter": 1,
+        "region_id": "region_inglaterra_sur",
+        "seq": 1,
+        "turn": 0,
+        "winner": "france",
+        "year": 1337
+      }
+    },
+    "c9": {
+      "losses": [
+        141,
+        184
+      ],
+      "rng_pos": 18,
+      "rounds": 10,
+      "winner": "france"
+    }
+  },
+  "passed": 289,
+  "phase": "R6",
+  "seed": 1337
+}

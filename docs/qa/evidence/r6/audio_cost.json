@@ -1,0 +1,94 @@
+{
+  "phase": "R6 audio",
+  "created_utc": "2026-12-29T23:42:55Z",
+  "provider": "openrouter",
+  "endpoint": "https://openrouter.ai/api/v1/audio/speech",
+  "model": "bytedance-seed/seed-audio-1-5",
+  "models_diagnostic": {
+    "url": "https://openrouter.ai/api/v1/audio/speech/models",
+    "http_status": 200,
+    "model_count": 54,
+    "seed_audio_1_5_available": true,
+    "note": "bytedance-seed/seed-audio-1-5 es el único modelo de generación de SFX/audio; el resto son TTS (voces)."
+  },
+  "budget_usd": 1.0,
+  "rate_usd_per_second": 0.0025025,
+  "key_usage_before": 4.785582,
+  "probe_usage_after": 4.790582,
+  "key_usage_after": 4.871782,
+  "probe_seconds": 1.367,
+  "probe_usd": 0.005,
+  "generation_seconds": 32.448,
+  "generation_usd": 0.0812,
+  "total_usd": 0.0862,
+  "total_usd_key_delta": 0.0862,
+  "within_budget": true,
+  "assets": [
+    {
+      "id": "cavalry_charge_loop",
+      "duration_s": 7.15,
+      "raw_seconds": 8.0,
+      "cost_share_usd": 0.02002,
+      "takes": 1,
+      "discarded": 0
+    },
+    {
+      "id": "infantry_march_loop",
+      "duration_s": 7.05,
+      "raw_seconds": 8.0,
+      "cost_share_usd": 0.02002,
+      "takes": 1,
+      "discarded": 0
+    },
+    {
+      "id": "arrow_volley",
+      "duration_s": 2.0,
+      "raw_seconds": 2.0,
+      "cost_share_usd": 0.005,
+      "takes": 1,
+      "discarded": 0
+    },
+    {
+      "id": "arrow_impact",
+      "duration_s": 2.4548,
+      "raw_seconds": 2.48,
+      "cost_share_usd": 0.00621,
+      "takes": 1,
+      "discarded": 0
+    },
+    {
+      "id": "melee",
+      "duration_s": 2.95,
+      "raw_seconds": 3.0,
+      "cost_share_usd": 0.00751,
+      "takes": 1,
+      "discarded": 0
+    },
+    {
+      "id": "rout",
+      "duration_s": 2.95,
+      "raw_seconds": 3.0,
+      "cost_share_usd": 0.00751,
+      "takes": 1,
+      "discarded": 0
+    },
+    {
+      "id": "victory_trumpet",
+      "duration_s": 2.7554,
+      "raw_seconds": 2.968,
+      "cost_share_usd": 0.00743,
+      "takes": 1,
+      "discarded": 0
+    },
+    {
+      "id": "retreat_horn",
+      "duration_s": 2.9327,
+      "raw_seconds": 3.0,
+      "cost_share_usd": 0.00751,
+      "takes": 1,
+      "discarded": 0
+    }
+  ],
+  "alternative_used": null,
+  "method": "Delta real de usage en GET https://openrouter.ai/api/v1/key: antes 4.785582, después 4.871782. Incluye 1 sonda de prueba (1.367 s, $0.005) y las 8 tomas finales (32.448 s). generation_usd = total_usd - probe_usd; coste por asset = duración cruda × tarifa efectiva (≈ $0.0025/s)."
+}

@@ -460,10 +460,17 @@ func _army_commander_command(faction_id: String, army_id: String) -> int:
 	if typeof(cms_v) != TYPE_DICTIONARY or not (cms_v as Dictionary).has(army_id):
 		return 0
 	var cid: String = str((cms_v as Dictionary)[army_id])
-	var ch: Dictionary = _state_dynasty_character(faction_id, cid)
+	var ch: Dictionary = _find_character_dict(faction_id, cid)
 	if ch.is_empty():
 		return 0
-	return int(ch.get("command", 0))
+	# R6: las heridas acumuladas reducen el Mando efectivo (−5 % por herida,
+	# tope `wounds_max` = 3 → −15 %). Se aplica al poder N1/N2 vía
+	# `_commander_factor_for_group` y a la estimación de ataque.
+	var base_cmd: int = int(ch.get("command", 0))
+	var wounds: int = clampi(int(ch.get("wounds", 0)), 0, _cfg_int("battle.n3.general.wounds_max", 3))
+	if wounds <= 0:
+		return base_cmd
+	return int(roundf(float(base_cmd) * (1.0 - _cfg_float("battle.n3.general.wound_stat_penalty_per_wound", 0.05) * float(wounds))))
 
 
 func _commander_factor_for_group(faction_id: String, army_id: String) -> float:
@@ -1507,6 +1514,25 @@ func _record_battle(report: Dictionary) -> void:
 		if typeof(m.get("quarter_reports")) != TYPE_ARRAY:
 			m["quarter_reports"] = []
 		(m["quarter_reports"] as Array).append(report.duplicate(true))
+	# R6: disparador de victoria N1 para la UI (trompeta). Queda un único evento
+	# pendiente en military.victory_event; la UI lo lee con get_victory_event()
+	# (o last_battle["victory_trigger"]) y lo consume con acknowledge_victory_event().
+	if bool(report.get("victory_trigger", false)):
+		var state: GameState = _state()
+		var seq: int = int(m.get("victory_seq", 0)) + 1
+		m["victory_seq"] = seq
+		m["victory_event"] = {
+			"seq": seq,
+			"kind": str(_cfg("battle.victory_trigger.event", "victory")),
+			"battle_id": str(report.get("id", "")),
+			"battle_type": str(report.get("type", "")),
+			"winner": str(report.get("winner", "")),
+			"faction": state.player_faction if state != null else "",
+			"region_id": str(report.get("region_id", "")),
+			"year": int(state.year) if state != null else 0,
+			"quarter": int(state.quarter) if state != null else 0,
+			"turn": _turn_index(),
+		}
 
 
 func _player_involved(attacker: String, defender: String) -> bool:
@@ -1696,13 +1722,71 @@ func _apply_field_outcome(attacker: String, defender: String, region_id: String,
 		"season_label": _season_label(),
 		"commands_log": [],
 	}
+	# --- R6 (N1/N2): generales por ejército, heridas deterministas y resultado/victoria
+	var r6_def_army_ids: Array = []
+	var r6_has_garrison: bool = false
+	for uv0 in def_start:
+		if typeof(uv0) == TYPE_DICTIONARY:
+			var aid0: String = str((uv0 as Dictionary).get("army_id", "garrison"))
+			if aid0 == "garrison":
+				r6_has_garrison = true
+			elif not r6_def_army_ids.has(aid0):
+				r6_def_army_ids.append(aid0)
+	r6_def_army_ids.sort()
+	if r6_has_garrison or r6_def_army_ids.is_empty():
+		r6_def_army_ids.append("garrison")
+	var gen_info: Dictionary = _build_side_generals(attacker, defender, attacker_army_ids, r6_def_army_ids)
+	var ctx: Dictionary = {
+		"attacker": attacker, "defender": defender,
+		"generals": gen_info.get("generals", {"attacker": [], "defender": []}),
+		"side_generals": gen_info.get("side_generals", {"attacker": {}, "defender": {}}),
+		"quality": gen_info.get("quality", {}),
+		"events": [], "event_seq": 0, "phase_seq": 0, "round": 0,
+	}
+	report["generals"] = ctx["generals"]
+	report["side_generals"] = ctx["side_generals"]
+	report["quality"] = ctx["quality"]
+	var atk_rem_hp2: int = _units_hp(atk_units)
+	var def_rem_hp2: int = _units_hp(def_units)
+	_finalize_battle_generals(ctx, report, winner, start_atk_hp, atk_rem_hp2, start_def_hp, def_rem_hp2, {"attacker": atk_units.is_empty(), "defender": def_units.is_empty()}, false)
+	_apply_victory_fields(report, battle_type)
+	if bool(report.get("victory_trigger", false)):
+		# Evento explícito de victoria N1 (la UI puede disparar la trompeta al
+		# leer last_battle/events o get_victory_event()).
+		var evs_v: Variant = ctx.get("events", [])
+		if typeof(evs_v) != TYPE_ARRAY:
+			evs_v = []
+		var evs: Array = evs_v
+		evs.append({
+			"seq": evs.size() + 1, "phase": 0, "round": 0, "t": 0.0,
+			"type": "victory", "kind": "victory", "battle_type": battle_type,
+			"winner": winner, "faction": state.player_faction if state != null else "",
+		})
+		ctx["events"] = evs
+	report["events"] = (ctx["events"] as Array).duplicate(true)
+	report["event_seq"] = (ctx["events"] as Array).size()
 	_record_battle(report)
 	return report
 
 
 # ---------------------------------------------------------------------------
-# Batalla táctica N3 (malla 4x3 = 12 tiles)
+# Batalla táctica N3 (R6): campo 2.5D libre sobre malla 4x3, batallones de 200
+# miembros, generales con heridas/calidad, retirada con persecución, navegación
+# A* (río/puente/villa/muros/vegetación), bloqueo frontal y melee.
+# La malla 4x3, sus `col`/`row` y `_try_tactical_move` se conservan para
+# compatibilidad R3/R4/R5; el movimiento real es continuo (x,y normalizados).
 # ---------------------------------------------------------------------------
+
+const R6_NAV_DEFAULT_BLOCKED: Array = ["rio", "villa", "bosque", "montana"]
+
+
+func _r4(value: float) -> float:
+	return roundf(value * 10000.0) / 10000.0
+
+
+func _r2(value: float) -> float:
+	return roundf(value * 100.0) / 100.0
+
 
 func _tile_def(tile_name: String) -> Dictionary:
 	var list_value: Variant = _cfg("tactical_tiles", [])
@@ -1720,18 +1804,1823 @@ func _tile_at(battle: Dictionary, col: int, row: int) -> Dictionary:
 	return {}
 
 
+func _battle_cols(battle: Dictionary) -> int:
+	return maxi(1, int(battle.get("cols", _cfg_int("battle.n3.cols", 4))))
+
+
+func _battle_rows(battle: Dictionary) -> int:
+	return maxi(1, int(battle.get("rows", _cfg_int("battle.n3.rows", 3))))
+
+
+func _members_max() -> int:
+	return maxi(1, _cfg_int("battle.n3.members_per_unit", 200))
+
+
+## Resumen de reglas tácticas para la UI (conos, alcances, tiempos). Claves
+## cortas (`melee_reach`, `contact_gap`, ...) más las de configuración.
+func get_tactical_rules() -> Dictionary:
+	_ensure_loaded()
+	var c: Dictionary = _cfg("battle.n3.combat", {}) if typeof(_cfg("battle.n3.combat", {})) == TYPE_DICTIONARY else {}
+	var r: Dictionary = _cfg("battle.n3.retreat", {}) if typeof(_cfg("battle.n3.retreat", {})) == TYPE_DICTIONARY else {}
+	var m: Dictionary = _cfg("battle.n3.movement", {}) if typeof(_cfg("battle.n3.movement", {})) == TYPE_DICTIONARY else {}
+	var speed_map: Variant = m.get("speed_cells_s", {})
+	var budget_map: Variant = m.get("move_budget_cells", {})
+	var vtypes: Variant = _cfg("battle.victory_trigger.types", ["N1"])
+	var rtypes: Variant = c.get("ranged_types", ["ranged", "artillery"])
+	return {
+		"mode": "tactical_2_5d",
+		"members_per_unit": _members_max(),
+		"cols": _cfg_int("battle.n3.cols", 4),
+		"rows": _cfg_int("battle.n3.rows", 3),
+		"nav_scale": _cfg_int("battle.n3.field.nav_scale", 3),
+		"melee_reach": float(c.get("melee_reach_cells", 1.45)),
+		"ranged_reach": float(c.get("ranged_reach_cells", 2.0)),
+		"contact_gap": float(c.get("contact_gap_cells", 0.62)),
+		"block_range": float(c.get("block_range_cells", 1.15)),
+		"block_half_width": float(c.get("block_half_width_cells", 0.75)),
+		"ranged_types": (rtypes as Array).duplicate() if typeof(rtypes) == TYPE_ARRAY else ["ranged", "artillery"],
+		"ranged_damage_mult": float(c.get("ranged_damage_mult", 0.9)),
+		"rear_damage_mult": float(c.get("rear_damage_mult", 1.5)),
+		"pursuit_defense_mult": float(c.get("pursuit_defense_mult", 0.5)),
+		"morale_damage_mult": float(c.get("morale_damage_mult", 2.0)),
+		"rout_morale": _cfg_int("battle.n3.combat.rout_morale", 30),
+		"catch_range": float(r.get("catch_range_cells", 0.75)),
+		"pursuit_range": float(r.get("pursuit_range_cells", 1.75)),
+		"pursuit_move": float(r.get("pursuit_move_cells", 0.55)),
+		"retreat_order_cells": float(r.get("order_budget_cells", 1.0)),
+		"retreat_phase_cells": float(r.get("phase_budget_cells", 1.6)),
+		"exit_margin_cells": float(r.get("exit_margin_cells", 0.12)),
+		"retreat_morale_penalty": _cfg_int("battle.n3.retreat.morale_penalty", 10),
+		"retreat_prestige_penalty": _cfg_int("battle.n3.retreat.prestige_penalty", 2),
+		"accel": float(m.get("accel", 4.0)),
+		"decel": float(m.get("decel", 5.0)),
+		"tick": float(m.get("tick", 0.05)),
+		"speed_cells_s": (speed_map as Dictionary).duplicate() if typeof(speed_map) == TYPE_DICTIONARY else {},
+		"move_budget_cells": (budget_map as Dictionary).duplicate() if typeof(budget_map) == TYPE_DICTIONARY else {},
+		"separation": float(m.get("separation_cells", 0.6)),
+		"body_sep": float(m.get("body_sep_cells", 0.5)),
+		"victory_trigger_types": (vtypes as Array).duplicate() if typeof(vtypes) == TYPE_ARRAY else ["N1"],
+	}
+
+
+# ---------------------------------------------------------------------------
+# Unidades: coordenadas (celda <-> normalizado), celdas, eventos
+# ---------------------------------------------------------------------------
+
+func _case_center(col: int, row: int, cols: int, rows: int) -> Dictionary:
+	return {"x": (float(col) + 0.5) / float(maxi(1, cols)), "y": (float(row) + 0.5) / float(maxi(1, rows))}
+
+
+func _sync_cell(u: Dictionary, cols: int, rows: int, battle: Dictionary) -> void:
+	u["x"] = clampf(float(u.get("x", 0.5)), 0.0, 1.0)
+	u["y"] = clampf(float(u.get("y", 0.5)), 0.0, 1.0)
+	u["col"] = clampi(int(floor(float(u["x"]) * float(cols))), 0, cols - 1)
+	u["row"] = clampi(int(floor(float(u["y"]) * float(rows))), 0, rows - 1)
+	var tile: Dictionary = _tile_at(battle, int(u["col"]), int(u["row"]))
+	u["tile"] = str(tile.get("tile", ""))
+
+
+func _u_center(u: Dictionary, cols: int, rows: int) -> Vector2:
+	return Vector2(float(u.get("x", 0.5)) * float(cols), float(u.get("y", 0.5)) * float(rows))
+
+
+func _unit_dist_cells(battle: Dictionary, a: Dictionary, b: Dictionary) -> float:
+	var cols: float = float(_battle_cols(battle))
+	var rows: float = float(_battle_rows(battle))
+	var dx: float = (float(a.get("x", 0.5)) - float(b.get("x", 0.5))) * cols
+	var dy: float = (float(a.get("y", 0.5)) - float(b.get("y", 0.5))) * rows
+	return sqrt(dx * dx + dy * dy)
+
+
+func _forward_dir(u: Dictionary) -> float:
+	return 1.0 if str(u.get("side", "")) == "attacker" else -1.0
+
+
+func _is_ranged_unit(u: Dictionary) -> bool:
+	var rtypes: Variant = _cfg("battle.n3.combat.ranged_types", ["ranged", "artillery"])
+	if typeof(rtypes) != TYPE_ARRAY:
+		return false
+	return (rtypes as Array).has(str(u.get("unit_type", "")))
+
+
+func _attack_reach_cells(battle: Dictionary, u: Dictionary) -> float:
+	if _is_ranged_unit(u):
+		return _cfg_float("battle.n3.combat.ranged_reach_cells", 2.0)
+	return _cfg_float("battle.n3.combat.melee_reach_cells", 1.45)
+
+
+func _tile_name_at_cells(battle: Dictionary, cx: float, cy: float) -> String:
+	var cols: int = _battle_cols(battle)
+	var rows: int = _battle_rows(battle)
+	var c: int = clampi(int(floor(cx)), 0, cols - 1)
+	var r: int = clampi(int(floor(cy)), 0, rows - 1)
+	return str(_tile_at(battle, c, r).get("tile", ""))
+
+
+func _begin_phase(battle: Dictionary) -> int:
+	var ph: int = int(battle.get("phase_seq", 0)) + 1
+	battle["phase_seq"] = ph
+	battle["phase_events"] = []
+	return ph
+
+
+func _phase_events(battle: Dictionary) -> Array:
+	var v: Variant = battle.get("phase_events", [])
+	return (v as Array).duplicate(true) if typeof(v) == TYPE_ARRAY else []
+
+
+## Emite un evento estructurado (acumulado en battle.events y battle.phase_events).
+func _emit(battle: Dictionary, type: String, data: Dictionary, t: float) -> Dictionary:
+	var seq: int = int(battle.get("event_seq", 0)) + 1
+	battle["event_seq"] = seq
+	var ev: Dictionary = {
+		"seq": seq,
+		"phase": int(battle.get("phase_seq", 0)),
+		"round": int(battle.get("round", 1)),
+		"t": _r2(maxf(0.0, t)),
+		"type": type,
+	}
+	for k in data.keys():
+		ev[str(k)] = data[k]
+	if typeof(battle.get("events")) != TYPE_ARRAY:
+		battle["events"] = []
+	(battle["events"] as Array).append(ev)
+	if typeof(battle.get("phase_events")) != TYPE_ARRAY:
+		battle["phase_events"] = []
+	(battle["phase_events"] as Array).append(ev)
+	return ev
+
+
+## Eventos estructurados de la batalla activa con `seq > since_seq`.
+func get_battle_events(since_seq: int = 0) -> Array:
+	var out: Array = []
+	var battle_value: Variant = _mil().get("battle", {})
+	if typeof(battle_value) != TYPE_DICTIONARY or (battle_value as Dictionary).is_empty():
+		return out
+	var evs: Variant = (battle_value as Dictionary).get("events", [])
+	if typeof(evs) != TYPE_ARRAY:
+		return out
+	for ev in (evs as Array):
+		if typeof(ev) == TYPE_DICTIONARY and int((ev as Dictionary).get("seq", 0)) > since_seq:
+			out.append((ev as Dictionary).duplicate(true))
+	return out
+
+
+# ---------------------------------------------------------------------------
+# Navegación: subrejilla 3x3 por tile (12x9), obstáculos reales y A*
+# ---------------------------------------------------------------------------
+
+func _build_nav(tiles: Array, cols: int, rows: int) -> Dictionary:
+	var scale: int = maxi(1, _cfg_int("battle.n3.field.nav_scale", 3))
+	var ncols: int = cols * scale
+	var nrows: int = rows * scale
+	var names: Array = []
+	for r in range(rows):
+		var row_names: Array = []
+		for c in range(cols):
+			row_names.append("pastizal")
+		names.append(row_names)
+	for tv in tiles:
+		if typeof(tv) == TYPE_DICTIONARY:
+			var c2: int = int((tv as Dictionary).get("col", 0))
+			var r2: int = int((tv as Dictionary).get("row", 0))
+			if r2 >= 0 and r2 < rows and c2 >= 0 and c2 < cols:
+				names[r2][c2] = str((tv as Dictionary).get("tile", "pastizal"))
+	var blocked_tiles: Variant = _cfg("battle.n3.nav.blocked_tiles", R6_NAV_DEFAULT_BLOCKED)
+	var sub_obs: Variant = _cfg("battle.n3.nav.sub_obstacles", [])
+	var blocked: Array = []
+	blocked.resize(ncols * nrows)
+	for nr in range(nrows):
+		for nc in range(ncols):
+			var c3: int = int(floor(float(nc) / float(scale)))
+			var r3: int = int(floor(float(nr) / float(scale)))
+			var tname: String = str(names[r3][c3])
+			var tdef: Dictionary = _tile_def(tname)
+			var blk: int = 0
+			if not bool(tdef.get("passable", true)):
+				blk = 1
+			elif typeof(blocked_tiles) == TYPE_ARRAY and (blocked_tiles as Array).has(tname):
+				blk = 1
+			elif typeof(sub_obs) == TYPE_ARRAY:
+				for sov in (sub_obs as Array):
+					if typeof(sov) != TYPE_DICTIONARY or str((sov as Dictionary).get("tile", "")) != tname:
+						continue
+					var cells_v: Variant = (sov as Dictionary).get("cells", [])
+					if typeof(cells_v) != TYPE_ARRAY:
+						continue
+					for cell_v in (cells_v as Array):
+						if typeof(cell_v) == TYPE_ARRAY and (cell_v as Array).size() >= 2 and int((cell_v as Array)[0]) == (nc % scale) and int((cell_v as Array)[1]) == (nr % scale):
+							blk = 1
+			blocked[nr * ncols + nc] = blk
+	return {"cols": ncols, "rows": nrows, "scale": scale, "cell_cols": cols, "cell_rows": rows, "blocked": blocked}
+
+
+func _nav_cell_blocked(nav: Dictionary, nc: int, nr: int) -> bool:
+	var ncols: int = int(nav.get("cols", 12))
+	var nrows: int = int(nav.get("rows", 9))
+	if nc < 0 or nc >= ncols or nr < 0 or nr >= nrows:
+		return true
+	var b: Variant = nav.get("blocked", [])
+	if typeof(b) != TYPE_ARRAY or nr * ncols + nc >= (b as Array).size():
+		return false
+	return int((b as Array)[nr * ncols + nc]) != 0
+
+
+func _nav_to_cell(nav: Dictionary, x: float, y: float) -> Vector2i:
+	var ncols: int = maxi(1, int(nav.get("cols", 12)))
+	var nrows: int = maxi(1, int(nav.get("rows", 9)))
+	return Vector2i(clampi(int(floor(x * float(ncols))), 0, ncols - 1), clampi(int(floor(y * float(nrows))), 0, nrows - 1))
+
+
+func _nav_cell_to_world(nav: Dictionary, cell: Vector2i) -> Vector2:
+	var ncols: float = float(maxi(1, int(nav.get("cols", 12))))
+	var nrows: float = float(maxi(1, int(nav.get("rows", 9))))
+	return Vector2((float(cell.x) + 0.5) / ncols, (float(cell.y) + 0.5) / nrows)
+
+
+func _nav_nearest_free(nav: Dictionary, cell: Vector2i) -> Vector2i:
+	var ncols: int = int(nav.get("cols", 12))
+	var nrows: int = int(nav.get("rows", 9))
+	if not _nav_cell_blocked(nav, cell.x, cell.y):
+		return cell
+	var best: Vector2i = Vector2i(-1, -1)
+	var best_d: float = 1.0e12
+	for r in range(nrows):
+		for c in range(ncols):
+			if _nav_cell_blocked(nav, c, r):
+				continue
+			var ddx: float = float(c - cell.x)
+			var ddy: float = float(r - cell.y)
+			var d: float = ddx * ddx + ddy * ddy
+			if d < best_d - 0.000001:
+				best_d = d
+				best = Vector2i(c, r)
+	return best
+
+
+## A* en 8 direcciones (sin cortar esquinas) con coste 1 / 1.414. Devuelve la
+## lista de celdas desde la siguiente a `start` hasta `goal` (incluida).
+func _nav_find_path(nav: Dictionary, start: Vector2i, goal: Vector2i) -> Array:
+	var ncols: int = int(nav.get("cols", 12))
+	var nrows: int = int(nav.get("rows", 9))
+	if start == goal:
+		return []
+	var open: Array = [[0.0, 0.0, start]]
+	var g_score: Dictionary = {start: 0.0}
+	var came: Dictionary = {}
+	var closed: Dictionary = {}
+	var dirs: Array = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]
+	var guard: int = 0
+	while not open.is_empty() and guard < 8192:
+		guard += 1
+		var best_i: int = 0
+		for k in range(1, open.size()):
+			var fk: float = float((open[k] as Array)[0])
+			var fb: float = float((open[best_i] as Array)[0])
+			if fk < fb - 0.0001 or (absf(fk - fb) <= 0.0001 and float((open[k] as Array)[1]) > float((open[best_i] as Array)[1])):
+				best_i = k
+		var cur: Array = open[best_i]
+		open.remove_at(best_i)
+		var cc: Vector2i = cur[2]
+		if closed.has(cc):
+			continue
+		closed[cc] = true
+		if cc == goal:
+			var path: Array = []
+			var node: Vector2i = cc
+			while came.has(node):
+				path.push_front(node)
+				node = came[node]
+			return path
+		for dv in dirs:
+			var nx: int = cc.x + int(dv[0])
+			var ny: int = cc.y + int(dv[1])
+			if _nav_cell_blocked(nav, nx, ny):
+				continue
+			var ncell: Vector2i = Vector2i(nx, ny)
+			var diag: bool = int(dv[0]) != 0 and int(dv[1]) != 0
+			if diag and (_nav_cell_blocked(nav, nx, cc.y) or _nav_cell_blocked(nav, cc.x, ny)):
+				continue
+			if closed.has(ncell):
+				continue
+			var step: float = 1.41421356 if diag else 1.0
+			var ng: float = float(g_score.get(cc, 0.0)) + step
+			if not g_score.has(ncell) or ng < float(g_score[ncell]) - 0.0001:
+				g_score[ncell] = ng
+				came[ncell] = cc
+				var hx: float = float(goal.x - nx)
+				var hy: float = float(goal.y - ny)
+				open.append([ng + sqrt(hx * hx + hy * hy), ng, ncell])
+	return []
+
+
+## Camino en coordenadas normalizadas (centros de celda de la subrejilla + punto
+## objetivo exacto si la celda destino es libre). Si el objetivo cae en un
+## obstáculo se ajusta a la celda libre más cercana (snap).
+func _build_world_path(battle: Dictionary, from_x: float, from_y: float, target_x: float, target_y: float) -> Dictionary:
+	var tx: float = clampf(target_x, 0.0, 1.0)
+	var ty: float = clampf(target_y, 0.0, 1.0)
+	var nav: Dictionary = battle.get("nav", {}) if typeof(battle.get("nav", {})) == TYPE_DICTIONARY else {}
+	if nav.is_empty():
+		return {"waypoints": [Vector2(tx, ty)], "snapped": false, "blocked": false}
+	var sc_raw: Vector2i = _nav_to_cell(nav, from_x, from_y)
+	var tc_raw: Vector2i = _nav_to_cell(nav, tx, ty)
+	var sc: Vector2i = _nav_nearest_free(nav, sc_raw)
+	var tc: Vector2i = _nav_nearest_free(nav, tc_raw)
+	var snapped: bool = tc != tc_raw
+	if sc.x < 0 or tc.x < 0:
+		return {"waypoints": [], "snapped": snapped, "blocked": true}
+	var cells: Array = _nav_find_path(nav, sc, tc)
+	var waypoints: Array = []
+	for cell_v in cells:
+		waypoints.append(_nav_cell_to_world(nav, cell_v as Vector2i))
+	if waypoints.is_empty():
+		if sc == tc:
+			waypoints.append(_nav_cell_to_world(nav, tc))
+		else:
+			return {"waypoints": [], "snapped": snapped, "blocked": true}
+	if not snapped:
+		waypoints[waypoints.size() - 1] = Vector2(tx, ty)
+	return {"waypoints": waypoints, "snapped": snapped, "blocked": false, "path_cells": cells, "target_cell": tc}
+
+
+## ¿Está libre (sin obstáculos de nav y dentro del campo) la posición en celdas?
+func _pos_free(battle: Dictionary, cx: float, cy: float) -> bool:
+	var cols: float = float(_battle_cols(battle))
+	var rows: float = float(_battle_rows(battle))
+	var margin: float = _cfg_float("battle.n3.movement.field_margin_cells", 0.04)
+	if cx < margin or cx > cols - margin or cy < margin or cy > rows - margin:
+		return false
+	var nav: Dictionary = battle.get("nav", {}) if typeof(battle.get("nav", {})) == TYPE_DICTIONARY else {}
+	if nav.is_empty():
+		return true
+	var ncols: int = int(nav.get("cols", 12))
+	var nrows: int = int(nav.get("rows", 9))
+	var radius: float = _cfg_float("battle.n3.movement.body_radius_nav", 0.30)
+	var nx: float = (cx / cols) * float(ncols)
+	var ny: float = (cy / rows) * float(nrows)
+	var diag: float = radius * 0.70710678
+	var samples: Array = [[0.0, 0.0], [radius, 0.0], [-radius, 0.0], [0.0, radius], [0.0, -radius], [diag, diag], [-diag, diag], [diag, -diag], [-diag, -diag]]
+	for sv in samples:
+		var cc: int = clampi(int(floor(nx + float((sv as Array)[0]))), 0, ncols - 1)
+		var rr: int = clampi(int(floor(ny + float((sv as Array)[1]))), 0, nrows - 1)
+		if _nav_cell_blocked(nav, cc, rr):
+			return false
+	return true
+
+
+# ---------------------------------------------------------------------------
+# Cohesión / separación suave entre batallones
+# ---------------------------------------------------------------------------
+
+func _soft_separate_pass(battle: Dictionary) -> void:
+	var units: Array = _battle_units(battle)
+	var cols: int = _battle_cols(battle)
+	var rows: int = _battle_rows(battle)
+	var sep: float = _cfg_float("battle.n3.movement.separation_cells", 0.6)
+	if sep <= 0.0:
+		return
+	for i in range(units.size()):
+		if typeof(units[i]) != TYPE_DICTIONARY:
+			continue
+		var a: Dictionary = units[i]
+		if not bool(a.get("alive", true)) or bool(a.get("retreated", false)):
+			continue
+		for j in range(i + 1, units.size()):
+			if typeof(units[j]) != TYPE_DICTIONARY:
+				continue
+			var b: Dictionary = units[j]
+			if not bool(b.get("alive", true)) or bool(b.get("retreated", false)):
+				continue
+			var ax: float = float(a.get("x", 0.5)) * float(cols)
+			var ay: float = float(a.get("y", 0.5)) * float(rows)
+			var bx: float = float(b.get("x", 0.5)) * float(cols)
+			var by: float = float(b.get("y", 0.5)) * float(rows)
+			var dx: float = bx - ax
+			var dy: float = by - ay
+			var ox: float = sep - absf(dx)
+			var oy: float = sep - absf(dy)
+			if ox <= 0.0 or oy <= 0.0:
+				continue
+			var sgnx: float = 1.0 if dx > 0.0 else (-1.0 if dx < 0.0 else (1.0 if j > i else -1.0))
+			var sgny: float = 1.0 if dy > 0.0 else (-1.0 if dy < 0.0 else (1.0 if j > i else -1.0))
+			var nax: float = ax
+			var nay: float = ay
+			var nbx: float = bx
+			var nby: float = by
+			if ox <= oy:
+				var pushx: float = ox * 0.5
+				nax = ax - sgnx * pushx
+				nbx = bx + sgnx * pushx
+			else:
+				var pushy: float = oy * 0.5
+				nay = ay - sgny * pushy
+				nby = by + sgny * pushy
+			if not _pos_free(battle, nax, nay) or not _pos_free(battle, nbx, nby):
+				continue
+			a["x"] = clampf(nax / float(cols), 0.0, 1.0)
+			a["y"] = clampf(nay / float(rows), 0.0, 1.0)
+			b["x"] = clampf(nbx / float(cols), 0.0, 1.0)
+			b["y"] = clampf(nby / float(rows), 0.0, 1.0)
+			_sync_cell(a, cols, rows, battle)
+			_sync_cell(b, cols, rows, battle)
+
+
+func _soft_separate_all(battle: Dictionary, iterations: int = 4) -> void:
+	for _k in range(maxi(0, iterations)):
+		_soft_separate_pass(battle)
+
+
+## ¿Solaparía el punto (cx,cy) en celdas con otro batallón vivo (margen de
+## separación)? Usado para el ajuste exacto al waypoint final.
+func _overlaps_other(battle: Dictionary, u: Dictionary, cx: float, cy: float) -> bool:
+	var cols: float = float(_battle_cols(battle))
+	var rows: float = float(_battle_rows(battle))
+	var sep: float = _cfg_float("battle.n3.movement.separation_cells", 0.6)
+	for ov in _battle_units(battle):
+		if typeof(ov) != TYPE_DICTIONARY:
+			continue
+		var o: Dictionary = ov
+		if int(o.get("idx", -1)) == int(u.get("idx", -2)):
+			continue
+		if not bool(o.get("alive", true)) or bool(o.get("retreated", false)):
+			continue
+		var ox: float = float(o.get("x", 0.5)) * cols
+		var oy: float = float(o.get("y", 0.5)) * rows
+		if absf(ox - cx) < sep * 0.99 and absf(oy - cy) < sep * 0.99:
+			return true
+	return false
+
+
+## Mínima distancia (en celdas) entre dos batallones vivos del campo.
+func _min_unit_separation_cells(battle: Dictionary) -> float:
+	var units: Array = _battle_units(battle)
+	var best: float = 1.0e9
+	for i in range(units.size()):
+		if typeof(units[i]) != TYPE_DICTIONARY:
+			continue
+		var a: Dictionary = units[i]
+		if not bool(a.get("alive", true)) or bool(a.get("retreated", false)):
+			continue
+		for j in range(i + 1, units.size()):
+			if typeof(units[j]) != TYPE_DICTIONARY:
+				continue
+			var b: Dictionary = units[j]
+			if not bool(b.get("alive", true)) or bool(b.get("retreated", false)):
+				continue
+			best = minf(best, _unit_dist_cells(battle, a, b))
+	return best if best < 1.0e8 else 0.0
+
+
+# ---------------------------------------------------------------------------
+# Consultas espaciales: alcance de ataque, bloqueo frontal, persecución
+# ---------------------------------------------------------------------------
+
+## Enemigos atacables por `unit` (alcance melee o a distancia según su tipo),
+## en orden de índice. Sustituye a la adyacencia 4-vecina de R3/R5: las celdas
+## adyacentes (distancia 1.0) quedan dentro de melee_reach (1.45).
+func _alive_enemies(battle: Dictionary, unit: Dictionary) -> Array:
+	var out: Array = []
+	var units: Array = _battle_units(battle)
+	var reach: float = _attack_reach_cells(battle, unit)
+	var side: String = str(unit.get("side", ""))
+	for i in range(units.size()):
+		if typeof(units[i]) != TYPE_DICTIONARY:
+			continue
+		var o: Dictionary = units[i]
+		if not bool(o.get("alive", true)) or bool(o.get("retreated", false)):
+			continue
+		if str(o.get("side", "")) == side:
+			continue
+		if _unit_dist_cells(battle, unit, o) <= reach + 0.0001:
+			out.append(i)
+	out.sort()
+	return out
+
+
+## Enemigo vivo en el cono frontal corto (bloqueo frontal), o -1.
+func _front_blocker(battle: Dictionary, u: Dictionary) -> int:
+	var cols: float = float(_battle_cols(battle))
+	var rows: float = float(_battle_rows(battle))
+	var units: Array = _battle_units(battle)
+	var ux: float = float(u.get("x", 0.5)) * cols
+	var uy: float = float(u.get("y", 0.5)) * rows
+	var fdir: float = _forward_dir(u)
+	var side: String = str(u.get("side", ""))
+	var b_range: float = _cfg_float("battle.n3.combat.block_range_cells", 1.15)
+	var b_half: float = _cfg_float("battle.n3.combat.block_half_width_cells", 0.75)
+	var best: int = -1
+	var best_d: float = 1.0e9
+	for i in range(units.size()):
+		if typeof(units[i]) != TYPE_DICTIONARY:
+			continue
+		var o: Dictionary = units[i]
+		if not bool(o.get("alive", true)) or bool(o.get("retreated", false)):
+			continue
+		if str(o.get("side", "")) == side:
+			continue
+		var ox: float = float(o.get("x", 0.5)) * cols
+		var oy: float = float(o.get("y", 0.5)) * rows
+		var fwd: float = (ox - ux) * fdir
+		var lat: float = absf(oy - uy)
+		if fwd < -0.05:
+			continue
+		if lat > b_half:
+			continue
+		if fwd > b_range:
+			continue
+		var dist: float = sqrt(fwd * fwd + lat * lat)
+		if dist < best_d:
+			best_d = dist
+			best = i
+	return best
+
+
+func _nearest_enemy_within(battle: Dictionary, u: Dictionary, range_cells: float) -> int:
+	var units: Array = _battle_units(battle)
+	var side: String = str(u.get("side", ""))
+	var best: int = -1
+	var best_d: float = range_cells + 0.0001
+	for i in range(units.size()):
+		if typeof(units[i]) != TYPE_DICTIONARY:
+			continue
+		var o: Dictionary = units[i]
+		if not bool(o.get("alive", true)) or bool(o.get("retreated", false)) or str(o.get("side", "")) == side:
+			continue
+		var d: float = _unit_dist_cells(battle, u, o)
+		if d <= best_d:
+			best_d = d
+			best = i
+	return best
+
+
+func _enemies_within(battle: Dictionary, u: Dictionary, range_cells: float) -> Array:
+	var out: Array = []
+	var units: Array = _battle_units(battle)
+	var side: String = str(u.get("side", ""))
+	for i in range(units.size()):
+		if typeof(units[i]) != TYPE_DICTIONARY:
+			continue
+		var o: Dictionary = units[i]
+		if not bool(o.get("alive", true)) or bool(o.get("retreated", false)) or str(o.get("side", "")) == side:
+			continue
+		if _unit_dist_cells(battle, u, o) <= range_cells + 0.0001:
+			out.append(i)
+	out.sort()
+	return out
+
+
+# ---------------------------------------------------------------------------
+# Generales: asignación, atributos, calidad, heridas y recuperación
+# ---------------------------------------------------------------------------
+
+func _all_faction_characters(faction_dyn: Variant) -> Array:
+	var out: Array = []
+	if typeof(faction_dyn) != TYPE_DICTIONARY:
+		return out
+	var f: Dictionary = faction_dyn
+	for key in ["ruler", "spouse"]:
+		var pv: Variant = f.get(key, {})
+		if typeof(pv) == TYPE_DICTIONARY and not (pv as Dictionary).is_empty():
+			out.append(pv)
+	for key in ["children", "relatives", "courtiers"]:
+		var lv: Variant = f.get(key, [])
+		if typeof(lv) == TYPE_ARRAY:
+			for cv in (lv as Array):
+				if typeof(cv) == TYPE_DICTIONARY and not (cv as Dictionary).is_empty():
+					out.append(cv)
+	return out
+
+
+## Referencia (no copia) al personaje dentro de state.dynasty para poder
+## escribir heridas/vigor. Busca gobernante, cónyuge, hijos, parientes y corte.
+func _find_character_dict(faction_id: String, character_id: String) -> Dictionary:
+	if character_id == "":
+		return {}
+	var state: GameState = _state()
+	if state == null:
+		return {}
+	var dyn_v: Variant = state.get("dynasty")
+	if typeof(dyn_v) != TYPE_DICTIONARY:
+		return {}
+	var facs_v: Variant = (dyn_v as Dictionary).get("factions", {})
+	if typeof(facs_v) != TYPE_DICTIONARY:
+		return {}
+	var fv: Variant = (facs_v as Dictionary).get(faction_id, {})
+	if typeof(fv) != TYPE_DICTIONARY:
+		return {}
+	for ch in _all_faction_characters(fv):
+		if str((ch as Dictionary).get("id", "")) == character_id:
+			return ch
+	return {}
+
+
+func _faction_ruler(faction_id: String) -> Dictionary:
+	var state: GameState = _state()
+	if state == null:
+		return {}
+	var dyn_v: Variant = state.get("dynasty")
+	if typeof(dyn_v) != TYPE_DICTIONARY:
+		return {}
+	var facs_v: Variant = (dyn_v as Dictionary).get("factions", {})
+	if typeof(facs_v) != TYPE_DICTIONARY:
+		return {}
+	var fv: Variant = (facs_v as Dictionary).get(faction_id, {})
+	if typeof(fv) != TYPE_DICTIONARY:
+		return {}
+	var rv: Variant = (fv as Dictionary).get("ruler", {})
+	if typeof(rv) == TYPE_DICTIONARY and not (rv as Dictionary).is_empty() and str((rv as Dictionary).get("name", "")) != "":
+		return rv
+	# Respaldo sin dinastía: comandante de military.json (no persistente).
+	var cv: Variant = _cfg("commanders." + faction_id, {})
+	if typeof(cv) == TYPE_DICTIONARY and not (cv as Dictionary).is_empty():
+		return {"id": faction_id + "_ruler", "name": str((cv as Dictionary).get("name", "")), "command": int((cv as Dictionary).get("command", 50)), "vigor": int((cv as Dictionary).get("vigor", 70)), "vigor_max": int((cv as Dictionary).get("vigor_max", 70)), "portrait": str((cv as Dictionary).get("portrait", ""))}
+	return {}
+
+
+## Perfil efectivo de general a partir del personaje (mando/fuerza/inteligencia/
+## vigor/heridas). `strength` e `intelligence` se derivan de forma determinista
+## de command, vigor y edad (ver docs/qa/evidence/r6/battle_core_report.md).
+func _general_from_character(faction_id: String, army_id: String, ch: Dictionary, source: String) -> Dictionary:
+	if ch.is_empty():
+		return {}
+	var gcfg: Dictionary = _cfg("battle.n3.general", {}) if typeof(_cfg("battle.n3.general", {})) == TYPE_DICTIONARY else {}
+	var max_wounds: int = int(gcfg.get("wounds_max", 3))
+	var command_v: int = int(ch.get("command", 50))
+	var vigor_max: int = int(ch.get("vigor_max", maxi(70, int(ch.get("vigor", 70)))))
+	var vigor_v: int = int(ch.get("vigor", vigor_max))
+	var wounds: int = clampi(int(ch.get("wounds", 0)), 0, max_wounds)
+	var s_val: float = float(gcfg.get("strength_base", 50)) + float(command_v - 50) * float(gcfg.get("strength_command_weight", 0.5)) + float(vigor_v - 70) * float(gcfg.get("strength_vigor_weight", 0.25))
+	var strength_v: int = clampi(int(roundf(s_val)), int(gcfg.get("strength_min", 20)), int(gcfg.get("strength_max", 95)))
+	var i_val: float = float(gcfg.get("intelligence_base", 50)) + float(command_v - 50) * float(gcfg.get("intelligence_command_weight", 0.5))
+	var intel_v: int = clampi(int(roundf(i_val)), int(gcfg.get("intelligence_min", 20)), int(gcfg.get("intelligence_max", 95)))
+	var mult: float = 1.0 - float(gcfg.get("wound_stat_penalty_per_wound", 0.05)) * float(wounds)
+	var cmd_eff: float = float(command_v) * mult
+	var str_eff: float = float(strength_v) * mult
+	var int_eff: float = float(intel_v) * mult
+	var w: Dictionary = gcfg.get("weights", {}) if typeof(gcfg.get("weights", {})) == TYPE_DICTIONARY else {}
+	var rating: float = float(w.get("command", 0.5)) * cmd_eff + float(w.get("strength", 0.25)) * str_eff + float(w.get("intelligence", 0.25)) * int_eff
+	var portrait: String = str(ch.get("portrait", ""))
+	return {
+		"faction": faction_id,
+		"army_id": army_id,
+		"character_id": str(ch.get("id", "")),
+		"name": str(ch.get("name", "")),
+		"portrait": portrait,
+		"portrait_path": ("res://content/tsb/art/" + portrait) if portrait != "" else "",
+		"source": source,
+		"command": command_v,
+		"strength": strength_v,
+		"intelligence": intel_v,
+		"vigor": vigor_v,
+		"vigor_max": vigor_max,
+		"wounds": wounds,
+		"wounded": wounds > 0,
+		"status": "wounded" if wounds > 0 else "healthy",
+		"command_effective": _r2(cmd_eff),
+		"strength_effective": _r2(str_eff),
+		"intelligence_effective": _r2(int_eff),
+		"rating": _r2(rating),
+		"quality_bonus": 0.0,
+	}
+
+
+## General de un ejército: comandante asignado (R4) si existe y está vivo; si
+## no, el gobernante de la facción (mando por defecto). `garrison` usa el
+## gobernante.
+func _general_for_army(faction_id: String, army_id: String) -> Dictionary:
+	var state: GameState = _state()
+	var cid: String = ""
+	if state != null and army_id != "" and army_id != "garrison":
+		var dip_v: Variant = state.get("diplomacy")
+		if typeof(dip_v) == TYPE_DICTIONARY:
+			var cms_v: Variant = (dip_v as Dictionary).get("commanders", {})
+			if typeof(cms_v) == TYPE_DICTIONARY:
+				cid = str((cms_v as Dictionary).get(army_id, ""))
+	if cid != "":
+		var ch: Dictionary = _find_character_dict(faction_id, cid)
+		if not ch.is_empty() and bool(ch.get("alive", true)):
+			return _general_from_character(faction_id, army_id, ch, "commander")
+	var r: Dictionary = _faction_ruler(faction_id)
+	if not r.is_empty():
+		return _general_from_character(faction_id, army_id, r, "ruler")
+	return {}
+
+
+## Construye generales por ejército de ambos bandos + bonus de calidad.
+## `atk_army_ids` / `def_army_ids` en orden; "garrison" es válido.
+func _build_side_generals(atk_faction: String, def_faction: String, atk_army_ids: Array, def_army_ids: Array) -> Dictionary:
+	var gens: Dictionary = {"attacker": [], "defender": []}
+	var atk_seen: Array = []
+	for aid_v in atk_army_ids:
+		var aid: String = str(aid_v)
+		if aid == "" or atk_seen.has(aid):
+			continue
+		atk_seen.append(aid)
+		var ga: Dictionary = _general_for_army(atk_faction, aid)
+		if not ga.is_empty():
+			(gens["attacker"] as Array).append(ga)
+	var def_seen: Array = []
+	for aid_v in def_army_ids:
+		var aid2: String = str(aid_v)
+		if aid2 == "" or def_seen.has(aid2):
+			continue
+		def_seen.append(aid2)
+		var gd: Dictionary = _general_for_army(def_faction, aid2)
+		if not gd.is_empty():
+			(gens["defender"] as Array).append(gd)
+	if (gens["attacker"] as Array).is_empty():
+		var ga2: Dictionary = _general_for_army(atk_faction, "garrison")
+		if not ga2.is_empty():
+			(gens["attacker"] as Array).append(ga2)
+	if (gens["defender"] as Array).is_empty():
+		var gd2: Dictionary = _general_for_army(def_faction, "garrison")
+		if not gd2.is_empty():
+			(gens["defender"] as Array).append(gd2)
+	var side_g: Dictionary = {
+		"attacker": (gens["attacker"] as Array)[0] if not (gens["attacker"] as Array).is_empty() else {},
+		"defender": (gens["defender"] as Array)[0] if not (gens["defender"] as Array).is_empty() else {},
+	}
+	var rating_a: float = float((side_g["attacker"] as Dictionary).get("rating", 50.0)) if not (side_g["attacker"] as Dictionary).is_empty() else 50.0
+	var rating_d: float = float((side_g["defender"] as Dictionary).get("rating", 50.0)) if not (side_g["defender"] as Dictionary).is_empty() else 50.0
+	var cap: float = _cfg_float("battle.n3.general.quality_cap", 0.20)
+	var scale: float = _cfg_float("battle.n3.general.quality_scale", 1.25)
+	var bonus_a: float = clampf((rating_a - rating_d) / 100.0 * scale, -cap, cap)
+	var bonus_d: float = clampf((rating_d - rating_a) / 100.0 * scale, -cap, cap)
+	for gv in (gens["attacker"] as Array):
+		if typeof(gv) == TYPE_DICTIONARY:
+			(gv as Dictionary)["quality_bonus"] = _r4(bonus_a)
+	for gv2 in (gens["defender"] as Array):
+		if typeof(gv2) == TYPE_DICTIONARY:
+			(gv2 as Dictionary)["quality_bonus"] = _r4(bonus_d)
+	if not (side_g["attacker"] as Dictionary).is_empty():
+		(side_g["attacker"] as Dictionary)["quality_bonus"] = _r4(bonus_a)
+	if not (side_g["defender"] as Dictionary).is_empty():
+		(side_g["defender"] as Dictionary)["quality_bonus"] = _r4(bonus_d)
+	return {
+		"generals": gens,
+		"side_generals": side_g,
+		"quality": {
+			"attacker": {"rating": _r2(rating_a), "opponent_rating": _r2(rating_d), "bonus": _r4(bonus_a)},
+			"defender": {"rating": _r2(rating_d), "opponent_rating": _r2(rating_a), "bonus": _r4(bonus_d)},
+			"scale": scale,
+			"cap": cap,
+		},
+	}
+
+
+func _quality_bonus_for_side(battle: Dictionary, side: String) -> float:
+	var qv: Variant = battle.get("quality", {})
+	if typeof(qv) != TYPE_DICTIONARY:
+		return 0.0
+	var sv: Variant = (qv as Dictionary).get(side, {})
+	if typeof(sv) != TYPE_DICTIONARY:
+		return 0.0
+	return float((sv as Dictionary).get("bonus", 0.0))
+
+
+## Aplica una herida al personaje (referencia en state.dynasty): +1 wound
+## (tope wounds_max) y −wound_vigor_loss de vigor (mínimo 1).
+func _apply_wound_to_general(faction_id: String, character_id: String) -> Dictionary:
+	var ch: Dictionary = _find_character_dict(faction_id, character_id)
+	if ch.is_empty():
+		return {"applied": false, "reason": "no_character"}
+	var max_w: int = _cfg_int("battle.n3.general.wounds_max", 3)
+	var before: int = int(ch.get("wounds", 0))
+	if before >= max_w:
+		return {"applied": false, "reason": "max_wounds", "wounds": before, "vigor": int(ch.get("vigor", 0)), "vigor_max": int(ch.get("vigor_max", 70))}
+	var nw: int = before + 1
+	ch["wounds"] = nw
+	ch["wounded"] = true
+	if not ch.has("vigor_max"):
+		ch["vigor_max"] = maxi(70, int(ch.get("vigor", 70)))
+	var vmax: int = int(ch.get("vigor_max", 70))
+	ch["vigor"] = maxi(1, int(ch.get("vigor", vmax)) - _cfg_int("battle.n3.general.wound_vigor_loss", 8))
+	if not ch.has("wound_heal_progress"):
+		ch["wound_heal_progress"] = 0
+	# En convalecencia: +1 vigor por trimestre hasta vigor_max (aunque las
+	# heridas ya hayan cerrado) y 1 herida curada cada `wound_heal_quarters`.
+	ch["convalescing"] = true
+	return {"applied": true, "wounds": nw, "vigor": int(ch["vigor"]), "vigor_max": vmax, "wounded": true}
+
+
+## Recuperación trimestral (llamada desde on_turn_begin): +1 vigor por trimestre
+## mientras haya heridas (hasta vigor_max) y 1 herida curada cada N trimestres.
+func _recover_generals() -> Array:
+	var changed: Array = []
+	var state: GameState = _state()
+	if state == null:
+		return changed
+	var dyn_v: Variant = state.get("dynasty")
+	if typeof(dyn_v) != TYPE_DICTIONARY:
+		return changed
+	var facs_v: Variant = (dyn_v as Dictionary).get("factions", {})
+	if typeof(facs_v) != TYPE_DICTIONARY:
+		return changed
+	var heal_q: int = maxi(1, _cfg_int("battle.n3.general.wound_heal_quarters", 2))
+	var rec: int = _cfg_int("battle.n3.general.vigor_recover_per_quarter", 1)
+	var fids: Array = (facs_v as Dictionary).keys()
+	fids.sort()
+	for fid_v in fids:
+		var fid: String = str(fid_v)
+		for ch_v in _all_faction_characters((facs_v as Dictionary)[fid_v]):
+			var ch: Dictionary = ch_v
+			var w: int = int(ch.get("wounds", 0))
+			var conval: bool = bool(ch.get("convalescing", false))
+			if w <= 0 and not conval:
+				continue
+			var vmax: int = int(ch.get("vigor_max", 70))
+			ch["vigor"] = mini(vmax, int(ch.get("vigor", 0)) + rec)
+			var prog: int = int(ch.get("wound_heal_progress", 0))
+			if w > 0:
+				prog += 1
+				if prog >= heal_q:
+					w = maxi(0, w - 1)
+					prog = 0
+			ch["wounds"] = w
+			ch["wound_heal_progress"] = prog
+			ch["wounded"] = w > 0
+			if w <= 0 and int(ch.get("vigor", 0)) >= vmax:
+				ch["convalescing"] = false
+				ch["wound_heal_progress"] = 0
+			changed.append({"faction": fid, "character_id": str(ch.get("id", "")), "name": str(ch.get("name", "")), "wounds": w, "vigor": int(ch.get("vigor", 0)), "vigor_max": vmax})
+	return changed
+
+
+## Estado observable de un general (por defecto el gobernante de la facción).
+func get_general_status(faction_id: String, character_id: String = "") -> Dictionary:
+	_ensure_loaded()
+	var ch: Dictionary = _find_character_dict(faction_id, character_id) if character_id != "" else _faction_ruler(faction_id)
+	if ch.is_empty():
+		return {}
+	var w: int = int(ch.get("wounds", 0))
+	return {
+		"faction": faction_id,
+		"character_id": str(ch.get("id", "")),
+		"name": str(ch.get("name", "")),
+		"wounds": w,
+		"wounded": w > 0 or bool(ch.get("wounded", false)),
+		"status": "wounded" if w > 0 else "healthy",
+		"vigor": int(ch.get("vigor", 70)),
+		"vigor_max": int(ch.get("vigor_max", 70)),
+		"command": int(ch.get("command", 50)),
+	}
+
+
+func _faction_lost_units(battle: Dictionary, side: String) -> Dictionary:
+	var total: int = 0
+	var standing: int = 0
+	for uv in _battle_units(battle):
+		if typeof(uv) != TYPE_DICTIONARY:
+			continue
+		var u: Dictionary = uv
+		if str(u.get("side", "")) != side:
+			continue
+		total += 1
+		if bool(u.get("alive", true)) and not bool(u.get("retreated", false)):
+			standing += 1
+	return {"total": total, "standing": standing, "routed_out": total > 0 and standing == 0}
+
+
+## Cierra generales al terminar la batalla: heridas deterministas (solo el
+## bando perdedor; condición garantizada por bajas + tirada RNG persistida para
+## el resto), actualiza el personaje en state.dynasty y rellena el informe.
+## `ctx` es la batalla (N3) o un diccionario equivalente para N1/N2.
+func _finalize_battle_generals(ctx: Dictionary, report: Dictionary, winner: String, atk_start: int, atk_rem: int, def_start: int, def_rem: int, routed_out: Dictionary, use_rng: bool = true) -> void:
+	var gcfg: Dictionary = _cfg("battle.n3.general", {}) if typeof(_cfg("battle.n3.general", {})) == TYPE_DICTIONARY else {}
+	var max_w: int = int(gcfg.get("wounds_max", 3))
+	var base_chance: float = float(gcfg.get("wound_chance_base", 0.35))
+	var loss_bonus: float = float(gcfg.get("wound_chance_loss_bonus", 0.25))
+	var rout_bonus: float = float(gcfg.get("wound_chance_rout_bonus", 0.15))
+	var loss_threshold: float = float(gcfg.get("wound_loss_threshold", 0.5))
+	var guaranteed_fraction: float = float(gcfg.get("wound_guaranteed_loss_fraction", 0.6))
+	var side_generals: Dictionary = ctx.get("side_generals", {}) if typeof(ctx.get("side_generals", {})) == TYPE_DICTIONARY else {}
+	var generals: Dictionary = ctx.get("generals", {}) if typeof(ctx.get("generals", {})) == TYPE_DICTIONARY else {}
+	var attacker: String = str(ctx.get("attacker", ""))
+	var defender: String = str(ctx.get("defender", ""))
+	var per_wound: float = float(gcfg.get("wound_stat_penalty_per_wound", 0.05))
+	var wound_list: Array = []
+	var roll_list: Array = []
+	var atk_won: bool = winner == attacker
+	for side in ["attacker", "defender"]:
+		if (side == "attacker") == atk_won:
+			continue
+		var gen_v: Variant = side_generals.get(side, {})
+		if typeof(gen_v) != TYPE_DICTIONARY or (gen_v as Dictionary).is_empty():
+			continue
+		var gen: Dictionary = gen_v
+		var cid: String = str(gen.get("character_id", ""))
+		if cid == "":
+			continue
+		var start_hp: int = atk_start if side == "attacker" else def_start
+		var rem_hp: int = atk_rem if side == "attacker" else def_rem
+		var loss_frac: float = clampf(float(maxi(0, start_hp - rem_hp)) / float(maxi(1, start_hp)), 0.0, 1.0)
+		var faction: String = attacker if side == "attacker" else defender
+		var rout_side: bool = bool(routed_out.get(side, false))
+		# N3 usa tirada con el RNG persistido del jugador; N1/N2 son una regla
+		# puramente determinista (sin consumir RNG: roll fijo 1.0 → solo la
+		# condición garantizada por bajas puede herir al general perdedor).
+		var roll: float = _roll(true, 0.0, 1.0) if use_rng else 1.0
+		var chance: float = base_chance
+		if loss_frac >= loss_threshold:
+			chance += loss_bonus
+		if rout_side:
+			chance += rout_bonus
+		chance = clampf(chance, 0.0, 1.0)
+		var guaranteed: bool = loss_frac >= guaranteed_fraction
+		var cur_wounds: int = int(gen.get("wounds", 0))
+		var wound: bool = (guaranteed or roll < chance) and cur_wounds < max_w
+		var roll_rec: Dictionary = {
+			"side": side, "faction": faction, "general": str(gen.get("name", "")), "character_id": cid,
+			"loss_fraction": _r4(loss_frac), "roll": _r4(roll), "chance": _r4(chance), "guaranteed": guaranteed,
+			"routed_out": rout_side, "wounded": wound, "wounds_before": cur_wounds,
+		}
+		if wound:
+			var applied: Dictionary = _apply_wound_to_general(faction, cid)
+			if bool(applied.get("applied", false)):
+				var nw: int = int(applied.get("wounds", cur_wounds + 1))
+				var nv: int = int(applied.get("vigor", int(gen.get("vigor", 0))))
+				var nvm: int = int(applied.get("vigor_max", int(gen.get("vigor_max", 70))))
+				gen["wounds"] = nw
+				gen["wounded"] = true
+				gen["status"] = "wounded"
+				gen["vigor"] = nv
+				gen["vigor_max"] = nvm
+				var mult2: float = 1.0 - per_wound * float(nw)
+				var ce: float = float(gen.get("command", 50)) * mult2
+				var se: float = float(gen.get("strength", 50)) * mult2
+				var ie2: float = float(gen.get("intelligence", 50)) * mult2
+				gen["command_effective"] = _r2(ce)
+				gen["strength_effective"] = _r2(se)
+				gen["intelligence_effective"] = _r2(ie2)
+				var w2: Dictionary = gcfg.get("weights", {}) if typeof(gcfg.get("weights", {})) == TYPE_DICTIONARY else {}
+				gen["rating_after"] = _r2(float(w2.get("command", 0.5)) * ce + float(w2.get("strength", 0.25)) * se + float(w2.get("intelligence", 0.25)) * ie2)
+				wound_list.append({"side": side, "faction": faction, "general": str(gen.get("name", "")), "character_id": cid, "wounds": nw, "vigor": nv, "vigor_max": nvm, "status": "wounded"})
+				roll_rec["wounds_after"] = nw
+				roll_rec["vigor_after"] = nv
+				_emit(ctx, "general_wounded", {"side": side, "faction": faction, "general": str(gen.get("name", "")), "character_id": cid, "wounds": nw, "vigor": nv, "vigor_max": nvm, "status": "wounded"}, 0.0)
+				var garr: Variant = generals.get(side, [])
+				if typeof(garr) == TYPE_ARRAY:
+					for gv in (garr as Array):
+						if typeof(gv) == TYPE_DICTIONARY and str((gv as Dictionary).get("character_id", "")) == cid:
+							(gv as Dictionary)["wounds"] = nw
+							(gv as Dictionary)["wounded"] = true
+							(gv as Dictionary)["status"] = "wounded"
+							(gv as Dictionary)["vigor"] = nv
+							(gv as Dictionary)["vigor_max"] = nvm
+							(gv as Dictionary)["command_effective"] = gen["command_effective"]
+							(gv as Dictionary)["strength_effective"] = gen["strength_effective"]
+							(gv as Dictionary)["intelligence_effective"] = gen["intelligence_effective"]
+							(gv as Dictionary)["rating_after"] = gen["rating_after"]
+		else:
+			roll_rec["wounds_after"] = cur_wounds
+		roll_list.append(roll_rec)
+	report["wounds"] = wound_list
+	report["general_rolls"] = roll_list
+	report["generals"] = generals.duplicate(true)
+	report["side_generals"] = side_generals.duplicate(true)
+
+
+# ---------------------------------------------------------------------------
+# Movimiento continuo: aceleración/desaceleración, colisión, deslizamiento
+# ---------------------------------------------------------------------------
+
+## Un tick de movimiento con colisión: clamp frontal contra enemigo, empuje
+## fuera de cuerpos enemigos y deslizamiento en ejes contra obstáculos de nav.
+func _resolve_step(battle: Dictionary, u: Dictionary, from_cx: float, from_cy: float, to_cx: float, to_cy: float, opts: Dictionary) -> Dictionary:
+	var cols: float = float(_battle_cols(battle))
+	var rows: float = float(_battle_rows(battle))
+	var margin: float = _cfg_float("battle.n3.movement.field_margin_cells", 0.04)
+	var ncx: float = clampf(to_cx, margin, cols - margin)
+	var ncy: float = clampf(to_cy, margin, rows - margin)
+	var front_blocked: bool = false
+	var blocker: int = -1
+	var obstacle: bool = false
+	# 1) bloqueo frontal (contacto): no se avanza más allá de contact_gap del enemigo
+	if not bool(opts.get("retreat", false)) and not bool(opts.get("ignore_front", false)):
+		var bi: int = _front_blocker(battle, u)
+		if bi >= 0:
+			var units: Array = _battle_units(battle)
+			var bunit: Dictionary = units[bi] if bi < units.size() else {}
+			if not bunit.is_empty():
+				var fdir: float = _forward_dir(u)
+				var b_cx: float = float(bunit.get("x", 0.5)) * cols
+				var contact: float = _cfg_float("battle.n3.combat.contact_gap_cells", 0.62)
+				var max_c: float = b_cx - fdir * contact
+				if fdir * (ncx - max_c) > 0.0:
+					front_blocked = true
+					blocker = bi
+					if fdir * (from_cx - max_c) <= 0.0:
+						ncx = max_c
+					else:
+						ncx = from_cx
+	# 2) separación de cuerpos enemigos (no atravesar al rival)
+	var body_sep: float = _cfg_float("battle.n3.movement.body_sep_cells", 0.5)
+	var units2: Array = _battle_units(battle)
+	for k in range(units2.size()):
+		if typeof(units2[k]) != TYPE_DICTIONARY:
+			continue
+		var o: Dictionary = units2[k]
+		if int(o.get("idx", -1)) == int(u.get("idx", -2)):
+			continue
+		if not bool(o.get("alive", true)) or bool(o.get("retreated", false)) or str(o.get("side", "")) == str(u.get("side", "")):
+			continue
+		var ox: float = float(o.get("x", 0.5)) * cols
+		var oy: float = float(o.get("y", 0.5)) * rows
+		var ddx: float = ncx - ox
+		var ddy: float = ncy - oy
+		var dd: float = sqrt(ddx * ddx + ddy * ddy)
+		if dd < body_sep:
+			if dd > 0.0001:
+				var push: float = body_sep - dd
+				ncx = clampf(ncx + (ddx / dd) * push, margin, cols - margin)
+				ncy = clampf(ncy + (ddy / dd) * push, margin, rows - margin)
+			else:
+				ncx = from_cx
+				ncy = from_cy
+			obstacle = true
+	# 3) obstáculos de navegación con deslizamiento en un eje
+	if not _pos_free(battle, ncx, ncy):
+		obstacle = true
+		if _pos_free(battle, ncx, from_cy):
+			ncy = from_cy
+		elif _pos_free(battle, from_cx, ncy):
+			ncx = from_cx
+		else:
+			ncx = from_cx
+			ncy = from_cy
+	return {"x": ncx, "y": ncy, "front_blocked": front_blocked, "blocker": blocker, "obstacle": obstacle}
+
+
+## Simula un desplazamiento continuo por `waypoints` (Vector2 normalizados) con
+## aceleración/desaceleración, presupuesto en celdas y colisiones. Escribe en `u`:
+## x,y,prev_x,prev_y,move_track,move_duration,speed/vx/vy,facing,move_path...
+func _simulate_path(battle: Dictionary, u: Dictionary, waypoints: Array, budget_cells: float, opts: Dictionary) -> Dictionary:
+	var cols: int = _battle_cols(battle)
+	var rows: int = _battle_rows(battle)
+	var cols_f: float = float(cols)
+	var rows_f: float = float(rows)
+	var start_x: float = clampf(float(u.get("x", 0.5)), 0.0, 1.0)
+	var start_y: float = clampf(float(u.get("y", 0.5)), 0.0, 1.0)
+	var cx: float = start_x * cols_f
+	var cy: float = start_y * rows_f
+	var vmax: float = float(u.get("speed_max", u.get("speed", 1.7)))
+	var acc: float = float(u.get("accel", _cfg_float("battle.n3.movement.accel", 4.0)))
+	var dec: float = float(u.get("decel", _cfg_float("battle.n3.movement.decel", 5.0)))
+	var dt: float = maxf(0.01, _cfg_float("battle.n3.movement.tick", 0.05))
+	var max_ticks: int = maxi(8, int(_cfg_float("battle.n3.movement.max_ticks", 240)))
+	var speed: float = 0.0
+	var traveled: float = 0.0
+	var t: float = 0.0
+	var track: Array = [[0.0, _r4(start_x), _r4(start_y)]]
+	var wp_i: int = 0
+	var blocked_front: bool = false
+	var blocker_idx: int = -1
+	var blocked_obstacle: bool = false
+	var stuck: int = 0
+	var last_dirx: float = 0.0
+	var last_diry: float = 0.0
+	var guard: int = 0
+	var budget: float = maxf(0.001, budget_cells)
+	while wp_i < waypoints.size() and guard < max_ticks:
+		guard += 1
+		var wv: Vector2 = waypoints[wp_i]
+		var tx: float = float(wv.x) * cols_f
+		var ty: float = float(wv.y) * rows_f
+		var dx: float = tx - cx
+		var dy: float = ty - cy
+		var dist: float = sqrt(dx * dx + dy * dy)
+		if dist < 0.015:
+			wp_i += 1
+			continue
+		var dirx: float = dx / dist
+		var diry: float = dy / dist
+		last_dirx = dirx
+		last_diry = diry
+		var remaining_budget: float = budget - traveled
+		if remaining_budget <= 0.0001:
+			break
+		var step_dist: float = minf(dist, remaining_budget)
+		var v_stop: float = sqrt(maxf(0.0, 2.0 * dec * maxf(0.0, step_dist - 0.02)))
+		var desired: float = minf(vmax, v_stop)
+		if speed < desired:
+			speed = minf(desired, speed + acc * dt)
+		else:
+			speed = maxf(desired, speed - dec * dt)
+			# No ir más rápido que la curva de frenado ideal + 1 tick de decel:
+			# garantiza llegar al waypoint con un último paso pequeño (desacelera
+			# de forma suave en vez de "clavar" el último tramo).
+			speed = minf(speed, desired + dec * dt)
+		var move: float = minf(speed * dt, step_dist)
+		if move <= 0.00001:
+			break
+		var res: Dictionary = _resolve_step(battle, u, cx, cy, cx + dirx * move, cy + diry * move, opts)
+		var ncx: float = float(res.get("x", cx))
+		var ncy: float = float(res.get("y", cy))
+		var actual: float = sqrt((ncx - cx) * (ncx - cx) + (ncy - cy) * (ncy - cy))
+		if bool(res.get("front_blocked", false)):
+			blocked_front = true
+			blocker_idx = int(res.get("blocker", -1))
+		if bool(res.get("obstacle", false)) and actual < move * 0.5:
+			blocked_obstacle = true
+		if actual <= 0.0003:
+			stuck += 1
+			t += dt
+			if stuck >= 3:
+				break
+			continue
+		stuck = 0
+		traveled += actual
+		cx = ncx
+		cy = ncy
+		if bool(opts.get("separate", true)):
+			u["x"] = clampf(cx / cols_f, 0.0, 1.0)
+			u["y"] = clampf(cy / rows_f, 0.0, 1.0)
+			_soft_separate_pass(battle)
+			cx = float(u.get("x", 0.5)) * cols_f
+			cy = float(u.get("y", 0.5)) * rows_f
+		t += dt
+		track.append([_r2(t), _r4(cx / cols_f), _r4(cy / rows_f)])
+		var rem: float = sqrt((tx - cx) * (tx - cx) + (ty - cy) * (ty - cy))
+		if rem < 0.02:
+			wp_i += 1
+		if traveled >= budget - 0.001:
+			break
+	# Si se alcanzó el último waypoint sin bloqueo, ajustar exactamente a él
+	# (si el punto está libre y no solapa a otro batallón; evita derivas de 0.02).
+	if wp_i >= waypoints.size() and not blocked_front and not waypoints.is_empty():
+		var last_wp: Vector2 = waypoints[waypoints.size() - 1]
+		var lcx: float = float(last_wp.x) * cols_f
+		var lcy: float = float(last_wp.y) * rows_f
+		if _pos_free(battle, lcx, lcy) and not _overlaps_other(battle, u, lcx, lcy):
+			var snap_dist: float = sqrt((lcx - cx) * (lcx - cx) + (lcy - cy) * (lcy - cy))
+			if snap_dist > 0.001:
+				# Muestra final del ajuste (paso residual pequeño): el track conserva
+				# la desaceleración real en vez de "clavar" el último tramo.
+				cx = lcx
+				cy = lcy
+				t += dt
+				track.append([_r2(t), _r4(cx / cols_f), _r4(cy / rows_f)])
+	var end_x: float = clampf(cx / cols_f, 0.0, 1.0)
+	var end_y: float = clampf(cy / rows_f, 0.0, 1.0)
+	var moved: bool = sqrt((cx - start_x * cols_f) * (cx - start_x * cols_f) + (cy - start_y * rows_f) * (cy - start_y * rows_f)) > 0.001
+	u["prev_x"] = _r4(start_x)
+	u["prev_y"] = _r4(start_y)
+	u["x"] = _r4(end_x)
+	u["y"] = _r4(end_y)
+	_sync_cell(u, cols, rows, battle)
+	u["move_track"] = track
+	u["move_duration"] = _r2(t)
+	var wp_out: Array = []
+	for wv2 in waypoints:
+		wp_out.append([_r4((wv2 as Vector2).x), _r4((wv2 as Vector2).y)])
+	u["move_path"] = wp_out
+	u["vx"] = _r4(last_dirx * speed / cols_f)
+	u["vy"] = _r4(last_diry * speed / rows_f)
+	u["move_reached"] = wp_i >= waypoints.size()
+	u["move_blocked_front"] = blocked_front
+	u["move_blocked_by"] = blocker_idx
+	u["move_blocked_obstacle"] = blocked_obstacle
+	# orientación: mira al enemigo más cercano si está cerca; si no, al sentido del movimiento
+	if not _update_facing_from_enemies(battle, u):
+		if absf(last_dirx) > 0.05:
+			u["facing"] = "E" if last_dirx > 0.0 else "W"
+			u["dir_x"] = 1 if last_dirx > 0.0 else -1
+	return {
+		"moved": moved, "reached": wp_i >= waypoints.size(), "duration": _r2(t),
+		"track": track, "from": [start_x, start_y], "to": [end_x, end_y],
+		"blocked_front": blocked_front, "blocked_by": blocker_idx, "blocked_obstacle": blocked_obstacle,
+		"traveled": _r2(traveled),
+	}
+
+
+func _update_facing_from_enemies(battle: Dictionary, u: Dictionary) -> bool:
+	var cols: int = _battle_cols(battle)
+	var rows: int = _battle_rows(battle)
+	var units: Array = _battle_units(battle)
+	var best: int = -1
+	var best_d: float = 2.2
+	for i in range(units.size()):
+		if typeof(units[i]) != TYPE_DICTIONARY:
+			continue
+		var o: Dictionary = units[i]
+		if not bool(o.get("alive", true)) or bool(o.get("retreated", false)) or str(o.get("side", "")) == str(u.get("side", "")):
+			continue
+		var d: float = _unit_dist_cells(battle, u, o)
+		if d < best_d:
+			best_d = d
+			best = i
+	if best < 0:
+		return false
+	var o2: Dictionary = units[best]
+	var dx: float = (float(o2.get("x", 0.5)) - float(u.get("x", 0.5))) * float(cols)
+	if absf(dx) < 0.05:
+		return false
+	u["facing"] = "E" if dx > 0.0 else "W"
+	u["dir_x"] = 1 if dx > 0.0 else -1
+	return true
+
+
+func _emit_move_event(battle: Dictionary, u: Dictionary, sim: Dictionary, reason: String, t0: float) -> void:
+	_emit(battle, "move", {
+		"unit": int(u.get("idx", -1)), "side": str(u.get("side", "")),
+		"from": [(sim.get("from", [0.5, 0.5]) as Array)[0], (sim.get("from", [0.5, 0.5]) as Array)[1]],
+		"to": [float(u.get("x", 0.5)), float(u.get("y", 0.5))],
+		"duration": float(sim.get("duration", 0.0)),
+		"track": sim.get("track", []),
+		"reason": reason,
+		"blocked": bool(sim.get("blocked_front", false)) or bool(sim.get("blocked_obstacle", false)),
+		"blocked_by": int(sim.get("blocked_by", -1)),
+	}, t0)
+
+
+## Siguiente celda de un avance de 1 paso legacy (BFS 4-vecino por terreno
+## pasable; los enemigos no bloquean el plan, pero no se pisa su celda).
+## Devuelve [col,row] o [] si no hay paso / ya está en el borde.
+func _advance_step_target(battle: Dictionary, u: Dictionary, forward: bool) -> Array:
+	var cols: int = _battle_cols(battle)
+	var rows: int = _battle_rows(battle)
+	var side: String = str(u.get("side", ""))
+	var goal_col: int = (cols - 1) if ((side == "attacker") == forward) else 0
+	var sc: int = clampi(int(u.get("col", 0)), 0, cols - 1)
+	var sr: int = clampi(int(u.get("row", 0)), 0, rows - 1)
+	if sc == goal_col:
+		return []
+	var units: Array = _battle_units(battle)
+	var enemy_cells: Dictionary = {}
+	for ov in units:
+		if typeof(ov) != TYPE_DICTIONARY:
+			continue
+		var o: Dictionary = ov
+		if str(o.get("side", "")) == side:
+			continue
+		if not bool(o.get("alive", true)) or bool(o.get("retreated", false)):
+			continue
+		enemy_cells["%d,%d" % [int(o.get("col", -1)), int(o.get("row", -1))]] = true
+	var dc: int = 1 if forward else -1
+	if side == "defender":
+		dc = -dc
+	var dirs: Array = [[dc, 0], [0, -1], [0, 1], [-dc, 0]]
+	var start_key: String = "%d,%d" % [sc, sr]
+	var queue: Array = [[sc, sr]]
+	var parent: Dictionary = {start_key: ""}
+	var found_key: String = ""
+	var guard: int = 0
+	while not queue.is_empty() and guard < 1024:
+		guard += 1
+		var cur: Array = queue.pop_front()
+		var cc: int = int(cur[0])
+		var cr: int = int(cur[1])
+		var ckey: String = "%d,%d" % [cc, cr]
+		if ckey != start_key and cc == goal_col:
+			found_key = ckey
+			break
+		for d_v in dirs:
+			var nc: int = cc + int((d_v as Array)[0])
+			var nr: int = cr + int((d_v as Array)[1])
+			if nc < 0 or nc >= cols or nr < 0 or nr >= rows:
+				continue
+			var nkey: String = "%d,%d" % [nc, nr]
+			if parent.has(nkey):
+				continue
+			var tile: Dictionary = _tile_at(battle, nc, nr)
+			if tile.is_empty() or not bool(tile.get("passable", true)):
+				continue
+			parent[nkey] = ckey
+			queue.append([nc, nr])
+	if found_key == "":
+		return []
+	var node: String = found_key
+	while str(parent[node]) != start_key:
+		node = str(parent[node])
+	var parts: PackedStringArray = node.split(",")
+	var step_cell: int = int(parts[0])
+	var step_row: int = int(parts[1])
+	if enemy_cells.has("%d,%d" % [step_cell, step_row]):
+		return []
+	return [step_cell, step_row]
+
+
+## Utilidad de QA/IA: mueve `u` (por índice) a un punto normalizado con la
+## misma lógica que `tactical_move_to`, permitiendo elegir el bando (`actor`).
+func _move_unit_free(battle: Dictionary, unit_index: int, x: float, y: float, actor: String = "", opts: Dictionary = {}) -> Dictionary:
+	_ensure_loaded()
+	if bool(battle.get("finished", false)):
+		return {"ok": false, "reason": "no_battle"}
+	var units: Array = _battle_units(battle)
+	if unit_index < 0 or unit_index >= units.size() or typeof(units[unit_index]) != TYPE_DICTIONARY:
+		return {"ok": false, "reason": "invalid_target"}
+	var u: Dictionary = units[unit_index]
+	if not bool(u.get("alive", true)) or bool(u.get("retreated", false)):
+		return {"ok": false, "reason": "unit_cannot_act"}
+	if actor != "" and str(u.get("side", "")) != actor:
+		return {"ok": false, "reason": "unit_cannot_act"}
+	if bool(u.get("acted", false)) and not bool(opts.get("ignore_acted", false)):
+		return {"ok": false, "reason": "unit_cannot_act"}
+	if bool(u.get("retreating", false)) or bool(u.get("routed", false)):
+		return {"ok": false, "reason": "unit_retreating"}
+	var cols: int = _battle_cols(battle)
+	var rows: int = _battle_rows(battle)
+	var tx: float = clampf(x, 0.02, 0.98)
+	var ty: float = clampf(y, 0.02, 0.98)
+	var t0: float = float(opts.get("t0", 0.0))
+	var reason: String = str(opts.get("reason", "move"))
+	var path_info: Dictionary = _build_world_path(battle, float(u.get("x", 0.5)), float(u.get("y", 0.5)), tx, ty)
+	if bool(path_info.get("blocked", false)) or (path_info.get("waypoints", []) as Array).is_empty():
+		return {"ok": false, "reason": "blocked", "events": _phase_events(battle)}
+	var waypoints: Array = path_info.get("waypoints", [])
+	# longitud del camino en celdas
+	var path_len: float = 0.0
+	var prev_c: Vector2 = Vector2(float(u.get("x", 0.5)) * cols, float(u.get("y", 0.5)) * rows)
+	for wv in waypoints:
+		var wc: Vector2 = Vector2((wv as Vector2).x * float(cols), (wv as Vector2).y * float(rows))
+		path_len += prev_c.distance_to(wc)
+		prev_c = wc
+	var budget: float = minf(path_len + 0.01, float(opts.get("budget_cells", _unit_move_budget_cells(u))))
+	var sim: Dictionary = _simulate_path(battle, u, waypoints, budget, {"reason": reason, "phase_t": t0, "retreat": bool(opts.get("retreat", false)), "separate": not bool(opts.get("separate", false))})
+	var moved: bool = bool(sim.get("moved", false))
+	var blocked_front: bool = bool(sim.get("blocked_front", false))
+	var ok: bool = moved or bool(sim.get("blocked_obstacle", false))
+	if not moved and blocked_front:
+		# En contacto: no avanza; no consume la acción.
+		_emit(battle, "blocked", {"unit": unit_index, "by": int(sim.get("blocked_by", -1)), "reason": "front", "x": float(u.get("x", 0.5)), "y": float(u.get("y", 0.5))}, t0)
+		u["state"] = "blocked"
+		u["anim"] = "idle"
+		return {"ok": false, "reason": "blocked", "blocked": true, "events": _phase_events(battle)}
+	if not ok:
+		return {"ok": false, "reason": "blocked", "events": _phase_events(battle)}
+	_emit_move_event(battle, u, sim, reason, t0)
+	if blocked_front:
+		_emit(battle, "blocked", {"unit": unit_index, "by": int(sim.get("blocked_by", -1)), "reason": "front", "x": float(u.get("x", 0.5)), "y": float(u.get("y", 0.5))}, t0 + float(sim.get("duration", 0.0)))
+	if not bool(opts.get("no_action", false)):
+		u["moved"] = true
+		u["acted"] = true
+	if bool(u.get("retreating", false)) or bool(u.get("routed", false)):
+		u["state"] = "retreating"
+		u["anim"] = "march"
+	else:
+		u["state"] = "idle"
+		u["anim"] = "idle"
+	if not bool(opts.get("no_log", false)):
+		(battle["log"] as Array).append(text("battles.log_advance", {"round": int(battle.get("round", 1)), "unit": get_unit_name(str(u.get("unit_id", ""))), "col": int(u.get("col", 0)), "row": int(u.get("row", 0))}))
+	return {"ok": true, "reason": "ok", "moved": moved, "reached": bool(sim.get("reached", false)), "blocked": blocked_front, "duration": float(sim.get("duration", 0.0)), "events": _phase_events(battle)}
+
+
+func _unit_move_budget_cells(u: Dictionary) -> float:
+	var bmap: Variant = _cfg("battle.n3.movement.move_budget_cells", {})
+	var utype: String = str(u.get("unit_type", "infantry"))
+	if typeof(bmap) == TYPE_DICTIONARY and (bmap as Dictionary).has(utype):
+		return float((bmap as Dictionary)[utype])
+	return 1.8
+
+
+## Movimiento libre del jugador (o de `actor` para QA/IA) a un punto
+## normalizado: A* por la navegación, 8 direcciones, aceleración y presupuesto.
+func tactical_move_to(unit_index: int, x: float, y: float, actor: String = "attacker") -> Dictionary:
+	_ensure_loaded()
+	var m: Dictionary = _mil()
+	var battle_value: Variant = m.get("battle", {})
+	if typeof(battle_value) != TYPE_DICTIONARY or (battle_value as Dictionary).is_empty():
+		return {"ok": false, "reason": "no_battle"}
+	var battle: Dictionary = battle_value
+	if bool(battle.get("finished", false)):
+		return {"ok": false, "reason": "no_battle"}
+	var units: Array = _battle_units(battle)
+	if unit_index < 0 or unit_index >= units.size() or typeof(units[unit_index]) != TYPE_DICTIONARY:
+		return {"ok": false, "reason": "invalid_target"}
+	var u: Dictionary = units[unit_index]
+	if not bool(u.get("alive", true)) or bool(u.get("retreated", false)) or str(u.get("side", "")) != actor or bool(u.get("acted", false)):
+		return {"ok": false, "reason": "unit_cannot_act"}
+	if bool(u.get("retreating", false)) or bool(u.get("routed", false)):
+		return {"ok": false, "reason": "unit_cannot_act"}
+	_begin_phase(battle)
+	var res: Dictionary = _move_unit_free(battle, unit_index, x, y, actor, {"reason": "move", "t0": 0.0})
+	if not bool(res.get("ok", false)):
+		return res
+	# ¿victoria?
+	var winner: String = _tactical_winner(battle)
+	if winner != "":
+		battle["winner"] = winner
+		var report: Dictionary = _finish_tactical(battle)
+		res["finished"] = true
+		res["winner"] = winner
+		res["result"] = report
+		res["events"] = _phase_events(battle)
+		return res
+	res["finished"] = false
+	return res
+
+
+# ---------------------------------------------------------------------------
+# Combate: melee/ranged/persecución, bajas de miembros, moral y rout
+# ---------------------------------------------------------------------------
+
+func _hit_direction(battle: Dictionary, attacker_unit: Dictionary, target_unit: Dictionary) -> String:
+	var cols: float = float(_battle_cols(battle))
+	var rows: float = float(_battle_rows(battle))
+	var dx: float = (float(attacker_unit.get("x", 0.5)) - float(target_unit.get("x", 0.5))) * cols
+	var dy: float = (float(attacker_unit.get("y", 0.5)) - float(target_unit.get("y", 0.5))) * rows
+	var t_forward: float = _forward_dir(target_unit)
+	var fwd: float = dx * t_forward
+	if fwd < -0.30:
+		return "rear"
+	if absf(dy) > 0.5:
+		return "flank"
+	return "front"
+
+
+## Ataque táctico (melee con acercamiento a contacto, a distancia o
+## persecución). Devuelve el resultado del impacto. Aplica bajas a `members`
+## (salud del batallón), hp espejo, moral, rout/muerte y emite eventos.
+func _tactical_attack(battle: Dictionary, attacker_unit: Dictionary, target_unit: Dictionary, opts: Dictionary = {}) -> Dictionary:
+	var att_def: Dictionary = get_unit(str(attacker_unit.get("unit_id", "")))
+	var tgt_def: Dictionary = get_unit(str(target_unit.get("unit_id", "")))
+	if att_def.is_empty() or tgt_def.is_empty():
+		return {"damage": 0}
+	if not bool(attacker_unit.get("alive", true)) or bool(attacker_unit.get("retreated", false)):
+		return {"damage": 0}
+	if not bool(target_unit.get("alive", true)) or bool(target_unit.get("retreated", false)):
+		return {"damage": 0}
+	var cols: int = _battle_cols(battle)
+	var rows: int = _battle_rows(battle)
+	var cols_f: float = float(cols)
+	var rows_f: float = float(rows)
+	var aidx: int = int(attacker_unit.get("idx", -1))
+	var tidx: int = int(target_unit.get("idx", -1))
+	var side_a: String = str(attacker_unit.get("side", ""))
+	var t0: float = float(opts.get("phase_t", 0.0))
+	var kind: String = "melee"
+	var is_pursuit: bool = bool(opts.get("pursuit", false))
+	var is_ranged: bool = bool(opts.get("ranged", false))
+	if is_pursuit:
+		kind = "pursuit"
+	elif is_ranged:
+		kind = "ranged"
+	var attack_t: float = t0
+	var close_dur: float = 0.0
+	# 1) Acercamiento en melee hasta contacto (queda en contacto con el rival)
+	if kind == "melee":
+		var dist_pre: float = _unit_dist_cells(battle, attacker_unit, target_unit)
+		var contact: float = _cfg_float("battle.n3.combat.contact_gap_cells", 0.62)
+		if dist_pre > contact + 0.03:
+			var tc: Vector2 = Vector2(float(target_unit.get("x", 0.5)) * cols_f, float(target_unit.get("y", 0.5)) * rows_f)
+			var ac: Vector2 = Vector2(float(attacker_unit.get("x", 0.5)) * cols_f, float(attacker_unit.get("y", 0.5)) * rows_f)
+			var dirv: Vector2 = tc - ac
+			if dirv.length() > 0.0001:
+				dirv = dirv.normalized()
+				var contact_c: Vector2 = tc - dirv * contact
+				var sim_close: Dictionary = _simulate_path(battle, attacker_unit, [Vector2(clampf(contact_c.x / cols_f, 0.0, 1.0), clampf(contact_c.y / rows_f, 0.0, 1.0))], 99.0, {"reason": "attack", "ignore_front": true, "phase_t": t0, "separate": false})
+				close_dur = float(sim_close.get("duration", 0.0))
+		attacker_unit["state"] = "attack"
+		attacker_unit["anim"] = "attack"
+		attacker_unit["anim_seq"] = int(attacker_unit.get("anim_seq", 0)) + 1
+		_emit(battle, "melee", {"attacker": aidx, "target": tidx, "from": [float(attacker_unit.get("x", 0.5)), float(attacker_unit.get("y", 0.5))], "to": [float(target_unit.get("x", 0.5)), float(target_unit.get("y", 0.5))], "duration": 0.35, "side": side_a}, t0)
+		attack_t = t0 + close_dur + 0.15
+	elif kind == "ranged":
+		attacker_unit["state"] = "attack"
+		attacker_unit["anim"] = "attack"
+		attacker_unit["anim_seq"] = int(attacker_unit.get("anim_seq", 0)) + 1
+		var travel: float = 0.6
+		_emit(battle, "volley", {"attacker": aidx, "target": tidx, "from": [float(attacker_unit.get("x", 0.5)), float(attacker_unit.get("y", 0.5))], "to": [float(target_unit.get("x", 0.5)), float(target_unit.get("y", 0.5))], "travel": travel, "side": side_a}, t0)
+		attack_t = t0 + travel
+	# 2) Cálculo de daño (fórmula legacy R3/R5 + calidad de general R6 + modificadores)
+	var roll_min: float = _cfg_float("battle.n3.roll_min", 0.85)
+	var roll_max: float = _cfg_float("battle.n3.roll_max", 1.15)
+	var roll: float = _roll(true, roll_min, roll_max)
+	var hp_ratio: float = float(attacker_unit.get("hp", 0)) / maxf(1.0, float(attacker_unit.get("hp_max", 1)))
+	var base: float = float(att_def.get("attack", 1)) * (_cfg_float("battle.n3.damage_base", 3.0) + _cfg_float("battle.n3.damage_hp_scale", 2.0) * hp_ratio) * roll
+	var tile_defense: int = _tactical_tile_defense(battle, target_unit)
+	var def_factor: float = 1.0 + float(tgt_def.get("defense", 1)) * _cfg_float("battle.n3.defense_scale", 0.05) + float(tile_defense) * _cfg_float("battle.n3.terrain_defense_scale", 0.15)
+	var hold_bonus: float = _cfg_float("battle.n3.hold_bonus", 0.20)
+	var q_bonus: float = _quality_bonus_for_side(battle, side_a)
+	var mult: float = 1.0
+	var dir: String = _hit_direction(battle, attacker_unit, target_unit)
+	if kind == "ranged":
+		def_factor += hold_bonus if bool(target_unit.get("holding", false)) else 0.0
+		mult = _cfg_float("battle.n3.combat.ranged_damage_mult", 0.9)
+	elif kind == "pursuit":
+		dir = "rear"
+		def_factor = 1.0 + float(tgt_def.get("defense", 1)) * _cfg_float("battle.n3.defense_scale", 0.05) * _cfg_float("battle.n3.combat.pursuit_defense_mult", 0.5)
+		mult = _cfg_float("battle.n3.combat.rear_damage_mult", 1.5)
+	else:
+		if dir == "front" and bool(target_unit.get("holding", false)):
+			def_factor += hold_bonus
+	var dmg_hp: int = maxi(1, int(roundf(base / maxf(0.1, def_factor) * (1.0 + q_bonus) * mult)))
+	# 3) Bajas de miembros (members = salud del batallón; hp espejo legacy)
+	var hp_before: int = int(target_unit.get("hp", 0))
+	var members_before: int = int(target_unit.get("members", 0))
+	var members_max: int = maxi(1, int(target_unit.get("members_max", _members_max())))
+	var hp_max: int = maxi(1, int(target_unit.get("hp_max", 100)))
+	var requested: int = maxi(1, int(roundf(float(dmg_hp) * float(members_max) / float(hp_max))))
+	var members_lost: int = mini(members_before, requested)
+	var members_after: int = clampi(members_before - members_lost, 0, members_max)
+	target_unit["members"] = members_after
+	if members_after <= 0:
+		target_unit["hp"] = 0
+	else:
+		target_unit["hp"] = maxi(1, int(roundf(float(members_after) * float(hp_max) / float(members_max))))
+	var hp_after: int = int(target_unit.get("hp", 0))
+	# 4) Moral y rout
+	var morale_before: int = int(target_unit.get("morale", 70))
+	var morale_drop: int = int(roundf(25.0 * float(members_lost) / float(members_max) * _cfg_float("battle.n3.combat.morale_damage_mult", 2.0)))
+	var extra_morale: int = 0
+	if kind == "pursuit":
+		extra_morale = _cfg_int("battle.n3.retreat.pursuit_morale_penalty", 5)
+	elif dir == "rear":
+		extra_morale = _cfg_int("battle.n3.retreat.pursuit_morale_penalty", 5)
+	elif dir == "flank":
+		extra_morale = 3
+	var morale_min: int = _cfg_int("morale.min", 10)
+	target_unit["morale"] = maxi(morale_min, maxi(0, morale_before - morale_drop - extra_morale))
+	var morale_after: int = int(target_unit.get("morale", 70))
+	var killed: bool = members_after <= 0
+	if killed:
+		target_unit["alive"] = false
+		target_unit["state"] = "dead"
+		target_unit["anim"] = "death"
+		target_unit["anim_seq"] = int(target_unit.get("anim_seq", 0)) + 1
+		target_unit["holding"] = false
+		target_unit["retreating"] = false
+		target_unit["routed"] = false
+	else:
+		target_unit["state"] = "impact"
+		target_unit["anim"] = "impact"
+		target_unit["anim_seq"] = int(target_unit.get("anim_seq", 0)) + 1
+		var rout_morale: int = _cfg_int("battle.n3.combat.rout_morale", 30)
+		if morale_after <= rout_morale and not bool(target_unit.get("retreating", false)):
+			target_unit["routed"] = true
+			target_unit["retreating"] = true
+			target_unit["retreat_penalty_applied"] = true
+			target_unit["retreat_start_dist"] = maxf(0.001, _dist_to_exit_cells(battle, target_unit))
+			_emit(battle, "rout", {"unit": tidx, "side": str(target_unit.get("side", "")), "morale": morale_after, "x": float(target_unit.get("x", 0.5)), "y": float(target_unit.get("y", 0.5))}, attack_t)
+	# 5) Eventos de impacto y muerte + last_hit
+	var hit_data: Dictionary = {
+		"attacker": aidx, "attacker_side": side_a, "target": tidx, "kind": kind, "dir": dir,
+		"damage": dmg_hp, "members_before": members_before, "members_after": members_after, "members_lost": members_lost,
+		"hp_before": hp_before, "hp_after": hp_after, "morale_before": morale_before, "morale_after": morale_after,
+		"x": float(target_unit.get("x", 0.5)), "y": float(target_unit.get("y", 0.5)),
+		"quality_bonus": _r4(q_bonus), "roll": _r4(roll),
+	}
+	_emit(battle, "hit", hit_data, attack_t)
+	if killed:
+		_emit(battle, "death", {"unit": tidx, "x": float(target_unit.get("x", 0.5)), "y": float(target_unit.get("y", 0.5)), "duration": 0.8}, attack_t + 0.05)
+	target_unit["last_hit"] = {
+		"round": int(battle.get("round", 1)), "phase": int(battle.get("phase_seq", 0)), "t": _r2(attack_t),
+		"kind": kind, "dir": dir, "damage": dmg_hp, "members_before": members_before, "members_after": members_after,
+		"members_lost": members_lost, "hp_before": hp_before, "hp_after": hp_after,
+		"morale_before": morale_before, "morale_after": morale_after, "attacker": aidx, "attacker_side": side_a,
+	}
+	target_unit["hit_count"] = int(target_unit.get("hit_count", 0)) + 1
+	target_unit["members_lost_total"] = int(target_unit.get("members_lost_total", 0)) + members_lost
+	# 6) Crónica legible (claves de texto existentes)
+	var unit_name: String = get_unit_name(str(attacker_unit.get("unit_id", "")))
+	var target_name: String = get_unit_name(str(target_unit.get("unit_id", "")))
+	(battle["log"] as Array).append(text("battles.log_attack", {"round": int(battle.get("round", 1)), "unit": unit_name, "target": target_name, "damage": members_lost}))
+	if killed:
+		(battle["log"] as Array).append(text("battles.log_death", {"unit": target_name}))
+	return {"damage": dmg_hp, "members_lost": members_lost, "members_before": members_before, "members_after": members_after, "killed": killed, "kind": kind, "dir": dir, "t": _r2(attack_t), "quality_bonus": _r4(q_bonus)}
+
+
+# ---------------------------------------------------------------------------
+# Retirada: huida al borde propio, captura/persecución, escape y prestigio
+# ---------------------------------------------------------------------------
+
+func _dist_to_exit_cells(battle: Dictionary, u: Dictionary) -> float:
+	var cols: float = float(_battle_cols(battle))
+	var cx: float = float(u.get("x", 0.5)) * cols
+	return cx if str(u.get("side", "")) == "attacker" else cols - cx
+
+
+func _at_exit(battle: Dictionary, u: Dictionary) -> bool:
+	return _dist_to_exit_cells(battle, u) <= _cfg_float("battle.n3.retreat.exit_margin_cells", 0.12)
+
+
+func _exit_point(battle: Dictionary, u: Dictionary) -> Vector2:
+	var cols: float = float(_battle_cols(battle))
+	var rows: float = float(_battle_rows(battle))
+	var ex: float = 0.05 / cols
+	if str(u.get("side", "")) == "defender":
+		ex = 1.0 - 0.05 / cols
+	var ey: float = clampf(float(u.get("y", 0.5)), 0.06 / rows, 1.0 - 0.06 / rows)
+	return Vector2(ex, ey)
+
+
+func _fail_retreat(battle: Dictionary, unit_index: int, reason: String, by: int, t: float) -> void:
+	var units: Array = _battle_units(battle)
+	if unit_index < 0 or unit_index >= units.size():
+		return
+	var u: Dictionary = units[unit_index]
+	u["retreating"] = false
+	u["routed"] = false
+	u["retreat_failed"] = true
+	if bool(u.get("alive", true)):
+		u["state"] = "idle"
+		u["anim"] = "idle"
+	_emit(battle, "retreat_failed", {"unit": unit_index, "side": str(u.get("side", "")), "reason": reason, "by": by, "x": float(u.get("x", 0.5)), "y": float(u.get("y", 0.5))}, t)
+
+
+func _escape_unit(battle: Dictionary, unit_index: int, t: float) -> void:
+	var units: Array = _battle_units(battle)
+	if unit_index < 0 or unit_index >= units.size():
+		return
+	var u: Dictionary = units[unit_index]
+	u["retreated"] = true
+	u["retreating"] = false
+	u["routed"] = false
+	u["retreat_progress"] = 1.0
+	u["state"] = "retreated"
+	u["anim"] = "idle"
+	u["acted"] = true
+	u["moved"] = true
+	_emit(battle, "retreat_escape", {"unit": unit_index, "side": str(u.get("side", "")), "x": float(u.get("x", 0.5)), "y": float(u.get("y", 0.5))}, t)
+
+
+## Un segmento de huida: captura si un enemigo está a <= catch_range; golpes
+## de persecución por la espalda de enemigos a <= pursuit_range; avance continuo
+## hacia el borde propio; escape si lo alcanza; persecución física y captura.
+func _resolve_retreat_segment(battle: Dictionary, unit_index: int, budget_cells: float, t0: float) -> Dictionary:
+	var units: Array = _battle_units(battle)
+	if unit_index < 0 or unit_index >= units.size() or typeof(units[unit_index]) != TYPE_DICTIONARY:
+		return {"status": "invalid"}
+	var u: Dictionary = units[unit_index]
+	if not bool(u.get("alive", true)) or bool(u.get("retreated", false)):
+		return {"status": "inactive"}
+	var side: String = str(u.get("side", ""))
+	var t: float = t0
+	var catch_range: float = _cfg_float("battle.n3.retreat.catch_range_cells", 0.75)
+	var pursuit_range: float = _cfg_float("battle.n3.retreat.pursuit_range_cells", 1.75)
+	var pursuit_move: float = _cfg_float("battle.n3.retreat.pursuit_move_cells", 0.55)
+	# 1) ¿alcanzado antes de salir? (enemigo en contacto/cerca) -> falla y sigue combatiendo
+	if not _at_exit(battle, u):
+		var catcher: int = _nearest_enemy_within(battle, u, catch_range)
+		if catcher >= 0:
+			_fail_retreat(battle, unit_index, "caught", catcher, t)
+			return {"status": "failed", "reason": "caught", "by": catcher, "duration": 0.0}
+	# 2) golpes de persecución por la espalda (antes de huir)
+	var pursuers: Array = _enemies_within(battle, u, pursuit_range)
+	for pv in pursuers:
+		var pidx: int = int(pv)
+		if not bool(u.get("alive", true)) or bool(u.get("retreated", false)):
+			break
+		var pu: Dictionary = units[pidx]
+		if not bool(pu.get("alive", true)) or bool(pu.get("retreated", false)):
+			continue
+		_tactical_attack(battle, pu, u, {"pursuit": true, "phase_t": t + 0.1})
+		t += 0.35
+	if not bool(u.get("alive", true)):
+		return {"status": "dead", "duration": 0.35}
+	# 3) huida hacia el borde propio
+	var duration: float = 0.0
+	if _at_exit(battle, u):
+		_escape_unit(battle, unit_index, t + 0.1)
+		return {"status": "escaped", "duration": 0.1}
+	var exit_p: Vector2 = _exit_point(battle, u)
+	var path_info: Dictionary = _build_world_path(battle, float(u.get("x", 0.5)), float(u.get("y", 0.5)), exit_p.x, exit_p.y)
+	var waypoints: Array = path_info.get("waypoints", [])
+	if waypoints.is_empty():
+		_fail_retreat(battle, unit_index, "blocked", -1, t)
+		return {"status": "failed", "reason": "blocked", "duration": 0.0}
+	var sim: Dictionary = _simulate_path(battle, u, waypoints, budget_cells, {"retreat": true, "reason": "retreat", "phase_t": t})
+	duration = float(sim.get("duration", 0.0))
+	if bool(sim.get("moved", false)):
+		_emit_move_event(battle, u, sim, "retreat", t)
+	t += duration + 0.15
+	var start_dist: float = maxf(0.001, float(u.get("retreat_start_dist", _dist_to_exit_cells(battle, u))))
+	u["retreat_progress"] = clampf(1.0 - _dist_to_exit_cells(battle, u) / start_dist, 0.0, 1.0)
+	u["state"] = "retreating"
+	u["anim"] = "march"
+	if _at_exit(battle, u):
+		_escape_unit(battle, unit_index, t)
+		return {"status": "escaped", "duration": duration}
+	# 4) persecución física: los enemigos que estaban en rango avanzan hacia el fugitivo
+	for pv2 in pursuers:
+		var cidx: int = int(pv2)
+		if not bool(u.get("alive", true)) or bool(u.get("retreated", false)):
+			break
+		var chaser: Dictionary = units[cidx]
+		if not bool(chaser.get("alive", true)) or bool(chaser.get("retreated", false)):
+			continue
+		if _unit_dist_cells(battle, chaser, u) > pursuit_range + pursuit_move:
+			continue
+		var chase_sim: Dictionary = _chase_unit(battle, cidx, unit_index, pursuit_move, t)
+		t += float(chase_sim.get("duration", 0.0)) + 0.1
+		if _unit_dist_cells(battle, chaser, u) <= catch_range + 0.0001:
+			_fail_retreat(battle, unit_index, "chased", cidx, t)
+			return {"status": "failed", "reason": "chased", "by": cidx, "duration": duration}
+	if bool(u.get("alive", true)) and not bool(u.get("retreated", false)):
+		u["retreat_progress"] = clampf(1.0 - _dist_to_exit_cells(battle, u) / start_dist, 0.0, 1.0)
+		u["state"] = "retreating"
+		u["anim"] = "march"
+	return {"status": "fleeing", "duration": duration}
+
+
+func _chase_unit(battle: Dictionary, chaser_idx: int, target_idx: int, max_cells: float, t0: float) -> Dictionary:
+	var units: Array = _battle_units(battle)
+	if chaser_idx < 0 or chaser_idx >= units.size() or target_idx < 0 or target_idx >= units.size():
+		return {"moved": false, "duration": 0.0}
+	var chaser: Dictionary = units[chaser_idx]
+	var target: Dictionary = units[target_idx]
+	if not bool(chaser.get("alive", true)) or bool(chaser.get("retreated", false)):
+		return {"moved": false, "duration": 0.0}
+	var cols: int = _battle_cols(battle)
+	var rows: int = _battle_rows(battle)
+	var cc: Vector2 = Vector2(float(chaser.get("x", 0.5)) * cols, float(chaser.get("y", 0.5)) * rows)
+	var tc: Vector2 = Vector2(float(target.get("x", 0.5)) * cols, float(target.get("y", 0.5)) * rows)
+	var d: float = cc.distance_to(tc)
+	var stop_d: float = _cfg_float("battle.n3.movement.body_sep_cells", 0.5) + 0.02
+	if d <= stop_d:
+		return {"moved": false, "duration": 0.0}
+	var stepv: Vector2 = (tc - cc).normalized() * minf(max_cells, d - stop_d)
+	var wp: Vector2 = Vector2(clampf((cc.x + stepv.x) / float(cols), 0.0, 1.0), clampf((cc.y + stepv.y) / float(rows), 0.0, 1.0))
+	var sim: Dictionary = _simulate_path(battle, chaser, [wp], maxf(0.05, stepv.length()), {"retreat": true, "ignore_front": true, "reason": "chase", "phase_t": t0, "separate": false})
+	if bool(sim.get("moved", false)):
+		_emit_move_event(battle, chaser, sim, "chase", t0)
+	return {"moved": bool(sim.get("moved", false)), "duration": float(sim.get("duration", 0.0))}
+
+
+## Ordena retirada a una unidad: penalización de moral única, evento
+## retreat_start y un primer segmento de huida (`order_budget_cells`). La fase
+## de retirada de fin de ronda seguirá huyendo a los que no hayan salido.
+func _order_retreat(battle: Dictionary, unit_index: int, t0: float = 0.0, budget_cells: float = -1.0) -> Dictionary:
+	var units: Array = _battle_units(battle)
+	if unit_index < 0 or unit_index >= units.size() or typeof(units[unit_index]) != TYPE_DICTIONARY:
+		return {"status": "invalid"}
+	var u: Dictionary = units[unit_index]
+	if not bool(u.get("alive", true)) or bool(u.get("retreated", false)):
+		return {"status": "invalid"}
+	var t: float = t0
+	if not bool(u.get("retreating", false)):
+		u["retreating"] = true
+		u["retreat_failed"] = false
+		u["retreat_start_dist"] = maxf(0.001, _dist_to_exit_cells(battle, u))
+		if not bool(u.get("retreat_penalty_applied", false)):
+			u["morale"] = maxi(_cfg_int("morale.min", 10), int(u.get("morale", 70)) - _cfg_int("battle.n3.retreat.morale_penalty", 10))
+			u["retreat_penalty_applied"] = true
+		u["state"] = "retreating"
+		u["anim"] = "march"
+		u["retreat_progress"] = clampf(1.0 - _dist_to_exit_cells(battle, u) / float(u["retreat_start_dist"]), 0.0, 1.0)
+		_emit(battle, "retreat_start", {"unit": unit_index, "side": str(u.get("side", "")), "x": float(u.get("x", 0.5)), "y": float(u.get("y", 0.5)), "morale": int(u.get("morale", 70))}, t)
+		var unit_name: String = get_unit_name(str(u.get("unit_id", "")))
+		(battle["log"] as Array).append(text("battles.log_retreat", {"round": int(battle.get("round", 1)), "unit": unit_name, "out": ""}))
+		t += 0.1
+	var budget: float = budget_cells if budget_cells > 0.0 else _cfg_float("battle.n3.retreat.order_budget_cells", 1.0)
+	var res: Dictionary = _resolve_retreat_segment(battle, unit_index, budget, t)
+	return res
+
+
+# ---------------------------------------------------------------------------
+# Creación de la batalla táctica
+# ---------------------------------------------------------------------------
+
+func _make_battle_unit(idx: int, side: String, unit_id: String, army_id: String, uv: Dictionary, col: int, row: int, cols: int, rows: int, tiles: Array, members_max: int) -> Dictionary:
+	var udef: Dictionary = get_unit(unit_id)
+	var utype: String = str(udef.get("type", "infantry"))
+	var hp_max: int = maxi(1, int(uv.get("hp_max", 100)))
+	var hp: int = clampi(int(uv.get("hp", hp_max)), 0, hp_max)
+	var members: int = clampi(int(roundf(float(hp) / float(hp_max) * float(members_max))), 0, members_max)
+	if hp > 0 and members <= 0:
+		members = 1
+	var spd: float = _cfg_float("battle.n3.movement.speed_cells_s." + utype, _cfg_float("battle.n3.movement.speed_cells_s.infantry", 1.7))
+	var acc: float = _cfg_float("battle.n3.movement.accel", 4.0)
+	var dec: float = _cfg_float("battle.n3.movement.decel", 5.0)
+	var center: Dictionary = _case_center(col, row, cols, rows)
+	var tdef: Dictionary = _tile_at({"tiles": tiles}, col, row)
+	var u: Dictionary = {
+		"idx": idx, "side": side, "unit_id": unit_id, "unit_name": str(udef.get("name", unit_id)),
+		"unit_type": utype, "army_id": army_id,
+		"hp": hp, "hp_max": hp_max, "members": members, "members_max": members_max,
+		"attack": int(udef.get("attack", 1)), "defense": int(udef.get("defense", 1)),
+		"morale": int(uv.get("morale", 70)), "training": int(udef.get("training", 50)),
+		"x": float(center["x"]), "y": float(center["y"]),
+		"prev_x": float(center["x"]), "prev_y": float(center["y"]),
+		"col": col, "row": row, "tile": str(tdef.get("tile", "")),
+		"vx": 0.0, "vy": 0.0, "speed": spd, "speed_max": spd, "accel": acc, "decel": dec,
+		"facing": "E" if side == "attacker" else "W", "dir_x": 1 if side == "attacker" else -1,
+		"range_cells": (_cfg_float("battle.n3.combat.ranged_reach_cells", 2.0) if (utype == "ranged" or utype == "artillery") else _cfg_float("battle.n3.combat.melee_reach_cells", 1.45)),
+		"moved": false, "acted": false, "holding": false, "retreated": false, "alive": hp > 0 or members > 0,
+		"routed": false, "retreating": false, "retreat_failed": false, "retreat_progress": 0.0,
+		"state": "idle", "anim": "idle", "anim_seq": 0,
+		"last_hit": {}, "hit_count": 0, "members_lost_total": 0,
+		"move_track": [], "move_duration": 0.0, "move_path": [],
+	}
+	return u
+
+
 func _create_tactical_battle(attacker: String, defender: String, region_id: String, attacker_army_ids: Array, war_declared: bool) -> Dictionary:
 	_ensure_loaded()
 	var state: GameState = _state()
-	var cols: int = _cfg_int("battle.n3.cols", 4)
-	var rows: int = _cfg_int("battle.n3.rows", 3)
+	var cols: int = _battle_cols({})
+	var rows: int = _battle_rows({})
 	var grid: Variant = _cfg("tactical_grid", [])
 	var tiles: Array = []
+	var grid_matrix: Array = []
 	for r in range(rows):
+		var row_names: Array = []
 		for c in range(cols):
 			var tile_name: String = "pastizal"
 			if typeof(grid) == TYPE_ARRAY and r < (grid as Array).size() and typeof((grid as Array)[r]) == TYPE_ARRAY and c < ((grid as Array)[r] as Array).size():
 				tile_name = str(((grid as Array)[r] as Array)[c])
+			row_names.append(tile_name)
 			var tdef: Dictionary = _tile_def(tile_name)
 			tiles.append({
 				"col": c, "row": r, "tile": tile_name,
@@ -1740,8 +3629,7 @@ func _create_tactical_battle(attacker: String, defender: String, region_id: Stri
 				"defense": int(tdef.get("defense", 0)),
 				"passable": bool(tdef.get("passable", true)),
 			})
-	# R5: filas de despliegue válidas (solo celdas pasables) para cada bando.
-	# Nunca se despliega una unidad sobre agua/montaña.
+		grid_matrix.append(row_names)
 	var atk_spawn_rows: Array = []
 	var def_spawn_rows: Array = []
 	for r2 in range(rows):
@@ -1755,6 +3643,7 @@ func _create_tactical_battle(attacker: String, defender: String, region_id: Stri
 		atk_spawn_rows = [0]
 	if def_spawn_rows.is_empty():
 		def_spawn_rows = [0]
+	var members_max: int = _members_max()
 	var units: Array = []
 	var idx: int = 0
 	var atk_idx: int = 0
@@ -1763,22 +3652,17 @@ func _create_tactical_battle(attacker: String, defender: String, region_id: Stri
 		for uv in (a.get("units", []) as Array):
 			if typeof(uv) != TYPE_DICTIONARY:
 				continue
-			var unit: Dictionary = get_unit(str((uv as Dictionary).get("unit_id", "")))
-			if unit.is_empty():
+			var unit_id: String = str((uv as Dictionary).get("unit_id", ""))
+			if get_unit(unit_id).is_empty():
 				continue
-			units.append({
-				"idx": idx, "side": "attacker", "unit_id": str(unit.get("id", "")), "army_id": str(aid),
-				"hp": int((uv as Dictionary).get("hp", 0)), "hp_max": int((uv as Dictionary).get("hp_max", 1)),
-				"attack": int(unit.get("attack", 1)), "defense": int(unit.get("defense", 1)),
-				"morale": int((uv as Dictionary).get("morale", 70)),
-				"training": int(unit.get("training", 50)),
-				"col": 0, "row": atk_spawn_rows[atk_idx % atk_spawn_rows.size()],
-				"moved": false, "acted": false, "holding": false, "retreated": false, "alive": true,
-			})
+			var srow: int = int(atk_spawn_rows[atk_idx % atk_spawn_rows.size()])
+			units.append(_make_battle_unit(idx, "attacker", unit_id, str(aid), uv, 0, srow, cols, rows, tiles, members_max))
 			idx += 1
 			atk_idx += 1
 	var def_idx: int = 0
 	var def_army_id: String = ""
+	var def_army_ids: Array = []
+	var has_garrison: bool = false
 	for av in (get_armies(defender) as Array):
 		var a2: Dictionary = av
 		if str(a2.get("region", "")) != region_id:
@@ -1788,54 +3672,55 @@ func _create_tactical_battle(attacker: String, defender: String, region_id: Stri
 			continue
 		if def_army_id == "":
 			def_army_id = str(a2.get("id", ""))
+		if not def_army_ids.has(str(a2.get("id", ""))):
+			def_army_ids.append(str(a2.get("id", "")))
 		for uv in (aunits as Array):
 			if typeof(uv) != TYPE_DICTIONARY:
 				continue
-			var unit2: Dictionary = get_unit(str((uv as Dictionary).get("unit_id", "")))
-			if unit2.is_empty():
+			var unit_id2: String = str((uv as Dictionary).get("unit_id", ""))
+			if get_unit(unit_id2).is_empty():
 				continue
-			units.append({
-				"idx": idx, "side": "defender", "unit_id": str(unit2.get("id", "")), "army_id": str(a2.get("id", "")),
-				"hp": int((uv as Dictionary).get("hp", 0)), "hp_max": int((uv as Dictionary).get("hp_max", 1)),
-				"attack": int(unit2.get("attack", 1)), "defense": int(unit2.get("defense", 1)),
-				"morale": int((uv as Dictionary).get("morale", 70)),
-				"training": int(unit2.get("training", 50)),
-				"col": cols - 1, "row": def_spawn_rows[def_idx % def_spawn_rows.size()],
-				"moved": false, "acted": false, "holding": false, "retreated": false, "alive": true,
-			})
+			var srow2: int = int(def_spawn_rows[def_idx % def_spawn_rows.size()])
+			units.append(_make_battle_unit(idx, "defender", unit_id2, str(a2.get("id", "")), uv, cols - 1, srow2, cols, rows, tiles, members_max))
 			idx += 1
 			def_idx += 1
 	for uv in _garrison_read(defender, region_id):
 		if typeof(uv) != TYPE_DICTIONARY:
 			continue
-		var unit3: Dictionary = get_unit(str((uv as Dictionary).get("unit_id", "")))
-		if unit3.is_empty():
+		var unit_id3: String = str((uv as Dictionary).get("unit_id", ""))
+		if get_unit(unit_id3).is_empty():
 			continue
-		units.append({
-			"idx": idx, "side": "defender", "unit_id": str(unit3.get("id", "")), "army_id": "garrison",
-			"hp": int((uv as Dictionary).get("hp", 0)), "hp_max": int((uv as Dictionary).get("hp_max", 1)),
-			"attack": int(unit3.get("attack", 1)), "defense": int(unit3.get("defense", 1)),
-			"morale": int((uv as Dictionary).get("morale", 70)),
-			"training": int(unit3.get("training", 50)),
-			"col": cols - 1, "row": def_spawn_rows[def_idx % def_spawn_rows.size()],
-			"moved": false, "acted": false, "holding": false, "retreated": false, "alive": true,
-		})
+		var srow3: int = int(def_spawn_rows[def_idx % def_spawn_rows.size()])
+		units.append(_make_battle_unit(idx, "defender", unit_id3, "garrison", uv, cols - 1, srow3, cols, rows, tiles, members_max))
 		idx += 1
 		def_idx += 1
+		has_garrison = true
+	if has_garrison:
+		def_army_ids.append("garrison")
+	if def_army_ids.is_empty():
+		def_army_ids = ["garrison"]
 	var start_atk_hp: int = 0
 	var start_def_hp: int = 0
+	var start_atk_members: int = 0
+	var start_def_members: int = 0
 	for uv in units:
 		if str((uv as Dictionary).get("side", "")) == "attacker":
 			start_atk_hp += int((uv as Dictionary).get("hp", 0))
+			start_atk_members += int((uv as Dictionary).get("members", 0))
 		else:
 			start_def_hp += int((uv as Dictionary).get("hp", 0))
+			start_def_members += int((uv as Dictionary).get("members", 0))
+	var nav: Dictionary = _build_nav(tiles, cols, rows)
+	var rules_snapshot: Dictionary = get_tactical_rules()
 	var battle: Dictionary = {
 		"id": _next_battle_id(),
 		"type": "N3",
+		"version": 6,
+		"mode": "tactical_2_5d",
 		"attacker": attacker,
 		"defender": defender,
 		"region_id": region_id,
-		"region_name": state.get_region_name(region_id),
+		"region_name": state.get_region_name(region_id) if state != null else region_id,
 		"attacker_armies": attacker_army_ids.duplicate(),
 		"defender_army_id": def_army_id,
 		"round": 1,
@@ -1843,22 +3728,56 @@ func _create_tactical_battle(attacker: String, defender: String, region_id: Stri
 		"cols": cols,
 		"rows": rows,
 		"tiles": tiles,
+		"grid": grid_matrix,
+		"field": {"cols": cols, "rows": rows, "width": cols, "height": rows, "unit": "cells", "x": "0=atacante/izq, 1=defensor/der", "y": "0=arriba, 1=abajo"},
+		"nav": nav,
+		"rules": rules_snapshot,
 		"units": units,
 		"log": [],
+		"events": [],
+		"phase_events": [],
+		"event_seq": 0,
+		"phase_seq": 0,
+		"phase": "deploy",
 		"winner": "",
 		"finished": false,
 		"attacker_start_hp": start_atk_hp,
 		"defender_start_hp": start_def_hp,
+		"attacker_start_members": start_atk_members,
+		"defender_start_members": start_def_members,
+		"retreat_exit": {"attacker": 0.0, "defender": 1.0},
 		"war_declared": war_declared,
 		"turn": _turn_index(),
 		"season_label": _season_label(),
 	}
-	(battle["log"] as Array).append(text("battles.log_deploy", {
-		"attacker": state.get_faction_name(attacker),
-		"defender": state.get_faction_name(defender),
-		"region": state.get_region_name(region_id),
-	}))
+	# Generales por ejército + bonificación de calidad
+	var gen_info: Dictionary = _build_side_generals(attacker, defender, attacker_army_ids, def_army_ids)
+	battle["generals"] = gen_info.get("generals", {"attacker": [], "defender": []})
+	battle["side_generals"] = gen_info.get("side_generals", {"attacker": {}, "defender": {}})
+	battle["quality"] = gen_info.get("quality", {})
+	# Despliegue: separar batallones que comparten celda (sin solaparse)
+	_soft_separate_all(battle, 4)
+	_begin_phase(battle)
+	battle["phase"] = "deploy"
+	_emit(battle, "deploy", {"attacker_units": (battle["attacker_armies"] as Array).size(), "attacker_battalions": _count_side(battle, "attacker"), "defender_battalions": _count_side(battle, "defender"), "attacker_members": start_atk_members, "defender_members": start_def_members}, 0.0)
+	_append_deploy_log(battle, state, attacker, defender, region_id)
 	return battle
+
+
+func _count_side(battle: Dictionary, side: String) -> int:
+	var n: int = 0
+	for uv in _battle_units(battle):
+		if typeof(uv) == TYPE_DICTIONARY and str((uv as Dictionary).get("side", "")) == side:
+			n += 1
+	return n
+
+
+func _append_deploy_log(battle: Dictionary, state: GameState, attacker: String, defender: String, region_id: String) -> void:
+	(battle["log"] as Array).append(text("battles.log_deploy", {
+		"attacker": state.get_faction_name(attacker) if state != null else attacker,
+		"defender": state.get_faction_name(defender) if state != null else defender,
+		"region": state.get_region_name(region_id) if state != null else region_id,
+	}))
 
 
 func has_active_battle() -> bool:
@@ -1882,58 +3801,77 @@ func acknowledge_battle() -> void:
 	_mil()["last_battle"] = {}
 
 
+## R6: evento de victoria pendiente (trompeta N1). Vacío si no hay ninguno.
+func get_victory_event() -> Dictionary:
+	var value: Variant = _mil().get("victory_event", {})
+	return (value as Dictionary).duplicate(true) if typeof(value) == TYPE_DICTIONARY else {}
+
+
+## La UI llama aquí tras disparar la trompeta/efecto de victoria.
+func acknowledge_victory_event() -> void:
+	_mil()["victory_event"] = {}
+
+
+## General principal (el usado para la ventaja de calidad) del bando en la
+## batalla activa: {"attacker": {...}, "defender": {...}}.
+func get_battle_general(side: String) -> Dictionary:
+	var battle_value: Variant = _mil().get("battle", {})
+	if typeof(battle_value) != TYPE_DICTIONARY:
+		return {}
+	var sg: Variant = (battle_value as Dictionary).get("side_generals", {})
+	if typeof(sg) != TYPE_DICTIONARY:
+		return {}
+	var gv: Variant = (sg as Dictionary).get(side, {})
+	return (gv as Dictionary).duplicate(true) if typeof(gv) == TYPE_DICTIONARY else {}
+
+
+## Disposición cohesiva de los miembros de un batallón (hasta 200) alrededor de
+## su ancla, en coordenadas normalizadas y compactándose con las bajas. La UI
+## puede usarla para dibujar la multitud; no se persiste en el estado.
+func get_battalion_member_positions(unit_index: int) -> Array:
+	var out: Array = []
+	var battle_value: Variant = _mil().get("battle", {})
+	if typeof(battle_value) != TYPE_DICTIONARY:
+		return out
+	var battle: Dictionary = battle_value
+	var units: Array = _battle_units(battle)
+	if unit_index < 0 or unit_index >= units.size() or typeof(units[unit_index]) != TYPE_DICTIONARY:
+		return out
+	var u: Dictionary = units[unit_index]
+	if not bool(u.get("alive", true)) or bool(u.get("retreated", false)):
+		return out
+	var max_m: int = maxi(1, int(u.get("members_max", _members_max())))
+	var n: int = clampi(int(u.get("members", max_m)), 0, max_m)
+	var cols_b: int = 20
+	var rows_b: int = int(ceil(float(max_m) / float(cols_b)))
+	var cols_f: float = float(_battle_cols(battle))
+	var rows_f: float = float(_battle_rows(battle))
+	var sp_x: float = 0.040
+	var sp_y: float = 0.070
+	var x0: float = float(u.get("x", 0.5))
+	var y0: float = float(u.get("y", 0.5))
+	for i in range(n):
+		var r: int = int(i / cols_b)
+		var c: int = i % cols_b
+		var offx: float = (float(c) - float(cols_b - 1) * 0.5) * sp_x
+		var offy: float = (float(r) - float(rows_b - 1) * 0.5) * sp_y
+		if r % 2 == 1:
+			offx += sp_x * 0.5
+		out.append({
+			"dx": _r4(offx / cols_f), "dy": _r4(offy / rows_f),
+			"x": _r4(clampf(x0 + offx / cols_f, 0.0, 1.0)), "y": _r4(clampf(y0 + offy / rows_f, 0.0, 1.0)),
+		})
+	return out
+
+
 func _battle_units(battle: Dictionary) -> Array:
 	var value: Variant = battle.get("units", [])
 	return value if typeof(value) == TYPE_ARRAY else []
 
 
-func _alive_enemies(battle: Dictionary, unit: Dictionary) -> Array:
-	var out: Array = []
-	var units: Array = _battle_units(battle)
-	for i in range(units.size()):
-		if typeof(units[i]) != TYPE_DICTIONARY:
-			continue
-		var o: Dictionary = units[i]
-		if not bool(o.get("alive", true)) or bool(o.get("retreated", false)):
-			continue
-		if str(o.get("side", "")) == str(unit.get("side", "")):
-			continue
-		var dist: int = absi(int(o.get("col", 0)) - int(unit.get("col", 0))) + absi(int(o.get("row", 0)) - int(unit.get("row", 0)))
-		if dist >= 1 and dist <= 1:
-			out.append(i)
-	out.sort()
-	return out
-
-
 func _tactical_tile_defense(battle: Dictionary, unit: Dictionary) -> int:
-	var tile: Dictionary = _tile_at(battle, int(unit.get("col", 0)), int(unit.get("row", 0)))
+	var tile: Dictionary = _tile_at(battle, clampi(int(unit.get("col", 0)), 0, _battle_cols(battle) - 1), clampi(int(unit.get("row", 0)), 0, _battle_rows(battle) - 1))
 	return int(tile.get("defense", 0))
-
-
-func _tactical_attack(battle: Dictionary, attacker_unit: Dictionary, target_unit: Dictionary) -> int:
-	var att_def: Dictionary = get_unit(str(attacker_unit.get("unit_id", "")))
-	var tgt_def: Dictionary = get_unit(str(target_unit.get("unit_id", "")))
-	if att_def.is_empty() or tgt_def.is_empty():
-		return 0
-	var roll_min: float = _cfg_float("battle.n3.roll_min", 0.85)
-	var roll_max: float = _cfg_float("battle.n3.roll_max", 1.15)
-	var roll: float = _roll(true, roll_min, roll_max)
-	var hp_ratio: float = float(attacker_unit.get("hp", 0)) / maxf(1.0, float(attacker_unit.get("hp_max", 1)))
-	var base: float = float(att_def.get("attack", 1)) * (_cfg_float("battle.n3.damage_base", 3.0) + _cfg_float("battle.n3.damage_hp_scale", 2.0) * hp_ratio) * roll
-	var def_factor: float = 1.0 + float(tgt_def.get("defense", 1)) * _cfg_float("battle.n3.defense_scale", 0.05) + float(_tactical_tile_defense(battle, target_unit)) * _cfg_float("battle.n3.terrain_defense_scale", 0.15)
-	if bool(target_unit.get("holding", false)):
-		def_factor += _cfg_float("battle.n3.hold_bonus", 0.20)
-	var dmg: int = maxi(1, int(roundf(base / def_factor)))
-	target_unit["hp"] = maxi(0, int(target_unit.get("hp", 0)) - dmg)
-	var morale_drop: int = int(roundf(25.0 * float(dmg) / maxf(1.0, float(target_unit.get("hp_max", 1)))))
-	target_unit["morale"] = maxi(_cfg_int("morale.min", 10), int(target_unit.get("morale", 70)) - morale_drop)
-	var target_name: String = get_unit_name(str(target_unit.get("unit_id", "")))
-	var unit_name: String = get_unit_name(str(attacker_unit.get("unit_id", "")))
-	(battle["log"] as Array).append(text("battles.log_attack", {"round": int(battle.get("round", 1)), "unit": unit_name, "target": target_name, "damage": dmg}))
-	if int(target_unit.get("hp", 0)) <= 0:
-		target_unit["alive"] = false
-		(battle["log"] as Array).append(text("battles.log_death", {"unit": target_name}))
-	return dmg
 
 
 func _tactical_winner(battle: Dictionary) -> String:
@@ -1958,16 +3896,11 @@ func _tactical_winner(battle: Dictionary) -> String:
 	return ""
 
 
+## Compatibilidad R5: avance/retirada de 1 celda por BFS de 4 vecinos sobre la
+## malla 4x3 (enemigos bloquean la celda; aliados no). Actualiza col,row,x,y.
 func _try_tactical_move(battle: Dictionary, u: Dictionary, forward: bool) -> String:
-	# R5 (N3): avance/retirada con enrutado BFS de 4 vecinos por la malla.
-	# Motivo: con el río en la columna 1, las filas sin puente no pueden cruzar
-	# en línea recta; la unidad debe rodear hasta el puente (1,0) o el
-	# puente-villa (1,2). Orden de vecinos determinista: primero el paso hacia
-	# el frente, luego vertical (arriba, abajo) y por último el paso atrás.
-	# Reglas heredadas de R3: una celda infranqueable o con enemigo vivo bloquea;
-	# las unidades propias pueden compartir celda (no bloquean).
-	var cols: int = int(battle.get("cols", 4))
-	var rows: int = int(battle.get("rows", 3))
+	var cols: int = _battle_cols(battle)
+	var rows: int = _battle_rows(battle)
 	var side: String = str(u.get("side", ""))
 	var start_c: int = int(u.get("col", 0))
 	var start_r: int = int(u.get("row", 0))
@@ -2021,13 +3954,18 @@ func _try_tactical_move(battle: Dictionary, u: Dictionary, forward: bool) -> Str
 			queue.append([nc, nr])
 	if found_key == "":
 		return "blocked"
-	# Primer paso del camino encontrado.
 	var node: String = found_key
 	while str(parent[node]) != start_key:
 		node = str(parent[node])
 	var parts: PackedStringArray = node.split(",")
 	u["col"] = int(parts[0])
 	u["row"] = int(parts[1])
+	u["x"] = (float(int(parts[0])) + 0.5) / float(cols)
+	u["y"] = (float(int(parts[1])) + 0.5) / float(rows)
+	u["prev_x"] = u["x"]
+	u["prev_y"] = u["y"]
+	var tile_here: Dictionary = _tile_at(battle, int(parts[0]), int(parts[1]))
+	u["tile"] = str(tile_here.get("tile", ""))
 	return "moved"
 
 
@@ -2041,14 +3979,80 @@ func _log_move(battle: Dictionary, u: Dictionary, command: String, note: String 
 		(battle["log"] as Array).append(text("battles.log_retreat", {"round": int(battle.get("round", 1)), "unit": unit_name, "out": note}))
 
 
-func _order_retreat(battle: Dictionary, u: Dictionary, side_prefix: String = "") -> void:
-	var started_col: int = int(u.get("col", 0))
-	var res: String = _try_tactical_move(battle, u, false)
-	if res == "moved":
-		_log_move(battle, u, "retreat", "")
-	else:
-		u["retreated"] = true
-		_log_move(battle, u, "retreat", " " + text("battles.log_retreat_out"))
+## Acción de una unidad controlada por la IA (defensores en cada fin de turno y
+## atacantes en auto-resolución): huir si está rota/en derrota clara, atacar si
+## hay objetivo en alcance, o avanzar 1 paso de celda (en continuo).
+func _ai_take_action(battle: Dictionary, unit_index: int, t0: float, phase_budget: float) -> float:
+	var units: Array = _battle_units(battle)
+	if unit_index < 0 or unit_index >= units.size() or typeof(units[unit_index]) != TYPE_DICTIONARY:
+		return t0
+	var u: Dictionary = units[unit_index]
+	if not bool(u.get("alive", true)) or bool(u.get("retreated", false)):
+		return t0
+	var t: float = t0
+	if not bool(u.get("acted", false)):
+		if bool(u.get("retreating", false)) or bool(u.get("routed", false)):
+			# Ya está huyendo: continuar la huida con el presupuesto de fase.
+			var budget: float = phase_budget if bool(u.get("retreating", false)) else _cfg_float("battle.n3.retreat.order_budget_cells", 1.0)
+			var r: Dictionary = _resolve_retreat_segment(battle, unit_index, budget, t)
+			u["moved"] = true
+			u["acted"] = true
+			return t + float(r.get("duration", 0.0)) + 0.3
+		var hp_ratio: float = float(u.get("hp", 0)) / maxf(1.0, float(u.get("hp_max", 1)))
+		var retreat_ratio: float = _cfg_float("battle.n3.retreat_hp_ratio", 0.25)
+		if hp_ratio <= retreat_ratio:
+			# Derrota clara: la IA ordena retirada (puede fallar si está alcanzada).
+			u["moved"] = true
+			u["acted"] = true
+			var r2: Dictionary = _order_retreat(battle, unit_index, t, _cfg_float("battle.n3.retreat.order_budget_cells", 1.0))
+			return t + float(r2.get("duration", 0.0)) + 0.5
+		var enemies: Array = _alive_enemies(battle, u)
+		if not enemies.is_empty():
+			var best_idx: int = int(enemies[0])
+			var best_hp: int = 999999
+			for e in enemies:
+				var ev: Dictionary = units[int(e)]
+				if int(ev.get("hp", 0)) < best_hp:
+					best_hp = int(ev.get("hp", 0))
+					best_idx = int(e)
+			u["moved"] = true
+			u["acted"] = true
+			var is_ranged: bool = _direct_unit_may_use_ranged(battle, u, units[best_idx] as Dictionary)
+			_tactical_attack(battle, u, units[best_idx] as Dictionary, {"ranged": is_ranged, "phase_t": t})
+			return t + 0.7
+		# Avance de 1 paso de celda (continuo, con carril libre de enemigos)
+		var step: Array = _advance_step_target(battle, u, true)
+		if not step.is_empty():
+			var center: Dictionary = _case_center(int(step[0]), int(step[1]), _battle_cols(battle), _battle_rows(battle))
+			var sim: Dictionary = _simulate_path(battle, u, [Vector2(float(center["x"]), float(center["y"]))], 99.0, {"reason": "advance", "phase_t": t})
+			u["moved"] = true
+			u["acted"] = true
+			u["state"] = "idle"
+			u["anim"] = "idle"
+			if bool(sim.get("moved", false)):
+				_emit_move_event(battle, u, sim, "advance", t)
+			if bool(sim.get("blocked_front", false)):
+				_emit(battle, "blocked", {"unit": unit_index, "by": int(sim.get("blocked_by", -1)), "reason": "front", "x": float(u.get("x", 0.5)), "y": float(u.get("y", 0.5))}, t + float(sim.get("duration", 0.0)))
+			(battle["log"] as Array).append(text("battles.log_advance", {"round": int(battle.get("round", 1)), "unit": get_unit_name(str(u.get("unit_id", ""))), "col": int(u.get("col", 0)), "row": int(u.get("row", 0))}))
+			return t + float(sim.get("duration", 0.0)) + 0.3
+		u["holding"] = true
+		u["moved"] = true
+		u["acted"] = true
+		u["state"] = "idle"
+		u["anim"] = "idle"
+		_emit(battle, "hold", {"unit": unit_index, "side": str(u.get("side", ""))}, t)
+		(battle["log"] as Array).append(text("battles.log_hold", {"round": int(battle.get("round", 1)), "unit": get_unit_name(str(u.get("unit_id", "")))}))
+		return t + 0.25
+	return t
+
+
+## ¿Debe la unidad atacar a distancia a este objetivo? (tipo ranged/artillery y
+## objetivo fuera del alcance de melee; si está en melee, golpea cuerpo a cuerpo).
+func _direct_unit_may_use_ranged(battle: Dictionary, u: Dictionary, target: Dictionary) -> bool:
+	if not _is_ranged_unit(u):
+		return false
+	var melee_reach: float = _cfg_float("battle.n3.combat.melee_reach_cells", 1.45)
+	return _unit_dist_cells(battle, u, target) > melee_reach + 0.0001
 
 
 func tactical_command(unit_index: int, command: String, target_index: int = -1) -> Dictionary:
@@ -2070,23 +4074,62 @@ func tactical_command(unit_index: int, command: String, target_index: int = -1) 
 		return {"ok": false, "reason": "unit_cannot_act"}
 	if bool(u.get("acted", false)):
 		return {"ok": false, "reason": "unit_cannot_act"}
+	var cols: int = _battle_cols(battle)
+	var rows: int = _battle_rows(battle)
 	match command:
 		"advance":
-			var res: String = _try_tactical_move(battle, u, true)
-			if res != "moved":
-				return {"ok": false, "reason": "blocked" if res == "blocked" else "blocked"}
+			if bool(u.get("retreating", false)) or bool(u.get("routed", false)):
+				return {"ok": false, "reason": "unit_cannot_act"}
+			_begin_phase(battle)
+			var blocker: int = _front_blocker(battle, u)
+			if blocker >= 0:
+				_emit(battle, "blocked", {"unit": unit_index, "by": blocker, "reason": "front", "x": float(u.get("x", 0.5)), "y": float(u.get("y", 0.5))}, 0.0)
+				u["state"] = "blocked"
+				u["anim"] = "idle"
+				return {"ok": false, "reason": "blocked", "blocker": blocker, "events": _phase_events(battle)}
+			var step: Array = _advance_step_target(battle, u, true)
+			if step.is_empty():
+				u["state"] = "blocked"
+				u["anim"] = "idle"
+				return {"ok": false, "reason": "blocked", "events": _phase_events(battle)}
+			var center: Dictionary = _case_center(int(step[0]), int(step[1]), cols, rows)
+			var sim: Dictionary = _simulate_path(battle, u, [Vector2(float(center["x"]), float(center["y"]))], 99.0, {"reason": "advance", "phase_t": 0.0})
 			u["moved"] = true
 			u["acted"] = true
+			u["state"] = "idle"
+			u["anim"] = "idle"
+			if bool(sim.get("moved", false)):
+				_emit_move_event(battle, u, sim, "advance", 0.0)
+			else:
+				_emit(battle, "blocked", {"unit": unit_index, "by": int(sim.get("blocked_by", -1)), "reason": "front", "x": float(u.get("x", 0.5)), "y": float(u.get("y", 0.5))}, 0.0)
 			_log_move(battle, u, "advance")
 		"hold":
+			_begin_phase(battle)
 			u["holding"] = true
 			u["moved"] = true
 			u["acted"] = true
+			u["state"] = "idle"
+			u["anim"] = "idle"
+			_emit(battle, "hold", {"unit": unit_index, "side": "attacker"}, 0.0)
 			_log_move(battle, u, "hold")
 		"retreat":
-			_order_retreat(battle, u)
+			_begin_phase(battle)
+			var rr: Dictionary = _order_retreat(battle, unit_index, 0.0, _cfg_float("battle.n3.retreat.order_budget_cells", 1.0))
 			u["moved"] = true
 			u["acted"] = true
+			var out_r: Dictionary = {"ok": true, "reason": "ok", "finished": false, "retreat": str(rr.get("status", ""))}
+			var win_r: String = _tactical_winner(battle)
+			if win_r != "":
+				battle["winner"] = win_r
+				var rep_r: Dictionary = _finish_tactical(battle)
+				out_r["finished"] = true
+				out_r["winner"] = win_r
+				out_r["result"] = rep_r
+				out_r["events"] = _phase_events(battle)
+				return out_r
+			out_r["events"] = _phase_events(battle)
+			out_r["finished"] = false
+			return out_r
 		"attack":
 			if target_index < 0 or target_index >= units.size() or typeof(units[target_index]) != TYPE_DICTIONARY:
 				return {"ok": false, "reason": "invalid_target"}
@@ -2097,17 +4140,34 @@ func tactical_command(unit_index: int, command: String, target_index: int = -1) 
 				return {"ok": false, "reason": "invalid_target"}
 			if not _alive_enemies(battle, u).has(target_index):
 				return {"ok": false, "reason": "not_in_range"}
+			if bool(u.get("retreating", false)) or bool(u.get("routed", false)):
+				return {"ok": false, "reason": "unit_cannot_act"}
+			_begin_phase(battle)
 			u["moved"] = true
 			u["acted"] = true
-			_tactical_attack(battle, u, t)
+			var is_ranged: bool = _direct_unit_may_use_ranged(battle, u, t)
+			var atk: Dictionary = _tactical_attack(battle, u, t, {"ranged": is_ranged, "phase_t": 0.0})
+			return _command_post(battle, u, {"ok": true, "reason": "ok", "attack": atk})
 		_:
 			return {"ok": false, "reason": "invalid_command"}
+	return _command_post(battle, u, {"ok": true, "reason": "ok"})
+
+
+## Cierre común de un comando: comprobar ganador y devolver eventos de la fase.
+func _command_post(battle: Dictionary, _u: Dictionary, out_in: Dictionary) -> Dictionary:
+	var out: Dictionary = out_in
 	var winner: String = _tactical_winner(battle)
 	if winner != "":
 		battle["winner"] = winner
 		var report: Dictionary = _finish_tactical(battle)
-		return {"ok": true, "reason": "ok", "finished": true, "winner": winner, "result": report}
-	return {"ok": true, "reason": "ok", "finished": false}
+		out["finished"] = true
+		out["winner"] = winner
+		out["result"] = report
+		out["events"] = _phase_events(battle)
+		return out
+	out["finished"] = false
+	out["events"] = _phase_events(battle)
+	return out
 
 
 func tactical_end_turn() -> Dictionary:
@@ -2119,41 +4179,46 @@ func tactical_end_turn() -> Dictionary:
 	if bool(battle.get("finished", false)):
 		return {"ok": false, "reason": "no_battle"}
 	var units: Array = _battle_units(battle)
+	_begin_phase(battle)
+	battle["phase"] = "enemy"
+	var t_phase: float = 0.0
 	(battle["log"] as Array).append(text("battles.log_enemy_turn"))
-	# Fase defensora determinista en la elección; el daño usa RNG del jugador.
+	# --- fase defensora (IA): una acción por unidad
 	for i in range(units.size()):
 		if typeof(units[i]) != TYPE_DICTIONARY:
 			continue
 		var u: Dictionary = units[i]
 		if str(u.get("side", "")) != "defender" or not bool(u.get("alive", true)) or bool(u.get("retreated", false)):
 			continue
-		var enemies: Array = _alive_enemies(battle, u)
-		if not enemies.is_empty():
-			var best_idx: int = int(enemies[0])
-			var best_hp: int = 999999
-			for e in enemies:
-				var ev: Dictionary = units[int(e)]
-				if int(ev.get("hp", 0)) < best_hp:
-					best_hp = int(ev.get("hp", 0))
-					best_idx = int(e)
-			_tactical_attack(battle, u, units[best_idx] as Dictionary)
-		else:
-			var ratio: float = float(u.get("hp", 0)) / maxf(1.0, float(u.get("hp_max", 1)))
-			if ratio <= _cfg_float("battle.n3.retreat_hp_ratio", 0.25):
-				_order_retreat(battle, u)
-			else:
-				var res: String = _try_tactical_move(battle, u, true)
-				if res == "moved":
-					_log_move(battle, u, "advance")
-				else:
-					u["holding"] = true
-					_log_move(battle, u, "hold")
+		var had_acted: bool = bool(u.get("acted", false))
+		t_phase = _ai_take_action(battle, i, t_phase, _cfg_float("battle.n3.retreat.phase_budget_cells", 1.6))
+		if not had_acted and bool(u.get("alive", true)) and not bool(u.get("retreated", false)):
+			u["acted"] = true
 		var winner: String = _tactical_winner(battle)
 		if winner != "":
 			battle["winner"] = winner
 			var report: Dictionary = _finish_tactical(battle)
-			return {"ok": true, "reason": "ok", "finished": true, "winner": winner, "result": report}
-	# Siguiente ronda
+			return {"ok": true, "reason": "ok", "finished": true, "winner": winner, "result": report, "events": _phase_events(battle)}
+	# --- fase de retirada/persecución: todos los que huyen (ambos bandos) dan otro paso
+	battle["phase"] = "retreat"
+	var to_flee: Array = []
+	for i in range(units.size()):
+		if typeof(units[i]) != TYPE_DICTIONARY:
+			continue
+		var u2: Dictionary = units[i]
+		if not bool(u2.get("alive", true)) or bool(u2.get("retreated", false)):
+			continue
+		if bool(u2.get("retreating", false)) or bool(u2.get("routed", false)):
+			to_flee.append(i)
+	for i2 in to_flee:
+		var rr: Dictionary = _resolve_retreat_segment(battle, int(i2), _cfg_float("battle.n3.retreat.phase_budget_cells", 1.6), t_phase)
+		t_phase += float(rr.get("duration", 0.0)) + 0.3
+		var winner2: String = _tactical_winner(battle)
+		if winner2 != "":
+			battle["winner"] = winner2
+			var report2: Dictionary = _finish_tactical(battle)
+			return {"ok": true, "reason": "ok", "finished": true, "winner": winner2, "result": report2, "events": _phase_events(battle)}
+	# --- siguiente ronda
 	var next_round: int = int(battle.get("round", 1)) + 1
 	var max_rounds: int = int(battle.get("max_rounds", 12))
 	if next_round > max_rounds:
@@ -2172,9 +4237,10 @@ func tactical_end_turn() -> Dictionary:
 		var win: String = str(battle.get("attacker", "")) if atk_hp > def_hp else str(battle.get("defender", ""))
 		(battle["log"] as Array).append(text("battles.log_exhausted"))
 		battle["winner"] = win
-		var report2: Dictionary = _finish_tactical(battle)
-		return {"ok": true, "reason": "ok", "finished": true, "winner": win, "result": report2}
+		var report3: Dictionary = _finish_tactical(battle)
+		return {"ok": true, "reason": "ok", "finished": true, "winner": win, "result": report3, "events": _phase_events(battle)}
 	battle["round"] = next_round
+	battle["phase"] = "player"
 	for uv in units:
 		if typeof(uv) != TYPE_DICTIONARY:
 			continue
@@ -2183,55 +4249,76 @@ func tactical_end_turn() -> Dictionary:
 			u3["acted"] = false
 			u3["moved"] = false
 			u3["holding"] = false
+			if not bool(u3.get("retreating", false)) and not bool(u3.get("routed", false)):
+				if str(u3.get("state", "")) in ["attack", "impact", "blocked", "routed"]:
+					u3["state"] = "idle"
+					u3["anim"] = "idle"
 	(battle["log"] as Array).append(text("battles.log_round", {"round": next_round}))
-	return {"ok": true, "reason": "ok", "finished": false, "round": next_round}
+	_emit(battle, "round", {"round": next_round}, t_phase + 0.2)
+	return {"ok": true, "reason": "ok", "finished": false, "round": next_round, "events": _phase_events(battle)}
 
 
 func tactical_auto_resolve() -> Dictionary:
 	_ensure_loaded()
 	var guard: int = 0
 	var report: Dictionary = {}
-	while has_active_battle() and guard < 40:
+	while has_active_battle() and guard < 96:
 		guard += 1
 		var battle_value: Variant = _mil().get("battle", {})
 		if typeof(battle_value) != TYPE_DICTIONARY or (battle_value as Dictionary).is_empty():
 			break
 		var battle: Dictionary = battle_value
 		var units: Array = _battle_units(battle)
+		_begin_phase(battle)
+		battle["phase"] = "player"
+		var t_phase: float = 0.0
 		for i in range(units.size()):
 			if typeof(units[i]) != TYPE_DICTIONARY:
 				continue
 			var u: Dictionary = units[i]
 			if str(u.get("side", "")) != "attacker" or not bool(u.get("alive", true)) or bool(u.get("retreated", false)):
 				continue
-			var enemies: Array = _alive_enemies(battle, u)
-			if not enemies.is_empty():
-				var best_idx: int = int(enemies[0])
-				var best_hp: int = 999999
-				for e in enemies:
-					var ev: Dictionary = units[int(e)]
-					if int(ev.get("hp", 0)) < best_hp:
-						best_hp = int(ev.get("hp", 0))
-						best_idx = int(e)
-				_tactical_attack(battle, u, units[best_idx] as Dictionary)
-			else:
-				var res: String = _try_tactical_move(battle, u, true)
-				if res == "moved":
-					_log_move(battle, u, "advance")
-				else:
-					u["holding"] = true
-					_log_move(battle, u, "hold")
+			if bool(u.get("acted", false)):
+				continue
+			t_phase = _ai_take_action(battle, i, t_phase, _cfg_float("battle.n3.retreat.phase_budget_cells", 1.6))
+			u["acted"] = true
 			var winner: String = _tactical_winner(battle)
 			if winner != "":
 				battle["winner"] = winner
 				report = _finish_tactical(battle)
-				return {"ok": true, "finished": true, "winner": winner, "result": report}
+				return {"ok": true, "finished": true, "winner": winner, "result": report, "events": _phase_events(battle)}
 		var end_result: Dictionary = tactical_end_turn()
 		if bool(end_result.get("finished", false)):
 			return end_result
 	return {"ok": true, "finished": true, "result": report if not report.is_empty() else get_last_battle()}
 
 
+func _apply_victory_fields(report: Dictionary, battle_type: String) -> void:
+	var attacker: String = str(report.get("attacker", ""))
+	var defender: String = str(report.get("defender", ""))
+	var winner: String = str(report.get("winner", ""))
+	var state: GameState = _state()
+	var pf: String = state.player_faction if state != null else ""
+	var involved: bool = _player_involved(attacker, defender)
+	var player_won: bool = false
+	var result: String = ""
+	if involved and pf != "":
+		player_won = winner == pf
+		result = "victory" if player_won else "defeat"
+	var types_v: Variant = _cfg("battle.victory_trigger.types", ["N1"])
+	var types: Array = types_v if typeof(types_v) == TYPE_ARRAY else ["N1"]
+	var trigger: bool = involved and player_won and types.has(battle_type)
+	report["player_involved"] = involved
+	report["player_won"] = player_won
+	report["result"] = result
+	report["victory_trigger"] = trigger
+	if trigger:
+		report["victory_event"] = {"kind": "victory", "battle_type": battle_type, "winner": winner, "faction": pf}
+
+
+## Cierra la batalla táctica: supervivientes (incluidos los retirados con
+## vida), conquista/prestigio, retirada (prestigio), generales (heridas),
+## resultado/victoria, eventos finales e informe en last_battle.
 func _finish_tactical(battle: Dictionary) -> Dictionary:
 	var state: GameState = _state()
 	battle["finished"] = true
@@ -2246,6 +4333,8 @@ func _finish_tactical(battle: Dictionary) -> Dictionary:
 	var def_garrison: Array = []
 	var atk_hp: int = 0
 	var def_hp: int = 0
+	var atk_members: int = 0
+	var def_members: int = 0
 	for uv in units:
 		if typeof(uv) != TYPE_DICTIONARY:
 			continue
@@ -2255,12 +4344,14 @@ func _finish_tactical(battle: Dictionary) -> Dictionary:
 		var rec: Dictionary = {"unit_id": str(u.get("unit_id", "")), "hp": maxi(1, int(u.get("hp", 1))), "hp_max": int(u.get("hp_max", 1)), "morale": int(u.get("morale", 10))}
 		if str(u.get("side", "")) == "attacker":
 			atk_hp += int(u.get("hp", 0))
+			atk_members += int(u.get("members", 0))
 			var aid: String = str(u.get("army_id", ""))
 			if not atk_groups.has(aid):
 				atk_groups[aid] = []
 			(atk_groups[aid] as Array).append(rec)
 		else:
 			def_hp += int(u.get("hp", 0))
+			def_members += int(u.get("members", 0))
 			var aid2: String = str(u.get("army_id", "garrison"))
 			if aid2 == "garrison":
 				def_garrison.append(rec)
@@ -2280,9 +4371,6 @@ func _finish_tactical(battle: Dictionary) -> Dictionary:
 			a["moved"] = true
 			if attacker_won:
 				a["region"] = region_id
-	# Igual que en N1/N2: se parte de todos los ejércitos defensores que estaban
-	# en la batalla (aunque todas sus unidades hayan causado baja) para eliminar
-	# los que se quedaron sin supervivientes.
 	var def_army_ids: Array = []
 	for uv0 in units:
 		if typeof(uv0) != TYPE_DICTIONARY:
@@ -2352,15 +4440,51 @@ func _finish_tactical(battle: Dictionary) -> Dictionary:
 		var n2: int = int(def_start_counts[k2])
 		if n2 > 0:
 			def_lost_list.append("%d × %s" % [n2, get_unit_name(str(k2))])
+	# --- R6: resumen de retirada y penalización de prestigio al perdedor que huyó
+	var loser: String = defender if attacker_won else attacker
+	var loser_side: String = "defender" if attacker_won else "attacker"
+	var winner_side: String = "attacker" if attacker_won else "defender"
+	var ret_by_side: Dictionary = {}
+	for side in ["attacker", "defender"]:
+		var started: int = 0
+		var escaped: int = 0
+		var failed: int = 0
+		var fleeing: int = 0
+		var routed: int = 0
+		var escaped_units: Array = []
+		for uv2 in units:
+			if typeof(uv2) != TYPE_DICTIONARY:
+				continue
+			var uu2: Dictionary = uv2
+			if str(uu2.get("side", "")) != side:
+				continue
+			if bool(uu2.get("retreat_penalty_applied", false)) or bool(uu2.get("retreat_failed", false)) or bool(uu2.get("retreated", false)):
+				started += 1
+			if bool(uu2.get("retreated", false)):
+				escaped += 1
+				escaped_units.append(str(uu2.get("unit_id", "")))
+			if bool(uu2.get("retreat_failed", false)) and not bool(uu2.get("retreated", false)):
+				failed += 1
+			if bool(uu2.get("retreating", false)) and bool(uu2.get("alive", true)):
+				fleeing += 1
+			if bool(uu2.get("routed", false)):
+				routed += 1
+		ret_by_side[side] = {"started": started, "escaped": escaped, "failed": failed, "fleeing": fleeing, "routed": routed, "escaped_units": escaped_units}
+	var retreat_penalty: int = 0
+	var retreat_prestige_loss: int = 0
+	if int((ret_by_side[loser_side] as Dictionary).get("escaped", 0)) > 0:
+		retreat_penalty = _cfg_int("battle.n3.retreat.prestige_penalty", 2)
+		retreat_prestige_loss = retreat_penalty
+		_change_prestige(loser, -retreat_penalty)
 	var report: Dictionary = {
 		"id": str(battle.get("id", "")),
 		"type": "N3",
 		"attacker": attacker,
 		"defender": defender,
 		"region_id": region_id,
-		"region_name": state.get_region_name(region_id),
-		"attacker_name": state.get_faction_name(attacker),
-		"defender_name": state.get_faction_name(defender),
+		"region_name": state.get_region_name(region_id) if state != null else region_id,
+		"attacker_name": state.get_faction_name(attacker) if state != null else attacker,
+		"defender_name": state.get_faction_name(defender) if state != null else defender,
 		"attacker_power": 0.0,
 		"defender_power": 0.0,
 		"rounds": [],
@@ -2373,18 +4497,60 @@ func _finish_tactical(battle: Dictionary) -> Dictionary:
 		"defender_remaining_hp": def_hp,
 		"attacker_losses": start_atk - atk_hp,
 		"defender_losses": start_def - def_hp,
+		"attacker_start_members": int(battle.get("attacker_start_members", 0)),
+		"defender_start_members": int(battle.get("defender_start_members", 0)),
+		"attacker_remaining_members": atk_members,
+		"defender_remaining_members": def_members,
+		"attacker_members_lost": int(battle.get("attacker_start_members", 0)) - atk_members,
+		"defender_members_lost": int(battle.get("defender_start_members", 0)) - def_members,
 		"attacker_units_lost": atk_lost_list,
 		"defender_units_lost": def_lost_list,
 		"region_captured": bool(outcome.get("captured", false)),
 		"loot_gold": int(outcome.get("loot", 0)),
 		"prestige_gain": int(outcome.get("gain", 0)),
 		"prestige_loss": int(outcome.get("loss", 0)),
+		"retreat": {
+			"by_side": ret_by_side,
+			"loser": loser,
+			"loser_escaped": int((ret_by_side[loser_side] as Dictionary).get("escaped", 0)),
+			"prestige_loss": retreat_prestige_loss,
+			"morale_penalty_per_order": _cfg_int("battle.n3.retreat.morale_penalty", 10),
+			"pursuit_morale_penalty": _cfg_int("battle.n3.retreat.pursuit_morale_penalty", 5),
+		},
 		"war_declared": bool(battle.get("war_declared", false)),
 		"turn": _turn_index(),
 		"season_label": _season_label(),
 		"commands_log": (battle.get("log", []) as Array).duplicate(true),
 		"log": (battle.get("log", []) as Array).duplicate(true),
+		"events": (battle.get("events", []) as Array).duplicate(true),
+		"event_seq": int(battle.get("event_seq", 0)),
 	}
+	# --- R6: generales, heridas deterministas, resultado/victoria
+	report["quality"] = (battle.get("quality", {}) as Dictionary).duplicate(true) if typeof(battle.get("quality", {})) == TYPE_DICTIONARY else {}
+	report["generals"] = (battle.get("generals", {"attacker": [], "defender": []}) as Dictionary).duplicate(true) if typeof(battle.get("generals", {})) == TYPE_DICTIONARY else {}
+	report["side_generals"] = (battle.get("side_generals", {"attacker": {}, "defender": {}}) as Dictionary).duplicate(true) if typeof(battle.get("side_generals", {})) == TYPE_DICTIONARY else {}
+	var atk_standing: int = 0
+	var def_standing: int = 0
+	for uv3 in units:
+		if typeof(uv3) != TYPE_DICTIONARY:
+			continue
+		var uu3: Dictionary = uv3
+		if not bool(uu3.get("alive", true)) or bool(uu3.get("retreated", false)):
+			continue
+		if str(uu3.get("side", "")) == "attacker":
+			atk_standing += 1
+		else:
+			def_standing += 1
+	battle["phase"] = "finished"
+	_finalize_battle_generals(battle, report, winner, start_atk, atk_hp, start_def, def_hp, {"attacker": atk_standing == 0, "defender": def_standing == 0})
+	_apply_victory_fields(report, "N3")
+	var end_t: float = 0.0
+	var evs_now: Variant = battle.get("events", [])
+	if typeof(evs_now) == TYPE_ARRAY and not (evs_now as Array).is_empty():
+		end_t = float(((evs_now as Array)[(evs_now as Array).size() - 1] as Dictionary).get("t", 0.0)) + 0.5
+	_emit(battle, "battle_end", {"winner": winner, "attacker_won": attacker_won, "result": str(report.get("result", "")), "victory_trigger": bool(report.get("victory_trigger", false))}, end_t)
+	report["events"] = (battle.get("events", []) as Array).duplicate(true)
+	report["event_seq"] = int(battle.get("event_seq", 0))
 	battle["result"] = report.duplicate(true)
 	_mil()["battle"] = {}
 	_record_battle(report)
@@ -2407,6 +4573,10 @@ func on_turn_begin() -> void:
 		for av in (armies as Array):
 			if typeof(av) == TYPE_DICTIONARY:
 				(av as Dictionary)["moved"] = false
+	# R6: recuperación trimestral de generales heridos: +1 vigor (hasta vigor_max)
+	# por trimestre y 1 herida curada cada `wound_heal_quarters` trimestres. No
+	# consume RNG del jugador.
+	m["general_recovery"] = _recover_generals()
 
 
 ## R5: mantenimiento de ejércitos de una facción (misma fórmula que el

@@ -230,3 +230,9 @@ Una facción sin regiones se elimina: se disuelven sus ejércitos, se cierran su
 - Calibración: bandas año 5 (`≥3000` + unidades), año 50 (`[3000,30000]`, ≤25 % del total), año 100 (`[3000,40000]`, ≤25 %).
 - Efectos: marcha animada e iconos de ejército en mapa N2; humo ligero por partículas en N3 (FPS sin caída >10 %).
 - Intro: textos desde `es.json` (`intro.*`), ventanas 0.8–7.0 / 8.8–14.8 / 16.8–22.4; OGV derivado para `VideoStreamPlayer` (Godot 4.7.2 no reproduce MP4).
+
+## R6 — Batallas N3/N1, audio, VFX y retratos de corte
+
+- N3 2.5D con `x,y` continuos (8 direcciones, aceleración/frenado, cohesión 0.6 celdas); batallones de 200 (`members`), daño→miembros, 0=muerte. General por ejército: `rating=0.5·cmd_eff+0.25·str_eff+0.25·int_eff`, `quality_bonus=clamp((rating−rival)/100·1.25, ±0.20)` al daño N3. Heridas solo al perdedor: prob. `0.35+0.25·[bajas≥50 %]+0.15·[sin unidades]`, garantizada con bajas ≥60 %; `wounds+1` (máx 3), `vigor−8`, −5 % Mando/herida (tope −15 %), recuperación +1 vigor/trimestre y 1 herida/2 trimestres. Retirada con huida al borde, persecución por la espalda (≤1.75 celdas, ×1.5 daño), fallo si enemigo ≤0.75; moral −10, prestigio −2. Navegación A* 12×9; río solo por puentes (1,0)/(1,2); villa (3,2), muros y vegetación infranqueables. Bloqueo frontal (cono 0.05–1.15, |dy|≤0.75), flanqueo en Y, melee/rout.
+- Audio: 8 OGG 44.1 kHz −14 LUFS vía OpenRouter `bytedance-seed/seed-audio-1-5` ($0.0862), `manifest.battle_audio` approved:false; loops 7.15/7.05 s. VFX con toggle; FPS medido 208.88→193.05 (−7.58 % con VFX+humo).
+- Retratos: mapeo determinista en `content/tsb/data/court_portraits.json` + `ui/court_portrait_map.gd`; gobernantes conservan TSB, el resto usa el pool de 140; sin iniciales en Familia/Gobernadores/Comandantes/Diplomacia/Ejércitos (el mapa mantiene el placeholder del heredero por contrato R4).

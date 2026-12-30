@@ -131,3 +131,12 @@ Se exige desde el MVP del pack: HUD «{Estación} {Año} — Tesoro — PG» con
 | R4 familia+diplomacia | Dinastías 1337, alianzas por años/tributo/vasallaje/soborno |
 | R5 campañas+pulido | «Dos Coronas» completa + eventos; tutorial; Manual del Jugador |
 | R6 paridad | Simulación 100 años; verificación KIMI contra ambos GDD |
+
+---
+
+## §12. Retratos de corte — cableado R6 (2026-12-29)
+
+- **Pool:** 140 retratos `content/tsb/art/portraits/court/<faction>_<role>.png` (`manifest.assets`, kind `court_portrait`, approved:true), 14 facciones × 10 roles: `general_veteran`, `general_joven`, `capitan`, `consejero`, `noble_hombre`, `dama`, `cortesana_joven`, `heredero`, `heredera`, `nino`.
+- **Mapeo en datos:** `content/tsb/data/court_portraits.json` (28 reglas ordenadas `when` → `pool_role`, alias es/en, pistas de sexo, `faction_overrides`, path_template); helper `ui/court_portrait_map.gd` (determinista, caché, fallback seguro). La UI no hardcodea el mapeo.
+- **Reglas:** gobernante sin retrato TSB → `noble_hombre`/`dama`; cónyuge → `noble_hombre`/`cortesana_joven` (≤29)/`dama`; hijos → `nino` (<16), `heredero`, `heredera`; pariente/cortesano → `consejero` (varón ≥50), `noble_hombre`, `cortesana_joven` (≤27), `dama`; gobernador → `noble_hombre`/`dama`; comandante → `general_veteran` (≥45), `general_joven` (≤34), `capitan` (35–44), `dama`. Los 14 retratos TSB de gobernantes se conservan; el pool cubre al resto de personajes (corte, hijos, cónyuges, gobernadores, comandantes). `map_screen.gd` mantiene el placeholder de iniciales del gobernante heredado por contrato R4.
+- **Limitación:** el pool no tiene rol militar femenino ni consejera ni niña; mujeres comandantes/consejeras → `dama`; menores → `nino` (añadir un rol solo requiere una regla en el JSON). Detalle y tablas por facción en `docs/qa/evidence/r6/portraits_report.md`.

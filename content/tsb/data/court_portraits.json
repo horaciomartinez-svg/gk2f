@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "campaign_id": "tsb2_dos_coronas",
+  "kind": "court_portrait",
+  "description": "R6 §10 — Mapeo determinista de personajes del juego (facción, rol/sexo/edad) a los 10 roles del pool de retratos de corte. Los 14 sellos/casas comparten las mismas reglas; la facción elige el conjunto de arte <faction>_<role>.png. La UI no contiene este mapeo: lo lee ui/court_portrait_map.gd desde este JSON y del manifest (kind court_portrait, approved:true).",
+  "manifest": "res://content/tsb/art/manifest.json",
+  "art_dir": "res://content/tsb/art/",
+  "asset_kind": "court_portrait",
+  "require_approved": true,
+  "path_template": "portraits/court/{faction}_{role}.png",
+  "factions": [
+    "aragon",
+    "bohemia",
+    "byzantium",
+    "castile",
+    "england",
+    "france",
+    "golden_horde",
+    "granada",
+    "hre",
+    "hungary",
+    "mamluks",
+    "papacy",
+    "poland",
+    "scotland"
+  ],
+  "pool_roles": {
+    "general_veteran": "General veterano (≈55 años, armadura, barba cana)",
+    "general_joven": "Oficial joven (≈30 años, armadura ligera)",
+    "capitan": "Capitán (≈40 años, media armadura)",
+    "consejero": "Consejero anciano (≈65 años, toga sobria)",
+    "noble_hombre": "Noble cortesano (≈38 años, ropajes nobles)",
+    "dama": "Dama de corte (≈36 años, vestido y tocado noble)",
+    "cortesana_joven": "Joven dama de corte (≈21 años, vestido noble sencillo)",
+    "heredero": "Heredero adolescente (≈18 años, ropaje noble juvenil)",
+    "heredera": "Heredera adolescente (≈18 años, vestido noble juvenil)",
+    "nino": "Infante noble (≈10 años, ropajes finos sencillos)"
+  },
+  "fallback_faction": "france",
+  "default_gender": "male",
+  "minor_age": 16,
+  "default_role_by_gender": {
+    "male": "noble_hombre",
+    "female": "dama",
+    "any": "noble_hombre"
+  },
+  "game_roles": [
+    "ruler",
+    "spouse",
+    "child",
+    "heir",
+    "relative",
+    "courtier",
+    "governor",
+    "commander",
+    "advisor"
+  ],
+  "role_aliases": {
+    "ruler": ["ruler", "gobernante", "rey", "reina", "monarca", "soberano", "soberana", "king", "queen", "sovereign", "monarch"],
+    "spouse": ["spouse", "consort", "consorte", "conyuge", "cónyuge", "esposa", "esposo", "wife", "husband"],
+    "child": ["child", "hijo", "hija", "son", "daughter", "hijo_varon", "hijo_varón", "hija_mujer", "principe", "príncipe", "princesa", "infante", "infanta"],
+    "heir": ["heir", "heredero", "heredera", "sucesor", "sucesora"],
+    "relative": ["relative", "pariente", "familiar", "hermano", "hermana", "primo", "prima", "tio", "tío", "tia", "tía", "brother", "sister", "cousin", "uncle", "aunt"],
+    "courtier": ["courtier", "cortesano", "cortesana", "noble", "courtier_male", "courtier_female"],
+    "governor": ["governor", "gobernador", "gobernadora"],
+    "commander": ["commander", "comandante", "general", "capitan", "capitán", "militar", "military", "mariscal", "marshal", "almirante", "admiral"],
+    "advisor": ["advisor", "adviser", "consejero", "consejera", "counsellor", "counselor", "ministro", "ministra", "minister"]
+  },
+  "role_gender_hints": {
+    "rey": "male",
+    "king": "male",
+    "reina": "female",
+    "queen": "female",
+    "soberano": "male",
+    "soberana": "female",
+    "esposo": "male",
+    "husband": "male",
+    "esposa": "female",
+    "wife": "female",
+    "hijo": "male",
+    "hijo_varon": "male",
+    "hijo_varón": "male",
+    "son": "male",
+    "principe": "male",
+    "príncipe": "male",
+    "infante": "male",
+    "hija": "female",
+    "hija_mujer": "female",
+    "daughter": "female",
+    "princesa": "female",
+    "infanta": "female",
+    "heredero": "male",
+    "sucesor": "male",
+    "heredera": "female",
+    "sucesora": "female",
+    "gobernador": "male",
+    "gobernadora": "female",
+    "hermano": "male",
+    "brother": "male",
+    "hermana": "female",
+    "sister": "female",
+    "primo": "male",
+    "cousin": "male",
+    "prima": "female",
+    "tio": "male",
+    "tío": "male",
+    "uncle": "male",
+    "tia": "female",
+    "tía": "female",
+    "aunt": "female"
+  },
+  "faction_overrides": {},
+  "rules": [
+    {
+      "id": "child_or_heir_minor",
+      "when": {"roles": ["child", "heir"], "age_max": 15},
+      "pool_role": "nino",
+      "note": "Hijos/hijas y herederos menores de 16 años (mayoría de edad del juego). El pool solo tiene un rol infantil ('nino'); se usa para ambos sexos."
+    },
+    {
+      "id": "child_or_heir_male",
+      "when": {"roles": ["child", "heir"], "gender": "male"},
+      "pool_role": "heredero",
+      "note": "Hijo varón adulto (16+) o heredero varón: príncipe/heredero del pool."
+    },
+    {
+      "id": "child_or_heir_female",
+      "when": {"roles": ["child", "heir"], "gender": "female"},
+      "pool_role": "heredera",
+      "note": "Hija mujer adulta (16+) o heredera: princesa/heredera del pool."
+    },
+    {
+      "id": "commander_male_veteran",
+      "when": {"roles": ["commander"], "gender": "male", "age_min": 45},
+      "pool_role": "general_veteran",
+      "note": "Comandante/general varón veterano (45+)."
+    },
+    {
+      "id": "commander_male_young",
+      "when": {"roles": ["commander"], "gender": "male", "age_max": 34},
+      "pool_role": "general_joven",
+      "note": "Comandante/general varón joven (≤34)."
+    },
+    {
+      "id": "commander_male_captain",
+      "when": {"roles": ["commander"], "gender": "male"},
+      "pool_role": "capitan",
+      "note": "Comandante/general varón de 35 a 44 años: capitán."
+    },
+    {
+      "id": "commander_female",
+      "when": {"roles": ["commander"], "gender": "female"},
+      "pool_role": "dama",
+      "note": "El pool no tiene retrato militar femenino; para comandantes/generales mujeres se usa 'dama' (rol adulto femenino más cercano por sexo) y se documenta como limitación. Añadir un rol militar femenino al pool solo requiere una regla en este JSON."
+    },
+    {
+      "id": "advisor_male",
+      "when": {"roles": ["advisor"], "gender": "male"},
+      "pool_role": "consejero",
+      "note": "Consejero/ministro varón: consejero anciano del pool."
+    },
+    {
+      "id": "advisor_female",
+      "when": {"roles": ["advisor"], "gender": "female"},
+      "pool_role": "dama",
+      "note": "Consejera/ministra mujer: el pool no tiene consejera femenina; se usa 'dama'."
+    },
+    {
+      "id": "governor_male",
+      "when": {"roles": ["governor"], "gender": "male"},
+      "pool_role": "noble_hombre",
+      "note": "Gobernador varón: noble del pool."
+    },
+    {
+      "id": "governor_female",
+      "when": {"roles": ["governor"], "gender": "female"},
+      "pool_role": "dama",
+      "note": "Gobernadora mujer: dama noble del pool."
+    },
+    {
+      "id": "ruler_male",
+      "when": {"roles": ["ruler"], "gender": "male"},
+      "pool_role": "noble_hombre",
+      "note": "Gobernante varón SOLO como fallback cuando no hay retrato TSB (get_ruler_portrait_path vacío, p. ej. tras una herencia). Con retrato TSB se conserva el retrato TSB."
+    },
+    {
+      "id": "ruler_female",
+      "when": {"roles": ["ruler"], "gender": "female"},
+      "pool_role": "dama",
+      "note": "Gobernante mujer SOLO como fallback sin retrato TSB (p. ej. Juana tras heredar). Con retrato TSB se conserva el retrato TSB."
+    },
+    {
+      "id": "spouse_male",
+      "when": {"roles": ["spouse"], "gender": "male"},
+      "pool_role": "noble_hombre",
+      "note": "Cónyuge varón del gobernante: noble."
+    },
+    {
+      "id": "spouse_female_young",
+      "when": {"roles": ["spouse"], "gender": "female", "age_max": 29},
+      "pool_role": "cortesana_joven",
+      "note": "Cónyuge mujer joven (≤29): joven dama de corte."
+    },
+    {
+      "id": "spouse_female",
+      "when": {"roles": ["spouse"], "gender": "female"},
+      "pool_role": "dama",
+      "note": "Cónyuge mujer adulta: dama de corte."
+    },
+    {
+      "id": "relative_male_elder",
+      "when": {"roles": ["relative"], "gender": "male", "age_min": 50},
+      "pool_role": "consejero",
+      "note": "Pariente varón mayor (50+): consejero anciano (rol más cercano por edad/estatus)."
+    },
+    {
+      "id": "relative_male",
+      "when": {"roles": ["relative"], "gender": "male"},
+      "pool_role": "noble_hombre",
+      "note": "Pariente varón: noble del pool."
+    },
+    {
+      "id": "relative_female_young",
+      "when": {"roles": ["relative"], "gender": "female", "age_max": 27},
+      "pool_role": "cortesana_joven",
+      "note": "Pariente mujer joven (≤27): joven dama de corte."
+    },
+    {
+      "id": "relative_female",
+      "when": {"roles": ["relative"], "gender": "female"},
+      "pool_role": "dama",
+      "note": "Pariente mujer adulta: dama de corte."
+    },
+    {
+      "id": "courtier_male_elder",
+      "when": {"roles": ["courtier"], "gender": "male", "age_min": 55},
+      "pool_role": "consejero",
+      "note": "Cortesano varón mayor (55+): consejero anciano (en la corte, los cortesanos longevos pasan a consejeros)."
+    },
+    {
+      "id": "courtier_male",
+      "when": {"roles": ["courtier"], "gender": "male"},
+      "pool_role": "noble_hombre",
+      "note": "Cortesano varón: noble del pool."
+    },
+    {
+      "id": "courtier_female_young",
+      "when": {"roles": ["courtier"], "gender": "female", "age_max": 27},
+      "pool_role": "cortesana_joven",
+      "note": "Cortesana joven (≤27): joven dama de corte."
+    },
+    {
+      "id": "courtier_female",
+      "when": {"roles": ["courtier"], "gender": "female"},
+      "pool_role": "dama",
+      "note": "Cortesana adulta: dama de corte."
+    },
+    {
+      "id": "minor_any",
+      "when": {"age_max": 15},
+      "pool_role": "nino",
+      "note": "Cualquier personaje menor de 16 sin rol específico: infante."
+    },
+    {
+      "id": "female_young_any",
+      "when": {"gender": "female", "age_max": 27},
+      "pool_role": "cortesana_joven",
+      "note": "Respaldo para personajes femeninos jóvenes sin rol conocido."
+    },
+    {
+      "id": "female_any",
+      "when": {"gender": "female"},
+      "pool_role": "dama",
+      "note": "Respaldo para cualquier personaje femenino sin rol conocido."
+    },
+    {
+      "id": "male_any",
+      "when": {"gender": "male"},
+      "pool_role": "noble_hombre",
+      "note": "Respaldo para cualquier personaje masculino sin rol conocido: noble."
+    }
+  ]
+}

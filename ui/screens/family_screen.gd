@@ -1,8 +1,13 @@
 extends BaseScreen
 ## R4 — Consejo → Familia: árbol dinástico (consulta gratuita), matrimonio (1 PG)
 ## y educación de los hijos menores (1 PG). Todos los textos vía fam_text/dip_text.
+## R6 §10 — Todos los personajes muestran retrato: el gobernante conserva su
+## retrato TSB (`get_ruler_portrait_path`) y el resto (cónyuge, heredero, hijos,
+## parientes y cortesanos) usa el pool de corte vía `CourtPortraitMap` (JSON
+## `content/tsb/data/court_portraits.json`). Sin placeholders de iniciales.
 
 const TABS: Array = ["tree", "marriage", "educate"]
+const Portraits := preload("res://ui/court_portrait_map.gd")
 
 var _fam: Node
 var _dip: Node
@@ -170,11 +175,13 @@ func _build_tree() -> void:
 	top.add_theme_constant_override("separation", 20)
 	_content.add_child(top)
 
-	# Retrato TSB del gobernante (256×256) o iniciales dinámicas si no hay arte.
+	# R6 §10 — Retrato TSB del gobernante (256×256). Si la Casa no tiene retrato
+	# TSB (p. ej. un heredero que accede al trono), se usa el retrato del pool de
+	# corte para el rol `ruler`; nunca iniciales. El marco/nodo se conserva.
 	var portrait_path: String = str(_fam.call("get_ruler_portrait_path", player))
-	var portrait_texture: Texture2D = null
-	if portrait_path != "" and (ResourceLoader.exists(portrait_path) or FileAccess.file_exists(portrait_path)):
-		portrait_texture = load(portrait_path) as Texture2D
+	var portrait_texture: Texture2D = Portraits.load_texture(portrait_path)
+	if portrait_texture == null:
+		portrait_texture = Portraits.portrait_for(player, ruler, "ruler")
 	var frame: PanelContainer = UIStyle.make_panel(UIStyle.box(ruler_color.darkened(0.24), UIStyle.COLOR_GOLD, 2, 12, 6, 6))
 	frame.name = "RulerPortraitFrame"
 	frame.custom_minimum_size = Vector2(268, 268)
@@ -191,19 +198,13 @@ func _build_tree() -> void:
 		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		frame.add_child(rect)
 	else:
-		var fallback: VBoxContainer = VBoxContainer.new()
-		fallback.name = "PortraitPlaceholder"
-		fallback.alignment = BoxContainer.ALIGNMENT_CENTER
-		fallback.add_theme_constant_override("separation", 4)
-		frame.add_child(fallback)
-		var initials: Label = UIStyle.make_label(fam_text("screens.family.initials", {"initials": initials_of(ruler_name)}), 68, UIStyle.COLOR_GOLD)
-		initials.name = "PortraitInitials"
-		initials.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		initials.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		fallback.add_child(initials)
-		var no_art: Label = UIStyle.make_label(fam_text("screens.map.ruler_no_portrait"), 15, UIStyle.COLOR_MUTED, true)
-		no_art.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		fallback.add_child(no_art)
+		# Último recurso (sin TSB y sin ningún asset del pool legible): marca
+		# neutra, nunca iniciales.
+		var mark: Label = UIStyle.make_label("\u00b7", 68, UIStyle.COLOR_GOLD)
+		mark.name = "PortraitFallbackMark"
+		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		frame.add_child(mark)
 
 	# Datos del gobernante.
 	var info: VBoxContainer = VBoxContainer.new()
@@ -235,8 +236,17 @@ func _build_tree() -> void:
 	if spouse.is_empty():
 		spouse_card.add_child(_label("SpouseNameLabel", fam_text("screens.family.no_spouse"), 21, UIStyle.COLOR_MUTED, true))
 	else:
-		spouse_card.add_child(_label("SpouseNameLabel", str(spouse.get("name", "")), 22, UIStyle.COLOR_TEXT, true))
-		spouse_card.add_child(_label("SpouseMetaLabel", fam_text("screens.family.spouse_meta", {
+		var spouse_row: HBoxContainer = HBoxContainer.new()
+		spouse_row.name = "SpouseRow"
+		spouse_row.add_theme_constant_override("separation", 12)
+		spouse_card.add_child(spouse_row)
+		spouse_row.add_child(_portrait_frame(spouse, "spouse", "SpousePortraitFrame"))
+		var spouse_info: VBoxContainer = VBoxContainer.new()
+		spouse_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		spouse_info.add_theme_constant_override("separation", 2)
+		spouse_row.add_child(spouse_info)
+		spouse_info.add_child(_label("SpouseNameLabel", str(spouse.get("name", "")), 22, UIStyle.COLOR_TEXT, true))
+		spouse_info.add_child(_label("SpouseMetaLabel", fam_text("screens.family.spouse_meta", {
 			"age": int(spouse.get("age", 0)),
 			"vigor": int(spouse.get("vigor", 0)),
 			"vigor_max": int(spouse.get("vigor_max", 0)),
@@ -247,15 +257,24 @@ func _build_tree() -> void:
 		heir_card.add_child(_label("HeirMetaLabel", "", 17, UIStyle.COLOR_MUTED, true))
 	else:
 		var heir_name: String = str(heir.get("name", ""))
-		heir_card.add_child(_label("HeirNameLabel", heir_name, 22, UIStyle.COLOR_TEXT, true))
+		var heir_row: HBoxContainer = HBoxContainer.new()
+		heir_row.name = "HeirRow"
+		heir_row.add_theme_constant_override("separation", 12)
+		heir_card.add_child(heir_row)
+		heir_row.add_child(_portrait_frame(heir, "heir", "HeirPortraitFrame"))
+		var heir_info: VBoxContainer = VBoxContainer.new()
+		heir_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		heir_info.add_theme_constant_override("separation", 2)
+		heir_row.add_child(heir_info)
+		heir_info.add_child(_label("HeirNameLabel", heir_name, 22, UIStyle.COLOR_TEXT, true))
 		var is_regency: bool = bool(heir.get("regency", false))
 		var heir_meta_text: String = fam_text("screens.family.heir_meta_regency" if is_regency else "screens.family.heir_meta", {
 			"name": heir_name,
 			"command": int(heir.get("command", 0)),
 		})
-		heir_card.add_child(_label("HeirMetaLabel", heir_meta_text, 17, UIStyle.COLOR_GOLD, true))
-	if bool(heir.get("regency", false)):
-		heir_card.add_child(_label("HeirRegencyTag", fam_text("family.tree.regency"), 16, UIStyle.COLOR_DANGER, true))
+		heir_info.add_child(_label("HeirMetaLabel", heir_meta_text, 17, UIStyle.COLOR_GOLD, true))
+		if is_regency:
+			heir_info.add_child(_label("HeirRegencyTag", fam_text("family.tree.regency"), 16, UIStyle.COLOR_DANGER, true))
 
 	# Orden de sucesión y regencia.
 	var succession_names: Array[String] = _succession_names(tree, majority)
@@ -320,9 +339,14 @@ func _make_child_row(child: Dictionary, majority: int) -> PanelContainer:
 	var panel: PanelContainer = UIStyle.make_panel(UIStyle.box(UIStyle.COLOR_PANEL_ALT, UIStyle.COLOR_BORDER_SOFT, 1, 10, 14, 8))
 	panel.name = "ChildRow_" + child_id
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	panel.add_child(row)
+	row.add_child(_portrait_frame(child, "child", "ChildPortrait_" + child_id))
 	var box: VBoxContainer = VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 2)
-	panel.add_child(box)
+	row.add_child(box)
 	box.add_child(_label("ChildName_" + child_id, str(child.get("name", "")), 21, UIStyle.COLOR_TEXT, true))
 	var status: String = _child_status(child, majority)
 	var meta_text: String = fam_text("screens.family.child_meta", {
@@ -341,9 +365,14 @@ func _make_relative_row(person: Dictionary) -> PanelContainer:
 	var panel: PanelContainer = UIStyle.make_panel(UIStyle.box(UIStyle.COLOR_PANEL_ALT, UIStyle.COLOR_BORDER_SOFT, 1, 10, 14, 8))
 	panel.name = "RelativeRow_" + person_id
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	panel.add_child(row)
+	row.add_child(_portrait_frame(person, "relative", "RelativePortrait_" + person_id))
 	var box: VBoxContainer = VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 2)
-	panel.add_child(box)
+	row.add_child(box)
 	box.add_child(_label("RelativeName_" + person_id, str(person.get("name", "")), 21, UIStyle.COLOR_TEXT, true))
 	var meta_text: String = fam_text("screens.family.relative_meta", {
 		"relation": str(person.get("relation", "")),
@@ -361,9 +390,14 @@ func _make_courtier_row(person: Dictionary) -> PanelContainer:
 	var panel: PanelContainer = UIStyle.make_panel(UIStyle.box(UIStyle.COLOR_PANEL_ALT, UIStyle.COLOR_BORDER_SOFT, 1, 10, 14, 8))
 	panel.name = "CourtierRow_" + person_id
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	panel.add_child(row)
+	row.add_child(_portrait_frame(person, "courtier", "CourtierPortrait_" + person_id))
 	var box: VBoxContainer = VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 2)
-	panel.add_child(box)
+	row.add_child(box)
 	box.add_child(_label("CourtierName_" + person_id, str(person.get("name", "")), 21, UIStyle.COLOR_TEXT, true))
 	var meta_text: String = fam_text("screens.family.courtier_meta", {
 		"age": int(person.get("age", 0)),
@@ -491,14 +525,14 @@ func _build_marriage() -> void:
 			"age": int(child.get("age", 0)),
 			"education": _education_name(child),
 		}), "primary" if _selected_child == cid else "secondary", true, _on_marriage_child_pressed.bind(cid))
-		suitors.add_child(child_button)
+		_add_character_button(suitors, "MarriageChild_%s" % cid, child, "child", child_button)
 	if ruler_widower:
 		var ruler_button: Button = _make_button("MarriageChild_ruler_Button", fam_text("screens.family.child_line", {
 			"name": str(ruler.get("name", "")),
 			"age": int(ruler.get("age", 0)),
 			"education": _education_name(ruler),
 		}), "primary" if _selected_child == "ruler" else "secondary", true, _on_marriage_child_pressed.bind("ruler"))
-		suitors.add_child(ruler_button)
+		_add_character_button(suitors, "MarriageChild_ruler", ruler, "ruler", ruler_button, str(_fam.call("get_ruler_portrait_path", player)))
 	if eligible.is_empty() and not ruler_widower:
 		var no_suitor: Label = UIStyle.make_label(fam_error("no_suitor"), 18, UIStyle.COLOR_MUTED, true)
 		no_suitor.name = "NoSuitorLabel"
@@ -603,7 +637,7 @@ func _build_educate() -> void:
 			"age": int(child.get("age", 0)),
 			"education": _education_name(child),
 		}), "primary" if cid == _selected_edu_child else "secondary", true, _on_educate_child_pressed.bind(cid))
-		children_row.add_child(child_button)
+		_add_character_button(children_row, "EducateChild_%s" % cid, child, "child", child_button)
 
 	var current_text: String = fam_text("screens.family.educate_current", {"education": _education_name(selected_child) if not selected_child.is_empty() else ""})
 	var current_label: Label = UIStyle.make_label(current_text, 20, UIStyle.COLOR_TEXT, true)
@@ -709,6 +743,41 @@ func _on_back_pressed() -> void:
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
+## R6 §10 — Marco de retrato para un personaje del árbol. `tsb_path` permite
+## conservar un retrato TSB cuando existe (gobernante viudo en Matrimonio); si
+## no, se resuelve el rol del pool vía CourtPortraitMap (JSON de datos).
+func _portrait_frame(person: Dictionary, context_role: String, node_name: String, size: int = 96, tsb_path: String = "") -> PanelContainer:
+	var faction: String = _state.player_faction if _state != null else ""
+	var person_name: String = str(person.get("name", ""))
+	var tooltip: String = fam_text("screens.family.portrait_alt", {"name": person_name})
+	var accent: Color = Color(0, 0, 0, 0)
+	if _state != null and _state.factions.has(faction):
+		accent = _state.get_faction_color(faction)
+	if tsb_path != "":
+		var tsb_texture: Texture2D = Portraits.load_texture(tsb_path)
+		if tsb_texture != null:
+			var tsb_frame: PanelContainer = Portraits.make_texture_frame(tsb_texture, size, node_name, "PortraitTexture", tooltip, accent)
+			tsb_frame.set_meta("court_portrait_path", tsb_path)
+			tsb_frame.set_meta("court_pool_role", "")
+			tsb_frame.set_meta("court_portrait_faction", faction)
+			return tsb_frame
+	return Portraits.make_portrait_frame(faction, person, context_role, size, node_name, "PortraitTexture", tooltip, accent)
+
+
+## R6 §10 — Fila [retrato 96 px] + botón existente (matrimonio/educación). El
+## botón conserva su nombre y su texto para no romper los smokes R4/R5.
+func _add_character_button(parent: Control, key: String, person: Dictionary, context_role: String, button: Button, tsb_path: String = "") -> Button:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.name = key + "_Row"
+	row.add_theme_constant_override("separation", 10)
+	parent.add_child(row)
+	row.add_child(_portrait_frame(person, context_role, key + "_Portrait", 96, tsb_path))
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	row.add_child(button)
+	return button
+
 
 func _make_button(node_name: String, text: String, variant: String, compact: bool, callback: Callable) -> Button:
 	var button: Button = Button.new()

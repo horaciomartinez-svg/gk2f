@@ -1,0 +1,98 @@
+{
+  "campaign": "dos_coronas_1337 / france / seed 1337",
+  "captured_by": "tests/r6/r6_battle_ui_test.gd (SubViewport 1920x1080 del árbol real de escena y autoloads)",
+  "count": 11,
+  "phase": "R6",
+  "screenshots": [
+    {
+      "bytes": 2218117,
+      "description": "Batalla N3 (campo 2.5D estilo GK2): 7 batallones sobre el campo de tiles (río/puente/villa/colina), cada uno con su número de vivos (200) legible sobre la formación, sprites del pack (líder + miembros), ronda 1/12 y panel de comandos",
+      "file": "r6_batalla_campo_2_5d.png",
+      "height": 1080,
+      "sha256": "d24df89b5bb6caba5bad476e21fb04ffe8627da3f1c538ef0e0521656968a60a",
+      "width": 1920
+    },
+    {
+      "bytes": 2217893,
+      "description": "Huida en curso: la unidad 2 sigue corriendo hacia su borde de salida (retreat_progress 67%), con polvo de huida y el contador de vivos aún visible",
+      "file": "r6_batalla_huida.png",
+      "height": 1080,
+      "sha256": "9976535f9b7afc432e9b7e5f2f557bc5f17a0e9422f8c97fc01ae0cbd770a0ee",
+      "width": 1920
+    },
+    {
+      "bytes": 2223510,
+      "description": "Impacto en ataque de unidad 3: el número del batallón afectado ya muestra los vivos nuevos (4→134), con tick de color, ráfaga de impacto, anillo y SFX sincronizados",
+      "file": "r6_batalla_impacto.png",
+      "height": 1080,
+      "sha256": "f134f8599bbe4f36023938bb5c9932f9e94d056cf0697f0799a5d2d06125aa43",
+      "width": 1920
+    },
+    {
+      "bytes": 2220746,
+      "description": "ANTES del impacto: números de vivos de los batallones antes del golpe (instantánea previa a la acción que provoca el primer impacto)",
+      "file": "r6_batalla_impacto_antes.png",
+      "height": 1080,
+      "sha256": "dd15ff28647f81ab93474ddecc745a2b07d88dbd48942aa443706eca7e5a6e9e",
+      "width": 1920
+    },
+    {
+      "bytes": 2223025,
+      "description": "Melee en ataque de unidad 3: flash de acero (destello radial de 1 frame lógico, visible ~0.12 s) al entrar en contacto, con SFX melee",
+      "file": "r6_batalla_melee.png",
+      "height": 1080,
+      "sha256": "4023144ded53f1a496248d190ef5ff4e2479f86751c8c59b22321c94c16e494c",
+      "width": 1920
+    },
+    {
+      "bytes": 172263,
+      "description": "Victoria N1 (campo abierto) de Reino de Francia: informe de victoria y trompeta global victory_trumpet reproducida como SFX de UI (count=1)",
+      "file": "r6_batalla_n1_victoria.png",
+      "height": 1080,
+      "sha256": "f58477f8cf2d8bff5ac14d9a5608f5e6e3a055dff32102a0b68aa8f67e1ad223",
+      "width": 1920
+    },
+    {
+      "bytes": 235901,
+      "description": "Informe de la batalla N3 (region_inglaterra_sur): resultado, bajas y crónica tras auto-resolver; sin trompeta N1 porque no es N1",
+      "file": "r6_batalla_resultado.png",
+      "height": 1080,
+      "sha256": "ddac8f8894fcaeab970821b6ef1bc45b5a3217472a72bc5bf252e59065b95a18",
+      "width": 1920
+    },
+    {
+      "bytes": 2216748,
+      "description": "Retirada/huida: la unidad 2 huye hacia su borde (progreso 67%); corneta de retirada reproducida y polvo de huida; el enemigo puede perseguir (golpes de persecución)",
+      "file": "r6_batalla_retirada.png",
+      "height": 1080,
+      "sha256": "816ffb08d0067e0b69e20e209427f5c1a95b631b1e64099f955846846c35bcc8",
+      "width": 1920
+    },
+    {
+      "bytes": 2222704,
+      "description": "Mismo estado con Efectos: OFF (sin polvo, volea, ráfaga, flash, sacudida ni humo): comparativa del benchmark de FPS",
+      "file": "r6_batalla_vfx_off.png",
+      "height": 1080,
+      "sha256": "a278f0e65bc4d3e5bbaa442767f1197482333f9c3baa8534bc43ea2c0e95dd2f",
+      "width": 1920
+    },
+    {
+      "bytes": 2222540,
+      "description": "VFX R6 activos (modo demo de banco): estela de volea en vuelo, ráfaga de impacto con anillo y chispas sobre el defensor, polvo bajo los batallones y humo R5 sobre el campo 2.5D",
+      "file": "r6_batalla_vfx_on.png",
+      "height": 1080,
+      "sha256": "a992c8a05ef56576aa04b831f7834a19311af36c6672c9db2815abe217a75b82",
+      "width": 1920
+    },
+    {
+      "bytes": 2216653,
+      "description": "Volea de arqueros (ataque de unidad 2): estela de flechas 0.5–0.8 s lanzada desde el batallón tirador hacia su objetivo, con SFX arrow_volley",
+      "file": "r6_batalla_volea.png",
+      "height": 1080,
+      "sha256": "a48a1bc713bc87e2ac2b5e4db4b2e4004d9792b4bf4855feee1054453937d1d4",
+      "width": 1920
+    }
+  ],
+  "timestamp_local": "2026-12-29T18:25:59",
+  "timestamp_utc": "2026-12-30T00:25:59Z"
+}

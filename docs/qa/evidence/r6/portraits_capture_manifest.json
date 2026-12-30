@@ -1,0 +1,124 @@
+{
+  "campaign": "dos_coronas_1337 / france / seed 1337 + muestra R1 aragon",
+  "captured_by": "tests/r6/r6_portraits_ui_smoke.gd (SubViewport 1920×1080 del árbol real de escena y autoloads)",
+  "count": 14,
+  "mapping": "content/tsb/data/court_portraits.json",
+  "phase": "R6",
+  "screenshots": [
+    {
+      "bytes": 279423,
+      "description": "Gobernadores y comandantes → Comandantes: army_1 con retrato TSB del gobernante (comandante por defecto) y candidatos con retrato del pool (Mateo capitan, Juana dama, Carlos capitan)",
+      "file": "portraits_comandantes.png",
+      "height": 1080,
+      "sha256": "6c3029b4af951db0656f805e3bc440b2df93440f458e2ca99acc5b205eec01ce",
+      "width": 1920
+    },
+    {
+      "bytes": 278164,
+      "description": "Comandantes → army_1 con Mateo de Montmorency asignado: retrato del pool (capitan) en la fila del ejército y en la ficha de selección; poder actualizado",
+      "file": "portraits_comandantes_asignado.png",
+      "height": 1080,
+      "sha256": "ec4d8a142d4045ed2d084becc518f2f514796bfe9e81531673894e2b3b565097",
+      "width": 1920
+    },
+    {
+      "bytes": 289754,
+      "description": "Comandantes → Mateo de Montmorency seleccionado: retrato del pool (capitan) en la ficha de selección y en la lista de candidatos",
+      "file": "portraits_comandantes_seleccion.png",
+      "height": 1080,
+      "sha256": "8ee16b9f5a2d7fe82e5a953096c8a62f4da1990b410fae7b084ae6df98f92ff7",
+      "width": 1920
+    },
+    {
+      "bytes": 253295,
+      "description": "Diplomacia → Alianza con Inglaterra: Casa de Inglaterra con retrato TSB de Eduardo III y retratos del pool para cónyuge Felipa de Henao (cortesana_joven) y heredero Eduardo (nino)",
+      "file": "portraits_diplomacia_casa.png",
+      "height": 1080,
+      "sha256": "a9f60aa7b9c54f0d136f43763c828058c8ca5c74d500ce72529b963fe71f3885",
+      "width": 1920
+    },
+    {
+      "bytes": 236696,
+      "description": "Diplomacia → Resumen: Casa de Francia con retrato TSB de Felipe VI (256×256) y retratos del pool para cónyuge Juana de Borgoña (dama) y heredera Juana (heredera); relaciones y tratados",
+      "file": "portraits_diplomacia_resumen.png",
+      "height": 1080,
+      "sha256": "9bb71520da07d2a6011714a722202de4908f524df86d62dd8bae46a37a52f448",
+      "width": 1920
+    },
+    {
+      "bytes": 151368,
+      "description": "Ejércitos → army_1: comandante Mateo de Montmorency con retrato del pool (capitan) y línea «Comandante: Mateo de Montmorency · Mando 60»; unidades y guarniciones",
+      "file": "portraits_ejercitos.png",
+      "height": 1080,
+      "sha256": "055e25552deaa9f115adc4462621c05fe5fe5e9b0447c32763984ab4bce6e0a7",
+      "width": 1920
+    },
+    {
+      "bytes": 457276,
+      "description": "Familia → Árbol: retrato TSB de Felipe VI (256×256) + retratos del pool para cónyuge (Juana de Borgoña, dama), heredera Juana (heredera), hijo Juan (nino), pariente Carlos (noble) y cortesanos Godofredo y Mateo (noble); sin iniciales",
+      "file": "portraits_familia_arbol.png",
+      "height": 1080,
+      "sha256": "beb05cc8b63a968400bf942713353d6186486ce3d4928235cd04472b2ed85e1f",
+      "width": 1920
+    },
+    {
+      "bytes": 166861,
+      "description": "Familia → Educación: Juan (12) menor con retrato del pool (nino); 3 formaciones disponibles y ficha de educación",
+      "file": "portraits_familia_educar.png",
+      "height": 1080,
+      "sha256": "99fa901f12bd467b5d665283efc26733b8d88522396b6cf15adfb5bced2eab04",
+      "width": 1920
+    },
+    {
+      "bytes": 193055,
+      "description": "Familia → Matrimonio: Juana (18) casadera con retrato del pool (heredera) junto a su botón; 13 Casas objetivo y previsión de aceptación (conservadas)",
+      "file": "portraits_familia_matrimonio.png",
+      "height": 1080,
+      "sha256": "ac1567d6b9b22be03c8dbae63fe6b153555843b42cff09e13587d8f8e831f56c",
+      "width": 1920
+    },
+    {
+      "bytes": 308411,
+      "description": "Gobernadores y comandantes → Gobernadores: candidatos con retrato del pool (Juana dama; Godofredo, Mateo, Carlos y Juana de Borgoña noble/dama), regiones gobernables y producción",
+      "file": "portraits_gobernadores.png",
+      "height": 1080,
+      "sha256": "035ea0eb1d0de712c70d6368aa5ad3418029476160078a2581820c3ac353ea7e",
+      "width": 1920
+    },
+    {
+      "bytes": 347139,
+      "description": "Gobernadores → Normandía con gobernador Godofredo de Charny: retrato del pool (noble_hombre) en la lista de regiones y en el resumen de gobernadores activos (+10 % de producción)",
+      "file": "portraits_gobernadores_asignado.png",
+      "height": 1080,
+      "sha256": "b4a0df486a81037fb1c49499d7b132951b69d1da2c827789354b04a56c6c7bfd",
+      "width": 1920
+    },
+    {
+      "bytes": 317787,
+      "description": "Gobernadores → candidato Godofredo de Charny seleccionado: retrato del pool (noble_hombre) en la ficha de selección y en la lista de candidatos",
+      "file": "portraits_gobernadores_seleccion.png",
+      "height": 1080,
+      "sha256": "bcc8a88ed4cb299dbf42612a2287c1f2f0d30ea7f1d617d5bc0bdb8d9bbc17dd",
+      "width": 1920
+    },
+    {
+      "bytes": 220950,
+      "description": "Muestra R1 (sin campaña): Consejo → Familia con las 3 acciones deshabilitadas («Solo campaña Dos Coronas»), sin iniciales y con el Consejero de Familia",
+      "file": "portraits_muestra_r1_consejo.png",
+      "height": 1080,
+      "sha256": "854b2712980413f5135420ba86589be706ff726ddbce7c0ea22ff32ace21925f",
+      "width": 1920
+    },
+    {
+      "bytes": 265196,
+      "description": "Muestra R1 (sin campaña): árbol de familia sin dinastía de campaña; el marco del gobernante usa el retrato de respaldo del pool (france/noble_hombre) en lugar de iniciales; la pantalla no falla",
+      "file": "portraits_muestra_r1_familia.png",
+      "height": 1080,
+      "sha256": "ad465967a18d27625300b552097072ccb6a596a0c864ed8400dbb665704076ab",
+      "width": 1920
+    }
+  ],
+  "test": "r6_portraits_ui_smoke",
+  "timestamp_local": "2026-12-29T17:54:56",
+  "timestamp_utc": "2026-12-29T23:54:56Z"
+}

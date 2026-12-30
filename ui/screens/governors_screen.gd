@@ -2,8 +2,12 @@ extends BaseScreen
 ## R4 — Gobernadores y comandantes: cargos de la Casa. Gobernador de región
 ## (+10 % producción) y comandante de ejército (Mando del personaje). 1 PG por
 ## asignación o cese; un personaje = un cargo. Textos vía dip_text/eco_text/mil_text.
+## R6 §10 — Cada candidato, gobernador y comandante muestra su retrato del pool
+## de corte (`CourtPortraitMap`); el gobernante conserva su retrato TSB cuando
+## actúa como comandante por defecto (`get_commander_portrait_path`).
 
 const TABS: Array = ["governors", "commanders"]
+const Portraits := preload("res://ui/court_portrait_map.gd")
 const POWER_COMMAND_BASE := 50.0
 const POWER_COMMAND_PER_POINT := 0.004
 const POWER_COMMAND_MIN := 0.90
@@ -14,6 +18,7 @@ const POWER_COMMAND_MAX := 1.15
 static var _base_cache: Dictionary = {}
 
 var _dip: Node
+var _fam: Node
 var _eco: EconomySystem
 var _mil: MilitarySystem
 var _state: GameState
@@ -33,6 +38,7 @@ func get_help_context() -> String:
 
 func build() -> void:
 	_dip = dip()
+	_fam = fam()
 	_eco = eco()
 	_mil = mil()
 	_state = get_node_or_null("/root/State") as GameState
@@ -176,7 +182,11 @@ func _build_governors(action_box: VBoxContainer) -> void:
 		var region_button: Button = _make_button("GovRegion_%s_Button" % rid, _region_button_text(rid), "primary" if _selected_region == rid else "secondary", true, _on_region_pressed.bind(rid))
 		region_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		region_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		region_list.add_child(region_button)
+		var region_governor: Dictionary = _governor_person(rid)
+		if region_governor.is_empty():
+			region_list.add_child(region_button)
+		else:
+			_add_character_button(region_list, "GovRegion_%s" % rid, region_governor, "governor", region_button)
 
 	var cand_col: VBoxContainer = VBoxContainer.new()
 	cand_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -199,7 +209,7 @@ func _build_governors(action_box: VBoxContainer) -> void:
 		var cand_button: Button = _make_button("GovCandidate_%s_Button" % cid, _candidate_text(cand), "primary" if _selected_candidate == cid else "secondary", true, _on_candidate_pressed.bind(cid))
 		cand_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cand_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		cand_list.add_child(cand_button)
+		_add_character_button(cand_list, "GovCandidate_%s" % cid, cand, "governor", cand_button)
 
 	# Resumen de gobernadores activos en las regiones gobernables.
 	_content.add_child(UIStyle.make_label(dip_text("screens.governors.tab_governors").to_upper(), 14, UIStyle.COLOR_GOLD))
@@ -220,7 +230,18 @@ func _build_governors(action_box: VBoxContainer) -> void:
 		}) + " \u00b7 " + dip_text("screens.governors.bonus_line")
 		var current_label: Label = UIStyle.make_label(line, 19, UIStyle.COLOR_TEXT, true)
 		current_label.name = "GovCurrent_" + rid
-		governor_list.add_child(current_label)
+		var governor_person: Dictionary = _governor_person(rid)
+		if governor_person.is_empty():
+			governor_list.add_child(current_label)
+		else:
+			var governor_row: HBoxContainer = HBoxContainer.new()
+			governor_row.name = "GovCurrentRow_" + rid
+			governor_row.add_theme_constant_override("separation", 10)
+			governor_list.add_child(governor_row)
+			governor_row.add_child(_portrait_frame(governor_person, "governor", "GovCurrentPortrait_" + rid))
+			current_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			current_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			governor_row.add_child(current_label)
 	if active == 0:
 		governor_list.add_child(UIStyle.make_label(dip_text("screens.governors.selected_none"), 19, UIStyle.COLOR_MUTED, true))
 
@@ -239,7 +260,7 @@ func _build_governors(action_box: VBoxContainer) -> void:
 		candidate_text = dip_text("screens.governors.candidates_title") + ": " + _candidate_text(selected_candidate)
 	var selected_candidate_label: Label = UIStyle.make_label(candidate_text, 20, UIStyle.COLOR_TEXT, true)
 	selected_candidate_label.name = "GovSelectedCandidate"
-	action_box.add_child(selected_candidate_label)
+	_add_selected_row(action_box, "GovSelectedRow", "GovSelectedPortrait", selected_candidate_label, selected_candidate, "governor")
 	var production_label: Label = UIStyle.make_label(_production_text(), 21, UIStyle.COLOR_GOLD, true)
 	production_label.name = "GovernorProductionLabel"
 	action_box.add_child(production_label)
@@ -379,7 +400,11 @@ func _build_commanders(action_box: VBoxContainer) -> void:
 		var army_button: Button = _make_button("CmdArmy_%s_Button" % aid, _army_button_text(army), "primary" if _selected_army == aid else "secondary", true, _on_army_pressed.bind(aid))
 		army_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		army_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		army_list.add_child(army_button)
+		var army_commander: Dictionary = _army_commander_info(army)
+		if army_commander.is_empty():
+			army_list.add_child(army_button)
+		else:
+			_add_character_button(army_list, "CmdArmy_%s" % aid, army_commander.get("person", {}), str(army_commander.get("context", "")), army_button, str(army_commander.get("tsb_path", "")))
 
 	_content.add_child(UIStyle.make_label(dip_text("screens.governors.candidates_title"), 14, UIStyle.COLOR_GOLD))
 	var cand_list: VBoxContainer = VBoxContainer.new()
@@ -398,7 +423,7 @@ func _build_commanders(action_box: VBoxContainer) -> void:
 		var cand_button: Button = _make_button("CmdCandidate_%s_Button" % cid, _candidate_text(cand), "primary" if _selected_candidate == cid else "secondary", true, _on_candidate_pressed.bind(cid))
 		cand_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cand_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		cand_list.add_child(cand_button)
+		_add_character_button(cand_list, "CmdCandidate_%s" % cid, cand, "commander", cand_button)
 
 	# --- panel de selección / acciones ---
 	var selected_army: Dictionary = _mil.get_army(_selected_army) if _selected_army != "" else {}
@@ -410,13 +435,14 @@ func _build_commanders(action_box: VBoxContainer) -> void:
 		army_text = dip_text("screens.governors.armies_title") + ": " + _army_button_text(selected_army)
 	var selected_army_label: Label = UIStyle.make_label(army_text, 20, UIStyle.COLOR_TEXT, true)
 	selected_army_label.name = "CmdSelectedArmy"
-	action_box.add_child(selected_army_label)
+	var selected_army_commander: Dictionary = _army_commander_info(selected_army) if not selected_army.is_empty() else {}
+	_add_selected_row(action_box, "CmdSelectedArmyRow", "CmdSelectedArmyPortrait", selected_army_label, selected_army_commander.get("person", {}), str(selected_army_commander.get("context", "")), str(selected_army_commander.get("tsb_path", "")))
 	var cand_text: String = dip_text("screens.governors.selected_none")
 	if not selected_candidate.is_empty():
 		cand_text = dip_text("screens.governors.candidates_title") + ": " + _candidate_text(selected_candidate)
 	var selected_candidate_label: Label = UIStyle.make_label(cand_text, 20, UIStyle.COLOR_TEXT, true)
 	selected_candidate_label.name = "CmdSelectedCandidate"
-	action_box.add_child(selected_candidate_label)
+	_add_selected_row(action_box, "CmdSelectedCandidateRow", "CmdSelectedCandidatePortrait", selected_candidate_label, selected_candidate, "commander")
 	var power_label: Label = UIStyle.make_label(_power_text(selected_army, selected_candidate), 21, UIStyle.COLOR_GOLD, true)
 	power_label.name = "CommanderPowerLabel"
 	action_box.add_child(power_label)
@@ -613,6 +639,106 @@ func _make_help_button(node_name: String, context_id: String) -> Button:
 	button.custom_minimum_size.x = 240
 	button.tooltip_text = dip_text("help.%s.title" % context_id)
 	return button
+
+
+# ---------------------------------------------------------------------------
+# R6 §10 — Retratos (pool de corte + TSB del gobernante)
+# ---------------------------------------------------------------------------
+
+func _faction_color(faction: String) -> Color:
+	if _state != null and _state.factions.has(faction):
+		return _state.get_faction_color(faction)
+	return Color(0, 0, 0, 0)
+
+
+func _portrait_frame(person: Dictionary, context_role: String, node_name: String, tsb_path: String = "", faction_override: String = "") -> PanelContainer:
+	var faction: String = faction_override if faction_override != "" else (_state.player_faction if _state != null else "")
+	var tooltip: String = fam_text("screens.family.portrait_alt", {"name": str(person.get("name", ""))})
+	var accent: Color = _faction_color(faction)
+	if tsb_path != "":
+		var tsb_texture: Texture2D = Portraits.load_texture(tsb_path)
+		if tsb_texture != null:
+			var tsb_frame: PanelContainer = Portraits.make_texture_frame(tsb_texture, 96, node_name, "PortraitTexture", tooltip, accent)
+			tsb_frame.set_meta("court_portrait_path", tsb_path)
+			tsb_frame.set_meta("court_pool_role", "")
+			tsb_frame.set_meta("court_portrait_faction", faction)
+			return tsb_frame
+	return Portraits.make_portrait_frame(faction, person, context_role, 96, node_name, "PortraitTexture", tooltip, accent)
+
+
+## Fila [retrato 96 px] + botón existente; el botón conserva su nombre y texto
+## para no romper los smokes R4/R5.
+func _add_character_button(parent: Control, key: String, person: Dictionary, context_role: String, button: Button, tsb_path: String = "") -> Button:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.name = key + "_Row"
+	row.add_theme_constant_override("separation", 10)
+	parent.add_child(row)
+	row.add_child(_portrait_frame(person, context_role, key + "_Portrait", tsb_path))
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	row.add_child(button)
+	return button
+
+
+## Fila [retrato 96 px] + etiqueta de la ficha de selección. Sin personaje, la
+## etiqueta se añade sola (no queda hueco de retrato).
+func _add_selected_row(parent: Control, row_name: String, frame_name: String, label: Label, person: Dictionary, context_role: String, tsb_path: String = "") -> void:
+	if person.is_empty():
+		parent.add_child(label)
+		return
+	var row: HBoxContainer = HBoxContainer.new()
+	row.name = row_name
+	row.add_theme_constant_override("separation", 10)
+	parent.add_child(row)
+	row.add_child(_portrait_frame(person, context_role, frame_name, tsb_path))
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(label)
+
+
+## Personaje gobernador de una región ({} si no hay gobernador o no se puede leer).
+func _governor_person(rid: String) -> Dictionary:
+	if _dip == null or _fam == null or rid == "":
+		return {}
+	var gov: Dictionary = _dip.call("get_governor", rid)
+	if gov.is_empty():
+		return {}
+	var fid: String = str(gov.get("faction", ""))
+	var cid: String = str(gov.get("character", ""))
+	if fid == "" or cid == "":
+		return {}
+	var cv: Variant = _fam.call("get_character", fid, cid)
+	return cv if typeof(cv) == TYPE_DICTIONARY else {}
+
+
+## Personaje que manda un ejército: el asignado (contexto `commander`) o, si no
+## hay asignación, el gobernante (retrato TSB vía Military). Devuelve
+## { person, context, tsb_path, faction } o {}.
+func _army_commander_info(army: Dictionary) -> Dictionary:
+	if army.is_empty() or _dip == null:
+		return {}
+	var aid: String = str(army.get("id", ""))
+	var assignment: Dictionary = _dip.call("get_commander_assignment", aid)
+	if not assignment.is_empty():
+		var assigned_fid: String = str(assignment.get("faction", _state.player_faction))
+		var person: Dictionary = {}
+		if _fam != null:
+			var cv: Variant = _fam.call("get_character", assigned_fid, str(assignment.get("character", "")))
+			if typeof(cv) == TYPE_DICTIONARY:
+				person = cv
+		if person.is_empty():
+			person = {"name": str(assignment.get("name", "")), "role": "commander", "command": int(assignment.get("command", 0))}
+		return {"person": person, "context": "commander", "tsb_path": "", "faction": assigned_fid}
+	var player: String = _state.player_faction if _state != null else ""
+	var ruler: Dictionary = {}
+	if _fam != null:
+		var rv: Variant = _fam.call("get_ruler", player)
+		if typeof(rv) == TYPE_DICTIONARY:
+			ruler = rv
+	if ruler.is_empty():
+		return {}
+	var tsb_path: String = str(_mil.get_commander_portrait_path(player)) if _mil != null else ""
+	return {"person": ruler, "context": "ruler", "tsb_path": tsb_path, "faction": player}
 
 
 func _governable_regions() -> Array[String]:

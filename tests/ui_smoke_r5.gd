@@ -141,24 +141,24 @@ func _run() -> void:
 		_check(pos_b > pos_a and pos_b < 5.0, "intro: la reproducción avanza (posición %.3f → %.3f s)" % [pos_a, pos_b])
 
 	# =====================================================================
-	# C. Manifest: intro_final + intro_playable registrados, approved:false
+	# C. Manifest: intro_final + intro_playable registrados, approved:true (aprobación del usuario 2026-12-29 17:26)
 	# =====================================================================
 	var vi_value: Variant = _manifest.get("video_intro", {})
 	var vi: Dictionary = vi_value if typeof(vi_value) == TYPE_DICTIONARY else {}
 	var vi_assets: Array = vi.get("assets", []) if typeof(vi.get("assets", [])) == TYPE_ARRAY else []
-	_check_eq(bool(vi.get("approved", true)), false, "manifest: video_intro.approved = false (pendiente de preview del usuario)")
+	_check_eq(bool(vi.get("approved", false)), true, "manifest: video_intro.approved = true (aprobado por el usuario)")
 	_check_eq(vi_assets.size(), 12, "manifest: video_intro.assets = 10 previos + intro_final + intro_playable")
 	_check_eq((_manifest.get("assets", []) as Array).size(), 154, "manifest.assets sigue con 154 entradas")
 	_check_eq((_manifest.get("transferred", []) as Array).size(), 264, "manifest.transferred sigue con 264 entradas")
 	var by_kind: Dictionary = {}
-	var all_unapproved: bool = true
+	var all_approved: bool = true
 	for asset in vi_assets:
 		if typeof(asset) == TYPE_DICTIONARY:
 			var asset_dict: Dictionary = asset
 			by_kind[str(asset_dict.get("kind", ""))] = asset_dict
-			if bool(asset_dict.get("approved", true)):
-				all_unapproved = false
-	_check(all_unapproved, "manifest: todos los assets de video_intro siguen approved:false")
+			if not bool(asset_dict.get("approved", false)) or str(asset_dict.get("approval_note", "")).find("Apruebo el video del intro") < 0:
+				all_approved = false
+	_check(all_approved, "manifest: todos los assets de video_intro están approved:true con approval_note")
 	_check(by_kind.has("intro_final"), "manifest: asset kind 'intro_final' registrado")
 	_check(by_kind.has("intro_playable"), "manifest: asset kind 'intro_playable' registrado")
 	if by_kind.has("intro_final"):
@@ -168,7 +168,7 @@ func _run() -> void:
 		_check_eq(str(af.get("path", "")), "video/intro/intro_final.mp4", "manifest intro_final.path")
 		_check_eq(str(af.get("sha256", "")), mp4_sha, "manifest intro_final.sha256 = sha real del MP4")
 		_check_eq(int(af.get("bytes", 0)), mp4_bytes, "manifest intro_final.bytes = bytes reales del MP4")
-		_check_eq(bool(af.get("approved", true)), false, "manifest intro_final.approved = false")
+		_check_eq(bool(af.get("approved", false)), true, "manifest intro_final.approved = true")
 		_check(absf(float(af.get("duration_s", 0.0)) - EXPECTED_DURATION) < 0.001, "manifest intro_final.duration_s = 23.208333")
 		_check_eq(int(af.get("fps", 0)), 24, "manifest intro_final.fps = 24")
 		_check_eq(int(af.get("width", 0)), 854, "manifest intro_final.width = 854")
@@ -186,7 +186,7 @@ func _run() -> void:
 		_check_eq(str(ap.get("path", "")), "video/intro/intro_final.ogv", "manifest intro_playable.path")
 		_check_eq(str(ap.get("sha256", "")), ogv_sha, "manifest intro_playable.sha256 = sha real del OGV")
 		_check_eq(int(ap.get("bytes", 0)), ogv_bytes, "manifest intro_playable.bytes = bytes reales del OGV")
-		_check_eq(bool(ap.get("approved", true)), false, "manifest intro_playable.approved = false")
+		_check_eq(bool(ap.get("approved", false)), true, "manifest intro_playable.approved = true")
 		var tc_note: String = str(compat.get("note", ""))
 		_check(tc_note.contains("VideoStreamTheora") and tc_note.contains("VideoStreamMP4"), "manifest intro_playable: documenta la desviación (solo VideoStreamTheora; sin VideoStreamMP4)")
 		_check(str(transcode.get("video_codec", "")).to_lower().contains("theora") and str(transcode.get("audio_codec", "")).to_lower().contains("vorbis"), "manifest intro_playable: params transcode Theora/Vorbis")

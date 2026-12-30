@@ -1,6 +1,24 @@
 # Estado del proyecto GK2F
 
-**Última actualización:** 2026-12-29 (America/Mexico_City).
+**Última actualización:** 2026-12-29/30 (America/Mexico_City).
+
+## Fase actual — R6: CERRADA
+
+**Fase R6 — Batallas N3/N1 completas (paridad GK2): campo 2.5D en 8 direcciones, batallones de 200 con contador visible al impacto, general por ejército con heridas/recuperación y ventaja por calidad (±20 % daño N3), retirada con huida/persecución, navegación A* con río solo por puente y villa/muros/vegetación como obstáculos, bloqueo frontal/flanqueo/melee/rout, victoria N1 con trompeta, 8 SFX de multitud (OGG −14 LUFS, $0.0862), VFX con FPS −7.58 %, y cableado de los 140 retratos de corte a todos los personajes no gobernantes: CERRADA.** Tag **`gk2f-r6`**.
+
+| Criterio | Resultado |
+|---|---|
+| §1–§2 Campo 2.5D / batallones 200 | PASS — `x,y` continuos 8 dir, cohesión; `members=200`, número visible y tick al impacto (200→134), 0=muerte |
+| §3 Generales | PASS — general por ejército; heridas/recuperación; ventaja por calidad ±20 % al daño N3; estado «herido» |
+| §4 Retirada | PASS — huida al borde, persecución por la espalda, retirada fallida sigue combatiendo; moral −10 / prestigio −2 |
+| §5–§7 Navegación/bloqueo/animación | PASS — A* 12×9, río solo por puente, villa/muros/vegetación infranqueables; bloqueo frontal, flanqueo, melee/rout; sprites existentes espejados |
+| §8–§9 Audio/VFX | PASS — 8 SFX OGG 44.1 kHz −14 LUFS (2 loops, 6 one-shots; trompeta victoria N1, corneta retirada); VFX polvo/volea/impacto/shake/flash; FPS off 208.88 → all 193.05 (−7.58 %); `battle_audio` approved:false |
+| §10 Retratos de corte | PASS — mapeo JSON + helper; Familia/Gobernadores/Comandantes/Diplomacia/Ejércitos sin iniciales; gobernantes conservan TSB; headless 121/0, UI 161/0, 14 capturas |
+| §11 Regresión/cierre | PASS — run_r6_tests 289/0; audio 181/0; UI batalla 92/0/11; R1 194/0, R2 308/0, R3 412/0, R4 553/0, R5 191/0; TSB 6053/0 cambios; coste $0.0862 |
+
+**Entregables R6:** [reporte QA R6](docs/qa/r6_report.md), [evidencia R6](docs/qa/evidence/r6/), `tests/run_r6_tests.gd`, `autoload/military_system.gd`, `ui/r6_battle_field.gd`, `ui/r6_battle_audio.gd`, `ui/court_portrait_map.gd`, `content/tsb/art/audio/sfx/`, `content/tsb/data/court_portraits.json`, [decisiones](docs/decisions.md), [README](README.md), [STATUS](STATUS.md).
+
+**Aprobación de intro:** 2026-12-29 17:26 America/Mexico_City — «Apruebo el video del intro.» → `video_intro` y 12/12 assets `approved:true` (commit `e4e0e84`, posterior a `gk2f-r5`). **Pendiente de preview:** audio de batalla (`battle_audio.approved:false`).
 
 ## Fase actual — R5: CERRADA
 

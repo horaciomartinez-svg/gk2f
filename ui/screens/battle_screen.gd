@@ -1,10 +1,19 @@
 extends BaseScreen
-## R3 — Batalla: informe N1/N2 (rondas, bajas, ocupación, botín, prestigio) y
-## tablero táctico N3 4×3 (12 tiles con arte TSB, sprites animados, comandos).
-## En N3 el estado vive en `State.military.battle`; la pantalla se reconstruye
-## tras cada orden (ui.go_to("battle")) hasta que el motor cierra la batalla.
+## R3–R6 — Batalla.
+## - N1/N2 y resultado: informe (rondas, bajas, ocupación, botín, prestigio).
+## - N3: campo táctico 2.5D estilo GK2 (`R6BattleField`): batallones de 200
+##   miembros con contador de vivos SIEMPRE visible sobre cada batallón, sprites
+##   animados del pack, movimiento continuo por `x,y` (o malla 4×3 legacy),
+##   VFX nativos (polvo, volea, impacto, flash de acero, screenshake) y audio
+##   posicional por batallón (loops con fade 0.2 s, polifonía máx. 8).
+## - R6: la pantalla NO se reconstruye tras cada orden: el campo sigue vivo,
+##   anima la trayectoria y sincroniza número + VFX + SFX con cada impacto.
+##   La crónica, el roster, los comandos y el modo ataque se refrescan en sitio.
+## - La trompeta de victoria (SFX global de UI) suena al ganar una batalla N1.
 
 const MILITARY_PATH := "res://content/tsb/data/military.json"
+const R6BattleFieldScript := preload("res://ui/r6_battle_field.gd")
+const R6BattleAudioScript := preload("res://ui/r6_battle_audio.gd")
 
 var _mil: MilitarySystem
 var _state: GameState
@@ -19,6 +28,27 @@ var _message_ok: bool = true
 var _unit_sprites: Dictionary = {}
 var _tile_count: int = 0
 var _smoke_overlay: R5BattleSmoke = null
+
+# R6 — estado vivo de la pantalla táctica.
+var _field: Control = null
+var _audio: Node = null
+var _info_box: VBoxContainer = null
+var _roster_box: VBoxContainer = null
+var _log_list: VBoxContainer = null
+var _log_scroll: ScrollContainer = null
+var _round_label: Label = null
+var _turn_label: Label = null
+var _feedback_label: Label = null
+var _effects_toggle: Button = null
+var _sound_toggle: Button = null
+var _effects_enabled: bool = true
+var _sound_enabled: bool = true
+var _panel_sig: String = ""
+var _command_side: String = "attacker"
+var _redirecting: bool = false
+var _last_melee_cue_ms: int = -2000
+var _last_retreat_horn_ms: int = -2000
+static var _trumpet_report_ids: Dictionary = {}
 
 
 func get_help_context() -> String:
@@ -40,6 +70,22 @@ func build() -> void:
 	_unit_sprites = {}
 	_tile_count = 0
 	_smoke_overlay = null
+	_field = null
+	_audio = null
+	_info_box = null
+	_roster_box = null
+	_log_list = null
+	_log_scroll = null
+	_round_label = null
+	_turn_label = null
+	_feedback_label = null
+	_effects_toggle = null
+	_sound_toggle = null
+	_panel_sig = ""
+	_redirecting = false
+	_command_side = "attacker"
+	_effects_enabled = true
+	_sound_enabled = true
 	var report_value: Variant = params.get("report", {})
 	if typeof(report_value) == TYPE_DICTIONARY and not (report_value as Dictionary).is_empty():
 		_report = report_value
@@ -55,6 +101,12 @@ func build() -> void:
 		_mode = "tactical"
 	else:
 		_mode = "no_battle"
+
+	if _mode == "tactical":
+		var att: String = str(_battle.get("attacker", ""))
+		var dfd: String = str(_battle.get("defender", ""))
+		if _state.player_faction != "" and _state.player_faction == dfd and _state.player_faction != att:
+			_command_side = "defender"
 
 	var margin: MarginContainer = make_root_margin(104, 36, 36, 28)
 	var page: VBoxContainer = VBoxContainer.new()
@@ -82,12 +134,15 @@ func build() -> void:
 	help_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	header.add_child(help_button)
 
-	if _message != "":
-		var feedback: Label = UIStyle.make_label(_message, 21, UIStyle.COLOR_GOOD if _message_ok else UIStyle.COLOR_DANGER, true)
-		feedback.name = "BattleFeedback"
-		feedback.add_theme_color_override("font_outline_color", Color(0.04, 0.07, 0.1, 0.9))
-		feedback.add_theme_constant_override("outline_size", 4)
-		page.add_child(feedback)
+	_feedback_label = Label.new()
+	_feedback_label.name = "BattleFeedback"
+	_feedback_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_feedback_label.add_theme_font_size_override("font_size", 21)
+	_feedback_label.add_theme_color_override("font_outline_color", Color(0.04, 0.07, 0.1, 0.9))
+	_feedback_label.add_theme_constant_override("outline_size", 4)
+	_feedback_label.visible = _message != ""
+	page.add_child(_feedback_label)
+	_refresh_feedback()
 
 	if _mode == "tactical":
 		_build_tactical_body(page)
@@ -95,6 +150,14 @@ func build() -> void:
 		_build_report_body(page)
 	else:
 		_build_no_battle_body(page)
+
+
+func _refresh_feedback() -> void:
+	if _feedback_label == null or not is_instance_valid(_feedback_label):
+		return
+	_feedback_label.text = _message
+	_feedback_label.visible = _message != ""
+	_feedback_label.add_theme_color_override("font_color", UIStyle.COLOR_GOOD if _message_ok else UIStyle.COLOR_DANGER)
 
 
 func _subtitle_text() -> String:
@@ -193,6 +256,13 @@ func _build_report_body(page: VBoxContainer) -> void:
 	var result_line: Label = UIStyle.make_label(mil_text("screens.battle.result_line", {"attacker_losses": attacker_losses, "defender_losses": defender_losses, "rounds": round_count}), 20, UIStyle.COLOR_GOLD, true)
 	result_line.name = "BattleResultLine"
 	main_box.add_child(result_line)
+	# R6 — generales/heridas si el informe los trae.
+	var gen_lines: Array = _report_general_lines(_report)
+	for gl in gen_lines:
+		var gd: Dictionary = gl
+		var gline: Label = UIStyle.make_label(str(gd.get("text", "")), 18, UIStyle.COLOR_MUTED, true)
+		gline.name = "BattleGeneral_%s" % str(gd.get("side", ""))
+		main_box.add_child(gline)
 	main_box.add_child(UIStyle.make_rule())
 
 	# Ronda a ronda (N1/N2) o crónica de comandos (N3).
@@ -330,6 +400,9 @@ func _build_report_body(page: VBoxContainer) -> void:
 	continue_button.pressed.connect(_on_continue_pressed)
 	right.add_child(continue_button)
 
+	# R6 — trompeta de victoria (SFX global de UI) al ganar en N1.
+	_maybe_play_victory_trumpet(btype, own_won)
+
 
 func _lost_text(value: Variant) -> String:
 	var out: Array[String] = []
@@ -340,141 +413,264 @@ func _lost_text(value: Variant) -> String:
 
 
 # ---------------------------------------------------------------------------
-# Tablero táctico N3
+# Tablero táctico N3 (R6: campo 2.5D vivo)
 # ---------------------------------------------------------------------------
 
 func _build_tactical_body(page: VBoxContainer) -> void:
-	var cols: int = int(_battle.get("cols", 4))
-	var rows: int = int(_battle.get("rows", 3))
-	var round_no: int = int(_battle.get("round", 1))
-	var max_rounds: int = int(_battle.get("max_rounds", 12))
-	var attacker: String = str(_battle.get("attacker", ""))
-	var defender: String = str(_battle.get("defender", ""))
-	var units: Array = _battle.get("units", []) if typeof(_battle.get("units", [])) == TYPE_ARRAY else []
-	var tiles: Array = _battle.get("tiles", []) if typeof(_battle.get("tiles", [])) == TYPE_ARRAY else []
-
-	# Validación de la unidad seleccionada (solo atacantes vivas y sin actuar).
-	if _selected_unit < 0 or _selected_unit >= units.size():
-		_selected_unit = -1
-	elif typeof(units[_selected_unit]) != TYPE_DICTIONARY:
-		_selected_unit = -1
-	else:
-		var sel: Dictionary = units[_selected_unit]
-		if str(sel.get("side", "")) != "attacker" or not bool(sel.get("alive", true)) or bool(sel.get("retreated", false)) or bool(sel.get("acted", false)):
-			_selected_unit = -1
-	if _selected_unit < 0:
-		_attack_mode = false
-
 	# Fila de ronda y turno.
 	var round_row: HBoxContainer = HBoxContainer.new()
-	round_row.add_theme_constant_override("separation", 18)
+	round_row.add_theme_constant_override("separation", 16)
 	page.add_child(round_row)
-	var round_label: Label = UIStyle.make_label(mil_text("screens.battle.round_line", {"round": round_no, "max_rounds": max_rounds}), 26, UIStyle.COLOR_GOLD)
-	round_label.name = "BattleRoundLabel"
-	round_row.add_child(round_label)
+	_round_label = UIStyle.make_label("", 26, UIStyle.COLOR_GOLD)
+	_round_label.name = "BattleRoundLabel"
+	_round_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	round_row.add_child(_round_label)
 	var region_label: Label = UIStyle.make_label(str(_battle.get("region_name", "")), 22, UIStyle.COLOR_TEXT)
 	region_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	round_row.add_child(region_label)
 	var round_spacer: Control = Control.new()
 	round_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	round_row.add_child(round_spacer)
-	var turn_label: Label = UIStyle.make_label(mil_text("screens.battle.turn_attacker"), 21, UIStyle.COLOR_GOOD)
-	turn_label.name = "BattleTurnLabel"
-	turn_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	round_row.add_child(turn_label)
+	_turn_label = UIStyle.make_label("", 21, UIStyle.COLOR_GOOD)
+	_turn_label.name = "BattleTurnLabel"
+	_turn_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	round_row.add_child(_turn_label)
+	_effects_toggle = Button.new()
+	_effects_toggle.name = "BattleEffectsToggle"
+	_effects_toggle.focus_mode = Control.FOCUS_NONE
+	UIStyle.apply_button(_effects_toggle, "secondary", true)
+	_effects_toggle.pressed.connect(_on_effects_toggle_pressed)
+	round_row.add_child(_effects_toggle)
+	_sound_toggle = Button.new()
+	_sound_toggle.name = "BattleSoundToggle"
+	_sound_toggle.focus_mode = Control.FOCUS_NONE
+	UIStyle.apply_button(_sound_toggle, "secondary", true)
+	_sound_toggle.pressed.connect(_on_sound_toggle_pressed)
+	round_row.add_child(_sound_toggle)
+	_refresh_toggle_labels()
 
 	var content: HBoxContainer = HBoxContainer.new()
-	content.add_theme_constant_override("separation", 18)
+	content.add_theme_constant_override("separation", 16)
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(content)
 
-	# ------------------------------------------------------------ tablero + crónica
+	# ------------------------------------------------------------ campo + crónica
 	var left: VBoxContainer = VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left.add_theme_constant_override("separation", 10)
+	left.add_theme_constant_override("separation", 8)
 	content.add_child(left)
 
-	var board_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(Color("#0f1b25"), UIStyle.COLOR_BORDER, 2, 12, 8))
-	board_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	board_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left.add_child(board_panel)
-	var grid: GridContainer = GridContainer.new()
-	grid.name = "BattleBoard"
-	grid.columns = cols
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", 6)
-	grid.add_theme_constant_override("v_separation", 6)
-	board_panel.add_child(grid)
+	var arena_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(Color("#0c151d"), UIStyle.COLOR_BORDER, 2, 12, 6))
+	arena_panel.name = "BattleArena"
+	arena_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	arena_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_child(arena_panel)
 
-	var units_in_cell: Dictionary = {}
-	for i in range(units.size()):
-		if typeof(units[i]) != TYPE_DICTIONARY:
-			continue
-		var u: Dictionary = units[i]
-		if not bool(u.get("alive", true)) and bool(u.get("retreated", false)):
-			continue
-		var cell_key: Vector2i = Vector2i(int(u.get("col", 0)), int(u.get("row", 0)))
-		if not units_in_cell.has(cell_key):
-			units_in_cell[cell_key] = []
-		(units_in_cell[cell_key] as Array).append(i)
+	_field = R6BattleFieldScript.new()
+	_field.name = "BattleField"
+	_field.command_side = _command_side
+	_field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_field.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_field.custom_minimum_size = Vector2(0, 430)
+	arena_panel.add_child(_field)
+	if _field.has_signal("unit_pressed"):
+		_field.connect("unit_pressed", _on_field_unit_pressed)
+		_field.connect("background_clicked", _on_field_background_clicked)
+		_field.connect("cue", _on_battle_cue)
+	# Audio posicional: hijo del campo para compartir su espacio de coordenadas.
+	_audio = R6BattleAudioScript.new()
+	_audio.name = "BattleAudio"
+	_field.add_child(_audio)
+	_audio.set_enabled(_sound_enabled)
+	if _audio.has_method("ensure_listener"):
+		_audio.call("ensure_listener")
 
-	for r in range(rows):
-		for c in range(cols):
-			var tile: Dictionary = {}
-			for tv in tiles:
-				if typeof(tv) == TYPE_DICTIONARY and int((tv as Dictionary).get("col", -1)) == c and int((tv as Dictionary).get("row", -1)) == r:
-					tile = tv
-					break
-			grid.add_child(_make_tile_cell(c, r, tile, units_in_cell, units))
-			_tile_count += 1
-	# R5 — humo procedural ligero sobre el tablero (columnas en villa/puente/río,
-	# textura generada por código; no intercepta clics ni bloquea la UI).
-	_smoke_overlay = R5BattleSmoke.new()
-	_smoke_overlay.name = "BattleSmokeOverlay"
-	board_panel.add_child(_smoke_overlay)
-	_smoke_overlay.configure(tiles, cols, rows)
-
-	var log_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_BORDER_SOFT, 1, 12, 12))
-	log_panel.custom_minimum_size.y = 148
+	var log_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_BORDER_SOFT, 1, 12, 10))
+	log_panel.custom_minimum_size.y = 112
 	left.add_child(log_panel)
 	var log_box: VBoxContainer = VBoxContainer.new()
-	log_box.add_theme_constant_override("separation", 3)
+	log_box.add_theme_constant_override("separation", 2)
 	log_panel.add_child(log_box)
 	log_box.add_child(UIStyle.make_label(mil_text("screens.battle.log_title"), 13, UIStyle.COLOR_GOLD))
-	var log_scroll: ScrollContainer = ScrollContainer.new()
-	log_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	log_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	log_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	log_box.add_child(log_scroll)
-	var log_list: VBoxContainer = VBoxContainer.new()
-	log_list.name = "BattleLogList"
-	log_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	log_list.add_theme_constant_override("separation", 1)
-	log_scroll.add_child(log_list)
-	var log_lines: Array = _battle.get("log", []) if typeof(_battle.get("log", [])) == TYPE_ARRAY else []
-	for lv in log_lines:
-		log_list.add_child(UIStyle.make_label(str(lv), 15, UIStyle.COLOR_MUTED, true))
-	log_scroll.set_deferred("scroll_vertical", 1000000)
+	_log_scroll = ScrollContainer.new()
+	_log_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_log_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_log_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	log_box.add_child(_log_scroll)
+	_log_list = VBoxContainer.new()
+	_log_list.name = "BattleLogList"
+	_log_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_log_list.add_theme_constant_override("separation", 1)
+	_log_scroll.add_child(_log_list)
 
 	# ------------------------------------------------------------ panel lateral
 	var right: VBoxContainer = VBoxContainer.new()
-	right.custom_minimum_size.x = 530
+	right.custom_minimum_size.x = 492
 	right.add_theme_constant_override("separation", 10)
 	content.add_child(right)
 
-	var info_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL_ALT, UIStyle.COLOR_GOLD_DARK, 1, 14, 18))
+	var info_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL_ALT, UIStyle.COLOR_GOLD_DARK, 1, 14, 16))
 	right.add_child(info_panel)
-	var info_box: VBoxContainer = VBoxContainer.new()
-	info_box.add_theme_constant_override("separation", 6)
-	info_panel.add_child(info_box)
+	_info_box = VBoxContainer.new()
+	_info_box.name = "BattleInfoBox"
+	_info_box.add_theme_constant_override("separation", 7)
+	info_panel.add_child(_info_box)
+
+	var roster_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_BORDER_SOFT, 1, 12, 12))
+	roster_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right.add_child(roster_panel)
+	var roster_scroll: ScrollContainer = ScrollContainer.new()
+	roster_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	roster_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	roster_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	roster_panel.add_child(roster_scroll)
+	_roster_box = VBoxContainer.new()
+	_roster_box.name = "BattleRosterBox"
+	_roster_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_roster_box.add_theme_constant_override("separation", 2)
+	roster_scroll.add_child(_roster_box)
+
+	add_advisor("battle", right)
+
+	# Primera sincronización.
+	_sync_now()
+
+
+func _clear_container(container: Node) -> void:
+	if container == null:
+		return
+	for child in container.get_children():
+		container.remove_child(child)
+		child.queue_free()
+
+
+func _unit_kind_of(unit: Dictionary) -> String:
+	var t: String = str(unit.get("unit_type", "")).to_lower()
+	if t == "":
+		var def: Dictionary = _mil.get_unit(str(unit.get("unit_id", "")))
+		t = str(def.get("type", "")).to_lower()
+	if t.contains("cavalry") or t.contains("caballer"):
+		return "cavalry"
+	if t.contains("ranged") or t == "artillery" or t == "special":
+		return "ranged"
+	return "infantry"
+
+
+func _enemy_target_indices(unit_idx: int) -> Array:
+	var out: Array = []
+	var units: Array = _battle.get("units", []) if typeof(_battle.get("units", [])) == TYPE_ARRAY else []
+	if unit_idx < 0 or unit_idx >= units.size() or typeof(units[unit_idx]) != TYPE_DICTIONARY:
+		return out
+	var unit: Dictionary = units[unit_idx]
+	# Lista explícita si el núcleo la expone.
+	for key in ["attack_targets", "targets", "in_range"]:
+		if typeof(unit.get(key, null)) == TYPE_ARRAY:
+			for tv in (unit.get(key, []) as Array):
+				if (typeof(tv) == TYPE_INT or typeof(tv) == TYPE_FLOAT) and int(tv) != unit_idx:
+					out.append(int(tv))
+			out.sort()
+			return out
+	var cols: int = maxi(1, int(_battle.get("cols", 4)))
+	var rows: int = maxi(1, int(_battle.get("rows", 3)))
+	var continuous: bool = unit.has("x") and unit.has("y")
+	var range_cells: float = float(unit.get("range_cells", 2.0 if _unit_kind_of(unit) == "ranged" else 1.45))
+	for i in range(units.size()):
+		if i == unit_idx or typeof(units[i]) != TYPE_DICTIONARY:
+			continue
+		var other: Dictionary = units[i]
+		if not bool(other.get("alive", true)) or bool(other.get("retreated", false)):
+			continue
+		if str(other.get("side", "")) == str(unit.get("side", "")):
+			continue
+		if continuous:
+			var dx: float = (float(unit.get("x", 0.0)) - float(other.get("x", 0.0))) * float(cols)
+			var dy: float = (float(unit.get("y", 0.0)) - float(other.get("y", 0.0))) * float(rows)
+			if sqrt(dx * dx + dy * dy) <= range_cells + 0.03:
+				out.append(i)
+		else:
+			var dist: int = absi(int(other.get("col", 0)) - int(unit.get("col", 0))) + absi(int(other.get("row", 0)) - int(unit.get("row", 0)))
+			if dist == 1:
+				out.append(i)
+	out.sort()
+	return out
+
+
+func _validate_selection() -> void:
+	var units: Array = _battle.get("units", []) if typeof(_battle.get("units", [])) == TYPE_ARRAY else []
+	if _selected_unit < 0 or _selected_unit >= units.size() or typeof(units[_selected_unit]) != TYPE_DICTIONARY:
+		_selected_unit = -1
+	else:
+		var sel: Dictionary = units[_selected_unit]
+		if str(sel.get("side", "")) != _command_side or not bool(sel.get("alive", true)) or bool(sel.get("retreated", false)) or bool(sel.get("acted", false)):
+			_selected_unit = -1
+	if _selected_unit < 0:
+		_attack_mode = false
+
+
+func _state_signature() -> String:
+	var parts: Array = []
+	parts.append("r=%d" % int(_battle.get("round", 1)))
+	parts.append("sel=%d" % _selected_unit)
+	parts.append("atk=%s" % str(_attack_mode))
+	parts.append("msg=%s" % _message)
+	var units: Array = _battle.get("units", []) if typeof(_battle.get("units", [])) == TYPE_ARRAY else []
+	for uv in units:
+		if typeof(uv) != TYPE_DICTIONARY:
+			continue
+		var u: Dictionary = uv
+		parts.append("%s|%s|%s|%s|%s|%s|%s|%s|%s" % [
+			str(u.get("idx", 0)), str(u.get("alive", true)), str(u.get("retreated", false)),
+			str(u.get("acted", false)), str(u.get("holding", false)), str(u.get("moved", false)),
+			str(u.get("hp", 0)), str(u.get("members", 0)), str(u.get("state", "")),
+		])
+	if typeof(_battle.get("log", [])) == TYPE_ARRAY:
+		parts.append("log=%d" % (_battle.get("log", []) as Array).size())
+	else:
+		parts.append("log=0")
+	return ";".join(parts)
+
+
+## Sincroniza estado del núcleo → campo/audio/panel (tras una orden o selección).
+func _sync_now() -> void:
+	if _redirecting or _mil == null or _field == null:
+		return
+	if not _mil.has_active_battle():
+		_go_report()
+		return
+	var live: Dictionary = _mil.get_battle()
+	if live.is_empty():
+		_go_report()
+		return
+	_battle = live
+	if _field.has_method("set_battle"):
+		_field.call("set_battle", _battle)
+	_update_audio_loop()
+	_rebuild_panel()
+	_refresh_feedback()
+
+
+func _rebuild_panel() -> void:
+	if _info_box == null or _battle.is_empty():
+		return
+	_validate_selection()
+	if _field != null and _field.has_method("set_selected"):
+		_field.call("set_selected", _selected_unit)
+	var units: Array = _battle.get("units", []) if typeof(_battle.get("units", [])) == TYPE_ARRAY else []
+	if _round_label != null:
+		_round_label.text = mil_text("screens.battle.round_line", {"round": int(_battle.get("round", 1)), "max_rounds": int(_battle.get("max_rounds", 12))})
+	if _turn_label != null:
+		var player_turn: bool = _command_side == "attacker" if str(_battle.get("attacker", "")) == _state.player_faction else _command_side == "defender"
+		_turn_label.text = mil_text("screens.battle.turn_attacker") if player_turn else mil_text("screens.battle.turn_defender")
+
+	# --- panel de información / comandos
+	_clear_container(_info_box)
 	var selected_label: Label = UIStyle.make_label("", 20, UIStyle.COLOR_TEXT, true)
 	selected_label.name = "BattleSelectedLabel"
-	info_box.add_child(selected_label)
+	_info_box.add_child(selected_label)
 	var can_act: bool = _selected_unit >= 0
 	var selected_unit: Dictionary = units[_selected_unit] if can_act else {}
-	var adjacent_enemies: Array = _adjacent_enemy_indices(_selected_unit) if can_act else []
+	var target_indices: Array = _enemy_target_indices(_selected_unit) if can_act else []
 	if can_act:
 		selected_label.text = mil_text("screens.battle.unit_selected", {
 			"unit": _mil.get_unit_name(str(selected_unit.get("unit_id", ""))),
@@ -486,7 +682,7 @@ func _build_tactical_body(page: VBoxContainer) -> void:
 		commands_flow.name = "BattleCommands"
 		commands_flow.add_theme_constant_override("h_separation", 8)
 		commands_flow.add_theme_constant_override("v_separation", 8)
-		info_box.add_child(commands_flow)
+		_info_box.add_child(commands_flow)
 		for spec in [["advance", "screens.battle.command_advance"], ["hold", "screens.battle.command_hold"], ["retreat", "screens.battle.command_retreat"], ["attack", "screens.battle.command_attack"]]:
 			var cmd: String = str(spec[0])
 			var cmd_button: Button = Button.new()
@@ -494,31 +690,32 @@ func _build_tactical_body(page: VBoxContainer) -> void:
 			cmd_button.text = mil_text(str(spec[1]))
 			cmd_button.focus_mode = Control.FOCUS_NONE
 			UIStyle.apply_button(cmd_button, "primary" if (cmd == "attack" and _attack_mode) else "secondary", true)
-			cmd_button.custom_minimum_size.x = 112
+			cmd_button.custom_minimum_size.x = 108
 			if cmd == "attack":
-				cmd_button.disabled = adjacent_enemies.is_empty()
+				cmd_button.disabled = target_indices.is_empty()
 			cmd_button.pressed.connect(_on_command_pressed.bind(cmd, _selected_unit))
 			commands_flow.add_child(cmd_button)
 		if _attack_mode:
 			var target_heading: Label = UIStyle.make_label(mil_text("screens.battle.command_attack_target"), 16, UIStyle.COLOR_GOLD)
 			target_heading.name = "BattleAttackTargetHeading"
-			info_box.add_child(target_heading)
+			_info_box.add_child(target_heading)
 			var target_flow: HFlowContainer = HFlowContainer.new()
 			target_flow.name = "BattleAttackTargets"
 			target_flow.add_theme_constant_override("h_separation", 8)
 			target_flow.add_theme_constant_override("v_separation", 6)
-			info_box.add_child(target_flow)
-			for eidx in adjacent_enemies:
+			_info_box.add_child(target_flow)
+			for eidx in target_indices:
 				var enemy: Dictionary = units[int(eidx)]
 				var target_button: Button = Button.new()
 				target_button.name = "BattleAttackTarget_%d_Button" % int(eidx)
-				target_button.text = "%s · %d/%d" % [
+				target_button.text = "%s · %d/%d · %d" % [
 					_mil.get_unit_name(str(enemy.get("unit_id", ""))),
 					int(enemy.get("hp", 0)),
 					int(enemy.get("hp_max", 1)),
+					int(enemy.get("members", 0)),
 				]
 				target_button.focus_mode = Control.FOCUS_NONE
-				target_button.add_theme_font_size_override("font_size", 17)
+				target_button.add_theme_font_size_override("font_size", 16)
 				UIStyle.apply_button(target_button, "secondary", true)
 				target_button.pressed.connect(_on_attack_target_pressed.bind(_selected_unit, int(eidx)))
 				target_flow.add_child(target_button)
@@ -527,16 +724,29 @@ func _build_tactical_body(page: VBoxContainer) -> void:
 		selected_label.add_theme_color_override("font_color", UIStyle.COLOR_MUTED)
 	var hint: Label = UIStyle.make_label(mil_text("screens.battle.tactical_hint"), 16, UIStyle.COLOR_MUTED, true)
 	hint.name = "BattleTacticalHint"
-	info_box.add_child(hint)
+	_info_box.add_child(hint)
+	if _mil.has_method("tactical_move_to"):
+		var move_hint: Label = UIStyle.make_label(mil_text("screens.battle.move_hint"), 15, UIStyle.COLOR_MUTED, true)
+		move_hint.name = "BattleMoveHint"
+		_info_box.add_child(move_hint)
+	# Generales (R6): nombre y estado «Herido».
+	for gl in _battle_general_lines():
+		var gd: Dictionary = gl
+		var gtext: String = str(gd.get("text", ""))
+		if gtext == "":
+			continue
+		var glabel: Label = UIStyle.make_label(gtext, 16, UIStyle.COLOR_TEXT if not bool(gd.get("wounded", false)) else UIStyle.COLOR_DANGER, true)
+		glabel.name = "BattleGeneral_%s" % str(gd.get("side", ""))
+		_info_box.add_child(glabel)
 	var turn_buttons: HBoxContainer = HBoxContainer.new()
 	turn_buttons.add_theme_constant_override("separation", 10)
-	info_box.add_child(turn_buttons)
+	_info_box.add_child(turn_buttons)
 	var end_turn: Button = Button.new()
 	end_turn.name = "BattleEndTurnButton"
 	end_turn.text = mil_text("screens.battle.end_turn_button")
 	end_turn.focus_mode = Control.FOCUS_NONE
 	UIStyle.apply_button(end_turn, "primary", false)
-	end_turn.custom_minimum_size.x = 210
+	end_turn.custom_minimum_size.x = 200
 	end_turn.pressed.connect(_on_end_turn_pressed)
 	turn_buttons.add_child(end_turn)
 	var auto_button: Button = Button.new()
@@ -544,188 +754,122 @@ func _build_tactical_body(page: VBoxContainer) -> void:
 	auto_button.text = mil_text("screens.battle.auto_resolve_button")
 	auto_button.focus_mode = Control.FOCUS_NONE
 	UIStyle.apply_button(auto_button, "secondary", false)
-	auto_button.custom_minimum_size.x = 190
+	auto_button.custom_minimum_size.x = 180
 	auto_button.pressed.connect(_on_auto_resolved_pressed)
 	turn_buttons.add_child(auto_button)
+	# Nota de retirada si algún batallón huye.
+	var retreat_note: String = _retreat_note_text(units)
+	if retreat_note != "":
+		var rn: Label = UIStyle.make_label(retreat_note, 15, UIStyle.COLOR_GOLD, true)
+		rn.name = "BattleRetreatNote"
+		_info_box.add_child(rn)
 
-	# Roster de unidades (salud y moral).
-	var roster_panel: PanelContainer = UIStyle.make_panel(UIStyle.panel_box(UIStyle.COLOR_PANEL, UIStyle.COLOR_BORDER_SOFT, 1, 12, 14))
-	right.add_child(roster_panel)
-	var roster_box: VBoxContainer = VBoxContainer.new()
-	roster_box.add_theme_constant_override("separation", 2)
-	roster_panel.add_child(roster_box)
-	roster_box.add_child(UIStyle.make_label(mil_text("screens.battle.attackers_title", {"faction": _state.get_faction_name(attacker)}), 14, UIStyle.COLOR_GOLD))
-	for i in range(units.size()):
-		if typeof(units[i]) == TYPE_DICTIONARY and str((units[i] as Dictionary).get("side", "")) == "attacker":
-			roster_box.add_child(_make_roster_line(int(i), units[i]))
-	roster_box.add_child(UIStyle.make_rule())
-	roster_box.add_child(UIStyle.make_label(mil_text("screens.battle.defenders_title", {"faction": _state.get_faction_name(defender)}), 14, UIStyle.COLOR_GOLD))
-	for i in range(units.size()):
-		if typeof(units[i]) == TYPE_DICTIONARY and str((units[i] as Dictionary).get("side", "")) == "defender":
-			roster_box.add_child(_make_roster_line(int(i), units[i]))
+	# --- roster
+	if _roster_box != null:
+		_clear_container(_roster_box)
+		_roster_box.add_child(UIStyle.make_label(mil_text("screens.battle.attackers_title", {"faction": _state.get_faction_name(str(_battle.get("attacker", "")))}), 14, UIStyle.COLOR_GOLD))
+		for i in range(units.size()):
+			if typeof(units[i]) == TYPE_DICTIONARY and str((units[i] as Dictionary).get("side", "")) == "attacker":
+				_roster_box.add_child(_make_roster_line(int(i), units[i]))
+		_roster_box.add_child(UIStyle.make_rule())
+		_roster_box.add_child(UIStyle.make_label(mil_text("screens.battle.defenders_title", {"faction": _state.get_faction_name(str(_battle.get("defender", "")))}), 14, UIStyle.COLOR_GOLD))
+		for i in range(units.size()):
+			if typeof(units[i]) == TYPE_DICTIONARY and str((units[i] as Dictionary).get("side", "")) == "defender":
+				_roster_box.add_child(_make_roster_line(int(i), units[i]))
 
-	add_advisor("battle", right)
-
-
-func _make_tile_cell(col: int, row: int, tile: Dictionary, units_in_cell: Dictionary, units: Array) -> Panel:
-	var cell: Panel = Panel.new()
-	cell.name = "BattleTile_%d_%d" % [col, row]
-	cell.custom_minimum_size = Vector2(220, 150)
-	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cell.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cell.add_theme_stylebox_override("panel", UIStyle.box(Color("#101c26"), Color("#3d5567"), 2, 8, 0, 0))
-	var file: String = str(tile.get("file", ""))
-	if file != "" and ResourceLoader.exists(file):
-		var tile_rect: TextureRect = TextureRect.new()
-		tile_rect.name = "TileTexture_%d_%d" % [col, row]
-		tile_rect.texture = load(file) as Texture2D
-		tile_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tile_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		tile_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		cell.add_child(tile_rect)
-		tile_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var shade: ColorRect = ColorRect.new()
-	shade.name = "TileShade_%d_%d" % [col, row]
-	shade.color = Color(0.03, 0.06, 0.09, 0.22)
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cell.add_child(shade)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var hint: Label = UIStyle.make_label(mil_text("screens.battle.tile_hint", {
-		"tile": str(tile.get("tile", "")),
-		"defense": int(tile.get("defense", 0)),
-	}), 13, UIStyle.COLOR_TEXT)
-	hint.name = "TileHint_%d_%d" % [col, row]
-	hint.add_theme_color_override("font_outline_color", Color(0.02, 0.04, 0.06, 0.95))
-	hint.add_theme_constant_override("outline_size", 5)
-	hint.anchor_left = 0.0
-	hint.anchor_top = 1.0
-	hint.anchor_right = 0.0
-	hint.anchor_bottom = 1.0
-	hint.offset_left = 8
-	hint.offset_top = -26
-	hint.offset_right = 250
-	hint.offset_bottom = -5
-	hint.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	cell.add_child(hint)
-	var cell_units: Array = units_in_cell.get(Vector2i(col, row), []) if units_in_cell.has(Vector2i(col, row)) else []
-	if cell_units.is_empty():
-		return cell
-	var center: CenterContainer = CenterContainer.new()
-	center.name = "BattleCellUnits_%d_%d" % [col, row]
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	center.offset_bottom = -20
-	cell.add_child(center)
-	var token_row: HBoxContainer = HBoxContainer.new()
-	token_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	token_row.add_theme_constant_override("separation", 2)
-	token_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	center.add_child(token_row)
-	for idx_value in cell_units:
-		var idx: int = int(idx_value)
-		if idx >= 0 and idx < units.size() and typeof(units[idx]) == TYPE_DICTIONARY:
-			token_row.add_child(_make_unit_token(idx, units[idx]))
-	return cell
+	# --- crónica
+	if _log_list != null:
+		_clear_container(_log_list)
+		var log_lines: Array = _battle.get("log", []) if typeof(_battle.get("log", [])) == TYPE_ARRAY else []
+		var start: int = maxi(0, log_lines.size() - 60)
+		for li in range(start, log_lines.size()):
+			_log_list.add_child(UIStyle.make_label(str(log_lines[li]), 15, UIStyle.COLOR_MUTED, true))
+		if _log_scroll != null:
+			_log_scroll.set_deferred("scroll_vertical", 1000000)
+	_panel_sig = _state_signature()
 
 
-func _make_unit_token(idx: int, unit: Dictionary) -> VBoxContainer:
-	var token: VBoxContainer = VBoxContainer.new()
-	token.name = "BattleToken_%d" % idx
-	token.add_theme_constant_override("separation", 0)
-	token.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var alive: bool = bool(unit.get("alive", true))
-	var retreated: bool = bool(unit.get("retreated", false))
-	var is_attacker: bool = str(unit.get("side", "")) == "attacker"
-	var selected: bool = idx == _selected_unit
-	var frames: Array[Texture2D] = []
-	var anim_name: String = "idle"
-	var anim_fps: float = 6.0
-	var start_index: int = 0
-	var unit_def: Dictionary = _mil.get_unit(str(unit.get("unit_id", "")))
-	if not unit_def.is_empty():
-		var sheet: Dictionary = unit_def.get("sprite_sheet", {}) if typeof(unit_def.get("sprite_sheet", {})) == TYPE_DICTIONARY else {}
-		var all_frames: Array = sheet.get("frames", []) if typeof(sheet.get("frames", [])) == TYPE_ARRAY else []
-		var anim: Dictionary = sheet.get("anim", {}) if typeof(sheet.get("anim", {})) == TYPE_DICTIONARY else {}
-		if not alive:
-			anim_name = "death"
-		elif retreated:
-			anim_name = "idle"
-		elif selected:
-			anim_name = "attack"
-		elif bool(unit.get("acted", false)) or bool(unit.get("holding", false)):
-			anim_name = "idle"
-		else:
-			anim_name = "march"
-		var frame_indices: Array = anim.get(anim_name, []) if typeof(anim.get(anim_name, [])) == TYPE_ARRAY else []
-		if frame_indices.is_empty():
-			frame_indices = anim.get("idle", []) if typeof(anim.get("idle", [])) == TYPE_ARRAY else []
-		for fi in frame_indices:
-			var fi_int: int = int(fi)
-			if fi_int >= 0 and fi_int < all_frames.size():
-				var frame_path: String = str(all_frames[fi_int])
-				if ResourceLoader.exists(frame_path):
-					var frame_tex: Texture2D = load(frame_path) as Texture2D
-					if frame_tex != null:
-						frames.append(frame_tex)
-		anim_fps = float(anim.get("fps_attack" if anim_name == "attack" else "fps", 6.0))
-		if not alive:
-			anim_fps = 0.0
-			start_index = maxi(0, frames.size() - 1)
-	var first_tex: Texture2D = frames[start_index] if not frames.is_empty() else null
-	if is_attacker and alive and not retreated:
-		var button: Button = Button.new()
-		button.name = "BattleUnit_%d_Button" % idx
-		button.focus_mode = Control.FOCUS_NONE
-		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		button.custom_minimum_size = Vector2(76, 76)
-		button.tooltip_text = mil_text("screens.battle.unit_line", {
-			"name": _mil.get_unit_name(str(unit.get("unit_id", ""))),
-			"hp": int(unit.get("hp", 0)),
-			"hp_max": int(unit.get("hp_max", 1)),
-			"morale": int(unit.get("morale", 0)),
+func _retreat_note_text(units: Array) -> String:
+	for uv in units:
+		if typeof(uv) != TYPE_DICTIONARY:
+			continue
+		var u: Dictionary = uv
+		if bool(u.get("retreat_failed", false)):
+			var uname_f: String = _mil.get_unit_name(str(u.get("unit_id", "")))
+			return mil_text("screens.battle.retreat_failed", {"unit": uname_f})
+		if not bool(u.get("retreating", false)):
+			continue
+		var uname: String = _mil.get_unit_name(str(u.get("unit_id", "")))
+		return mil_text("screens.battle.retreating", {"unit": uname, "progress": int(round(float(u.get("retreat_progress", 0.0)) * 100.0))})
+	return ""
+
+
+func _battle_general_lines() -> Array:
+	var out: Array = []
+	var sg: Variant = _battle.get("side_generals", null)
+	if typeof(sg) != TYPE_DICTIONARY:
+		sg = _battle.get("generals", {})
+	if typeof(sg) != TYPE_DICTIONARY:
+		return out
+	for side in ["attacker", "defender"]:
+		var g: Variant = (sg as Dictionary).get(side, null)
+		if typeof(g) == TYPE_ARRAY and not (g as Array).is_empty():
+			g = (g as Array)[0]
+		if typeof(g) != TYPE_DICTIONARY:
+			continue
+		var gd: Dictionary = g
+		if gd.is_empty() or str(gd.get("name", "")) == "":
+			continue
+		var wounded: bool = bool(gd.get("wounded", false)) or str(gd.get("status", "")) == "wounded" or int(gd.get("wounds", 0)) > 0
+		out.append({
+			"side": side, "wounded": wounded,
+			"text": mil_text("screens.battle.general_line", {
+				"side": mil_text("battles." + side),
+				"name": str(gd.get("name", "")),
+				"status": mil_text("screens.battle.general_wounded", {"wounds": int(gd.get("wounds", 0))}) if wounded else mil_text("screens.battle.general_healthy"),
+			}),
 		})
-		button.add_theme_stylebox_override("normal", UIStyle.box(Color(0.05, 0.08, 0.11, 0.42), UIStyle.COLOR_GOLD if selected else Color(0.05, 0.08, 0.11, 0.0), 2 if selected else 0, 8, 2, 2))
-		button.add_theme_stylebox_override("hover", UIStyle.box(Color(0.06, 0.1, 0.14, 0.55), UIStyle.COLOR_GOLD, 2, 8, 2, 2))
-		button.add_theme_stylebox_override("pressed", UIStyle.box(Color(0.06, 0.1, 0.14, 0.75), UIStyle.COLOR_GOLD, 2, 8, 2, 2))
-		button.add_theme_stylebox_override("focus", UIStyle.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 8, 2, 2))
-		button.pressed.connect(_on_unit_pressed.bind(idx))
-		token.add_child(button)
-		var button_rect: TextureRect = TextureRect.new()
-		button_rect.name = "BattleUnitTexture_%d" % idx
-		button_rect.texture = first_tex
-		button_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		button_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		button_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		button.add_child(button_rect)
-		button_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		_unit_sprites[idx] = {"rect": button_rect, "frames": frames, "fps": anim_fps, "t": 0.0, "index": start_index}
-	else:
-		var sprite_rect: TextureRect = TextureRect.new()
-		sprite_rect.name = "BattleUnitSprite_%d" % idx
-		sprite_rect.texture = first_tex
-		sprite_rect.custom_minimum_size = Vector2(76, 76)
-		sprite_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		sprite_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		sprite_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		if not alive:
-			sprite_rect.modulate = Color(1, 1, 1, 0.45)
-		token.add_child(sprite_rect)
-		_unit_sprites[idx] = {"rect": sprite_rect, "frames": frames, "fps": anim_fps, "t": 0.0, "index": start_index}
-	var hp_label: Label = UIStyle.make_label("%d/%d" % [int(unit.get("hp", 0)), int(unit.get("hp_max", 1))], 15, UIStyle.COLOR_GOOD if is_attacker else UIStyle.COLOR_DANGER)
-	hp_label.name = "BattleUnitHp_%d" % idx
-	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hp_label.add_theme_color_override("font_outline_color", Color(0.02, 0.04, 0.06, 0.95))
-	hp_label.add_theme_constant_override("outline_size", 5)
-	token.add_child(hp_label)
-	return token
+	return out
+
+
+func _report_general_lines(report: Dictionary) -> Array:
+	var out: Array = []
+	var sg: Variant = report.get("side_generals", null)
+	if typeof(sg) != TYPE_DICTIONARY:
+		sg = report.get("generals", {})
+	if typeof(sg) != TYPE_DICTIONARY:
+		return out
+	for side in ["attacker", "defender"]:
+		var g: Variant = (sg as Dictionary).get(side, null)
+		if typeof(g) == TYPE_ARRAY and not (g as Array).is_empty():
+			g = (g as Array)[0]
+		if typeof(g) != TYPE_DICTIONARY or (g as Dictionary).is_empty():
+			continue
+		var gd: Dictionary = g
+		var name_str: String = str(gd.get("name", ""))
+		if name_str == "":
+			continue
+		var wounded: bool = bool(gd.get("wounded", false)) or str(gd.get("status", "")) == "wounded" or int(gd.get("wounds", 0)) > 0
+		out.append({
+			"side": side,
+			"text": mil_text("screens.battle.general_line", {
+				"side": mil_text("battles." + side),
+				"name": name_str,
+				"status": mil_text("screens.battle.general_wounded", {"wounds": int(gd.get("wounds", 0))}) if wounded else mil_text("screens.battle.general_healthy"),
+			}),
+		})
+	return out
 
 
 func _make_roster_line(idx: int, unit: Dictionary) -> Label:
 	var alive: bool = bool(unit.get("alive", true))
+	var retreated: bool = bool(unit.get("retreated", false))
 	var unit_name: String = _mil.get_unit_name(str(unit.get("unit_id", "")))
 	var text: String = ""
 	if not alive:
 		text = mil_text("screens.battle.unit_dead", {"name": unit_name})
+	elif retreated:
+		text = mil_text("screens.battle.unit_retreated", {"name": unit_name, "members": int(unit.get("members", 0))})
 	else:
 		text = mil_text("screens.battle.unit_line", {
 			"name": unit_name,
@@ -736,60 +880,134 @@ func _make_roster_line(idx: int, unit: Dictionary) -> Label:
 	var color: Color = UIStyle.COLOR_TEXT
 	if idx == _selected_unit:
 		color = UIStyle.COLOR_GOLD
-	elif not alive:
+	elif not alive or retreated:
 		color = UIStyle.COLOR_MUTED
-	elif str(unit.get("side", "")) == "attacker" and bool(unit.get("acted", false)):
+	elif str(unit.get("side", "")) == _command_side and bool(unit.get("acted", false)):
 		color = UIStyle.COLOR_MUTED
-	var label: Label = UIStyle.make_label(text, 17, color, true)
+	var label: Label = UIStyle.make_label(text, 15, color, false)
 	label.name = "BattleRoster_%d" % idx
 	return label
 
 
-func _process(delta: float) -> void:
-	if _mode != "tactical" or _unit_sprites.is_empty():
+func _process(_delta: float) -> void:
+	if _mode != "tactical" or _field == null or _redirecting or _mil == null:
 		return
-	for key in _unit_sprites.keys():
-		var entry: Dictionary = _unit_sprites[key]
-		var frames: Array = entry.get("frames", []) if typeof(entry.get("frames", [])) == TYPE_ARRAY else []
-		var fps: float = float(entry.get("fps", 0.0))
-		if frames.size() <= 1 or fps <= 0.0:
-			continue
-		var rect: TextureRect = entry.get("rect", null) as TextureRect
-		if not is_instance_valid(rect):
-			continue
-		entry["t"] = float(entry.get("t", 0.0)) + delta
-		var next_index: int = int(float(entry["t"]) * fps) % frames.size()
-		if next_index != int(entry.get("index", 0)):
-			entry["index"] = next_index
-			rect.texture = frames[next_index] as Texture2D
+	if not _mil.has_active_battle():
+		_go_report()
+		return
+	var live: Dictionary = _mil.get_battle()
+	if live.is_empty():
+		_go_report()
+		return
+	_battle = live
+	if _field.has_method("set_battle"):
+		_field.call("set_battle", _battle)
+	_update_audio_loop()
+	var sig: String = _state_signature()
+	if sig != _panel_sig:
+		_rebuild_panel()
+
+
+func _go_report() -> void:
+	if _redirecting:
+		return
+	_redirecting = true
+	if _audio != null and _audio.has_method("stop_all_loops"):
+		_audio.call("stop_all_loops")
+	ui.go_to("battle")
+
+
+func _update_audio_loop() -> void:
+	if _audio == null or _field == null:
+		return
+	if not _audio.has_method("update_loop"):
+		return
+	if _audio.has_method("ensure_listener"):
+		_audio.call("ensure_listener")
+	if _audio.has_method("set_listener"):
+		_audio.call("set_listener", _field.size * 0.5)
+	for idx_v in _field.call("get_unit_index_list"):
+		var idx: int = int(idx_v)
+		var moving: bool = bool(_field.call("is_unit_moving", idx)) and bool(_field.call("is_unit_alive", idx))
+		_audio.call("update_loop", idx, str(_field.call("get_unit_kind", idx)), _field.call("get_unit_screen_position", idx), moving)
 
 
 # ---------------------------------------------------------------------------
 # Handlers
 # ---------------------------------------------------------------------------
 
+func _on_field_unit_pressed(idx: int) -> void:
+	_on_unit_pressed(idx)
+
+
 func _on_unit_pressed(idx: int) -> void:
-	if _mil == null:
+	if _mil == null or _battle.is_empty():
 		return
 	var units: Array = _battle.get("units", []) if typeof(_battle.get("units", [])) == TYPE_ARRAY else []
 	if idx < 0 or idx >= units.size() or typeof(units[idx]) != TYPE_DICTIONARY:
 		return
 	var unit: Dictionary = units[idx]
-	if str(unit.get("side", "")) != "attacker" or not bool(unit.get("alive", true)) or bool(unit.get("retreated", false)) or bool(unit.get("acted", false)):
-		ui.go_to("battle", {"message": mil_error("unit_cannot_act"), "message_ok": false})
+	if str(unit.get("side", "")) != _command_side or not bool(unit.get("alive", true)) or bool(unit.get("retreated", false)) or bool(unit.get("acted", false)):
+		_message = mil_error("unit_cannot_act")
+		_message_ok = false
+		_selected_unit = -1
+		_attack_mode = false
+		_sync_now()
 		return
+	_message = ""
+	_message_ok = true
 	if _selected_unit == idx and not _attack_mode:
-		ui.go_to("battle")
+		_selected_unit = -1
+		_attack_mode = false
+	else:
+		_selected_unit = idx
+		_attack_mode = false
+	if _field != null and _field.has_method("set_selected"):
+		_field.call("set_selected", _selected_unit)
+	_sync_now()
+
+
+func _on_field_background_clicked(norm_pos: Vector2) -> void:
+	if _mil == null or _battle.is_empty():
 		return
-	ui.go_to("battle", {"selected_unit": idx})
+	if _selected_unit < 0:
+		return
+	if _mil.has_method("tactical_move_to"):
+		var res: Variant = _mil.call("tactical_move_to", _selected_unit, clampf(norm_pos.x, 0.02, 0.98), clampf(norm_pos.y, 0.02, 0.98))
+		if typeof(res) == TYPE_DICTIONARY:
+			var rr: Dictionary = res
+			if bool(rr.get("ok", false)):
+				_message = ""
+				_message_ok = true
+			else:
+				_message = mil_error(str(rr.get("reason", "blocked")))
+				_message_ok = false
+			if not _mil.has_active_battle():
+				_go_report()
+				return
+			_sync_now()
+		return
+	# Núcleo legacy sin movimiento libre: clic en el campo deselecciona.
+	_selected_unit = -1
+	_attack_mode = false
+	if _field != null and _field.has_method("set_selected"):
+		_field.call("set_selected", _selected_unit)
+	_sync_now()
 
 
 func _on_command_pressed(command: String, unit_idx: int) -> void:
 	if _mil == null:
 		return
 	if command == "attack":
-		ui.go_to("battle", {"selected_unit": unit_idx, "attack_mode": not _attack_mode})
+		_attack_mode = not _attack_mode
+		_message = ""
+		_message_ok = true
+		_sync_now()
 		return
+	if command == "retreat":
+		# Corneta de retirada al ordenar la huida (SFX de UI, no posicional).
+		_play_sfx("retreat_horn", {"gain_db": 0.0})
+		_last_retreat_horn_ms = Time.get_ticks_msec()
 	var res: Dictionary = _mil.tactical_command(unit_idx, command)
 	_handle_tactical_result(res, unit_idx, _attack_mode)
 
@@ -815,14 +1033,41 @@ func _on_auto_resolved_pressed() -> void:
 	_handle_tactical_result(res, -1, false)
 
 
-func _handle_tactical_result(res: Dictionary, selected_idx: int, attack_mode: bool) -> void:
+func _handle_tactical_result(res: Dictionary, _selected_idx: int, _attack_mode_prev: bool) -> void:
 	if not bool(res.get("ok", false)):
-		ui.go_to("battle", {
-			"selected_unit": selected_idx, "attack_mode": attack_mode,
-			"message": mil_error(str(res.get("reason", "invalid_argument"))), "message_ok": false,
-		})
+		_message = mil_error(str(res.get("reason", "invalid_argument")))
+		_message_ok = false
+		_sync_now()
 		return
-	ui.go_to("battle")
+	_message = ""
+	_message_ok = true
+	if bool(res.get("finished", false)) or not _mil.has_active_battle():
+		_go_report()
+		return
+	_sync_now()
+
+
+func _on_effects_toggle_pressed() -> void:
+	_effects_enabled = not _effects_enabled
+	if _field != null and _field.has_method("set_effects_enabled"):
+		_field.call("set_effects_enabled", _effects_enabled)
+		if _field.has_method("set_smoke_enabled"):
+			_field.call("set_smoke_enabled", _effects_enabled)
+	_refresh_toggle_labels()
+
+
+func _on_sound_toggle_pressed() -> void:
+	_sound_enabled = not _sound_enabled
+	if _audio != null and _audio.has_method("set_enabled"):
+		_audio.call("set_enabled", _sound_enabled)
+	_refresh_toggle_labels()
+
+
+func _refresh_toggle_labels() -> void:
+	if _effects_toggle != null:
+		_effects_toggle.text = mil_text("screens.battle.effects_on" if _effects_enabled else "screens.battle.effects_off")
+	if _sound_toggle != null:
+		_sound_toggle.text = mil_text("screens.battle.sound_on" if _sound_enabled else "screens.battle.sound_off")
 
 
 func _on_continue_pressed() -> void:
@@ -832,29 +1077,67 @@ func _on_continue_pressed() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Helpers
+# Audio (R6)
 # ---------------------------------------------------------------------------
 
-func _adjacent_enemy_indices(unit_idx: int) -> Array:
-	var out: Array = []
-	var units: Array = _battle.get("units", []) if typeof(_battle.get("units", [])) == TYPE_ARRAY else []
-	if unit_idx < 0 or unit_idx >= units.size() or typeof(units[unit_idx]) != TYPE_DICTIONARY:
-		return out
-	var unit: Dictionary = units[unit_idx]
-	for i in range(units.size()):
-		if i == unit_idx or typeof(units[i]) != TYPE_DICTIONARY:
-			continue
-		var other: Dictionary = units[i]
-		if not bool(other.get("alive", true)) or bool(other.get("retreated", false)):
-			continue
-		if str(other.get("side", "")) == str(unit.get("side", "")):
-			continue
-		var dist: int = absi(int(other.get("col", 0)) - int(unit.get("col", 0))) + absi(int(other.get("row", 0)) - int(unit.get("row", 0)))
-		if dist == 1:
-			out.append(i)
-	out.sort()
-	return out
+func _play_sfx(name: String, opts: Dictionary = {}) -> bool:
+	if _audio == null or not _sound_enabled or not is_instance_valid(_audio):
+		return false
+	if _audio.has_method("play_one_shot"):
+		return bool(_audio.call("play_one_shot", name, opts))
+	return false
 
+
+func _on_battle_cue(kind: String, data: Dictionary) -> void:
+	if _audio == null or not _sound_enabled:
+		return
+	match kind:
+		"arrow_volley":
+			_play_sfx("arrow_volley", {"gain_db": -1.0})
+		"arrow_impact":
+			_play_sfx("arrow_impact", {"gain_db": 0.0})
+		"melee", "charge":
+			var now: int = Time.get_ticks_msec()
+			if now - _last_melee_cue_ms >= 70:
+				_last_melee_cue_ms = now
+				_play_sfx("melee", {"gain_db": 0.0})
+		"rout":
+			_play_sfx("rout", {"gain_db": -1.0})
+		"retreat_start":
+			var now2: int = Time.get_ticks_msec()
+			if now2 - _last_retreat_horn_ms >= 450:
+				_play_sfx("rout", {"gain_db": -3.0})
+		"general_wounded":
+			var general_name: String = str(data.get("general", ""))
+			if general_name != "":
+				_message = mil_text("screens.battle.general_wounded_alert", {"name": general_name})
+				_message_ok = false
+				_refresh_feedback()
+		_:
+			pass
+
+
+func _maybe_play_victory_trumpet(btype: String, own_won: bool) -> void:
+	if not own_won or btype != "N1":
+		return
+	var rid: String = str(_report.get("id", ""))
+	if rid == "":
+		rid = "%s|%s|%s" % [btype, str(_report.get("attacker", "")), str(_report.get("turn", ""))]
+	var key: String = "N1|" + rid
+	if _trumpet_report_ids.has(key):
+		return
+	_trumpet_report_ids[key] = true
+	if _audio == null or not is_instance_valid(_audio):
+		_audio = R6BattleAudioScript.new()
+		_audio.name = "BattleAudio"
+		add_child(_audio)
+	if _audio.has_method("play_ui_sound"):
+		_audio.call("play_ui_sound", "victory_trumpet", {"gain_db": 0.0})
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
 
 func _load_military_cfg() -> Dictionary:
 	if not FileAccess.file_exists(MILITARY_PATH):
@@ -878,16 +1161,20 @@ func get_mode() -> String:
 
 
 func get_tile_count() -> int:
+	if _field != null and _field.has_method("get_tile_count"):
+		return int(_field.call("get_tile_count"))
 	return _tile_count
 
 
 func get_unit_sprite_count() -> int:
+	if _field != null and _field.has_method("get_unit_count"):
+		return int(_field.call("get_unit_count"))
 	return _unit_sprites.size()
 
 
 func get_sprite_frame_index(unit_idx: int) -> int:
-	if _unit_sprites.has(unit_idx):
-		return int((_unit_sprites[unit_idx] as Dictionary).get("index", -1))
+	if _field != null and _field.has_method("get_sprite_frame_index"):
+		return int(_field.call("get_sprite_frame_index", unit_idx))
 	return -1
 
 
@@ -896,5 +1183,67 @@ func get_selected_unit() -> int:
 
 
 ## R5 — capa de humo de la batalla táctica (null fuera de N3).
+## Integración R6: el humo procedural de `res://ui/r5_battle_smoke.gd` sigue
+## siendo el nodo `BattleSmokeOverlay` (hijo de `BattleField`, el campo 2.5D
+## `R6BattleField`), configurado con los tiles reales de la batalla y
+## desactivable con el toggle de efectos; aquí solo se delega el acceso.
 func get_smoke_overlay() -> R5BattleSmoke:
+	if _field != null and _field.has_method("get_smoke_overlay"):
+		return _field.call("get_smoke_overlay") as R5BattleSmoke
 	return _smoke_overlay
+
+
+# ---------------------------------------------------------------------------
+# Accesores R6 para QA / test
+# ---------------------------------------------------------------------------
+
+func get_field() -> Control:
+	return _field
+
+
+func get_audio() -> Node:
+	return _audio
+
+
+func set_effects_enabled(value: bool) -> void:
+	_effects_enabled = value
+	if _field != null and _field.has_method("set_effects_enabled"):
+		_field.call("set_effects_enabled", value)
+		if _field.has_method("set_smoke_enabled"):
+			_field.call("set_smoke_enabled", value)
+	_refresh_toggle_labels()
+
+
+func are_effects_enabled() -> bool:
+	return _effects_enabled
+
+
+func set_sound_enabled(value: bool) -> void:
+	_sound_enabled = value
+	if _audio != null and _audio.has_method("set_enabled"):
+		_audio.call("set_enabled", value)
+	_refresh_toggle_labels()
+
+
+func is_sound_enabled() -> bool:
+	return _sound_enabled
+
+
+func get_member_label(idx: int) -> Label:
+	if _field != null and _field.has_method("get_members_label"):
+		return _field.call("get_members_label", idx) as Label
+	return null
+
+
+func get_display_members(idx: int) -> int:
+	if _field != null and _field.has_method("get_display_members"):
+		return int(_field.call("get_display_members", idx))
+	return -1
+
+
+func get_command_side() -> String:
+	return _command_side
+
+
+func get_battle_snapshot() -> Dictionary:
+	return _battle.duplicate(true)

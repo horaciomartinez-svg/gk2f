@@ -1,10 +1,17 @@
 extends BaseScreen
 ## R3 — Ejércitos del reino: ejércitos propios con unidades (salud/moral), poder,
 ## guarniciones por región y órdenes Formar (1 PG) / Disolver (1 PG) / Mover.
+## R6 §10 — Cada ejército muestra el retrato de quien lo manda: el comandante
+## asignado (pool de corte, contexto `commander`) o, si no hay asignación, el
+## gobernante (retrato TSB vía `get_commander_portrait_path`, con fallback pool).
+
+const Portraits := preload("res://ui/court_portrait_map.gd")
 
 var _mil: MilitarySystem
 var _state: GameState
 var _engine: TurnEngine
+var _fam: Node
+var _dip: Node
 var _message: String = ""
 var _message_ok: bool = true
 
@@ -15,6 +22,8 @@ func get_help_context() -> String:
 
 func build() -> void:
 	_mil = self.mil()
+	_fam = fam()
+	_dip = dip()
 	_state = get_node_or_null("/root/State") as GameState
 	_engine = get_node_or_null("/root/Engine") as TurnEngine
 	if _mil == null or _state == null:
@@ -180,6 +189,11 @@ func _make_army_entry(army_value: Variant) -> PanelContainer:
 	status.name = "ArmyStatus_" + army_id
 	status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(status)
+	# R6 §10 — comandante del ejército con retrato (TSB del gobernante por
+	# defecto o pool de corte para el comandante asignado).
+	var commander_info: Dictionary = _army_commander_info(army_id)
+	if not commander_info.is_empty():
+		box.add_child(_make_commander_row(army_id, commander_info))
 	for uv in units:
 		if typeof(uv) != TYPE_DICTIONARY:
 			continue
@@ -256,6 +270,82 @@ func _make_garrison_row(rid: String, count: int) -> PanelContainer:
 # ---------------------------------------------------------------------------
 # Handlers
 # ---------------------------------------------------------------------------
+
+## Información de quien manda un ejército: comandante asignado (rol de
+## presentación `commander`) o el gobernante por defecto (retrato TSB).
+func _army_commander_info(army_id: String) -> Dictionary:
+	var faction: String = _state.player_faction if _state != null else ""
+	var assignment: Dictionary = _dip.call("get_commander_assignment", army_id) if _dip != null else {}
+	if not assignment.is_empty():
+		var assigned_faction: String = str(assignment.get("faction", faction))
+		var person: Dictionary = {}
+		if _fam != null:
+			var cv: Variant = _fam.call("get_character", assigned_faction, str(assignment.get("character", "")))
+			if typeof(cv) == TYPE_DICTIONARY:
+				person = cv
+		if person.is_empty():
+			person = {"name": str(assignment.get("name", "")), "role": "commander", "command": int(assignment.get("command", 0))}
+		return {
+			"person": person,
+			"context": "commander",
+			"tsb_path": "",
+			"faction": assigned_faction,
+			"name": str(assignment.get("name", "")),
+			"command": int(assignment.get("command", 0)),
+		}
+	var ruler: Dictionary = {}
+	if _fam != null:
+		var rv: Variant = _fam.call("get_ruler", faction)
+		if typeof(rv) == TYPE_DICTIONARY:
+			ruler = rv
+	if ruler.is_empty():
+		return {}
+	return {
+		"person": ruler,
+		"context": "ruler",
+		"tsb_path": str(_mil.get_commander_portrait_path(faction)) if _mil != null else "",
+		"faction": faction,
+		"name": str(ruler.get("name", "")),
+		"command": int(_mil.get_commander_command(faction)) if _mil != null else int(ruler.get("command", 0)),
+	}
+
+
+func _make_commander_row(army_id: String, info: Dictionary) -> HBoxContainer:
+	var faction: String = str(info.get("faction", _state.player_faction))
+	var person: Dictionary = info.get("person", {}) if typeof(info.get("person", {})) == TYPE_DICTIONARY else {}
+	var context_role: String = str(info.get("context", "commander"))
+	var person_name: String = str(info.get("name", person.get("name", "")))
+	var tooltip: String = fam_text("screens.family.portrait_alt", {"name": person_name})
+	var accent: Color = _state.get_faction_color(faction) if _state != null and _state.factions.has(faction) else Color(0, 0, 0, 0)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.name = "ArmyCommanderRow_" + army_id
+	row.add_theme_constant_override("separation", 12)
+	var frame: PanelContainer = null
+	var tsb_path: String = str(info.get("tsb_path", ""))
+	if tsb_path != "":
+		var tsb_texture: Texture2D = Portraits.load_texture(tsb_path)
+		if tsb_texture != null:
+			frame = Portraits.make_texture_frame(tsb_texture, 96, "ArmyCommanderPortrait_" + army_id, "PortraitTexture", tooltip, accent)
+			frame.set_meta("court_portrait_path", tsb_path)
+			frame.set_meta("court_pool_role", "")
+			frame.set_meta("court_portrait_faction", faction)
+	if frame == null:
+		frame = Portraits.make_portrait_frame(faction, person, context_role, 96, "ArmyCommanderPortrait_" + army_id, "PortraitTexture", tooltip, accent)
+	row.add_child(frame)
+	var text_box: VBoxContainer = VBoxContainer.new()
+	text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	text_box.add_theme_constant_override("separation", 2)
+	row.add_child(text_box)
+	var command_label: Label = UIStyle.make_label(mil_text("military.commander_line", {
+		"name": person_name,
+		"command": int(info.get("command", 0)),
+	}), 20, UIStyle.COLOR_TEXT, true)
+	command_label.name = "ArmyCommanderLabel_" + army_id
+	text_box.add_child(command_label)
+	var role_text: String = fam_text("family.tree.ruler_title") if context_role == "ruler" else dip_text("screens.governors.commander_title")
+	text_box.add_child(UIStyle.make_label(role_text, 15, UIStyle.COLOR_GOLD, true))
+	return row
 
 func _on_form_pressed(rid: String) -> void:
 	if _mil == null or _state == null:

@@ -1,0 +1,141 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== R6 PORTRAITS: datos, manifest y 140 assets reales ===
+  PASS [R6-PORT-001] court_portraits.json existe y parsea como diccionario
+  PASS [R6-PORT-002] kind del mapeo = court_portrait
+  PASS [R6-PORT-003] asset_kind del mapeo = court_portrait
+  PASS [R6-PORT-004] el mapeo apunta al manifest de arte
+  PASS [R6-PORT-005] el mapeo apunta al directorio de arte
+  PASS [R6-PORT-006] el mapeo exige assets approved:true
+  PASS [R6-PORT-007] path_template = portraits/court/{faction}_{role}.png
+  PASS [R6-PORT-008] el mapeo declara 14 facciones
+  PASS [R6-PORT-009] las 14 facciones son las de campaña (orden estable)
+  PASS [R6-PORT-010] el mapeo declara 10 roles del pool
+  PASS [R6-PORT-011] los 10 roles del pool son los esperados
+  PASS [R6-PORT-012] manifest.json existe y parsea
+  PASS [R6-PORT-013] manifest.assets tiene 140 court_portrait (14 × 10)
+  PASS [R6-PORT-014] las 140 claves facción|rol son únicas
+  PASS [R6-PORT-015] las facciones del manifest court_portrait = las 14 del mapeo
+  PASS [R6-PORT-016] los roles del manifest court_portrait = los 10 del mapeo
+  PASS [R6-PORT-017] las 140 combinaciones (14 facciones × 10 roles) tienen PNG real 256×256 y textura cargable
+  PASS [R6-PORT-018] no falta ninguna combinación facción|rol en el manifest
+  PASS [R6-PORT-019] los 140 court_portrait están approved:true
+  PASS [R6-PORT-020] las 140 rutas siguen la plantilla y el helper las expone
+  PASS [R6-PORT-021] los 140 PNG existen en content/tsb/art y pesan > 1 KB
+  PASS [R6-PORT-022] las 140 texturas cargan 256×256
+  PASS [R6-PORT-023] CourtPortraitMap.factions() = 14
+  PASS [R6-PORT-024] CourtPortraitMap.pool_roles() = 10
+  PASS [R6-PORT-025] CourtPortraitMap.asset_count() = 140
+  PASS [R6-PORT-026] CourtPortraitMap.manifest_factions() coincide
+  PASS [R6-PORT-027] CourtPortraitMap.manifest_roles() coincide
+
+=== R6 PORTRAITS: reglas, alias y determinismo ===
+  PASS [R6-PORT-028] el JSON contiene reglas de asignación (28)
+  PASS [R6-PORT-029] todas las reglas tienen id único, when diccionario y pool_role válido
+  PASS [R6-PORT-030] facción de respaldo = france
+  PASS [R6-PORT-031] reglas globales: aragon resuelve contra su propio sello
+  PASS [R6-PORT-032] los alias de rol (es/en) normalizan a los 9 roles del juego
+  PASS [R6-PORT-033] game_roles declara los 9 roles del juego
+  PASS [R6-PORT-034] tabla de mapeo (39 casos × 14 facciones): rol/sexo/edad/contexto -> rol del pool con PNG real
+  PASS [R6-PORT-035] determinismo: 546 resoluciones en orden inverso dan el mismo rol y ruta
+  PASS [R6-PORT-036] determinismo: tras reset_cache() el resultado es idéntico
+  PASS [R6-PORT-037] determinismo: tras reload() del JSON el resultado es idéntico
+  PASS [R6-PORT-038] Juana en el árbol (rol child) -> heredera
+  PASS [R6-PORT-039] Juana como comandante (contexto commander, mujer) -> dama
+  PASS [R6-PORT-040] Juana como gobernadora (contexto governor, mujer) -> dama
+
+=== R6 PORTRAITS: personajes reales de los 14 árboles ===
+  PASS [R6-PORT-041] los 14 árboles dinásticos resuelven sin fallos
+  PASS [R6-PORT-042] se resolvieron 75 personajes no gobernantes de los 14 árboles
+  PASS [R6-PORT-043] todos los personajes no gobernantes de los árboles tienen retrato del pool real (75/75)
+  PASS [R6-PORT-044] sin problemas de resolución en los 14 árboles
+  PASS [R6-PORT-045] los árboles usan nino/heredero/heredera
+  PASS [R6-PORT-046] los árboles usan noble_hombre/dama/cortesana_joven
+  PASS [R6-PORT-047] los árboles usan consejero (pariente varón mayor, p. ej. Pedro Fournier)
+
+=== R6 PORTRAITS: gobernadores, comandantes y asignaciones reales ===
+  PASS [R6-PORT-048] candidatos a gobernador resueltos: 58
+  PASS [R6-PORT-049] todos los candidatos a gobernador tienen retrato del pool real (58/58)
+  PASS [R6-PORT-050] candidatos a comandante resueltos: 53
+  PASS [R6-PORT-051] todos los candidatos a comandante tienen retrato del pool real (53/53)
+  PASS [R6-PORT-052] gobernador asignado (Francia, única facción jugable) resuelve al mismo retrato que su candidato (1/1)
+  PASS [R6-PORT-053] comandante asignado (Francia) resuelve al mismo retrato que su candidato (1/1)
+  PASS [R6-PORT-054] sin problemas en gobernadores/comandantes
+  PASS [R6-PORT-055] los 10 roles del pool se usan con datos reales de los 14 sellos
+
+=== R6 PORTRAITS: fallback seguro y muestra R1 ===
+  PASS [R6-PORT-056] facción desconocida 'atlantis' -> sello de respaldo france
+  PASS [R6-PORT-057] facción desconocida: rol resuelto por reglas (nina de 8 -> nino)
+  PASS [R6-PORT-058] facción desconocida: ruta de retrato existente
+  PASS [R6-PORT-059] facción vacía (muestra R1) -> sello de respaldo
+  PASS [R6-PORT-060] personaje vacío -> noble_hombre por defecto
+  PASS [R6-PORT-061] personaje vacío: ruta existente
+  PASS [R6-PORT-062] muestra R1: gobernante sin facción resuelve a retrato existente
+  PASS [R6-PORT-063] muestra R1: hijo sin facción resuelve a retrato existente
+  PASS [R6-PORT-064] sin edad: comandante varón -> capitan (regla sin edad)
+  PASS [R6-PORT-065] sin edad: hijo varón -> heredero
+  PASS [R6-PORT-066] sin sexo: cónyuge -> default male -> noble_hombre
+  PASS [R6-PORT-067] personaje sin rol/sexo -> ruta existente
+  PASS [R6-PORT-068] doble llamada devuelve la misma ruta
+  PASS [R6-PORT-069] contexto commander pisa el rol child (femenino -> dama)
+  PASS [R6-PORT-070] asset inexistente -> '' (sin crashear)
+  PASS [R6-PORT-071] resolve_pool_role() coincide
+  PASS [R6-PORT-072] texture_for_path('') -> null sin error
+  PASS [R6-PORT-073] make_portrait_frame() produce marco 96 px + TextureRect con textura y meta de ruta (10/10)
+  PASS [R6-PORT-074] muestra R1: make_portrait_frame('', {}) devuelve textura de respaldo
+  PASS [R6-PORT-075] muestra R1: el marco de respaldo no usa iniciales ni marca neutra si hay textura
+  PASS [R6-PORT-076] caché de texturas: misma ruta -> misma instancia Texture2D
+  PASS [R6-PORT-077] caché de resolución: misma entrada -> mismo resultado
+
+=== R6 PORTRAITS: estático: pantallas, sin iniciales, mapeo no hardcodeado ===
+  PASS [R6-PORT-078] pantalla presente: res://ui/screens/family_screen.gd
+  PASS [R6-PORT-079] pantalla presente: res://ui/screens/governors_screen.gd
+  PASS [R6-PORT-080] pantalla presente: res://ui/screens/diplomacy_screen.gd
+  PASS [R6-PORT-081] pantalla presente: res://ui/screens/army_screen.gd
+  PASS [R6-PORT-082] pantalla presente: res://ui/screens/council_screen.gd
+  PASS [R6-PORT-083] helper presente: ui/court_portrait_map.gd
+  PASS [R6-PORT-084] el helper carga el mapeo desde content/tsb/data/court_portraits.json
+  PASS [R6-PORT-085] el helper carga el catálogo desde content/tsb/art/manifest.json
+  PASS [R6-PORT-086] el helper filtra assets kind court_portrait
+  PASS [R6-PORT-087] el helper no contiene reglas de asignación hardcodeadas (las interpreta del JSON)
+  PASS [R6-PORT-088] family: sin llamadas a initials_of()
+  PASS [R6-PORT-089] family: sin nodos/etiquetas PortraitInitials
+  PASS [R6-PORT-090] family: sin placeholder de iniciales
+  PASS [R6-PORT-091] family: ningún rol del pool hardcodeado en la pantalla
+  PASS [R6-PORT-092] governors: sin llamadas a initials_of()
+  PASS [R6-PORT-093] governors: sin nodos/etiquetas PortraitInitials
+  PASS [R6-PORT-094] governors: sin placeholder de iniciales
+  PASS [R6-PORT-095] governors: ningún rol del pool hardcodeado en la pantalla
+  PASS [R6-PORT-096] diplomacy: sin llamadas a initials_of()
+  PASS [R6-PORT-097] diplomacy: sin nodos/etiquetas PortraitInitials
+  PASS [R6-PORT-098] diplomacy: sin placeholder de iniciales
+  PASS [R6-PORT-099] diplomacy: ningún rol del pool hardcodeado en la pantalla
+  PASS [R6-PORT-100] army: sin llamadas a initials_of()
+  PASS [R6-PORT-101] army: sin nodos/etiquetas PortraitInitials
+  PASS [R6-PORT-102] army: sin placeholder de iniciales
+  PASS [R6-PORT-103] army: ningún rol del pool hardcodeado en la pantalla
+  PASS [R6-PORT-104] council: sin llamadas a initials_of()
+  PASS [R6-PORT-105] council: sin nodos/etiquetas PortraitInitials
+  PASS [R6-PORT-106] council: sin placeholder de iniciales
+  PASS [R6-PORT-107] council: ningún rol del pool hardcodeado en la pantalla
+  PASS [R6-PORT-108] family: usa el helper CourtPortraitMap (preload + llamadas)
+  PASS [R6-PORT-109] governors: usa el helper CourtPortraitMap (preload + llamadas)
+  PASS [R6-PORT-110] diplomacy: usa el helper CourtPortraitMap (preload + llamadas)
+  PASS [R6-PORT-111] army: usa el helper CourtPortraitMap (preload + llamadas)
+  PASS [R6-PORT-112] family conserva get_ruler_portrait_path (retrato TSB del gobernante)
+  PASS [R6-PORT-113] family conserva el nodo RulerPortrait
+  PASS [R6-PORT-114] diplomacy conserva get_ruler_portrait_path (retrato TSB de la Casa)
+  PASS [R6-PORT-115] diplomacy conserva el nodo PortraitTexture del soberano
+  PASS [R6-PORT-116] governors conserva get_commander_portrait_path (comandante por defecto = gobernante TSB)
+  PASS [R6-PORT-117] army usa get_commander_portrait_path (comandante por defecto = gobernante TSB)
+  PASS [R6-PORT-118] army resuelve el comandante asignado para su retrato
+  PASS [R6-PORT-119] el JSON contiene las reglas de asignación que consume el helper
+  PASS [R6-PORT-120] el JSON contiene los alias de rol
+  PASS [R6-PORT-121] es.json conserva screens.family.portrait_alt (sin cambios de texto)
+
+[métricas] res://docs/qa/evidence/r6/portraits_test_metrics.json
+
+=== R6 PORTRAITS SUMMARY ===
+PASS=121 FAIL=0
+R6_PORTRAITS_OK

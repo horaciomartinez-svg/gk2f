@@ -517,65 +517,166 @@ func _ensure_military_state() -> void:
 			})
 	military["conquest_log"] = clog_out
 	# --- batalla táctica en curso ---
+	# R6: la batalla N3 2.5D conserva todo su estado (posiciones continuas,
+	# miembros, navegación, eventos, generales, retirada) al guardar/cargar.
 	if not military.has("battle") or typeof(military["battle"]) != TYPE_DICTIONARY:
 		military["battle"] = {}
-	else:
-		var bv: Dictionary = military["battle"]
-		if not bv.is_empty():
-			for key2 in ["round", "max_rounds", "cols", "rows", "attacker_start_hp", "defender_start_hp", "turn"]:
-				if bv.has(key2):
-					bv[key2] = int(bv[key2])
-			bv["id"] = str(bv.get("id", ""))
-			bv["attacker"] = str(bv.get("attacker", ""))
-			bv["defender"] = str(bv.get("defender", ""))
-			bv["region_id"] = str(bv.get("region_id", ""))
-			bv["attacker_armies"] = _string_array(bv.get("attacker_armies", []))
-			bv["finished"] = bool(bv.get("finished", false))
-			bv["war_declared"] = bool(bv.get("war_declared", false))
-			bv["winner"] = str(bv.get("winner", ""))
-			var units_out: Array = []
-			if typeof(bv.get("units", [])) == TYPE_ARRAY:
-				for uv in (bv["units"] as Array):
-					if typeof(uv) != TYPE_DICTIONARY:
-						continue
-					var u: Dictionary = uv
-					units_out.append({
-						"idx": int(u.get("idx", 0)),
-						"side": str(u.get("side", "")),
-						"unit_id": str(u.get("unit_id", "")),
-						"army_id": str(u.get("army_id", "")),
-						"hp": int(u.get("hp", 0)),
-						"hp_max": int(u.get("hp_max", 1)),
-						"attack": int(u.get("attack", 1)),
-						"defense": int(u.get("defense", 1)),
-						"morale": int(u.get("morale", 70)),
-						"training": int(u.get("training", 50)),
-						"col": int(u.get("col", 0)),
-						"row": int(u.get("row", 0)),
-						"moved": bool(u.get("moved", false)),
-						"acted": bool(u.get("acted", false)),
-						"holding": bool(u.get("holding", false)),
-						"retreated": bool(u.get("retreated", false)),
-						"alive": bool(u.get("alive", true)),
-					})
-			bv["units"] = units_out
-			var tiles_out: Array = []
-			if typeof(bv.get("tiles", [])) == TYPE_ARRAY:
-				for tv in (bv["tiles"] as Array):
-					if typeof(tv) != TYPE_DICTIONARY:
-						continue
-					var t: Dictionary = tv
-					tiles_out.append({
-						"col": int(t.get("col", 0)),
-						"row": int(t.get("row", 0)),
-						"tile": str(t.get("tile", "")),
-						"file": str(t.get("file", "")),
-						"move_cost": float(t.get("move_cost", 1)),
-						"defense": int(t.get("defense", 0)),
-						"passable": bool(t.get("passable", true)),
-					})
-			bv["tiles"] = tiles_out
-			bv["log"] = _string_array(bv.get("log", []))
+	elif not (military["battle"] as Dictionary).is_empty():
+		military["battle"] = _normalize_tactical_battle(military["battle"] as Dictionary)
+
+
+## R6: normaliza la batalla táctica N3 (2.5D) tras cargar de JSON. Conserva
+## posiciones continuas, miembros, eventos, navegación, generales y retirada;
+## completa defaults para saves v5 (malla 4x3 legacy sin estos campos).
+func _normalize_tactical_battle(src: Dictionary) -> Dictionary:
+	var out: Dictionary = src.duplicate(true)
+	var cols: int = maxi(1, int(out.get("cols", 4)))
+	var rows: int = maxi(1, int(out.get("rows", 3)))
+	for key in ["version", "round", "max_rounds", "cols", "rows", "attacker_start_hp", "defender_start_hp", "attacker_start_members", "defender_start_members", "event_seq", "phase_seq", "turn"]:
+		if out.has(key):
+			out[key] = int(out[key])
+	out["id"] = str(out.get("id", ""))
+	out["type"] = str(out.get("type", "N3"))
+	out["mode"] = str(out.get("mode", "tactical_2_5d"))
+	out["phase"] = str(out.get("phase", ""))
+	out["attacker"] = str(out.get("attacker", ""))
+	out["defender"] = str(out.get("defender", ""))
+	out["region_id"] = str(out.get("region_id", ""))
+	out["region_name"] = str(out.get("region_name", ""))
+	out["defender_army_id"] = str(out.get("defender_army_id", ""))
+	out["winner"] = str(out.get("winner", ""))
+	out["attacker_armies"] = _string_array(out.get("attacker_armies", []))
+	out["finished"] = bool(out.get("finished", false))
+	out["war_declared"] = bool(out.get("war_declared", false))
+	out["season_label"] = str(out.get("season_label", ""))
+	out["log"] = _string_array(out.get("log", []))
+	# rejilla de nombres de tile [row][col]
+	if typeof(out.get("grid")) != TYPE_ARRAY:
+		var grid_out: Array = []
+		var by_cell: Dictionary = {}
+		if typeof(out.get("tiles")) == TYPE_ARRAY:
+			for tv in (out.get("tiles") as Array):
+				if typeof(tv) == TYPE_DICTIONARY:
+					by_cell["%d,%d" % [int((tv as Dictionary).get("col", 0)), int((tv as Dictionary).get("row", 0))]] = str((tv as Dictionary).get("tile", "pastizal"))
+		for r in range(rows):
+			var row_arr: Array = []
+			for c in range(cols):
+				row_arr.append(str(by_cell.get("%d,%d" % [c, r], "pastizal")))
+			grid_out.append(row_arr)
+		out["grid"] = grid_out
+	var tiles_out: Array = []
+	if typeof(out.get("tiles")) == TYPE_ARRAY:
+		for tv2 in (out.get("tiles") as Array):
+			if typeof(tv2) != TYPE_DICTIONARY:
+				continue
+			var t: Dictionary = tv2
+			tiles_out.append({
+				"col": int(t.get("col", 0)), "row": int(t.get("row", 0)),
+				"tile": str(t.get("tile", "")), "file": str(t.get("file", "")),
+				"move_cost": float(t.get("move_cost", 1)), "defense": int(t.get("defense", 0)),
+				"passable": bool(t.get("passable", true)),
+			})
+	out["tiles"] = tiles_out
+	if typeof(out.get("nav")) == TYPE_DICTIONARY:
+		var nav_in: Dictionary = out["nav"]
+		var blocked_out: Array = []
+		if typeof(nav_in.get("blocked")) == TYPE_ARRAY:
+			for bv in (nav_in["blocked"] as Array):
+				blocked_out.append(1 if int(bv) != 0 else 0)
+		out["nav"] = {
+			"cols": int(nav_in.get("cols", cols * 3)), "rows": int(nav_in.get("rows", rows * 3)),
+			"scale": int(nav_in.get("scale", 3)),
+			"cell_cols": int(nav_in.get("cell_cols", cols)), "cell_rows": int(nav_in.get("cell_rows", rows)),
+			"blocked": blocked_out,
+		}
+	var units_out: Array = []
+	if typeof(out.get("units")) == TYPE_ARRAY:
+		for uv in (out["units"] as Array):
+			if typeof(uv) != TYPE_DICTIONARY:
+				continue
+			var u: Dictionary = (uv as Dictionary).duplicate(true)
+			var hp_max: int = maxi(1, int(u.get("hp_max", 1)))
+			var hp: int = clampi(int(u.get("hp", 0)), 0, hp_max)
+			var mm: int = maxi(1, int(u.get("members_max", 200)))
+			var mem_v: int = int(u.get("members", int(roundf(float(hp) / float(hp_max) * float(mm)))))
+			var col: int = clampi(int(u.get("col", 0)), 0, cols - 1)
+			var row: int = clampi(int(u.get("row", 0)), 0, rows - 1)
+			var x: float = clampf(float(u.get("x", (float(col) + 0.5) / float(cols))), 0.0, 1.0)
+			var y: float = clampf(float(u.get("y", (float(row) + 0.5) / float(rows))), 0.0, 1.0)
+			u["idx"] = int(u.get("idx", 0))
+			u["side"] = str(u.get("side", ""))
+			u["unit_id"] = str(u.get("unit_id", ""))
+			u["unit_name"] = str(u.get("unit_name", ""))
+			u["unit_type"] = str(u.get("unit_type", "infantry"))
+			u["army_id"] = str(u.get("army_id", ""))
+			u["hp"] = hp
+			u["hp_max"] = hp_max
+			u["members"] = clampi(mem_v, 0, mm)
+			u["members_max"] = mm
+			u["attack"] = int(u.get("attack", 1))
+			u["defense"] = int(u.get("defense", 1))
+			u["morale"] = int(u.get("morale", 70))
+			u["training"] = int(u.get("training", 50))
+			u["x"] = x
+			u["y"] = y
+			u["prev_x"] = clampf(float(u.get("prev_x", x)), 0.0, 1.0)
+			u["prev_y"] = clampf(float(u.get("prev_y", y)), 0.0, 1.0)
+			u["col"] = col
+			u["row"] = row
+			u["tile"] = str(u.get("tile", ""))
+			u["vx"] = float(u.get("vx", 0.0))
+			u["vy"] = float(u.get("vy", 0.0))
+			u["speed"] = float(u.get("speed", 1.7))
+			u["speed_max"] = float(u.get("speed_max", u["speed"]))
+			u["accel"] = float(u.get("accel", 4.0))
+			u["decel"] = float(u.get("decel", 5.0))
+			u["facing"] = str(u.get("facing", "E" if str(u.get("side", "")) == "attacker" else "W"))
+			u["dir_x"] = 1 if int(u.get("dir_x", 1 if str(u.get("side", "")) == "attacker" else -1)) >= 0 else -1
+			u["range_cells"] = float(u.get("range_cells", 2.0 if str(u.get("unit_type", "")) in ["ranged", "artillery"] else 1.45))
+			for bk in ["moved", "acted", "holding", "retreated", "alive", "routed", "retreating", "retreat_failed"]:
+				u[bk] = bool(u.get(bk, bk == "alive"))
+			u["retreat_progress"] = clampf(float(u.get("retreat_progress", 0.0)), 0.0, 1.0)
+			u["state"] = str(u.get("state", "idle"))
+			u["anim"] = str(u.get("anim", "idle"))
+			u["anim_seq"] = int(u.get("anim_seq", 0))
+			u["hit_count"] = int(u.get("hit_count", 0))
+			u["members_lost_total"] = int(u.get("members_lost_total", 0))
+			if typeof(u.get("last_hit")) != TYPE_DICTIONARY:
+				u["last_hit"] = {}
+			u["move_duration"] = float(u.get("move_duration", 0.0))
+			var track_out: Array = []
+			if typeof(u.get("move_track")) == TYPE_ARRAY:
+				for p in (u["move_track"] as Array):
+					if typeof(p) == TYPE_ARRAY and (p as Array).size() >= 3:
+						track_out.append([float((p as Array)[0]), float((p as Array)[1]), float((p as Array)[2])])
+			u["move_track"] = track_out
+			var path_out: Array = []
+			if typeof(u.get("move_path")) == TYPE_ARRAY:
+				for p2 in (u["move_path"] as Array):
+					if typeof(p2) == TYPE_ARRAY and (p2 as Array).size() >= 2:
+						path_out.append([float((p2 as Array)[0]), float((p2 as Array)[1])])
+			u["move_path"] = path_out
+			units_out.append(u)
+	out["units"] = units_out
+	for ek in ["events", "phase_events"]:
+		var ev_out: Array = []
+		if typeof(out.get(ek)) == TYPE_ARRAY:
+			for ev in (out.get(ek) as Array):
+				if typeof(ev) != TYPE_DICTIONARY:
+					continue
+				var e: Dictionary = (ev as Dictionary).duplicate(true)
+				e["seq"] = int(e.get("seq", 0))
+				e["phase"] = int(e.get("phase", 0))
+				e["round"] = int(e.get("round", 0))
+				e["t"] = float(e.get("t", 0.0))
+				e["type"] = str(e.get("type", ""))
+				ev_out.append(e)
+		out[ek] = ev_out
+	for dk in ["field", "rules", "generals", "side_generals", "quality", "retreat_exit"]:
+		if out.has(dk) and typeof(out[dk]) != TYPE_DICTIONARY:
+			out[dk] = {}
+	var norm_v: Variant = _normalize_value(out)
+	return norm_v if typeof(norm_v) == TYPE_DICTIONARY else out
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/r6/r6_portraits_ui_smoke.gd" id="1_r6_portraits_ui"]
+
+[node name="R6PortraitsUISmoke" type="Node"]
+script = ExtResource("1_r6_portraits_ui")

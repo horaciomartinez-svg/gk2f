@@ -1,0 +1,9 @@
+R6 BATTLE UI METRICS — 2026-12-30T00:25:59Z
+viewport=1920x1080 engine=10.0.26300 renderer=gl_compatibility display_server=Windows
+simulated_fallback=false real_impacts=8
+core={"cols":4,"events_contract":true,"has_xy":true,"rows":3,"type":"N3","units":7}
+fps_off=208.878 fps_vfx=202.677 fps_smoke=202.132 fps_all=193.053 drop_vfx_pct=2.969 drop_smoke_pct=3.230 drop_all_pct=7.576 frame_ms_off=4.7875 frame_ms_vfx=4.9361 frame_ms_smoke=4.9493 frame_ms_all=5.1799 draw_calls_off=172.09 draw_calls_vfx=176.13 draw_calls_smoke=184.17 draw_calls_all=188.16 pass=true
+vfx={"demo_mode":false,"dust_emitted":418,"effects_enabled":true,"events_consumed":28,"flashes_active":0,"impact_bursts":18,"impacts_on_death":0,"max_particles":226,"melee_flashes":16,"member_drops":8,"particles":141,"shake_off":"(0.0, 0.0)","shakes":8,"volleys":11,"volleys_active":1}
+audio_loaded=8/8 all_loaded=true voices_max_seen=8 pitch=0.932-1.064 started={"arrow_impact":1,"arrow_volley":1,"cavalry_charge_loop":2,"infantry_march_loop":5,"melee":3,"retreat_horn":1,"rout":1} missing=[]
+n1_report={"attacker_losses":0,"attacker_won":true,"defender_losses":0,"player_won":true,"type":"N1","victory_trigger":true,"winner":"france"} trumpet_count=1
+passed=92 failed=0 captures=["r6_batalla_campo_2_5d.png", "r6_batalla_vfx_on.png", "r6_batalla_vfx_off.png", "r6_batalla_impacto_antes.png", "r6_batalla_impacto.png", "r6_batalla_melee.png", "r6_batalla_volea.png", "r6_batalla_retirada.png", "r6_batalla_huida.png", "r6_batalla_resultado.png", "r6_batalla_n1_victoria.png"]

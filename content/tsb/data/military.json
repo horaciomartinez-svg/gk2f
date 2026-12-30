@@ -84,6 +84,10 @@
       "siege_terrain": "city",
       "tactical_with_defender_army": true
     },
+    "victory_trigger": {
+      "types": ["N1"],
+      "event": "victory"
+    },
     "n1": {
       "id": "N1",
       "rounds": 5,
@@ -122,27 +126,115 @@
       "roll_max": 1.15,
       "retreat_hp_ratio": 0.25,
       "rng": true,
-      "rule": "batalla táctica por turnos en malla 4x3 (12 tiles) si la región no es ciudad y el defensor tiene ejército en ella; comandos por unidad: advance, hold, retreat, attack. R5: el avance/retirada enruta por BFS (4 vecinos) hasta el cruce del río; el puente da cobertura (+1 defensa de tile); los spawns solo ocupan celdas pasables (col 0 atacante, col 3 defensor)."
+      "mode": "tactical_2_5d",
+      "version": 6,
+      "members_per_unit": 200,
+      "field": {
+        "cols": 4,
+        "rows": 3,
+        "nav_scale": 3
+      },
+      "movement": {
+        "tick": 0.05,
+        "accel": 4.0,
+        "decel": 5.0,
+        "max_ticks": 240,
+        "speed_cells_s": {
+          "cavalry": 2.4,
+          "light_cavalry": 2.7,
+          "infantry": 1.7,
+          "ranged": 1.3,
+          "artillery": 0.7,
+          "special": 1.2
+        },
+        "move_budget_cells": {
+          "cavalry": 2.6,
+          "light_cavalry": 2.8,
+          "infantry": 1.8,
+          "ranged": 1.4,
+          "artillery": 0.8,
+          "special": 1.2
+        },
+        "separation_cells": 0.6,
+        "body_sep_cells": 0.5
+      },
+      "combat": {
+        "melee_reach_cells": 1.45,
+        "ranged_reach_cells": 2.0,
+        "contact_gap_cells": 0.62,
+        "block_range_cells": 1.15,
+        "block_half_width_cells": 0.75,
+        "ranged_types": ["ranged", "artillery"],
+        "ranged_damage_mult": 0.9,
+        "rear_damage_mult": 1.5,
+        "pursuit_defense_mult": 0.5,
+        "morale_damage_mult": 2.0,
+        "rout_morale": 30,
+        "engagement_cells": 2.0
+      },
+      "retreat": {
+        "catch_range_cells": 0.75,
+        "pursuit_range_cells": 1.75,
+        "pursuit_move_cells": 0.55,
+        "order_budget_cells": 1.0,
+        "phase_budget_cells": 1.6,
+        "exit_margin_cells": 0.12,
+        "morale_penalty": 10,
+        "pursuit_morale_penalty": 5,
+        "prestige_penalty": 2
+      },
+      "general": {
+        "wounds_max": 3,
+        "wound_stat_penalty_per_wound": 0.05,
+        "wound_vigor_loss": 8,
+        "vigor_recover_per_quarter": 1,
+        "wound_heal_quarters": 2,
+        "quality_scale": 1.25,
+        "quality_cap": 0.2,
+        "weights": {"command": 0.5, "strength": 0.25, "intelligence": 0.25},
+        "strength_base": 50,
+        "strength_command_weight": 0.5,
+        "strength_vigor_weight": 0.25,
+        "strength_min": 20,
+        "strength_max": 95,
+        "intelligence_base": 50,
+        "intelligence_command_weight": 0.5,
+        "intelligence_min": 20,
+        "intelligence_max": 95,
+        "wound_chance_base": 0.35,
+        "wound_chance_loss_bonus": 0.25,
+        "wound_chance_rout_bonus": 0.15,
+        "wound_loss_threshold": 0.5,
+        "wound_guaranteed_loss_fraction": 0.6
+      },
+      "nav": {
+        "blocked_tiles": ["rio", "villa", "bosque", "montana"],
+        "sub_obstacles": [
+          {"tile": "villa_calle", "cells": [[1, 0]], "reason": "muro"},
+          {"tile": "pastizal_arbustos", "cells": [[0, 0], [2, 2]], "reason": "vegetacion"}
+        ]
+      },
+      "rule": "R6: campo táctico 2.5D libre sobre malla 4x3 (12 tiles de arte) con posiciones continuas x,y normalizadas y navegación A* en subrejilla 12x9 (nav_scale 3). Cada batallón = 200 miembros (members; el daño baja members en el impacto; 0 = muerte). Comandos: advance (1 paso de celda en continuo), hold, retreat (huida al borde propio, no instantánea), attack (melee si distancia <= melee_reach_cells; a distancia <= ranged_reach_cells para ranged/artillery). Movimiento libre con tactical_move_to (8 direcciones, aceleración/deceleración, presupuesto por tipo). Río/villa/bosque/muros/vegetación bloquean la navegación; los puentes (1,0) y (1,2) son los únicos cruces. Bloqueo frontal: enemigo vivo en el cono frontal (<= block_range_cells de avance, |dy| <= block_half_width_cells) impide avanzar; salidas: flanquear en Y, retroceder o melee. Generales: uno por ejército (comandante R4 o gobernante), heridas acumulativas y bonificación de calidad ±20 %. Retirada: catch_range, persecución por la espalda y consecuencias de moral/prestigio."
     }
   },
   "tactical_grid": [
     [
       "pastizal",
       "puente",
-      "villa",
+      "camino",
       "villa_calle"
     ],
     [
       "pastizal_arbustos",
       "rio",
-      "camino",
-      "villa"
+      "pradera",
+      "villa_calle"
     ],
     [
       "colina",
       "puente_villa",
-      "bosque",
-      "pradera"
+      "pastizal",
+      "villa"
     ]
   ],
   "tactical_tiles": [
@@ -198,9 +290,9 @@
     {
       "tile": "bosque",
       "file": "tiles/tile_bosque.png",
-      "move_cost": 2,
+      "move_cost": 0,
       "defense": 1,
-      "passable": true
+      "passable": false
     },
     {
       "tile": "montana",
@@ -212,9 +304,9 @@
     {
       "tile": "villa",
       "file": "tiles/tile_villa.png",
-      "move_cost": 1,
+      "move_cost": 0,
       "defense": 1,
-      "passable": true
+      "passable": false
     },
     {
       "tile": "villa_calle",
@@ -383,5 +475,5 @@
       "vigor_max": 78
     }
   },
-  "tactical_grid_note": "R5 interpreta el refinamiento N3 (el §10.4 citado en el prompt no existe en docs/gdd; ver docs/qa/evidence/r5/reporte_r5_backend.md): malla 4x3 = 12 tiles, columna 0 = despliegue atacante y columna 3 = defensor, ambos sobre celdas pasables. El río ocupa (col 1, fila 1) = 'rio' (infranqueable); hay dos cruces: (1,0) 'puente' y (1,2) 'puente_villa', ambos con defensa 1 (cobertura del puente = +1 punto de tile, +15 % defensa con terrain_defense_scale 0.15) y coste 1. Las filas 1 no tiene cruce propio: sus unidades enrutan por BFS (4 vecinos, primero hacia el frente, luego vertical) hasta el puente o puente-villa. Ningún spawn cae sobre agua/montaña. 'montana' sigue en tactical_tiles (passable=false) como parte del set de 12 tiles transferidos, sin uso en esta malla."
+  "tactical_grid_note": "R6: la malla 4x3 sigue siendo la de arte y la de compatibilidad R3/R5 (columnas 0 y 3 desplegables; (1,0) 'puente' y (1,2) 'puente_villa' únicos cruces del río (1,1)). Para hacer reales los obstáculos sin romper R3/R5 se recolocó 'villa' en (3,2) (passable=false) y 'bosque' queda como tipo infranqueable del set de 12; la columna 2 y las filas 0/1 de la columna 3 son terreno abierto para que las rutas legacy sigan existiendo. La navegación R6 usa una subrejilla 12x9 (3x3 por tile): 'rio', 'villa', 'bosque' y 'montana' bloquean celdas completas; 'villa_calle' bloquea su subcelda (1,0) como 'muro' y 'pastizal_arbustos' bloquea (0,0) y (2,2) como 'vegetacion', de modo que se rodean y nunca cubren los centros de celda (spawns). El río solo se cruza por las celdas de puente. Ver docs/qa/evidence/r6/battle_core_report.md."
 }

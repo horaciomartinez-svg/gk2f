@@ -395,7 +395,7 @@
         "result_prestige": "Prestigio: {winner} +{gain} · {loser} −{loss}",
         "result_loot": "Botín: +{gold} oro para {faction}.",
         "continue_button": "Continuar",
-        "tactical_hint": "Selecciona una unidad tuya y ordena Avanzar, Mantener, Retirarse o Atacar a un enemigo adyacente. Termina el turno para que actúe el enemigo.",
+        "tactical_hint": "Selecciona una unidad y ordena Avanzar, Mantener, Retirarse o Atacar. Termina el turno para que actúe el enemigo.",
         "command_advance": "Avanzar",
         "command_hold": "Mantener",
         "command_retreat": "Retirarse",
@@ -409,9 +409,21 @@
         "turn_attacker": "Tu turno",
         "turn_defender": "Turno enemigo",
         "battle_active_banner": "Batalla en curso: {region}. Pulsa para continuar.",
-        "advisor": "En N1 y N2 la batalla se resuelve por rondas y ves el informe. En N3 mandas tus unidades en una malla de 12 tiles: avanza, mantén la posición, retírate o ataca a un enemigo adyacente; el enemigo responde al terminar el turno.",
+        "advisor": "En N1 y N2 la batalla se resuelve por rondas y ves el informe. En N3 mandas tus batallones de 200 hombres en un campo 2.5D: avanza, mantén la posición, retírate (huyendo al borde) o ataca a un enemigo dentro del alcance; el enemigo responde al terminar el turno. El número sobre cada batallón son los vivos.",
         "help_button": "?",
-        "no_battle": "No hay ninguna batalla en curso."
+        "no_battle": "No hay ninguna batalla en curso.",
+        "effects_on": "Efectos: ON",
+        "effects_off": "Efectos: OFF",
+        "sound_on": "Sonido: ON",
+        "sound_off": "Sonido: OFF",
+        "move_hint": "Clic en el campo: mover la unidad seleccionada a ese punto.",
+        "general_line": "{side} · General: {name} · {status}",
+        "general_healthy": "Sano",
+        "general_wounded": "Herido ({wounds})",
+        "general_wounded_alert": "¡{name} ha resultado herido!",
+        "unit_retreated": "{name} · retirada ({members} miembros)",
+        "retreating": "{unit} huye del campo ({progress}%)",
+        "retreat_failed": "{unit} no logra retirarse"
       },
       "family": {
         "title": "Familia",
@@ -836,8 +848,8 @@
       },
       "battle": {
         "title": "Batalla (N1 / N2 / N3)",
-        "text": "N1 campo abierto: resolución rápida por rondas con la fórmula de poder y bajas proporcionales a la salud; se usa cuando la región destino no es de terreno ciudad y el defensor no tiene ejército en ella. N2 asedio: región de terreno ciudad; rondas con defensa de murallas (×1,35) y ciudad (×1,20), con desgaste del atacante; si el defensor resiste todas las rondas conserva la plaza. N3 batalla táctica: región no ciudad con un ejército defensor; malla de 12 tiles (4×3), turnos por unidad con comandos Avanzar, Mantener, Retirarse o Atacar a un objetivo adyacente; el enemigo actúa al terminar el turno.",
-        "advisor": "En N3, avanza por las casillas pasables y ataca cuando tengas un enemigo adyacente; mantener la posición da bonus defensivo y retirarse aleja la unidad. En N2 el defensor parte con ventaja por las murallas: lleva suficientes ejércitos y salud."
+        "text": "N1 campo abierto: resolución rápida por rondas con la fórmula de poder y bajas proporcionales a la salud; se usa cuando la región destino no es de terreno ciudad y el defensor no tiene ejército en ella. N2 asedio: región de terreno ciudad; rondas con defensa de murallas (×1,35) y ciudad (×1,20), con desgaste del atacante; si el defensor resiste todas las rondas conserva la plaza. N3 batalla táctica: región no ciudad con un ejército defensor; campo 2.5D con batallones de 200 miembros (el número sobre cada batallón son los vivos), movimiento libre en 8 direcciones (río solo por el puente; villa y bosque se rodean), bloqueo frontal, melee, generales con heridas y retirada huyendo al borde propio; comandos Avanzar, Mantener, Retirarse y Atacar, o clic en el campo para moverse; el enemigo actúa al terminar el turno.",
+        "advisor": "En N3 manda tus batallones de 200 hombres en el campo 2.5D: acerca la caballería, dispara voleas con los arqueros y ataca dentro del alcance; el número sobre cada batallón son los vivos y baja en cada impacto. Retirarse exige huir al borde. En N1/N2 ves el informe por rondas."
       },
       "family": {
         "title": "Familia y dinastía",

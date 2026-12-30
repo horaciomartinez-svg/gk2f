@@ -1,0 +1,211 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== R5 TEST: C1 · configuración R5 (military/diplomacy/economy) y schemas ===
+  PASS [R5-001] military.json válido contra military.schema.json
+  PASS [R5-002] diplomacy.json válido contra diplomacy.schema.json
+  PASS [R5-003] economy.json válido contra economy.schema.json
+  PASS [R5-004] D-097: conmutador por defecto = 'liberar'
+  PASS [R5-005] D-097: prestigio por conquista total = +50
+  PASS [R5-006] constante CONQUERED_VASSALS = 'liberar'
+  PASS [R5-007] military.json.ai: umbrales de ataque/declaración y topes de guerra
+  PASS [R5-008] military.json.ai: reclutamiento según tesoro/guerra con tope de unidades
+  PASS [R5-009] diplomacy.json.ai: alianzas anti-líder, tope de alianzas y paz por agotamiento
+  PASS [R5-010] diplomacy.json.ai: sobornos, tributos, vasallajes y comandantes
+  PASS [R5-011] economy.json.ai: impuestos/limosna/obras públicas y colchón de riqueza
+
+=== R5 TEST: C2 · IA estratégica 100 años sin jugador (semilla 1337, ai_only, ×2 determinismo) ===
+  [R5-METRIC] sim1 ms=19367 hash=ca7050c6bed3 wars=66 peaces=626 alliances=152 tributes=171 vassalages=11 owner_changes=285 eliminated=[{ "faction": "hre", "by": "poland", "year": 1368, "quarter": 1, "turn": 124, "regions": 4, "mode": "liberar", "prestige_gain": 50 }]
+  PASS [R5-012] determinismo: dos simulaciones de 100 años con semilla 1337 dan el mismo hash canónico final
+  PASS [R5-013] determinismo: mismos cambios de dueño en ambas simulaciones
+  PASS [R5-014] determinismo: mismo número de guerras únicas
+  PASS [R5-015] determinismo: mismos ejércitos al final
+  PASS [R5-016] cada una de las 14 facciones participa en >=1 guerra en los primeros 25 años (faltan: [])
+  PASS [R5-017] cada una de las 14 facciones DECLARA >=1 guerra en los primeros 25 años (faltan: [])
+  PASS [R5-018] cada una de las 14 facciones firma >=1 tratado (paz/alianza/tributo/vasallaje) en los primeros 25 años (faltan: [])
+  PASS [R5-019] el tratado de cada facción pertenece a paz/alianza/tributo/vasallaje (faltan: [])
+  PASS [R5-020] cambios de dueño de región en 100 años >= 10 (hay 285)
+  PASS [R5-021] guerras únicas en 100 años >= 10
+  PASS [R5-022] se firman paces IA–IA
+  PASS [R5-023] se firman alianzas IA–IA
+  PASS [R5-024] se firman tributos IA–IA
+  PASS [R5-025] se firman vasallajes IA–IA
+  PASS [R5-026] las guerras declaradas por la IA llevan casus belli registrado (31 justificadas, 35 sin casus)
+  PASS [R5-027] se usan casus belli ligeros (reclamación/debilidad/claims): { "weak_neighbor": 20, "claims": 11 }
+  PASS [R5-028] alianzas anti-líder: ninguna alianza nueva incluye al líder en prestigio del año
+  PASS [R5-029] se comprobaron 152 alianzas nuevas contra el líder en prestigio
+  PASS [R5-030] la IA registra alianzas de coalición anti-líder (152)
+  PASS [R5-031] la IA ataca con objetivo (algún ataque ejecutado)
+  PASS [R5-032] la IA mueve ejércitos con objetivo
+  PASS [R5-033] la IA planifica objetivos estratégicos
+  PASS [R5-034] la IA paga mantenimiento de ejércitos (misma fórmula que el jugador)
+  PASS [R5-035] política fiscal IA: sube impuestos con tesoro bajo y los baja con tesoro alto
+  PASS [R5-036] limosna/corte IA: gasta exceso sobre el colchón de riqueza
+  PASS [R5-037] obras públicas IA: encola mejoras con superávit
+  PASS [R5-038] nombramientos básicos IA: gobernadores=127 comandantes=6
+  PASS [R5-039] snapshots de tesoro en años 5, 50 y 100
+  PASS [R5-040] año 5: las 14 facciones siguen activas
+  PASS [R5-041] ninguna facción eliminada antes del año 5
+  PASS [R5-042] año 5: tesoro mínimo de facción activa >= 3000 (mín=5546)
+  PASS [R5-043] año 5: toda facción activa conserva regiones y capacidad militar (unidades >= 1)
+  PASS [R5-044] año 50: al menos 10 facciones activas (13)
+  PASS [R5-045] año 50: tesoro mínimo dentro de banda (mín=12082)
+  PASS [R5-046] año 50: ningún tesoro supera 30000 (máx=28875)
+  PASS [R5-047] año 50: ninguna facción domina > 25 % del tesoro total (máx=11.9 %)
+  PASS [R5-048] año 100: al menos 8 facciones activas (13)
+  PASS [R5-049] año 100: tesoro mínimo dentro de banda (mín=12569)
+  PASS [R5-050] año 100: ningún tesoro supera 40000 (máx=26170)
+  PASS [R5-051] año 100: ninguna facción domina > 25 % del tesoro total (máx=10.9 %)
+  [R5-METRIC] métricas escritas en res://docs/qa/evidence/r5/ai_calibration.json
+
+=== R5 TEST: C3 · N3 refinamiento: malla río/puente (4×3), rutas de cruce, cobertura y spawns ===
+  PASS [R5-052] N3: 4 columnas
+  PASS [R5-053] N3: 3 filas
+  PASS [R5-054] tactical_grid tiene 3 filas
+  PASS [R5-055] tactical_grid = malla 4×3 = 12 tiles
+  PASS [R5-056] cruce (col 1, fila 0) = 'puente'
+  PASS [R5-057] río en (col 1, fila 1) = 'rio'
+  PASS [R5-058] cruce (col 1, fila 2) = 'puente_villa'
+  PASS [R5-059] se conservan los 12 tipos de tile táctico
+  PASS [R5-060] cobertura del puente: 'puente' da defensa 1
+  PASS [R5-061] cobertura del puente-villa: 'puente_villa' da defensa 1
+  PASS [R5-062] puente y puente_villa son pasables
+  PASS [R5-063] el río es infranqueable
+  PASS [R5-064] la batalla táctica expone 12 tiles
+  PASS [R5-065] los 12 tiles de la batalla referencian arte transferido de TSB
+  PASS [R5-066] spawns razonables: atacantes en col 0, defensores en col 3 y ninguno sobre agua/montaña
+  PASS [R5-067] 3 unidades atacantes desplegadas (una por fila pasable)
+  PASS [R5-068] toda unidad atacante (filas 0,1,2) cruza el río y alcanza la columna 3 (4 pasos col=3 fila=1, 5 pasos col=3 fila=1, 4 pasos col=3 fila=1)
+  PASS [R5-069] el cruce usa el puente o el puente-villa (no se atraviesa el río)
+  PASS [R5-070] 3 unidades defensoras desplegadas
+  PASS [R5-071] toda unidad defensora (filas 0,1,2) cruza el río y alcanza la columna 0
+  PASS [R5-072] la unidad de la fila 0 avanza al puente (col 1, fila 0)
+  PASS [R5-073] cobertura: una unidad sobre el puente recibe defensa de tile = 1
+  PASS [R5-074] atacar con ejército defensor inicia N3 pendiente
+  PASS [R5-075] batalla N3 real: todos los spawns sobre celdas pasables
+  PASS [R5-076] N3 real se auto-resuelve hasta el final
+  PASS [R5-077] tras auto-resolver no queda batalla activa
+
+=== R5 TEST: C4 · D-097: eliminación por conquista total (liberar por defecto / transferir) ===
+  PASS [R5-078] constante CONQUERED_VASSALS = 'liberar'
+  PASS [R5-079] modo por defecto de vasallos conquistados = 'liberar'
+  PASS [R5-080] fixture: Inglaterra y Escocia en guerra
+  PASS [R5-081] fixture: Polonia es vasalla de Escocia
+  PASS [R5-082] fixture: Escocia es vasalla de Francia
+  PASS [R5-083] fixture: Escocia tiene ejércitos en el mapa
+  PASS [R5-084] conquista 1: Edimburgo cae en manos de Inglaterra
+  PASS [R5-085] tras la primera conquista Escocia conserva 1 región
+  PASS [R5-086] con 1 región Escocia NO está eliminada
+  PASS [R5-087] Edimburgo pasa a Inglaterra
+  PASS [R5-088] conquista 2: Escocia Occidental cae (última región de Escocia)
+  PASS [R5-089] Escocia se queda sin regiones
+  PASS [R5-090] is_faction_eliminated('scotland') = true
+  PASS [R5-091] is_faction_active('scotland') = false
+  PASS [R5-092] get_active_faction_ids() excluye a Escocia (leyenda sin fantasmas)
+  PASS [R5-093] get_eliminated_faction_ids() incluye a Escocia
+  PASS [R5-094] factions['scotland'].eliminated = true
+  PASS [R5-095] diplomacy.eliminated registra scotland
+  PASS [R5-096] diplomacy.eliminated registra el conquistador (england)
+  PASS [R5-097] diplomacy.eliminated registra mode = 'liberar'
+  PASS [R5-098] diplomacy.eliminated registra prestige_gain = 50
+  PASS [R5-099] ejércitos de Escocia disueltos (get_armies vacío)
+  PASS [R5-100] el ejército de reserva escocés fue retirado del mapa
+  PASS [R5-101] guarniciones de Escocia limpias
+  PASS [R5-102] military.garrisons sin clave 'scotland'
+  PASS [R5-103] no quedan guerras de Escocia (fin automático)
+  PASS [R5-104] get_treaties('scotland') vacío (desaparición diplomática)
+  PASS [R5-105] listados de tratados de Escocia vacíos
+  PASS [R5-106] get_offers_to('scotland') vacío
+  PASS [R5-107] ninguna oferta diplomática conserva a Escocia como parte
+  PASS [R5-108] listas crudas de diplomacia sin referencias a Escocia (alianzas, tributos, vasallajes, paces, bodas, casus belli)
+  PASS [R5-109] relaciones con Escocia eliminadas
+  PASS [R5-110] sobornos con Escocia eliminados
+  PASS [R5-111] gobernadores nombrados por Escocia retirados
+  PASS [R5-112] comandante del ejército escocés retirado
+  PASS [R5-113] get_power('scotland') = 0 (sin poder fantasma)
+  PASS [R5-114] Escocia no conserva vasallos
+  PASS [R5-115] Polonia queda liberada (sin señor)
+  PASS [R5-116] el vasallaje de Escocia con Francia se deshace
+  PASS [R5-117] Francia ya no tiene a Escocia como vasalla
+  PASS [R5-118] Polonia sigue activa tras la liberación
+  PASS [R5-119] prestigio de Inglaterra: +15×2 regiones +50 conquista total = +80
+  PASS [R5-120] crónica: entrada inmediata kind='conquest' para Escocia
+  PASS [R5-121] crónica: título 'Desaparición de …'
+  PASS [R5-122] crónica: conquistador y prestigio +50 registrados
+  PASS [R5-123] crónica: texto de desaparición y prestigio
+  PASS [R5-124] API de leyenda: facción activa excluida
+  PASS [R5-125] API de diplomacia: listados y ofertas filtran facciones desaparecidas
+  PASS [R5-126] eliminar dos veces la misma facción se rechaza (already_eliminated)
+  PASS [R5-127] modo transferir: eliminación manual válida
+  PASS [R5-128] modo transferir aplicado
+  PASS [R5-129] modo transferir: Polonia pasa al conquistador
+  PASS [R5-130] modo transferir: señor de Polonia = Inglaterra
+  PASS [R5-131] modo transferir: vínculo de vasallaje con Inglaterra
+  PASS [R5-132] modo transferir: Escocia sin vasallos
+  PASS [R5-133] modo transferir: el ejército escocés de reserva se disuelve (1)
+  PASS [R5-134] modo transferir: ejército retirado del mapa
+  PASS [R5-135] diplomacy.eliminated registra mode = 'transferir'
+  PASS [R5-136] modo transferir: Escocia eliminada
+
+=== R5 TEST: C5 · SAVE_VERSION = 5, roundtrip (normal y ai_only) y migración desde v4 ===
+  PASS [R5-137] SAVE_VERSION = 5
+  PASS [R5-138] guardar partida normal en slot r5_v5_normal
+  PASS [R5-139] cabecera del save nuevo: versión 5
+  PASS [R5-140] cargar save v5 normal
+  PASS [R5-141] roundtrip v5 normal: hash canónico idéntico
+  PASS [R5-142] roundtrip v5: ai_only = false
+  PASS [R5-143] roundtrip v5: diplomacy.eliminated presente (vacío)
+  PASS [R5-144] roundtrip v5: military.ai_year y military.conquest_log presentes
+  PASS [R5-145] ai_only activo en la simulación
+  PASS [R5-146] guardar simulación ai_only en slot r5_v5_ai
+  PASS [R5-147] cargar save v5 ai_only
+  PASS [R5-148] roundtrip v5 ai_only: hash canónico idéntico
+  PASS [R5-149] roundtrip v5 ai_only: ai_only restaurado = true
+  PASS [R5-150] roundtrip v5 ai_only: military.ai_year restaurado
+  PASS [R5-151] recargar save v5 ai_only para continuar
+  PASS [R5-152] ai_only: cargar y continuar un trimestre reproduce el mismo estado que no cargar
+  PASS [R5-153] puede escribirse el fixture v4 (sin campos R5)
+  PASS [R5-154] un save v4 (sin campos R5) carga en R5 sin ruptura
+  PASS [R5-155] migración v4→v5: ai_only default = false
+  PASS [R5-156] migración v4→v5: diplomacy.eliminated default = []
+  PASS [R5-157] migración v4→v5: military.ai_year default = {}
+  PASS [R5-158] migración v4→v5: military.conquest_log default = []
+  PASS [R5-159] migración v4→v5: conserva la campaña
+  PASS [R5-160] fantasma v4: facción sin regiones no cuenta como activa
+  PASS [R5-161] fantasma v4: sin regiones no se marca como eliminada (no hubo conquista registrada)
+  PASS [R5-162] fantasma v4: get_active_faction_ids() la excluye
+  PASS [R5-163] migración v4→v5: el turno se resuelve tras cargar (sin ruptura)
+  PASS [R5-164] volver a guardar tras migrar
+  PASS [R5-165] v4→v5: al volver a guardar, cabecera versión 5
+  PASS [R5-166] fixture save: Escocia eliminada
+  PASS [R5-167] guardar save v5 con facción eliminada
+  PASS [R5-168] cargar save v5 con facción eliminada
+  PASS [R5-169] roundtrip v5 con eliminada: hash canónico idéntico
+  PASS [R5-170] roundtrip v5: Escocia sigue eliminada y fuera de activas
+  PASS [R5-171] roundtrip v5: lista de activas sin Escocia
+  PASS [R5-172] roundtrip v5: sin ejércitos ni guerras de Escocia
+  PASS [R5-173] roundtrip v5: registro de eliminación conservado
+
+=== R5 TEST: C6 · contrato R5 de intro (textos/ventanas/assets) y efectos GK2 ===
+  PASS [R5-174] intro.act_1 exacto en es.json
+  PASS [R5-175] intro.act_2 exacto en es.json
+  PASS [R5-176] intro.act_3 exacto en es.json
+  PASS [R5-177] intro.hint exacto en es.json
+  PASS [R5-178] intro_screen usa VideoStreamPlayer con intro_final.ogv
+  PASS [R5-179] intro_screen lee los tres textos desde es.json
+  PASS [R5-180] intro_screen declara las ventanas exactas 0.8-7.0 / 8.8-14.8 / 16.8-22.4
+  PASS [R5-181] intro_screen implementa skip por tecla y clic
+  PASS [R5-182] intro_screen usa el dorado #C9A227
+  PASS [R5-183] intro_screen declara Liberation Serif
+  PASS [R5-184] manifest.assets sigue en 154 (R2 + corte)
+  PASS [R5-185] manifest.video_intro registra intro_final.mp4 y el derivado intro_final.ogv (approved:true + approval_note)
+  PASS [R5-186] existen intro_final.mp4 y intro_final.ogv
+  PASS [R5-187] módulos de efectos GK2 R5 existen
+  PASS [R5-188] mapa N2 integra marcha e iconos de ejército (R5)
+  PASS [R5-189] batalla N3 integra el humo (R5)
+  PASS [R5-190] efectos: QA visual sin fallos (effects_metrics.json)
+  PASS [R5-191] intro: UI smoke R5 verde (240/0, skip y textos)
+
+=== R5 HARNESS SUMMARY ===
+PASS=191 FAIL=0
+R5_HARNESS_OK

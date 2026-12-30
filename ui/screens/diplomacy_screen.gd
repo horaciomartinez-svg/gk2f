@@ -2,8 +2,13 @@ extends BaseScreen
 ## R4 — Consejo → Diplomacia: resumen (relaciones, tratados con cuenta regresiva,
 ## ofertas recibidas y apoyo), alianza, tributo, vasallaje, soborno y paz.
 ## Todos los textos vía dip_text; el acceso a Gobernadores y comandantes vive aquí.
+## R6 §10 — Convivencia de retratos: el soberano de cada Casa conserva su
+## retrato TSB (`get_ruler_portrait_path`); si no existe (p. ej. tras heredar)
+## se usa el pool de corte (`ruler`). El cónyuge y el heredero de la Casa, que
+## no tienen retrato TSB, se muestran con el pool vía `CourtPortraitMap`.
 
 const TABS: Array = ["treaties", "alliance", "tribute", "vassal", "bribe", "peace"]
+const Portraits := preload("res://ui/court_portrait_map.gd")
 
 var _fam: Node
 var _dip: Node
@@ -480,6 +485,8 @@ func _update_peace_preview() -> void:
 
 ## Retrato TSB del soberano de la Casa seleccionada (o de la propia si no hay
 ## objetivo): misma fuente de arte que el mapa y la pantalla de Familia.
+## R6 §10 — el soberano conserva el retrato TSB; cónyuge y heredero usan el
+## pool de corte del sello de la Casa (nunca iniciales).
 func _build_house_panel(right: VBoxContainer) -> void:
 	var fid: String = _selected_target if _selected_target != "" else _state.player_faction
 	if _fam == null or not _state.factions.has(fid):
@@ -491,14 +498,22 @@ func _build_house_panel(right: VBoxContainer) -> void:
 	var panel: PanelContainer = UIStyle.make_panel(UIStyle.box(UIStyle.COLOR_PANEL, UIStyle.COLOR_BORDER_SOFT, 1, 12, 14, 10))
 	panel.name = "HousePortraitPanel"
 	right.add_child(panel)
+	var panel_box: VBoxContainer = VBoxContainer.new()
+	panel_box.name = "HousePortraitContent"
+	panel_box.add_theme_constant_override("separation", 10)
+	panel.add_child(panel_box)
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
-	panel.add_child(row)
+	panel_box.add_child(row)
 	var portrait_path: String = str(_fam.call("get_ruler_portrait_path", fid))
-	var portrait_texture: Texture2D = null
-	if portrait_path != "" and (ResourceLoader.exists(portrait_path) or FileAccess.file_exists(portrait_path)):
-		portrait_texture = load(portrait_path) as Texture2D
+	var tsb_texture: Texture2D = Portraits.load_texture(portrait_path)
+	var portrait_texture: Texture2D = tsb_texture
+	var used_tsb: bool = tsb_texture != null
+	if portrait_texture == null:
+		# Sin retrato TSB (p. ej. gobernante heredado): pool de corte, rol ruler.
+		portrait_texture = Portraits.portrait_for(fid, ruler, "ruler")
 	var frame: PanelContainer = UIStyle.make_panel(UIStyle.box(_state.get_faction_color(fid).darkened(0.24), UIStyle.COLOR_GOLD, 2, 8, 4, 4))
+	frame.name = "HouseRulerPortraitFrame"
 	frame.custom_minimum_size = Vector2(92, 92)
 	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(frame)
@@ -512,12 +527,22 @@ func _build_house_panel(right: VBoxContainer) -> void:
 		rect.tooltip_text = dip_text("screens.family.portrait_alt", {"name": ruler_name})
 		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		frame.add_child(rect)
+		if used_tsb:
+			frame.set_meta("court_portrait_path", portrait_path)
+			frame.set_meta("court_pool_role", "")
+			frame.set_meta("court_portrait_faction", fid)
+		else:
+			var ruler_info: Dictionary = Portraits.resolve_info(fid, ruler, "ruler")
+			frame.set_meta("court_portrait_path", str(ruler_info.get("path", "")))
+			frame.set_meta("court_pool_role", str(ruler_info.get("pool_role", "")))
+			frame.set_meta("court_portrait_faction", str(ruler_info.get("faction", "")))
 	else:
-		var initials: Label = UIStyle.make_label(initials_of(ruler_name), 32, UIStyle.COLOR_GOLD)
-		initials.name = "PortraitInitials"
-		initials.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		initials.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		frame.add_child(initials)
+		# Último recurso sin TSB ni pool legible: marca neutra, nunca iniciales.
+		var mark: Label = UIStyle.make_label("\u00b7", 32, UIStyle.COLOR_GOLD)
+		mark.name = "PortraitFallbackMark"
+		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		frame.add_child(mark)
 	var info: VBoxContainer = VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_theme_constant_override("separation", 2)
@@ -525,6 +550,40 @@ func _build_house_panel(right: VBoxContainer) -> void:
 	info.add_child(UIStyle.make_label(dip_text("family.tree.eyebrow"), 13, UIStyle.COLOR_GOLD))
 	info.add_child(UIStyle.make_label(ruler_name, 21, UIStyle.COLOR_TEXT, true))
 	info.add_child(UIStyle.make_label(_state.get_faction_name(fid), 17, UIStyle.COLOR_MUTED, true))
+
+	# R6 §10 — cónyuge y heredero de la Casa con retratos del pool (no tienen TSB).
+	var spouse_value: Variant = _fam.call("get_spouse", fid)
+	var heir_value: Variant = _fam.call("get_heir", fid)
+	var spouse: Dictionary = spouse_value if typeof(spouse_value) == TYPE_DICTIONARY else {}
+	var heir: Dictionary = heir_value if typeof(heir_value) == TYPE_DICTIONARY else {}
+	if not spouse.is_empty() or not heir.is_empty():
+		var family_row: HBoxContainer = HBoxContainer.new()
+		family_row.name = "HouseFamilyRow"
+		family_row.add_theme_constant_override("separation", 18)
+		panel_box.add_child(family_row)
+		if not spouse.is_empty():
+			family_row.add_child(_house_mini_portrait(fid, spouse, "spouse", "HouseSpousePortrait", fam_text("family.tree.spouse_title")))
+		if not heir.is_empty():
+			family_row.add_child(_house_mini_portrait(fid, heir, "heir", "HouseHeirPortrait", fam_text("family.tree.heir_title")))
+
+
+## Retrato pequeño (96 px) del pool para cónyuge/heredero de una Casa, con su
+## papel y nombre debajo. Usa el mismo constructor/caché que el resto de la UI.
+func _house_mini_portrait(fid: String, person: Dictionary, context_role: String, frame_name: String, heading: String) -> VBoxContainer:
+	var col: VBoxContainer = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 3)
+	var heading_label: Label = UIStyle.make_label(heading.to_upper(), 12, UIStyle.COLOR_GOLD)
+	heading_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(heading_label)
+	var tooltip: String = dip_text("screens.family.portrait_alt", {"name": str(person.get("name", ""))})
+	var accent: Color = _state.get_faction_color(fid) if _state.factions.has(fid) else Color(0, 0, 0, 0)
+	col.add_child(Portraits.make_portrait_frame(fid, person, context_role, 96, frame_name, "PortraitTexture", tooltip, accent))
+	var name_label: Label = UIStyle.make_label(str(person.get("name", "")), 15, UIStyle.COLOR_TEXT, true)
+	name_label.name = frame_name + "Name"
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.custom_minimum_size.x = 96
+	col.add_child(name_label)
+	return col
 
 
 func _build_right_panel(right: VBoxContainer) -> void:
